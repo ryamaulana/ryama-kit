@@ -344,6 +344,7 @@ React meng-escape teks; markdown lewat `react-markdown` tanpa HTML mentah; tauta
 4. `PermissionRequest` (termasuk AskUserQuestion) -> pesan `permission`/`question`, koneksi hook ditahan. Jawaban dashboard -> respons hook `decision` (allow/deny + pesan, atau `updatedInput.answers`). Koneksi ditutup Claude Code lebih dulu -> pesan `answered`, `from: desktop`.
 5. Stop -> permintaan tertahan dijawab deny, dan respons hook berikutnya dari sesi itu `{ "continue": false, "stopReason": "Dihentikan dari Crew Control" }`. Berlaku pada langkah alat berikutnya (batasan hook).
 6. Token dan model dari transkrip (`transcript_path` di payload, divalidasi berada di `~/.claude/projects`).
+7. Dibangun (dd01-dd03): kontrak hook di `src/contract/hooks.ts` (`DesktopHookBody`, `DesktopHookResponse`), logika di `src/desktop.ts`. Hook `Stop` (giliran selesai) = run `done`; `UserPromptSubmit` berikutnya menghidupkannya lagi (run sama). Setelah Stop dari dashboard, pemilik yang mengetik lagi di sesi itu mendapat run baru. "Selalu setujui" ditolak 400 `rule_not_allowed` untuk sesi desktop (izin diputus aplikasi desktop, bukan Policy). Hasil alat dipangkas 20.000 karakter; badan hook maks 1 MB. Agent: `SubagentStart/Stop` (id aktivitas `agent-<agent_id>`), token agent dari transkrip subagent.
 
 **H. Pemberitahuan (F6)**
 1. Notifier berlangganan `Store.subscribeAll`. Pemicu: pesan `question|permission|milestone|decision` baru `pending`; run -> `ready_review`, `failed`, `disconnected`, `limit_paused`. Batch selesai dan commit bukan pemicu.

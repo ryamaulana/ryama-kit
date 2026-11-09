@@ -35,6 +35,11 @@ export function answerFailure(e: { status?: number; code?: string; message: stri
   return e.code === 'already_answered' ? { resolved: true, text: ALREADY_ANSWERED } : { resolved: false, text: e.message };
 }
 
+export const DESKTOP_NO_PROMPT = 'Sesi dari aplikasi desktop tidak bisa dikirimi pesan dari sini.';
+
+/** Teks galat kirim pesan; desktop_no_prompt (409) memakai kalimat catatan Chat, bukan teks server. */
+export const sendFailureText = (e: { code?: string; message: string }): string => e.code === 'desktop_no_prompt' ? DESKTOP_NO_PROMPT : e.message;
+
 export const RULE_NOT_ALLOWED = 'Aturan untuk alat ini tidak bisa disimpan karena berisiko. Setujui sekali saja.';
 
 /** Isi POST .../answer untuk kartu izin. Alasan kosong tidak dikirim (alasan opsional, PRD F5). */

@@ -177,7 +177,8 @@ export interface PermissionCardProps {
   resolved?: Resolved;
   onAllow: () => void;
   onDeny: (reason?: string) => void;
-  onAlways: () => void;
+  /** Tanpa ini tautan "Selalu setujui" tidak tampil (sesi desktop: server menolak aturan). */
+  onAlways?: () => void;
   /** Pratinjau: kotak alasan terbuka sejak awal. */
   defaultRejecting?: boolean;
 }
@@ -206,10 +207,10 @@ export function PermissionCard({ from, tool, command, why, alwaysRule, resolved,
         <div className="card__foot card__foot--wrap">
           <button type="button" className="btn btn--primary" onClick={onAllow}>Setujui</button>
           <button type="button" className="btn" onClick={() => setRejecting(true)}>Tolak</button>
-          <button type="button" className="link-btn" onClick={onAlways}>Selalu setujui</button>
+          {onAlways && <button type="button" className="link-btn" onClick={onAlways}>Selalu setujui</button>}
         </div>
       )}
-      {!rejecting && alwaysRule && <p className="card__hint">Selalu setujui berlaku untuk proyek ini: {alwaysRule}</p>}
+      {!rejecting && onAlways && alwaysRule && <p className="card__hint">Selalu setujui berlaku untuk proyek ini: {alwaysRule}</p>}
     </section>
   );
 }

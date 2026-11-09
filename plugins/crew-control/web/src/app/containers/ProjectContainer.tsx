@@ -98,12 +98,14 @@ export function ProjectContainer() {
       <ProjectView
         topBar={{
           name: project.name, path: project.relPath, phase,
-          statusText: topBarStatusText(run, project.limitResetAt) ?? (desktop ? 'Dari desktop' : undefined),
+          statusText: topBarStatusText(run, project.limitResetAt),
           milestone, freeText: milestone ? undefined : command, command, onBack: () => navigate('/'),
           tokens: stats.tokens, duration: stats.duration, waiting: stats.waiting,
+          noPause: desktop,
           onPause: can.pause && !desktop ? () => ask('pause') : undefined,
           onResume: can.resume && !desktop ? () => ask('resume') : undefined,
           children: <>
+            {desktop && <span className="pl-chip">dari desktop</span>}
             {run.model && <span>Model {run.model.charAt(0).toUpperCase()}{run.model.slice(1)}</span>}
             {canContinue(run, run.id === project.latestRunId) && <button type="button" className="btn btn--primary" disabled={resumeRun.isPending} onClick={() => resumeRun.mutate()}>Lanjutkan</button>}
           </>,

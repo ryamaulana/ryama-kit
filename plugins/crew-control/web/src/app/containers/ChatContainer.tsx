@@ -5,7 +5,7 @@ import type { Message, MessageV2, ToolEvent } from '../../../../src/contract/mes
 import type { Run } from '../../../../src/contract/runs.js';
 import { ChatPanel, type ChatActions, type SideTab } from '../../ui/chat/ChatPanel.js';
 import { api, ApiError } from '../api.js';
-import { answerFailure, canContinue, composerMode, panelItems, permissionAnswer, questionAnswer, runNotice } from '../lib/answers.js';
+import { answerFailure, sendFailureText, canContinue, composerMode, panelItems, permissionAnswer, questionAnswer, runNotice } from '../lib/answers.js';
 
 const NOOP = () => {};
 // Kartu milestone, keputusan: item bk06.
@@ -54,7 +54,7 @@ export function ChatContainer({ run, messages, tools, latestRunId, projectId, li
     onMutate: () => setError(null),
     // Teks dikosongkan hanya setelah server menerima; ditolak = teks tetap di kotak.
     onSuccess: () => setDrafts((d) => ({ ...d, [run.id]: '' })),
-    onError: (e: ApiError) => setError(e.message),
+    onError: (e: ApiError) => setError(sendFailureText(e)),
   });
 
   const actions: ChatActions = {
@@ -77,6 +77,7 @@ export function ChatContainer({ run, messages, tools, latestRunId, projectId, li
       {error && <p role="alert">{error}</p>}
       <ChatPanel
         tab={tab} onTabChange={onTabChange} items={items} waiting={waiting} actions={actions} detail={detail}
+        noAlways={mode === 'desktop'}
         readOnly={readOnly ? 'Ini run lama, tidak bisa dikirimi pesan.' : undefined}
         composer={{
           mode, value: draft, sending: send.isPending,

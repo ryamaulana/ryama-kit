@@ -43,24 +43,26 @@ export interface ChatPanelProps {
   waiting?: number;
   /** Teks banner "Baca saja" (run lama): kotak ketik disembunyikan. */
   readOnly?: string;
+  /** Sesi desktop: kartu izin tanpa "Selalu setujui". */
+  noAlways?: boolean;
   /** Pratinjau: tidak menggulir otomatis ke bawah. */
   loading?: boolean;
 }
 
-function Item({ it, a }: { it: ChatItem; a: ChatActions }) {
+function Item({ it, a, noAlways }: { it: ChatItem; a: ChatActions; noAlways?: boolean }) {
   switch (it.kind) {
     case 'user': return <UserMessage text={it.text} pending={it.pending} />;
     case 'agent': return <AgentMessage from={it.from} time={it.time}>{it.body}</AgentMessage>;
     case 'tools': return <ToolSteps steps={it.steps} />;
     case 'system': return <SystemLine {...it} />;
     case 'question': return <QuestionCard {...it} onSubmit={(x) => a.answerQuestion(it.id, x)} />;
-    case 'permission': return <PermissionCard {...it} onAllow={() => a.allow(it.id)} onDeny={(r) => a.deny(it.id, r)} onAlways={() => a.always(it.id)} />;
+    case 'permission': return <PermissionCard {...it} onAllow={() => a.allow(it.id)} onDeny={(r) => a.deny(it.id, r)} onAlways={noAlways ? undefined : () => a.always(it.id)} />;
     case 'milestone': return <MilestoneCard {...it} onApprove={() => a.approveMilestone(it.id)} onEdit={() => a.editMilestone(it.id)} />;
     case 'decision': return <DecisionCard {...it} onSubmit={(x) => a.answerDecision(it.id, x)} />;
   }
 }
 
-export function ChatPanel({ tab, onTabChange, items, actions, composer, detail, waiting = 0, readOnly, loading }: ChatPanelProps) {
+export function ChatPanel({ tab, onTabChange, items, actions, composer, detail, waiting = 0, readOnly, noAlways, loading }: ChatPanelProps) {
   const log = useRef<HTMLDivElement>(null);
   const [offscreen, setOffscreen] = useState(0);
   const [unseen, setUnseen] = useState(false);
@@ -105,7 +107,7 @@ export function ChatPanel({ tab, onTabChange, items, actions, composer, detail, 
       <div className="panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" hidden={tab !== 'chat'}>
         <h2 className="vh">Chat</h2>
         <div className="chat" ref={log} role="log" aria-live="polite" tabIndex={-1} onScroll={measure}>
-          {items.map((it) => <Item key={it.id} it={it} a={actions} />)}
+          {items.map((it) => <Item key={it.id} it={it} a={actions} noAlways={noAlways} />)}
         </div>
         {tab === 'chat' && (offscreen > 0 || unseen) && (
           <div className="markers">

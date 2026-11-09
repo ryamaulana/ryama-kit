@@ -32,13 +32,19 @@ Agar hidup otomatis saat masuk Windows, buat tugas Task Scheduler "At log on" ya
 
 ## 3. Plugin `crew-control` (hook sesi desktop)
 
-Pasang plugin `crew-control` agar sesi Claude Code di desktop ikut terpantau, lalu matikan hook Flow Viewer supaya kejadian tidak ganda:
+Plugin ini mengirim kejadian sesi Claude Code di aplikasi desktop ke dashboard: sesi tampil sebagai run berlabel "dari desktop", izin dan pertanyaannya bisa dijawab dari Chat, dan bisa di-Stop. Langkah (sekali saja; server dashboard dijalankan dengan `npm start`, alamat 127.0.0.1:4780):
 
 ```
+claude plugin install crew-control@ryama-kit
 claude plugin disable flow-viewer@ryama-kit
 ```
 
-Catatan: manifes plugin (`.claude-plugin/plugin.json`) untuk hook sesi desktop (F10) belum dibuat di repo ini, jadi langkah pasang plugin baru bisa dijalankan setelah item itu selesai. Mematikan Flow Viewer aman dilakukan kapan saja; nyalakan lagi dengan `claude plugin enable flow-viewer@ryama-kit`.
+Lalu mulai ulang sesi Claude Code (aplikasi desktop atau terminal) agar hook terbaca. Mematikan Flow Viewer mencegah kejadian ganda; nyalakan lagi dengan `claude plugin enable flow-viewer@ryama-kit`.
+
+- Server dashboard mati: hook gagal cepat (batas 2 detik) dan Claude Code berjalan seperti biasa; sesi yang berlangsung saat itu tidak tercatat.
+- Port bukan 4780 (`CREW_PORT`): ubah URL di `hooks/hooks.json` plugin.
+- Sesi yang dijalankan dashboard sendiri tidak muncul dua kali. Folder di luar `CREW_WORK_ROOT` tetap tampil dengan path aslinya.
+- Stop dari dashboard berlaku di langkah alat berikutnya (hook tidak bisa mematikan proses desktop). Sesi desktop tidak bisa dikirimi prompt dari dashboard.
 
 ## 4. Buka dari HP lewat Tailscale
 

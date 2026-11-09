@@ -25,6 +25,8 @@ export interface TopBarProps {
   duration?: string;
   waiting?: number;
   onJumpWaiting?: () => void;
+  /** Sesi desktop: Jeda/Lanjut tidak tampil, hanya Stop (PRD F10). */
+  noPause?: boolean;
   onPause?: () => void;
   onResume?: () => void;
   /** Konfirmasi Stop menempel di tombol: terbuka bila stopOpen. */
@@ -98,9 +100,11 @@ export function TopBar(p: TopBarProps) {
         {p.children}
         {!stopped && (
           <>
-            <button type="button" className="btn" onClick={p.phase === 'paused' ? p.onResume : p.onPause}>
-              {p.phase === 'paused' ? 'Lanjut' : 'Jeda'}
-            </button>
+            {!p.noPause && (
+              <button type="button" className="btn" onClick={p.phase === 'paused' ? p.onResume : p.onPause}>
+                {p.phase === 'paused' ? 'Lanjut' : 'Jeda'}
+              </button>
+            )}
             <button
               ref={stopRef}
               type="button"

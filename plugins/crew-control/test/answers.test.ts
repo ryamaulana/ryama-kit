@@ -1,7 +1,7 @@
 // Logika Chat murni: web/src/app/lib/answers.ts (PRD F5, UX 5b).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { questionAnswer, answerFailure, composerMode, panelItems, permissionAnswer, runNotice, topBarStatusText, canContinue, RULE_NOT_ALLOWED, ALREADY_ANSWERED } from '../web/src/app/lib/answers.js';
+import { questionAnswer, answerFailure, composerMode, panelItems, permissionAnswer, runNotice, topBarStatusText, canContinue, RULE_NOT_ALLOWED, ALREADY_ANSWERED, sendFailureText, DESKTOP_NO_PROMPT } from '../web/src/app/lib/answers.js';
 
 const any = (x: unknown) => x as any;
 const qmsg = any({
@@ -88,4 +88,11 @@ test('canContinue: hanya gagal/terputus, run terakhir, bukan desktop', () => {
   assert.equal(canContinue(any({ status: 'failed', origin: 'dashboard' }), false), false);
   assert.equal(canContinue(any({ status: 'failed', origin: 'desktop' }), true), false);
   assert.equal(canContinue(any({ status: 'stopped', origin: 'dashboard' }), true), false);
+});
+
+test('sesi desktop (F10): kotak ketik jadi catatan, desktop_no_prompt dipetakan, Lanjutkan tidak ada', () => {
+  assert.equal(composerMode('running', 's', 'desktop'), 'desktop');
+  assert.equal(sendFailureText({ code: 'desktop_no_prompt', message: 'x' }), DESKTOP_NO_PROMPT);
+  assert.equal(sendFailureText({ code: 'run_not_active', message: 'mati' }), 'mati');
+  assert.equal(canContinue({ status: 'failed', origin: 'desktop' }, true), false);
 });

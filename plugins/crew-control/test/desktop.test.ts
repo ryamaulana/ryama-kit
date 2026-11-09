@@ -1,0 +1,273 @@
+// Seam: POST /hook/desktop + jawaban dashboard (antarmuka HTTP, jaringan sungguhan, Store :memory:, claude tiruan hanya untuk sesi Harness).
+// Menangkap: penjaga hook (header, payload), sesi Harness tidak dobel, run desktop per session_id (judul, proyek, kapasitas, token dari
+//   transkrip, agent), izin/pertanyaan ditahan dan dijawab dashboard, dijawab di desktop lebih dulu, Stop, berkas plugin.
+// Terlewat: bentuk payload Claude Code versi lain dan perilaku nyata aplikasi desktop (uji tangan pemilik).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { FreeFlow } from '../src/conductor/free-flow.js';
+import { DESKTOP_HOOK_EVENTS, DesktopHookResponse, type Message, type Run } from '../src/contract/index.js';
+import { Harness } from '../src/harness/index.js';
+import { createApp } from '../src/server.js';
+import { Store } from '../src/store/index.js';
+import { FAKE, tmpProject, waitFor } from './helpers.js';
+
+async function freePort() {
+  const s = http.createServer();
+  await new Promise<void>((r) => s.listen(0, '127.0.0.1', r));
+  const port = (s.address() as { port: number }).port;
+  await new Promise((r) => s.close(r));
+  return port;
+}
+
+async function setup() {
+  const { root, dir } = tmpProject('app');
+  const store = new Store(':memory:');
+  const port = await freePort();
+  const harness = new Harness({ store, hookBaseUrl: `http://127.0.0.1:${port}`, bin: process.execPath, binArgs: [FAKE], maxRuns: 1 });
+  new FreeFlow({ harness, graceMs: 150 });
+  const tdir = path.join(root, 'transkrip', '-proj'); // akar transkrip tiruan: <root>/<proyek>/<sesi>.jsonl
+  fs.mkdirSync(tdir, { recursive: true });
+  const teamDir = path.join(root, 'tim');
+  fs.cpSync(path.join(import.meta.dirname, 'fixtures/teams/tiruan'), path.join(teamDir, 'tiruan'), { recursive: true });
+  const app = createApp({ store, harness, workRoot: root, maxRuns: 1, teamDirs: [teamDir], transcriptRoot: path.join(root, 'transkrip') });
+  await app.listen({ port, host: '127.0.0.1' });
+  const base = `http://127.0.0.1:${port}`;
+  const json = async (method: string, url: string, body?: unknown, headers: Record<string, string> = {}) => {
+    const r = await fetch(base + url, { method, headers: { 'content-type': 'application/json', ...headers }, body: body === undefined ? undefined : JSON.stringify(body) });
+    return { status: r.status, body: (await r.json()) as any };
+  };
+  let n = 0;
+  const hook = (body: Record<string, unknown>, signal?: AbortSignal) =>
+    fetch(`${base}/hook/desktop`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-crew-hook': '1' }, body: JSON.stringify({ cwd: dir, ...body }), signal })
+      .then(async (r) => ({ status: r.status, body: (await r.json()) as any }));
+  const runOf = (sid: string): Run => store.listRuns().find((r) => r.sessionId === sid)!;
+  const messages = (id: string): Message[] => store.listMessages(id);
+  const close = async () => { harness.shutdown(); await app.close(); };
+  return { root, dir, tdir, store, harness, json, hook, runOf, messages, close, uid: () => `desk-${++n}` };
+}
+
+test('berkas plugin: plugin.json dan hooks.json valid, 9 hook HTTP loopback ber-header, timeout pendek kecuali izin', () => {
+  const plugin = JSON.parse(fs.readFileSync('.claude-plugin/plugin.json', 'utf8'));
+  assert.equal(plugin.name, 'crew-control');
+  const { hooks } = JSON.parse(fs.readFileSync('hooks/hooks.json', 'utf8'));
+  assert.deepEqual(Object.keys(hooks).sort(), [...DESKTOP_HOOK_EVENTS].sort());
+  for (const [event, groups] of Object.entries<any>(hooks)) {
+    const [h] = groups[0].hooks;
+    assert.equal(h.type, 'http');
+    assert.equal(h.url, 'http://127.0.0.1:4780/hook/desktop');
+    assert.equal(h.headers['X-Crew-Hook'], '1');
+    if (event === 'PermissionRequest') assert.ok(h.timeout >= 600, 'izin ditahan sampai dijawab');
+    else assert.ok(h.timeout <= 3, `${event}: server mati tidak boleh menahan Claude Code`);
+  }
+});
+
+test('penjaga: tanpa X-Crew-Hook 403 forbidden_hook, payload rusak 400, kejadian tak dikenal {} tanpa catatan', async (t) => {
+  const s = await setup(); t.after(s.close);
+  const noHeader = await s.json('POST', '/hook/desktop', { session_id: 'x1', hook_event_name: 'Stop', cwd: s.dir });
+  assert.equal(noHeader.status, 403);
+  assert.equal(noHeader.body.error.code, 'forbidden_hook');
+  assert.equal((await s.hook({ session_id: '../../etc', hook_event_name: 'Stop' })).status, 400);
+  assert.equal((await s.hook({ hook_event_name: 'Stop' })).status, 400);
+  const unknown = await s.hook({ session_id: 'x2', hook_event_name: 'Notification' });
+  assert.deepEqual([unknown.status, unknown.body], [200, {}]);
+  assert.equal(s.store.listRuns().length, 0);
+  // peer non-loopback (Tailscale) ditolak walau header benar
+  const app = (await import('../src/server.js')).createApp({ store: s.store, harness: new Harness({ store: s.store, hookBaseUrl: 'http://127.0.0.1:1' }), workRoot: s.root, maxRuns: 1 });
+  t.after(() => app.close());
+  const r = await app.inject({ method: 'POST', url: '/hook/desktop', payload: '{}', remoteAddress: '100.101.102.103', headers: { host: 'localhost:4780', 'content-type': 'application/json', 'x-crew-hook': '1' } });
+  assert.equal(r.json().error.code, 'forbidden_peer');
+});
+
+test('sesi milik Harness dijawab {} dan tidak dicatat (tidak dobel)', async (t) => {
+  const s = await setup(); t.after(s.close);
+  const own = s.harness.startRun({ projectDir: s.dir, prompt: '[tanya]' }); // sesi dashboard sungguhan, menunggu jawaban
+  assert.ok(own.sessionId && s.harness.isOwnSession(own.sessionId));
+  const before = s.store.listRuns().length;
+  for (const ev of ['SessionStart', 'UserPromptSubmit', 'PreToolUse', 'PermissionRequest', 'Stop', 'SessionEnd']) {
+    const r = await s.hook({ session_id: own.sessionId, hook_event_name: ev, prompt: 'x', tool_name: 'Bash', tool_input: { command: 'ls' } });
+    assert.deepEqual([r.status, r.body], [200, {}], ev);
+  }
+  assert.equal(s.store.listRuns().length, before);
+  assert.equal(s.store.listRuns().filter((r) => r.origin === 'desktop').length, 0);
+  assert.equal(s.messages(own.id).filter((m) => m.kind === 'permission').length, 0);
+});
+
+test('sesi desktop: satu run per session_id, judul dari prompt, proyek dari cwd, tidak memakai kapasitas atau proyek', async (t) => {
+  const s = await setup(); t.after(s.close);
+  const sid = s.uid();
+  assert.deepEqual((await s.hook({ session_id: sid, hook_event_name: 'SessionStart', source: 'startup', model: 'claude-opus-4-7' })).body, {});
+  await s.hook({ session_id: sid, hook_event_name: 'UserPromptSubmit', prompt: 'Perbaiki halaman login yang error saat refresh' });
+  await s.hook({ session_id: sid, hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_use_id: 'tu1', tool_input: { command: 'npm test' } });
+  await s.hook({ session_id: sid, hook_event_name: 'PostToolUse', tool_name: 'Bash', tool_use_id: 'tu1', tool_input: { command: 'npm test' }, tool_response: { stdout: 'ok' } });
+  const runs = s.store.listRuns();
+  assert.equal(runs.length, 1);
+  const run = runs[0]!;
+  assert.deepEqual([run.origin, run.status, run.project, run.model, run.sessionId], ['desktop', 'running', s.dir, 'claude-opus-4-7', sid]);
+  assert.equal(run.prompt, 'Perbaiki halaman login yang error saat refresh');
+  const detail = (await s.json('GET', `/api/runs/${run.id}`)).body;
+  assert.equal(detail.run.origin, 'desktop');
+  const steps = s.store.eventsAfter(run.id, 0).filter((e) => e.type === 'tool').map((e) => e.data as any);
+  assert.deepEqual(steps.map((x) => [x.name, x.status, x.toolUseId, x.agent]), [['Bash', 'running', 'tu1', 'orkestrator'], ['Bash', 'done', 'tu1', 'orkestrator']]);
+  // proyek tercatat dan dasbor tidak menghitung sesi desktop sebagai run aktif (kapasitas 1, proyek tidak terkunci)
+  const board = (await s.json('GET', '/api/projects')).body;
+  assert.equal(board.projects.find((p: any) => p.path === s.dir).origin, 'desktop');
+  const started = await s.json('POST', '/api/runs', { project: s.dir, teamId: 'tiruan', commandId: 'bebas', prompt: 'x' });
+  assert.equal(started.status, 201, JSON.stringify(started.body)); // maxRuns 1 dan folder sama, tetap bisa mulai
+  // sesi kedua di folder yang sama = run kedua; Stop (giliran selesai) = Selesai
+  const desk = () => s.store.listRuns().filter((r) => r.origin === 'desktop').length;
+  const sid2 = s.uid();
+  await s.hook({ session_id: sid2, hook_event_name: 'UserPromptSubmit', prompt: 'lain' });
+  assert.equal(desk(), 2);
+  await s.hook({ session_id: sid, hook_event_name: 'Stop', last_assistant_message: 'Sudah diperbaiki.' });
+  assert.equal(s.runOf(sid).status, 'done');
+  assert.ok(s.messages(run.id).some((m) => m.kind === 'agent' && m.text === 'Sudah diperbaiki.'));
+  await s.hook({ session_id: sid, hook_event_name: 'UserPromptSubmit', prompt: 'lanjut' }); // pemilik mengetik lagi: run yang sama hidup lagi
+  assert.deepEqual([desk(), s.runOf(sid).status, s.runOf(sid).endedAt], [2, 'running', null]);
+  await s.hook({ session_id: sid, hook_event_name: 'SessionEnd', reason: 'other' });
+  assert.equal(s.runOf(sid).status, 'done');
+});
+
+test('cwd di luar folder kerja tetap tampil dengan path asli; tanpa cwd tidak dicatat', async (t) => {
+  const s = await setup(); t.after(s.close);
+  const outside = tmpProject('lain').dir;
+  await s.hook({ session_id: 'out-1', hook_event_name: 'UserPromptSubmit', prompt: 'x', cwd: outside });
+  assert.equal(s.runOf('out-1').project, outside);
+  assert.equal(s.store.listProjects().length, 0);
+  const none = await s.hook({ session_id: 'out-2', hook_event_name: 'UserPromptSubmit', cwd: null });
+  assert.deepEqual(none.body, {});
+  assert.equal(s.runOf('out-2'), undefined);
+});
+
+test('token dan model dari transkrip tervalidasi; agent muncul dan selesai; path di luar akar diabaikan', async (t) => {
+  const s = await setup(); t.after(s.close);
+  const sid = s.uid();
+  const main = path.join(s.tdir, `${sid}.jsonl`);
+  const line = (o: object) => JSON.stringify(o) + '\n';
+  fs.writeFileSync(main, line({ type: 'assistant', timestamp: '2026-11-01T10:00:00Z', message: { id: 'm1', model: 'claude-opus-4-7', usage: { input_tokens: 5, output_tokens: 10, cache_read_input_tokens: 100, cache_creation_input_tokens: 20 }, content: [] } }));
+  fs.mkdirSync(path.join(s.tdir, sid, 'subagents'), { recursive: true });
+  fs.writeFileSync(path.join(s.tdir, sid, 'subagents', 'agent-a1b2.jsonl'), line({ type: 'assistant', timestamp: '2026-11-01T10:00:05Z', message: { id: 'm9', model: 'claude-sonnet-5-5', usage: { input_tokens: 1, output_tokens: 2, cache_read_input_tokens: 0, cache_creation_input_tokens: 3 }, content: [{ type: 'tool_use', id: 'x', name: 'Read', input: {} }] } }));
+
+  await s.hook({ session_id: sid, hook_event_name: 'UserPromptSubmit', prompt: 'kerja', transcript_path: main });
+  await s.hook({ session_id: sid, hook_event_name: 'SubagentStart', agent_id: 'a1b2', agent_type: 'fullstack-dev:be' });
+  await s.hook({ session_id: sid, hook_event_name: 'PreToolUse', agent_id: 'a1b2', tool_name: 'Write', tool_use_id: 'w1', tool_input: { file_path: '/p/a.ts' } });
+  let acts = s.store.listActivities(s.runOf(sid).id);
+  assert.deepEqual(acts.map((a) => [a.agent, a.status, a.toolCount, a.files]), [['be', 'running', 1, ['/p/a.ts']]]);
+  await s.hook({ session_id: sid, hook_event_name: 'SubagentStop', agent_id: 'a1b2', agent_type: 'fullstack-dev:be', transcript_path: main });
+  acts = s.store.listActivities(s.runOf(sid).id);
+  assert.equal(acts[0]!.status, 'done');
+  assert.deepEqual(acts[0]!.tokens, { input: 1, output: 2, cacheRead: 0, cacheWrite: 3 });
+  assert.equal(acts[0]!.modelUsed, 'sonnet-5-5');
+  const run = s.runOf(sid);
+  assert.deepEqual(run.tokens, { input: 6, output: 12, cacheRead: 100, cacheWrite: 23 });
+  assert.equal(run.model, 'opus-4-7'); // tanpa model di SessionStart: dari transkrip (model dengan token terbanyak)
+
+  const evil = s.uid();
+  const outside = path.join(s.root, 'rahasia.jsonl');
+  fs.copyFileSync(main, outside);
+  await s.hook({ session_id: evil, hook_event_name: 'Stop', transcript_path: outside });
+  assert.equal(s.runOf(evil).tokens, null);
+});
+
+const askBash = (sid: string) => ({ session_id: sid, hook_event_name: 'PermissionRequest', tool_name: 'Bash', tool_input: { command: 'git push origin main' } });
+const decisionOf = (body: any) => body.hookSpecificOutput.decision;
+
+test('izin ditahan sampai dashboard menjawab: Setujui, Tolak dengan alasan, jawaban pertama menang', async (t) => {
+  const s = await setup(); t.after(s.close);
+  const sid = s.uid();
+  await s.hook({ session_id: sid, hook_event_name: 'UserPromptSubmit', prompt: 'push' });
+  const run = s.runOf(sid);
+  let settled = false;
+  const held = s.hook(askBash(sid)).then((r) => { settled = true; return r; });
+  const msg = await waitFor(() => s.messages(run.id).find((m) => m.kind === 'permission' && m.state === 'pending'), 3000, 'pesan izin');
+  assert.deepEqual([msg.tool?.name, msg.tool?.summary], ['Bash', 'git push origin main']);
+  assert.deepEqual([s.runOf(sid).status, s.runOf(sid).pending], ['needs_owner', 1]);
+  await new Promise((r) => setTimeout(r, 150));
+  assert.equal(settled, false, 'koneksi hook ditahan');
+
+  const ans = await s.json('POST', `/api/runs/${run.id}/messages/${msg.id}/answer`, { kind: 'permission', decision: 'allow' });
+  assert.equal(ans.status, 200);
+  assert.equal(ans.body.answer.from, 'dashboard');
+  const res = await held;
+  assert.deepEqual(DesktopHookResponse.parse(res.body), { hookSpecificOutput: { hookEventName: 'PermissionRequest', decision: { behavior: 'allow' } } });
+  assert.deepEqual([s.runOf(sid).status, s.runOf(sid).pending], ['running', 0]);
+  const again = await s.json('POST', `/api/runs/${run.id}/messages/${msg.id}/answer`, { kind: 'permission', decision: 'deny' });
+  assert.deepEqual([again.status, again.body.error.code, again.body.error.details.answeredFrom], [409, 'already_answered', 'dashboard']);
+
+  const held2 = s.hook(askBash(sid));
+  const msg2 = await waitFor(() => s.messages(run.id).find((m) => m.kind === 'permission' && m.state === 'pending'), 3000, 'pesan izin 2');
+  assert.equal((await s.json('POST', `/api/runs/${run.id}/messages/${msg2.id}/answer`, { kind: 'permission', decision: 'always' })).body.error.code, 'rule_not_allowed');
+  await s.json('POST', `/api/runs/${run.id}/messages/${msg2.id}/answer`, { kind: 'permission', decision: 'deny', reason: 'jangan push' });
+  assert.deepEqual(decisionOf((await held2).body), { behavior: 'deny', message: 'Ditolak pemilik: jangan push' });
+});
+
+test('AskUserQuestion: jawaban dashboard kembali sebagai updatedInput.answers; jawaban kurang ditolak 400', async (t) => {
+  const s = await setup(); t.after(s.close);
+  const sid = s.uid();
+  const input = { questions: [{ question: 'Warna favorit?', header: 'Warna', multiSelect: false, options: [{ label: 'Merah' }, { label: 'Biru' }] }] };
+  const held = s.hook({ session_id: sid, hook_event_name: 'PermissionRequest', tool_name: 'AskUserQuestion', tool_input: input });
+  const run = await waitFor(() => s.runOf(sid), 3000, 'run');
+  const msg = await waitFor(() => s.messages(run.id).find((m) => m.kind === 'question' && m.state === 'pending'), 3000, 'pertanyaan');
+  assert.equal(msg.questions?.[0]?.options[1]?.label, 'Biru');
+  const bad = await s.json('POST', `/api/runs/${run.id}/messages/${msg.id}/answer`, { kind: 'question', answers: { 'Lain?': 'x' } });
+  assert.deepEqual([bad.status, bad.body.error.code], [400, 'invalid_answer']);
+  assert.equal((await s.json('POST', `/api/runs/${run.id}/messages/${msg.id}/answer`, { kind: 'question', answers: { 'Warna favorit?': 'Biru' } })).status, 200);
+  assert.deepEqual(decisionOf((await held).body), { behavior: 'allow', updatedInput: { ...input, answers: { 'Warna favorit?': 'Biru' } } });
+});
+
+test('dijawab di desktop lebih dulu: koneksi ditutup -> pesan answered from desktop dalam < 2 dtk', async (t) => {
+  const s = await setup(); t.after(s.close);
+  const sid = s.uid();
+  const ac = new AbortController();
+  const held = s.hook(askBash(sid), ac.signal).catch(() => null);
+  const run = await waitFor(() => s.runOf(sid), 3000, 'run');
+  const msg = await waitFor(() => s.messages(run.id).find((m) => m.state === 'pending'), 3000, 'pesan izin');
+  const t0 = Date.now();
+  ac.abort();
+  await held;
+  const done = await waitFor(() => s.messages(run.id).find((m) => m.id === msg.id && m.state === 'answered'), 2000, 'terjawab dari desktop');
+  assert.ok(Date.now() - t0 < 2000);
+  assert.equal(done.answer?.from, 'desktop');
+  assert.deepEqual([s.runOf(sid).status, s.runOf(sid).pending], ['running', 0]);
+  const late = await s.json('POST', `/api/runs/${run.id}/messages/${msg.id}/answer`, { kind: 'permission', decision: 'allow' });
+  assert.deepEqual([late.status, late.body.error.code, late.body.error.details.answeredFrom], [409, 'already_answered', 'desktop']);
+});
+
+test('Stop: yang tertahan ditolak, run Dihentikan, hook berikutnya continue:false, idempoten; mengetik lagi = run baru', async (t) => {
+  const s = await setup(); t.after(s.close);
+  const sid = s.uid();
+  await s.hook({ session_id: sid, hook_event_name: 'UserPromptSubmit', prompt: 'kerja lama' });
+  const run = s.runOf(sid);
+  const held = s.hook(askBash(sid));
+  const msg = await waitFor(() => s.messages(run.id).find((m) => m.state === 'pending'), 3000, 'pesan izin');
+  const stopped = await s.json('POST', `/api/runs/${run.id}/stop`, {});
+  assert.deepEqual([stopped.status, stopped.body.status], [200, 'stopped']);
+  const res = DesktopHookResponse.parse((await held).body);
+  assert.equal((res as any).hookSpecificOutput.decision.behavior, 'deny');
+  assert.equal(s.store.getMessage(msg.id)?.state, 'cancelled');
+  const next = await s.hook({ session_id: sid, hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: { command: 'ls' } });
+  assert.deepEqual(next.body, { continue: false, stopReason: 'Dihentikan dari Crew Control' });
+  assert.deepEqual((await s.hook(askBash(sid))).body, { continue: false, stopReason: 'Dihentikan dari Crew Control' });
+  assert.equal((await s.json('POST', `/api/runs/${run.id}/stop`, {})).status, 200); // idempoten
+  assert.equal(s.store.getRun(run.id)?.status, 'stopped');
+  assert.equal(s.store.listRuns().length, 1, 'kejadian setelah Stop tidak membuat run');
+  await s.hook({ session_id: sid, hook_event_name: 'UserPromptSubmit', prompt: 'mulai lagi' });
+  assert.equal(s.store.listRuns().length, 2);
+  assert.deepEqual((await s.hook({ session_id: sid, hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: {} })).body, {});
+});
+
+test('sesi desktop tidak bisa dikirimi pesan; SessionEnd melepas izin yang masih tertahan', async (t) => {
+  const s = await setup(); t.after(s.close);
+  const sid = s.uid();
+  const held = s.hook(askBash(sid));
+  const run = await waitFor(() => s.runOf(sid), 3000, 'run');
+  await waitFor(() => s.messages(run.id).find((m) => m.state === 'pending'), 3000, 'pesan izin');
+  const chat = await s.json('POST', `/api/runs/${run.id}/messages`, { text: 'halo' });
+  assert.equal(chat.body.error.code, 'desktop_no_prompt');
+  await s.hook({ session_id: sid, hook_event_name: 'SessionEnd', reason: 'logout' });
+  assert.deepEqual((await held).body, {});
+  assert.equal(s.runOf(sid).status, 'done');
+  assert.ok(s.messages(run.id).every((m) => m.state !== 'pending'));
+});

@@ -1,7 +1,7 @@
 {
   "name": "crew-control",
   "version": "0.1.0",
-  "description": "Dashboard lokal untuk mengendalikan run agent Claude Code (localhost:4780). Hook sesi desktop (F10) menyusul.",
+  "description": "Hook sesi Claude Code (aplikasi desktop) ke dashboard Crew Control di 127.0.0.1:4780. Server mati: Claude Code berjalan biasa.",
   "author": {
     "name": "ryama"
   }

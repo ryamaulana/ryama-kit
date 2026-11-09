@@ -7,9 +7,10 @@ import { z, type ZodType } from 'zod';
 import {
   AgentDetail, AnswerRequest, ApiError, Config, EmptyBody, FolderListing, Message, MODELS, OwnerMessageRequest, Project, ProjectBoard, ProjectSettingsRequest,
   ProjectsQuery, Run, RunDetail, StartRunResponse, RunList, SettingsRequest, SettingsResponse,
-  StartRunRequestV2, TERMINAL_STATUSES, Team, type ModelId, type Tokens,
+  StartRunRequestV2, TERMINAL_STATUSES, Team, DesktopHookBody, DesktopHookResponse, type ModelId, type Tokens,
 } from './contract/index.js';
 import { Conductor } from './conductor/index.js';
+import { DesktopSessions } from './desktop.js';
 import { buildBoard, detail, findProject } from './board.js';
 import { createCatalog } from './teams/catalog.js';
 import { HarnessError, type Harness } from './harness/index.js';
@@ -32,6 +33,8 @@ export interface AppOptions {
   tailscaleUsers?: string[];
   /** Hasil build Vite (web/dist), dilayani di akar. Tanpa ini, hanya API yang dilayani. */
   distDir?: string;
+  /** Akar transkrip Claude Code untuk token sesi desktop; default ~/.claude/projects. */
+  transcriptRoot?: string;
 }
 
 /** docs/backlog.json ada dan masih punya item yang belum done. */
@@ -64,6 +67,10 @@ export function createApp(o: AppOptions): FastifyInstance {
   const conductor = new Conductor({ store, harness, maxRuns: o.maxRuns });
   const catalog = createCatalog(o.teamDirs ?? []);
   harness.teamAgentsOf = (id) => catalog.get(id)?.agents.map((a) => a.id) ?? null;
+  const desktop = new DesktopSessions({
+    store, harness, workRoot: o.workRoot, transcriptRoot: o.transcriptRoot, teamAgentsOf: harness.teamAgentsOf,
+    teamIdFor: (pid) => store.getProject(pid)?.teamId ?? catalog.list().find((t) => t.valid)?.id ?? null, // tim default proyek, atau tim sah pertama
+  });
 
   // ---- Lapisan keamanan (semua rute) ----
   app.addHook('onRequest', async (req, reply) => {
@@ -255,13 +262,14 @@ export function createApp(o: AppOptions): FastifyInstance {
 
   app.post('/api/runs/:id/messages/:mid/answer', async (req, reply) => {
     const p = req.params as { id: string; mid: string };
-    return ok(reply, Message, harness.answer(p.id, p.mid, parse(AnswerRequest, req.body)));
+    return ok(reply, Message, (desktop.owns(p.id) ? desktop : harness).answer(p.id, p.mid, parse(AnswerRequest, req.body)));
   });
 
   for (const action of ['pause', 'resume', 'stop'] as const) {
     app.post(`/api/runs/:id/${action}`, async (req, reply) => {
       parse(EmptyBody, req.body);
-      return ok(reply, Run, harness[action]((req.params as { id: string }).id));
+      const id = (req.params as { id: string }).id;
+      return ok(reply, Run, action === 'stop' && desktop.owns(id) ? desktop.stop(id) : harness[action](id));
     });
   }
 
@@ -283,6 +291,16 @@ export function createApp(o: AppOptions): FastifyInstance {
     });
     const beat = setInterval(() => res.write(': ping\n\n'), 15000);
     req.raw.on('close', () => { clearInterval(beat); off(); });
+  });
+
+  // Hook sesi aplikasi desktop (plugin crew-control, F10): loopback + header X-Crew-Hook. PermissionRequest ditahan sampai dijawab dashboard.
+  app.post('/hook/desktop', { bodyLimit: 1024 * 1024 }, async (req, reply) => {
+    if (!isLoopback(req.socket.remoteAddress)) return err(reply, 403, 'forbidden_peer', 'Hook hanya dari localhost.');
+    if (req.headers['x-crew-hook'] !== '1') return err(reply, 403, 'forbidden_hook', 'Header X-Crew-Hook wajib.');
+    const body = parse(DesktopHookBody, req.body);
+    const closed = new AbortController();
+    reply.raw.on('close', () => { if (!reply.raw.writableFinished) closed.abort(); }); // Claude Code menutup lebih dulu = dijawab di desktop
+    return ok(reply, DesktopHookResponse, await desktop.handle(body, closed.signal));
   });
 
   // Hook claude (PreToolUse untuk Jeda). Hanya dari mesin ini; token acak per run ada di path.

@@ -8,7 +8,7 @@ import type { Tokens } from './contract/index.js';
 import type { Store, SessionRow } from './store/index.js';
 import { isInside } from './projects.js';
 
-export interface AgentUsage { id: string; agent: string; itemKey: string | null; startedAt: string; endedAt: string | null; modelUsed: string | null; toolCount: number; tokens: Tokens }
+export interface AgentUsage { id: string; agentId: string; agent: string; itemKey: string | null; startedAt: string; endedAt: string | null; modelUsed: string | null; toolCount: number; tokens: Tokens }
 /** tokens = sesi utama + semua agent (yang dipakai pemilik); agents = rincian per pemanggilan. */
 export interface SessionUsage { sessionId: string; tokens: Tokens; models: string[]; modelUsed: string | null; agents: AgentUsage[] }
 
@@ -133,7 +133,7 @@ export function usage(sessionId: string, transcriptPath?: string, root = default
     for (const [k, v] of s.byModel) byModel.set(k, (byModel.get(k) ?? 0) + v);
     for (const k of Object.keys(tokens) as (keyof Tokens)[]) tokens[k] += s.tokens[k];
     agents.push({
-      id: callId ?? `agent-${agentId}`, agent: call?.agent ?? 'agent', itemKey: call?.item ?? itemOf(st.firstPrompt),
+      id: callId ?? `agent-${agentId}`, agentId, agent: call?.agent ?? 'agent', itemKey: call?.item ?? itemOf(st.firstPrompt),
       startedAt: call?.startedAt || st.first, endedAt: st.last || null, modelUsed: top, toolCount: st.tools, tokens: s.tokens,
     });
   }

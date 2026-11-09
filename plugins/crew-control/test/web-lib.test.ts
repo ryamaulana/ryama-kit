@@ -302,3 +302,10 @@ test('agentStates: orkestrator tampil sebagai baris yang bisa dipilih, di urutan
   const rows = agentStates(t, [], [], any({ status: 'running' }));
   assert.deepEqual(rows.map((r) => [r.id, r.name]), [['orkestrator', 'Orkestrator'], ['prd', 'prd'], ['ux', 'ux']]);
 });
+
+test('daftar proyek: sesi desktop diberi penanda fromDesktop (F10)', () => {
+  const mk = (origin: string) => ({ id: origin, name: origin, relPath: 'a', path: '/x', origin, status: 'running', milestone: null, activeAgents: [], tokens: null, durationMs: null, limitResetAt: null, reason: null, oldestPendingAt: null, pending: 0, lastActivityAt: '2026-01-01T10:00:00Z', latestRunId: 'r' }) as never;
+  const g = groupBoard({ totals: { needsOwner: 0, readyReview: 0, active: 2, maxRuns: 1, failed: 0, limitPaused: 0, earliestReset: null }, projects: [mk('desktop'), mk('dashboard')] });
+  const by = Object.fromEntries(g.running.map((r) => [r.id, r.fromDesktop]));
+  assert.deepEqual(by, { desktop: true, dashboard: undefined });
+});
