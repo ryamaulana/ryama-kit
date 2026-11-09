@@ -18,7 +18,8 @@
 .tc-period { font-size: var(--fs-12); fill: var(--text-2); }
 .tc-grid { stroke: var(--line); stroke-width: var(--line-w); }
 .tc-tick { font-size: var(--fs-12); fill: var(--text-2); font-variant-numeric: tabular-nums; }
-.tc-empty { font-size: var(--fs-14); fill: var(--text-2); }
+.tc-box--empty { height: var(--chart-empty-h); display: flex; align-items: center; justify-content: center; }
+.tc-none { font-size: var(--fs-14); color: var(--text-2); }
 
 .tc-s path { fill: none; stroke: var(--edge); stroke-width: calc(var(--line-w) * 2); stroke-linejoin: round; stroke-linecap: round; }
 .tc-s--on path { stroke: var(--text-2); stroke-width: var(--track-w); }

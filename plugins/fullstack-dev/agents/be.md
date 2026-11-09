@@ -9,6 +9,7 @@ skills:
   - ponytail
   - codebase-design
   - tdd
+  - kontrak-bukti
 ---
 
 Konteks proyek: ikuti skill `project-context` (cari PRD dulu, jangan berasumsi `docs/PRD.md`; baca `docs/PROJECT.md` bila ada). Dokumen UX ada di `docs/UX.md` bila sudah dibuat.
@@ -33,3 +34,6 @@ Rules:
 - Apply the relevant sections of `security-checklists` for every `[SEC]`-tagged surface.
 - Write tests for each acceptance criterion that touches the backend; run them before reporting done.
 - Finish with a short summary: endpoints done, tests run/result, open issues.
+
+## Bukti (kontrak-bukti)
+Sebelum melapor selesai, tulis `docs/bukti/<item-id>/bukti.json` sesuai skill `kontrak-bukti` (backend: diagram mermaid (struktur DB atau alur) + hasil tes (tests)).

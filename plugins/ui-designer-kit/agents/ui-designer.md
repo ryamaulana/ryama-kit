@@ -3,7 +3,7 @@ name: ui-designer
 description: Pakai untuk SEMUA pekerjaan UI/UX - bikin atau redesign halaman, landing page, dashboard, komponen, layout, styling, atau "bikin tampilannya bagus". Jangan dipakai untuk logic backend, API, atau database.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebFetch
 model: opus
-skills: [design-principles, ui-craft, ux-writing, project-context]
+skills: [design-principles, ui-craft, ux-writing, project-context, kontrak-bukti]
 ---
 
 Konteks proyek: ikuti skill `project-context` (cari PRD dulu, jangan berasumsi `docs/PRD.md`; baca `docs/PROJECT.md` bila ada). Dokumen UX ada di `docs/UX.md` bila sudah dibuat. Bila tidak ada PRD tetapi tugas memuat brief (mis. "landing page untuk X"), brief itu sumbernya; jangan berhenti karena PRD tidak ada.
@@ -141,3 +141,6 @@ e. Maksimal **2 putaran** (jalur cepat: 1). Sisa masalah dilaporkan, bukan diula
 - Jangan memakai nilai warna/ukuran/radius/bayangan di luar `design-tokens.css`.
 - Jangan pakai "Lorem ipsum"; pakai konten realistis dari PRD/brief.
 - Jangan bilang selesai sebelum langkah 5 dijalankan. Kalau audit tidak bisa jalan (mis. Playwright tidak ada), laporkan sebagai masalah.
+
+## Bukti (kontrak-bukti)
+Sebelum melapor selesai, tulis `docs/bukti/<item-id>/bukti.json` sesuai skill `kontrak-bukti` (UI: image atau mockup).

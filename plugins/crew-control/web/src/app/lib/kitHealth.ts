@@ -60,24 +60,25 @@ const orNull = (v: number | null, f: (n: number) => string) => (v === null ? nul
 export interface MetricView {
   id: 'tokenPerItem' | 'tokenPerMilestone' | 'waitTime' | 'revisions' | 'backlogGrowth' | 'topAgent';
   label: string; value: string | null; smallBase?: string; sub?: string; previous?: string | null; change?: string;
-  partial?: boolean; flagged?: boolean; threshold?: string; rule?: string; href: string;
+  partial?: boolean; flagged?: boolean; threshold?: string; rule?: string; href: string; noneLabel?: string; 
 }
 
 /** Enam angka urutan UX 6.3. Tanpa data (atau menunggu kh01b) = value null ("belum ada data"), bukan 0. */
 export function buildMetrics(kh: KitHealth): MetricView[] {
-  const item = kh.metrics.find((x) => x.id === 'tokensPerItem'), wait = kh.metrics.find((x) => x.id === 'waitMs'), top = kh.byAgent[0];
+  const item = kh.metrics.find((x) => x.id === 'tokensPerItem'), wait = kh.metrics.find((x) => x.id === 'waitMs'), top = kh.byAgent[0], agentSum = kh.byAgent.reduce((n, a) => n + a.tokens, 0);
   const itemSmall = item && item.base > 0 && item.base < 5 ? `dari ${item.base} item` : undefined;
   return [
     { id: 'tokenPerItem', label: 'Token per item selesai', value: orNull(item?.value ?? null, formatTokens), sub: item?.base ? `median dari ${item.base} item` : undefined,
       previous: orNull(item?.previous ?? null, formatTokens), change: change(item?.changePct ?? null), flagged: item?.flagged, threshold: '> 1,5× median lalu',
       smallBase: itemSmall, rule: 'Ditandai bila lebih dari 1,5× median periode sebelumnya, pada basis minimal 5 item', href: drillHref('tokensPerItem') },
     { id: 'tokenPerMilestone', label: 'Token per milestone', value: null, href: drillHref('tokensPerMilestone') },
-    { id: 'waitTime', label: 'Waktu menunggu kamu', value: orNull(wait?.value ?? null, formatDuration), previous: orNull(wait?.previous ?? null, formatDuration),
+    { id: 'waitTime', label: 'Waktu menunggu kamu', value: wait?.value ? formatDuration(wait.value) : null, noneLabel: wait?.value === 0 ? 'belum ada pertanyaan' : undefined, previous: orNull(wait?.previous ?? null, formatDuration),
       change: change(wait?.changePct ?? null), flagged: wait?.flagged, href: drillHref('waitMs'), rule: 'Total jeda antar sesi dalam satu run' },
     { id: 'revisions', label: 'Revisi berulang', value: null, href: drillHref('revisions') },
     { id: 'backlogGrowth', label: 'Backlog melar', value: null, href: drillHref('backlogGrowth') },
     { id: 'topAgent', label: 'Agent paling boros', value: top?.share != null ? `${top.agent} ${pct(top.share)}` : null,
-      smallBase: top && top.share === null ? 'data masih sedikit' : undefined, flagged: top?.flagged, threshold: '> 40% token',
+      smallBase: top && top.share === null ? 'data masih sedikit' : undefined,
+      sub: top?.share != null ? `${formatTokens(top.tokens)} dari ${formatTokens(agentSum)} token` : undefined, flagged: top?.flagged, threshold: '> 40% token',
       rule: 'Ditandai bila satu agent memakai lebih dari 40% token rentang ini', href: drillHref('agents') },
   ];
 }
@@ -89,10 +90,10 @@ export const byAgentRows = (kh: KitHealth) => kh.byAgent.map((a) => ({
 export const issueRows = (kh: KitHealth) => kh.issues.map((i, n) => ({ id: `${i.metric}${n}`, metric: i.metric, text: i.text, linkLabel: 'Lihat asalnya', href: i.link }));
 
 /** Baris tabel item. Asal/milestone/judul belum ada di API (kh01b): kunci item jadi judul. */
-export function itemRows(res: HealthItems, projectHref: (projectId: string) => string | null, f: Pick<Filters, 'origin' | 'query'>) {
+export function itemRows(res: HealthItems, projectHref: (projectId: string) => string | null, f: Pick<Filters, 'origin' | 'query'>, projectName: (projectId: string) => string = (id) => id) {
   const q = f.query.trim().toLowerCase();
   const rows = res.items.map((i) => ({
-    id: `${i.projectId}/${i.itemKey}`, title: i.itemKey, key: undefined, href: projectHref(i.projectId) ?? '#', project: i.projectId, milestone: null as string | null,
+    id: `${i.projectId}/${i.itemKey}`, title: i.itemKey, key: undefined, href: projectHref(i.projectId) ?? '#', project: projectName(i.projectId), milestone: null as string | null,
     agent: i.agents.join(', '), tokens: formatTokens(i.tokens) as string | null, retry: Math.max(0, i.attempts - 1), origin: 'awal' as const,
   })).filter((r) => (f.origin === 'semua' || r.origin === f.origin) && (!q || r.title.toLowerCase().includes(q)));
   // shortcut: saringan teks/asal hanya pada halaman ini; pindah ke server saat kh01b memberi asal item.

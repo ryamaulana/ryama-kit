@@ -27,6 +27,8 @@ export interface HealthMetric {
   threshold?: string;
   /** Penjelasan aturan untuk tooltip. */
   rule?: string;
+  /** Teks pengganti "belum ada data" bila alasannya khusus, mis. "belum ada pertanyaan". */
+  noneLabel?: string;
   /** Daftar asal angka (drill F9). */
   href: string;
 }
@@ -101,9 +103,9 @@ export interface KitHealthViewProps {
 const ORIGINS: { id: HealthItemsTable['origin']; label: string }[] = [
   { id: 'semua', label: 'Semua' }, { id: 'awal', label: 'Awal' }, { id: 'ditambah', label: 'Ditambah' }, { id: 'perbaikan', label: 'Perbaikan' },
 ];
-const COLS: { key: ItemSortKey; label: string; num?: boolean }[] = [
-  { key: 'title', label: 'Item' }, { key: 'project', label: 'Proyek' }, { key: 'milestone', label: 'Milestone' }, { key: 'agent', label: 'Agent' },
-  { key: 'tokens', label: 'Token', num: true }, { key: 'retry', label: 'Retry', num: true }, { key: 'origin', label: 'Asal' },
+const COLS: { key: ItemSortKey; label: string; num?: boolean; wide?: boolean }[] = [
+  { key: 'title', label: 'Item' }, { key: 'project', label: 'Proyek', wide: true }, { key: 'milestone', label: 'Milestone', wide: true }, { key: 'agent', label: 'Agent', wide: true },
+  { key: 'tokens', label: 'Token', num: true }, { key: 'retry', label: 'Retry', num: true }, { key: 'origin', label: 'Asal', wide: true },
 ];
 
 export function KitHealthView(p: KitHealthViewProps) {
@@ -114,6 +116,7 @@ export function KitHealthView(p: KitHealthViewProps) {
   const to = Math.min(it.total, it.page * it.pageSize);
   const pages = Math.max(1, Math.ceil(it.total / it.pageSize));
   const issues = empty ? [] : p.issues;
+  const thresholds = p.metrics.filter((m) => m.threshold);
 
   return (
     <div className={`kh${p.status === 'loading' ? ' kh--busy' : ''}`} aria-busy={p.status === 'loading'}>
@@ -142,9 +145,9 @@ export function KitHealthView(p: KitHealthViewProps) {
           const bad = m.flagged && !none && !m.smallBase;
           return (
             <li key={m.id} className={`kh-kpi${bad ? ' kh-kpi--bad' : ''}`}>
-              <a href={m.href} onClick={open} title={m.rule} aria-label={none ? `${m.label}: belum ada data` : undefined}>
-                <span className="kh-kpi__label">{m.label}</span>
-                {none ? <span className="kh-kpi__none">belum ada data</span>
+              <a href={m.href} onClick={open} title={m.rule} aria-label={none ? `${m.label}: ${m.noneLabel ?? 'belum ada data'}` : undefined}>
+                <span className="kh-kpi__label"><span className="kh-kpi__name">{m.label}</span><span className="kh-kpi__go" aria-hidden="true">{Icon.chevronRight()}</span></span>
+                {none ? <span className="kh-kpi__none">{m.noneLabel ?? 'belum ada data'}</span>
                   : m.smallBase ? <span className="kh-kpi__none">{m.smallBase}</span>
                   : <b className="kh-kpi__num">{m.value}</b>}
                 {!none && !m.smallBase && (m.sub || m.partial) && <span className="kh-kpi__sub">{m.sub}{m.partial && <span className="kh-chip" title={m.rule}>sebagian</span>}</span>}
@@ -158,13 +161,13 @@ export function KitHealthView(p: KitHealthViewProps) {
         })}
       </ul>
 
-      <div className={`kh-main${issues.length ? '' : ' kh-main--solo'}`}>
+      <div className="kh-main">
         <section className="kh-panel kh-chart" aria-labelledby="tc-judul">
           <TokenChart {...p.chart} series={empty ? [] : p.chart.series} onOpen={p.onOpen} />
         </section>
-        {issues.length > 0 && (
-          <section className="kh-panel kh-issues" aria-labelledby="kh-urus">
-            <h2 id="kh-urus">Yang perlu diurus <span>{issues.length}</span></h2>
+        <section className="kh-panel kh-issues" aria-labelledby="kh-urus">
+          <h2 id="kh-urus">Yang perlu diurus {issues.length > 0 && <span>{issues.length}</span>}</h2>
+          {issues.length > 0 ? (
             <ul>
               {issues.map((i) => (
                 <li key={i.id}>
@@ -177,8 +180,14 @@ export function KitHealthView(p: KitHealthViewProps) {
                 </li>
               ))}
             </ul>
-          </section>
-        )}
+          ) : <p className="kh-issues__ok">{Icon.check()}Tidak ada yang melewati ambang</p>}
+          {thresholds.length > 0 && (
+            <div className="kh-thr">
+              <h3>Ambang yang dipantau</h3>
+              <dl>{thresholds.map((m) => <div key={m.id}><dt>{m.label}</dt><dd>{m.threshold}</dd></div>)}</dl>
+            </div>
+          )}
+        </section>
       </div>
 
       <section className="kh-detail" aria-labelledby="kh-rinci">
@@ -225,7 +234,7 @@ export function KitHealthView(p: KitHealthViewProps) {
                 {COLS.map((c) => {
                   const on = it.sort.key === c.key;
                   return (
-                    <th key={c.key} scope="col" className={c.num ? 'num' : undefined} aria-sort={on ? (it.sort.dir === 'asc' ? 'ascending' : 'descending') : undefined}>
+                    <th key={c.key} scope="col" className={[c.num && 'num', c.wide && 'kh-wide'].filter(Boolean).join(' ') || undefined} aria-sort={on ? (it.sort.dir === 'asc' ? 'ascending' : 'descending') : undefined}>
                       <button type="button" onClick={() => p.onSort(c.key)}>
                         {c.label}{on && <span className={`kh-sort kh-sort--${it.sort.dir}`} aria-hidden="true">{Icon.chevronDown()}</span>}
                       </button>
@@ -244,7 +253,7 @@ export function KitHealthView(p: KitHealthViewProps) {
                 <tr key={r.id}>
                   <td className="kh-td-item" title={r.title}><a href={r.href} onClick={open}>{r.title}</a>{r.key && <span>{r.key}</span>}</td>
                   <td data-label="Proyek">{r.project}</td>
-                  <td data-label="Milestone">{r.milestone ?? <span className="kh-dim">tanpa milestone</span>}</td>
+                  <td data-label="Milestone">{r.milestone ?? <span className="kh-dim"><span aria-hidden="true">–</span><span className="vh">tanpa milestone</span></span>}</td>
                   <td data-label="Agent">{r.agent}</td>
                   <td className="num" data-label="Token">{r.tokens ?? <span className="kh-dim">belum ada data</span>}</td>
                   <td className="num" data-label="Retry">{r.retry || <span className="kh-dim">0</span>}</td>

@@ -3,7 +3,7 @@ name: fe
 description: Use for frontend wiring and structure - routing, state, forms, API integration, data fetching, project scaffolding - from docs/PRD.md and docs/ARCHITECTURE.md. NOT for visual design or styling; that goes to ui-designer.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill
 model: sonnet
-skills: [project-context, ponytail]
+skills: [project-context, ponytail, kontrak-bukti]
 ---
 
 Konteks proyek: ikuti skill `project-context` (cari PRD dulu, jangan berasumsi `docs/PRD.md`; baca `docs/PROJECT.md` bila ada). Dokumen UX ada di `docs/UX.md` bila sudah dibuat.
@@ -29,3 +29,6 @@ Rules:
 - Implement every state in the PRD (empty/loading/error/success).
 - Run the app and the relevant tests before reporting.
 - Finish with a short summary: files changed, criteria covered, open issues.
+
+## Bukti (kontrak-bukti)
+Sebelum melapor selesai, tulis `docs/bukti/<item-id>/bukti.json` sesuai skill `kontrak-bukti` (UI: screenshot nyata (image) di 1440 dan 375).

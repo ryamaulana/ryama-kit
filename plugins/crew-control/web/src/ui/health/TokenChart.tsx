@@ -98,8 +98,8 @@ export function TokenChart(p: TokenChartProps) {
           </div>
         )}
       </div>
-      <div className="tc-box" ref={box}>
-        <svg width={w} height={H} role="img" aria-labelledby="tc-judul" aria-describedby="tc-isi">
+      <div className={empty ? 'tc-box tc-box--empty' : 'tc-box'} ref={box}>
+        {empty ? <p className="tc-none">Belum ada data token per milestone</p> : <svg width={w} height={H} role="img" aria-labelledby="tc-judul" aria-describedby="tc-isi">
           <rect className="tc-prev" x={x(p.start)} y={pad.top - 24} width={x(p.split) - x(p.start)} height={H - pad.top - pad.bottom + 24} />
           {p.previousLabel && <text className="tc-period" x={x(p.start) + 8} y={pad.top - 8}>{p.previousLabel}</text>}
           {p.currentLabel && <text className="tc-period" x={x(p.split) + 8} y={pad.top - 8}>{p.currentLabel}</text>}
@@ -112,8 +112,7 @@ export function TokenChart(p: TokenChartProps) {
           <text className="tc-tick" x={x(p.start)} y={H - 12}>{p.startLabel}</text>
           <text className="tc-tick" x={x(p.split)} y={H - 12} textAnchor="middle">{p.splitLabel}</text>
           <text className="tc-tick" x={x(p.end)} y={H - 12} textAnchor="end">{p.endLabel}</text>
-          {empty && <text className="tc-empty" x={(pad.left + w - pad.right) / 2} y={H / 2} textAnchor="middle">Belum ada data</text>}
-
+          
           {ordered.map((s) => {
             const on = s.kind === p.kind;
             const d = s.points.map((pt, i) => `${i ? 'L' : 'M'}${x(pt.date).toFixed(1)} ${y(pt.value).toFixed(1)}`).join(' ');
@@ -137,7 +136,7 @@ export function TokenChart(p: TokenChartProps) {
           {ends.map((e) => (
             <text key={e.kind} className={e.kind === p.kind ? 'tc-end tc-end--on' : 'tc-end'} x={e.x + 12} y={e.y + 4}>{e.label}</text>
           ))}
-        </svg>
+        </svg>}
       </div>
       <ul id="tc-isi" className="vh">
         {sel?.points.map((pt) => <li key={pt.id}>{pt.label}: {pt.valueLabel} token{pt.partial ? ', sebagian' : ''}</li>)}

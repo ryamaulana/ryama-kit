@@ -1331,7 +1331,7 @@
       "title": "Kit Fullstack: skill kontrak-bukti untuk semua agent",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "f03-skema-kontrak"
       ],
@@ -1346,7 +1346,11 @@
       "size": "m",
       "done": "plugins/fullstack-dev/skills/kontrak-bukti/SKILL.md berisi format bukti.json, lokasi docs/bukti/<item>/, jenis per pekerjaan (UI, backend: diagram DB atau alur + tes, stress: grafik, keamanan: ringkasan, tanpa visual: sebelum/sesudah + tes); agent fe, be, ui-designer, qa, cyber dan team.json merujuknya; keluaran grep rujukan ditampilkan.",
       "slice": "fase-2",
-      "notes": "[Fase 2]"
+      "notes": "[Fase 2]",
+      "attempts": 1,
+      "startedAt": "2026-11-09T09:27:45.647Z",
+      "evidence": "SKILL.md kontrak-bukti ada di plugins/fullstack-dev/skills; dirujuk agent fe, be, qa, cyber, ui-designer (grep ok). Rujukan team.json belum: team.json belum ada, diisi f07-kit-team-json (evidence.contract=skills/kontrak-bukti/SKILL.md).",
+      "finishedAt": "2026-11-09T09:28:34.274Z"
     },
     {
       "id": "bk01-port-backlog",
@@ -1378,7 +1382,7 @@
       "title": "Commit otomatis per batch dengan penolakan berkas rahasia",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "f01-contract-pindah"
       ],
@@ -1393,7 +1397,11 @@
       "size": "m",
       "done": "src/git.ts: commitBatch(dir, pesan) dan init; menolak bila ada .env* (kecuali .env.example), *.pem, *.key, id_rsa*, *.pfx, berkas > 50 MB dengan daftar berkas; hormati .gitignore; repo bukan git/konflik menjadi GitError; argv saja; tes repo sementara; npm test hijau.",
       "slice": "fase-2",
-      "notes": "[Fase 2]"
+      "notes": "[Fase 2]",
+      "attempts": 1,
+      "startedAt": "2026-11-09T09:27:45.723Z",
+      "evidence": "test/git.test.ts 7/7 lulus; npm test agent: 257 lulus, 1 gagal (kit-health-api, selisih 1 ms, lulus 4/4 saat dijalankan ulang = tes waktu rapuh)",
+      "finishedAt": "2026-11-09T09:29:41.655Z"
     },
     {
       "id": "bk03-flow-usulan",
@@ -3385,13 +3393,15 @@
       "id": "kh03-konfirmasi-merah-ambang",
       "title": "Konfirmasi pemilik: merah (Gagal) juga dipakai untuk angka lewat ambang di Kesehatan kit",
       "type": "keputusan",
-      "status": "parked",
+      "status": "done",
       "needs": [],
       "criteria": [],
       "context": [],
       "value": "mid",
       "size": "m",
-      "notes": "asal: kh03-ui-kesehatan"
+      "notes": "asal: kh03-ui-kesehatan",
+      "evidence": "Pemilik setuju 2026-11-09: merah (Gagal) boleh menandai angka lewat ambang di layar Kesehatan kit.",
+      "finishedAt": "2026-11-09T09:25:34.334Z"
     },
     {
       "id": "kh01a-terbuka",
@@ -3471,7 +3481,160 @@
       "value": "mid",
       "size": "m",
       "notes": "asal: kh04-fe-kesehatan (kh01b)"
+    },
+    {
+      "id": "kh-critic-kesehatan",
+      "title": "Kritik layar Kesehatan kit yang sudah tersambung data (kh03/kh04)",
+      "type": "review",
+      "agent": "ui-critic",
+      "status": "done",
+      "needs": [
+        "kh03-ui-kesehatan",
+        "kh04-fe-kesehatan"
+      ],
+      "criteria": [
+        "F9"
+      ],
+      "context": [
+        "docs/UX.md#3. Penggolongan layar",
+        "docs/DESIGN.md#Dial per jenis area",
+        "docs/UX.md#6.3 Kesehatan kit (`/kesehatan`)",
+        "docs/DESIGN.md#Komponen inti"
+      ],
+      "value": "urgent",
+      "size": "m",
+      "done": "Laporan kritik terstruktur dengan nilai untuk /kesehatan (terang/gelap, data nyata); temuan blocker ditutup lewat jalur cepat atau dicatat sebagai item.",
+      "screen": "Kesehatan kit",
+      "slice": "fase-2",
+      "notes": "Permintaan pemilik 2026-11-09, urgent.",
+      "attempts": 1,
+      "startedAt": "2026-11-09T09:27:25.990Z",
+      "evidence": "Laporan kritik: verdict FIX, nilai hierarki 3 kontras 4 fokus 2 kesatuan 4 token 5 HP 2; screenshot terang/gelap 1440 dan 375 + audit.json di scratchpad sesi (terang/, gelap/); 7 temuan, blocker F9 AC3 (0 dtk).",
+      "finishedAt": "2026-11-09T09:30:22.710Z"
+    },
+    {
+      "id": "bug-layar-proyek-status-agent",
+      "title": "Perbaikan: layar proyek salah menampilkan 'Dihentikan' untuk run selesai, dan bar Agent salah hitung 'selesai'",
+      "type": "fe",
+      "agent": "fe",
+      "status": "done",
+      "needs": [],
+      "criteria": [
+        "F2"
+      ],
+      "context": [
+        "web/src/ui/project/AgentStrip.tsx",
+        "web/src/app/lib/projectList.ts",
+        "src/contract/common.ts"
+      ],
+      "value": "urgent",
+      "size": "s",
+      "done": "Run 7b21dfc0 (API status done) tampil 'Selesai' di desktop, bukan 'Dihentikan'; bar Agent menulis jumlah selesai yang sama dengan agent berstatus done (5 pemanggilan untuk run itu); tes lib kasus ini; cek di browser.",
+      "slice": "fase-2",
+      "model": "sonnet",
+      "notes": "Bug dari pemilik 2026-11-09. Petunjuk: web/src/ui/project/AgentStrip.tsx baris 24 (hitung selesai) dan pemetaan status run ke label di layar proyek; mungkin memetakan done lewat stopped atau mengabaikan agent berulang.",
+      "attempts": 1,
+      "startedAt": "2026-11-09T09:27:26.135Z",
+      "evidence": "web-lib.test.ts 31/31 lulus (tes baru done->Selesai, rounds be4+fe1=5); tsc web bersih. Cek browser belum: API minta sesi masuk.",
+      "finishedAt": "2026-11-09T09:29:30.229Z"
+    },
+    {
+      "id": "qa-bug-layar-proyek-status",
+      "title": "Kunci bug: status run done dan hitungan agent selesai di layar proyek",
+      "type": "qa",
+      "agent": "qa",
+      "status": "todo",
+      "needs": [
+        "bug-layar-proyek-status-agent"
+      ],
+      "criteria": [
+        "F2"
+      ],
+      "context": [],
+      "value": "urgent",
+      "size": "s",
+      "done": "Tes yang gagal bila run done tampil Dihentikan atau hitungan selesai kurang dari agent done; lulus.",
+      "slice": "fase-2",
+      "notes": "Pengunci bug pemilik 2026-11-09."
+    },
+    {
+      "id": "bug-layar-proyek-cek-browser",
+      "title": "Cek browser perbaikan status run selesai dan bar Agent (run 7b21dfc0)",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: bug-layar-proyek-status-agent; buka /proyek/<id> desktop dan HP <900px"
+    },
+    {
+      "id": "kh-tes-waktu-rapuh",
+      "title": "Tes kit-health-api bawaan 30 hari rapuh (selisih 1 ms)",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: bk02-git-commit; GET /api/kit-health bawaan 30 hari gagal sesekali 7200001 vs 7200000"
+    },
+    {
+      "status": "done",
+      "needs": [
+        "kh03-ui-kesehatan",
+        "kh04-fe-kesehatan"
+      ],
+      "criteria": [
+        "F9"
+      ],
+      "context": [
+        "docs/UX.md#6.3 Kesehatan kit (`/kesehatan`)",
+        "docs/DESIGN.md#Komponen inti",
+        "web/src/ui/screens/KitHealthView.tsx",
+        "web/src/ui/screens/KitHealthView.css",
+        "web/src/ui/health/TokenChart.css",
+        "web/src/app/lib/kitHealth.ts",
+        "C:/Users/ryama/AppData/Local/Temp/claude/17606bd0d33ad094/6952d773-4387-4c9c-97e1-11a3fa7ad1eb/scratchpad/"
+      ],
+      "id": "kh-fix-kesehatan-1",
+      "title": "Perbaiki layar Kesehatan kit sesuai kritik (putaran 1 dari 2)",
+      "type": "ui",
+      "agent": "ui-designer",
+      "model": "sonnet",
+      "value": "urgent",
+      "size": "m",
+      "screen": "/kesehatan",
+      "slice": "kesehatan-kit",
+      "notes": "Jalur cepat. Temuan urut dampak: (1) Blocker F9: 'Waktu menunggu kamu' tampil '0 dtk' (?drill=waitMs) padahal belum ada pertanyaan; ganti 'belum ada pertanyaan'/'belum ada data'. (2) Grafik kosong: sumbu '0 rb' dua kali dan arsiran periode lalu tetap tampil; bila kosong sembunyikan sumbu dan arsiran, sisakan satu baris 'Belum ada data token per milestone' setinggi ~120 px. (3) 'Yang perlu diurus' hilang saat tak ada masalah: tetap tampilkan kolom 360 berisi 'Tidak ada yang melewati ambang' plus daftar ambangnya. (4) Tabel item menampilkan id proyek '7ecb5993108a' (1440 dan 375): ganti nama proyek; 'Milestone tanpa milestone' ganti '–'. (5) HP 375: sembunyikan kepala kolom tabel yang terlipat dua baris; label 'Revisi berulang' menempel ke garis pemisah, beri padding kiri seperti kolom lain. (6) 'Agent paling boros be 37%' tanpa basis: tambah '340,6 rb dari 922,6 rb token'. API memberi tokensTotal 1,6 jt, tidak cocok dengan jumlah per agent 922,6 rb; cek dulu di be/kh01a sebelum ditampilkan; bila akar di data, pisahkan jadi item be kecil (7b), jangan memalsukan angka. (7) Angka klik (<a href=?drill=...>) tak terlihat: garis bawah saat hover/fokus dan panah kecil 12 px di samping label. Akar sebagian di data: kh01a baru mengisi 3 dari 6 angka; periode lalu dan milestone menunggu kh01b-metrik-batch. Permintaan pemilik 2026-11-09. Bukti kritik: scratchpad terang/ dan gelap/.",
+      "done": "Tiap temuan 1-7 teratasi; screenshot terang/gelap 1440 dan 375 dengan data nyata; audit ui-craft --lang id tanpa temuan tinggi/sedang.",
+      "attempts": 1,
+      "startedAt": "2026-11-09T09:30:44.560Z",
+      "evidence": "Temuan 1-5 dan 7 selesai, 6 sebagian (basis dari jumlah per agent). kit-health-web.test 6/6; audit ui-craft terang 0 tinggi/0 sedang; screenshot docs/screenshots/kesehatan{,-gelap}/audit-{1440,375}.png ada. Terbuka: selisih tokensTotal vs jumlah per agent.",
+      "finishedAt": "2026-11-09T09:33:14.597Z"
+    },
+    {
+      "id": "kh-be-basis-token",
+      "title": "Satukan basis token total Kesehatan kit dengan jumlah per agent",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: kh-fix-kesehatan-1; tokensTotal (kit-health.ts) dijumlah dari semua sesi, token per agent dari aktivitas; selisih 1,6 jt vs 922,6 rb"
+    },
+    {
+      "id": "kh-critic-kesehatan-2",
+      "title": "Kritik ulang layar Kesehatan kit (putaran 2)",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: kh-fix-kesehatan-1; hierarki kolom Yang perlu diurus berubah; maks putaran terakhir"
     }
   ],
-  "updatedAt": "2026-11-09T09:11:46.610Z"
+  "updatedAt": "2026-11-09T09:33:14.760Z"
 }

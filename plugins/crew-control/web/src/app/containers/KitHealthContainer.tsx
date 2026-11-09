@@ -40,7 +40,7 @@ export function KitHealthContainer() {
   const kh = health.data;
   const empty = !!kh && kh.metrics.every((m) => m.value === null) && kh.byAgent.length === 0;
   const to = now, from = now - Number(f.range) * DAY, prev = from - Number(f.range) * DAY;
-  const table = items.data ? itemRows(items.data, (id) => projectHref(id) ?? `/proyek/${id}`, f) : { rows: [], total: 0 };
+  const table = items.data ? itemRows(items.data, (id) => projectHref(id) ?? `/proyek/${id}`, f, (id) => board?.projects.find((p) => p.id === id)?.name ?? 'proyek tidak dikenal') : { rows: [], total: 0 };
 
   return (
     <>

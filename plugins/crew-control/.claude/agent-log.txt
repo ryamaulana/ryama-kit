@@ -60,3 +60,10 @@
 2026-11-09T09:00:05.171Z subagent_start fullstack-dev:be
 2026-11-09T09:04:07.837Z subagent_start fullstack-dev:be
 2026-11-09T09:08:12.915Z subagent_start fullstack-dev:fe
+2026-11-09T09:25:04.778Z subagent_start fullstack-dev:backlog
+2026-11-09T09:27:45.981Z subagent_start fullstack-dev:ui-critic
+2026-11-09T09:27:45.986Z subagent_start fullstack-dev:be
+2026-11-09T09:27:45.986Z subagent_start fullstack-dev:be
+2026-11-09T09:27:45.988Z subagent_start fullstack-dev:fe
+2026-11-09T09:30:22.889Z subagent_start fullstack-dev:backlog
+2026-11-09T09:30:56.045Z subagent_start ui-designer-kit:ui-designer

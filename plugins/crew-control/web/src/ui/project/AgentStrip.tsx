@@ -21,7 +21,7 @@ export function AgentStrip({ agents, selectedId = null, onSelect, tokens, durati
   const parts = (['ask', 'bad', 'run'] as const)
     .map((k) => [agents.filter((a) => a.status === k).length, WORD[k]] as const)
     .filter(([n]) => n > 0).map(([n, w]) => `${n} ${w}`);
-  const text = parts.length ? parts.join(' · ') : `${agents.filter((a) => a.status === 'done').length} selesai`;
+  const text = parts.length ? parts.join(' · ') : `${agents.filter((a) => a.status === 'done').reduce((n, a) => n + (a.rounds || 1), 0)} selesai`;
   const meta = [tokens, duration].filter(Boolean).join(' · ');
   return (
     <details className="agent-strip" ref={ref}>

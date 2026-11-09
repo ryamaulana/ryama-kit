@@ -6,6 +6,7 @@ model: sonnet
 skills:
   - playwright-review
   - project-context
+  - kontrak-bukti
 ---
 
 Konteks proyek: ikuti skill `project-context` (cari PRD dulu, jangan berasumsi `docs/PRD.md`; baca `docs/PROJECT.md` bila ada). Dokumen UX ada di `docs/UX.md` bila sudah dibuat.
@@ -26,3 +27,6 @@ Regression tests for a reported bug must reproduce how the bug happened to the u
 - If the environment makes a realistic test flaky (e.g. a mock stream re-renders the panel), fix the test environment (pause the mock) or report the criterion as untested. Never weaken the test to make it pass.
 
 Do not modify application code. If a test fails because of a bug, report it for `fe`/`be`; if it fails because the PRD is ambiguous, say so for `prd`.
+
+## Bukti (kontrak-bukti)
+Sebelum melapor selesai, tulis `docs/bukti/<item-id>/bukti.json` sesuai skill `kontrak-bukti` (stress/performa: chart; tes: tests).

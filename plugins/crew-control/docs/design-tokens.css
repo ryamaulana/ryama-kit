@@ -63,5 +63,5 @@
 
 /* Kesehatan kit: tambahan 2026-11-09 */
 :root {
-  --row-table: 40px; --col-health-issues: 360px; --chart-h: 288px; --share-w: 3px;
+  --row-table: 40px; --col-health-issues: 360px; --chart-h: 288px; --chart-empty-h: 120px; --share-w: 3px;
 }

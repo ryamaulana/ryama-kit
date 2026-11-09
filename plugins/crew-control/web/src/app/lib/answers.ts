@@ -57,6 +57,7 @@ export const canContinue = (run: Pick<Run, 'status' | 'origin'>, isLatest: boole
 /** Kata status bar atas untuk run gagal/terputus/jeda limit; undefined = pakai kata bawaan. */
 export function topBarStatusText(run: Pick<Run, 'status' | 'reason'>, limitResetAt: string | null): string | undefined {
   const why = (run.reason ?? '').slice(0, 80);
+  if (run.status === 'done') return 'Selesai';
   if (run.status === 'failed') return why ? `Gagal: ${why}` : 'Gagal';
   if (run.status === 'disconnected') return 'Terputus: server berhenti saat run jalan';
   if (run.status === 'limit_paused') return limitResetAt ? `Jeda limit: lanjut sendiri pukul ${clock(limitResetAt)}` : 'Jeda limit: lanjut sendiri nanti';

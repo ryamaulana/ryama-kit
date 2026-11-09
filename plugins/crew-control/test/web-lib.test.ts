@@ -183,6 +183,7 @@ test('applyEvent: langkah alat mulai + hasil digabung per toolUseId, waktu mulai
   assert.deepEqual([s.tools[0].status, s.tools[0].result, s.tools[0].at], ['done', 'hai', '2026-11-05T00:00:01.000Z']);
 });
 
+import { topBarStatusText } from '../web/src/app/lib/answers.js';
 import { phaseOf, topBarStats, agentRows, backoffMs } from '../web/src/app/lib/projectScreen.js';
 
 test('phaseOf: terminal = stopped, jeda = paused, ada pending = ask', () => {
@@ -207,7 +208,7 @@ test('agentRows: status tampilan, putaran > 1, item dari activity terbaru', () =
     [{ id: 'fe', name: 'fe', status: 'running', round: 3, inTeam: true }, { id: 'qa', name: 'qa', status: 'idle', round: 0, inTeam: true }],
     any([{ agent: 'fe', startedAt: '1', itemKey: 'a' }, { agent: 'fe', startedAt: '2', itemKey: 'b' }]),
   );
-  assert.deepEqual(rows[0], { id: 'fe', name: 'fe', status: 'run', statusText: 'Jalan · putaran 3', item: 'b' });
+  assert.deepEqual(rows[0], { id: 'fe', name: 'fe', status: 'run', statusText: 'Jalan · putaran 3', item: 'b', rounds: 3 });
   assert.equal(rows[1]!.status, 'ready');
 });
 
@@ -308,4 +309,11 @@ test('daftar proyek: sesi desktop diberi penanda fromDesktop (F10)', () => {
   const g = groupBoard({ totals: { needsOwner: 0, readyReview: 0, active: 2, maxRuns: 1, failed: 0, limitPaused: 0, earliestReset: null }, projects: [mk('desktop'), mk('dashboard')] });
   const by = Object.fromEntries(g.running.map((r) => [r.id, r.fromDesktop]));
   assert.deepEqual(by, { desktop: true, dashboard: undefined });
+});
+
+test('run done: bar atas "Selesai" (bukan Dihentikan) dan agentRows memuat jumlah pemanggilan', () => {
+  assert.equal(topBarStatusText({ status: 'done', reason: null } as any, null), 'Selesai');
+  const rows = agentRows(
+    [{ id: 'be', name: 'be', status: 'done', round: 4, inTeam: false }, { id: 'fe', name: 'fe', status: 'done', round: 1, inTeam: false }] as any, []);
+  assert.equal(rows.reduce((n, r) => n + (r.rounds ?? 0), 0), 5);
 });

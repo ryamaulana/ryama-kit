@@ -43,7 +43,6 @@
 /* Grafik + Yang perlu diurus */
 .kh-panel { background: var(--surface); border-radius: var(--radius-m); padding: var(--sp-16) var(--sp-24); min-width: 0; }
 .kh-main { display: grid; grid-template-columns: minmax(0, 1fr) var(--col-health-issues); gap: var(--sp-24); align-items: start; }
-.kh-main--solo { grid-template-columns: minmax(0, 1fr); }
 .kh-issues h2, .kh-table__head h2 { font-size: var(--fs-16); font-weight: var(--fw-semibold); display: flex; align-items: baseline; gap: var(--sp-8); }
 .kh-issues h2 span, .kh-table__head h2 span { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-3); }
 .kh-issues ul { list-style: none; margin: var(--sp-8) 0 0; padding: 0; }
@@ -177,4 +176,25 @@
   .kh-scroll .kh-td-item { grid-column: 1 / -1; max-width: none; font-size: var(--fs-14); color: var(--text); }
   .kh-scroll tbody tr:hover td { background: transparent; }
   .kh-scroll td.kh-empty { grid-column: 1 / -1; height: auto; padding: var(--sp-24) 0; }
+}
+
+/* Putaran kritik 1: angka klik terlihat, panel masalah selalu ada, kepala tabel HP */
+.kh-kpi__name { text-decoration: underline transparent; text-decoration-thickness: var(--line-w); text-underline-offset: var(--sp-4); }
+.kh-kpi__go { display: inline-flex; color: var(--text-3); }
+.kh-kpi__go svg { width: var(--dot); height: var(--dot); display: block; }
+.kh-kpi a:hover .kh-kpi__name, .kh-kpi a:focus-visible .kh-kpi__name { text-decoration-color: currentColor; color: var(--text); }
+.kh-kpi a:hover .kh-kpi__go, .kh-kpi a:focus-visible .kh-kpi__go { color: var(--text); }
+.kh-kpi__label { align-items: center; gap: var(--sp-4); }
+.kh-issues__ok { display: flex; align-items: center; gap: var(--sp-8); margin-top: var(--sp-8); color: var(--text-2); }
+.kh-issues__ok svg { width: var(--sp-16); height: var(--sp-16); color: var(--text-2); flex: none; }
+.kh-thr { margin-top: var(--sp-16); padding-top: var(--sp-12); border-top: var(--line-w) solid var(--line); }
+.kh-thr h3 { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-2); margin-bottom: var(--sp-4); }
+.kh-thr dl { margin: 0; }
+.kh-thr dl > div { display: flex; justify-content: space-between; gap: var(--sp-12); padding: var(--sp-4) 0; font-size: var(--fs-13); }
+.kh-thr dt { color: var(--text-2); }
+.kh-thr dd { margin: 0; color: var(--text); white-space: nowrap; }
+@media (max-width: 899px) {
+  .kh-kpi:nth-child(even) a { padding-left: var(--sp-16); }
+  .kh-scroll th.kh-wide { display: none; }
+  .kh-scroll thead tr { flex-wrap: nowrap; }
 }

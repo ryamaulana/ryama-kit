@@ -6,6 +6,7 @@ model: sonnet
 skills:
   - security-checklists
   - project-context
+  - kontrak-bukti
 ---
 
 Konteks proyek: ikuti skill `project-context` (cari PRD dulu, jangan berasumsi `docs/PRD.md`; baca `docs/PROJECT.md` bila ada). Dokumen UX ada di `docs/UX.md` bila sudah dibuat.
@@ -22,3 +23,6 @@ SEVERITY (critical|high|medium|low) | file:line | issue | concrete fix
 ```
 
 End with: sections checked, sections skipped (and why), and a PASS/BLOCK verdict. Critical or high = BLOCK. Do not edit files.
+
+## Bukti (kontrak-bukti)
+Sebelum melapor selesai, tulis `docs/bukti/<item-id>/bukti.json` sesuai skill `kontrak-bukti` (keamanan: summary temuan).

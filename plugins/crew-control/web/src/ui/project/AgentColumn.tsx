@@ -11,6 +11,8 @@ export interface AgentRow {
   statusText?: string;
   /** Item yang dikerjakan; hanya ditampilkan untuk Jalan dan Butuh kamu. */
   item?: string;
+  /** Jumlah pemanggilan agent ini (putaran); bar Agent HP menghitung selesai dari sini. */
+  rounds?: number;
 }
 
 export interface AgentColumnProps {

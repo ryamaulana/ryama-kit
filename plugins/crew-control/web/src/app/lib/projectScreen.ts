@@ -42,7 +42,7 @@ export function agentRows(states: AgentState[], activities: AgentActivity[] & { 
   return states.map((s) => ({
     id: s.id, name: s.name, status: DOT[s.status],
     statusText: s.round > 1 ? `${AGENT_STATUS_LABEL[s.status]} · putaran ${s.round}` : undefined,
-    item: item.get(s.id),
+    item: item.get(s.id), rounds: s.round,
   }));
 }
 
