@@ -28,7 +28,7 @@ Salin `.env.example` menjadi `.env` (semua opsional, tanpa rahasia). Minimal:
 
 Lainnya: `CREW_PORT`, `CREW_DB`, `CREW_DEFAULT_MODEL`, `CREW_MAX_RUNS`, `CREW_CLAUDE_BIN`, `CREW_TEAM_DIRS`, `CREW_ALLOWED_HOSTS`, `CREW_ALLOWED_ORIGINS`. Artinya ada di `.env.example`. Mulai ulang server setelah mengubah `.env`.
 
-Agar hidup otomatis saat masuk Windows, buat tugas Task Scheduler "At log on" yang menjalankan `npm start` di folder ini (opsional).
+Dengan plugin `crew-control` terpasang (bagian 3), server menyala otomatis di awal setiap sesi Claude Code (`hooks/start-server.cjs`, log di `data/server.log`); `npm ci` dan `npm run build` tetap harus pernah dijalankan. Tugas Task Scheduler "At log on" yang menjalankan `npm start` hanya perlu bila ingin dashboard hidup tanpa membuka sesi Claude Code.
 
 ## 3. Plugin `crew-control` (hook sesi desktop)
 

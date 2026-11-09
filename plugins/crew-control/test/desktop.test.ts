@@ -55,13 +55,16 @@ test('berkas plugin: plugin.json dan hooks.json valid, 9 hook HTTP loopback ber-
   const { hooks } = JSON.parse(fs.readFileSync('hooks/hooks.json', 'utf8'));
   assert.deepEqual(Object.keys(hooks).sort(), [...DESKTOP_HOOK_EVENTS].sort());
   for (const [event, groups] of Object.entries<any>(hooks)) {
-    const [h] = groups[0].hooks;
-    assert.equal(h.type, 'http');
+    const h = groups[0].hooks.find((x: any) => x.type === 'http');
+    assert.ok(h, `${event}: hook http ada`);
     assert.equal(h.url, 'http://127.0.0.1:4780/hook/desktop');
     assert.equal(h.headers['X-Crew-Hook'], '1');
     if (event === 'PermissionRequest') assert.ok(h.timeout >= 600, 'izin ditahan sampai dijawab');
     else assert.ok(h.timeout <= 3, `${event}: server mati tidak boleh menahan Claude Code`);
   }
+  const start = hooks.SessionStart[0].hooks.find((x: any) => x.type === 'command');
+  assert.match(start.command, /hooks\/start-server\.cjs/);
+  assert.ok(fs.existsSync('hooks/start-server.cjs'));
 });
 
 test('penjaga: tanpa X-Crew-Hook 403 forbidden_hook, payload rusak 400, kejadian tak dikenal {} tanpa catatan', async (t) => {
