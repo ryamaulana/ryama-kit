@@ -25,12 +25,13 @@
 .nav-rail__item--new:hover { background: var(--text-2); color: var(--on-ink); }
 
 /* Belum ada di fase ini: tetap terlihat, tidak bisa dibuka */
-.nav-rail__item--soon {
-  height: auto; padding: var(--sp-8) 0 var(--sp-4); gap: var(--sp-4);
-  color: var(--text-3); cursor: default;
-}
+.nav-rail__item--soon { color: var(--text-3); cursor: default; }
 .nav-rail__item--soon:hover { background: transparent; color: var(--text-3); }
-.nav-rail__soon { font-size: var(--fs-12); line-height: var(--lh-title); }
+/* Penanda "segera": cincin kecil di pojok ikon (nama dan keterangan ada di title dan teks tersembunyi) */
+.nav-rail__soon {
+  position: absolute; top: var(--sp-4); right: var(--sp-4); width: var(--sp-8); height: var(--sp-8);
+  border-radius: var(--radius-round); border: var(--seg-thin) solid var(--text-3);
+}
 
 .nav-rail__badge {
   position: absolute; top: var(--sp-4); right: var(--sp-4);

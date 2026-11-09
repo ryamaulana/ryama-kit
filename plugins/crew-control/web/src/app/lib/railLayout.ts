@@ -12,7 +12,9 @@ export type RailLayout = { nodes: RailNode[]; width: number; height: number };
  * Lapisan yang tidak muat selebar `width` dilipat ke pita di bawahnya, jadi 12 agent tidak saling menimpa.
  * Siklus tidak membuat loop tak berujung: lapisan dibatasi n-1.
  */
-export function railLayout(flow: { nodes: string[]; edges: [string, string][] }, width: number): RailLayout {
+type Flow = { nodes: string[]; edges: [string, string][] };
+
+function layerCols(flow: Flow): string[][] {
   const n = flow.nodes.length;
   const layer = new Map(flow.nodes.map((id) => [id, 0]));
   for (let pass = 0; pass < n; pass++) {
@@ -26,7 +28,24 @@ export function railLayout(flow: { nodes: string[]; edges: [string, string][] },
   }
   const layers: string[][] = [];
   for (const id of flow.nodes) (layers[layer.get(id)!] ??= []).push(id);
-  const cols = layers.filter(Boolean);
+  return layers.filter(Boolean);
+}
+
+/** Tahap alur tim untuk peta jalur: kolom lapisan + jalur (0 atas, 1 bawah) bagi simpul tunggal yang menyambung langsung dari dua simpul paralel. */
+export function flowStages(flow: Flow): { stages: string[][]; lanes: Map<string, number> } {
+  const stages = layerCols(flow);
+  const lanes = new Map<string, number>();
+  stages.forEach((col, i) => {
+    const prev = stages[i - 1];
+    if (col.length !== 1 || !prev || prev.length !== 2) return;
+    const pred = flow.edges.find(([a, b]) => b === col[0] && prev.includes(a));
+    if (pred) lanes.set(col[0]!, prev.indexOf(pred[0]));
+  });
+  return { stages, lanes };
+}
+
+export function railLayout(flow: Flow, width: number): RailLayout {
+  const cols = layerCols(flow);
   const perBand = Math.max(1, Math.floor((width + GAP_X) / (NODE_W + GAP_X)));
   const nodes: RailNode[] = [];
   let y0 = 0, maxX = 0;

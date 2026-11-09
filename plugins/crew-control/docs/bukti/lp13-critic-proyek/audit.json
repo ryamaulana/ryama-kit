@@ -1,0 +1,285 @@
+[
+  {
+    "viewport": {
+      "w": 375,
+      "h": 812
+    },
+    "counts": {
+      "high": 7,
+      "medium": 17,
+      "low": 1
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        13,
+        14,
+        16,
+        18
+      ],
+      "keluargaHuruf": [
+        "Overpass"
+      ],
+      "nilaiSpasi": 7,
+      "spasiDiLuarSkalaPersen": 1,
+      "radius": [
+        4,
+        8
+      ],
+      "bayangan": 0,
+      "warnaTeks": 5,
+      "tombolSolidDiLayarPertama": 2,
+      "elemenTerkuat": [
+        "h3#q-0 \"Kartu bukti yang tidak punya\"",
+        "h1 \"toconnect\"",
+        "h2.vh \"Chat\""
+      ],
+      "tepiKiriTerbanyak": [
+        "40px(10)",
+        "100px(4)",
+        "112px(4)",
+        "82px(2)",
+        "88px(2)",
+        "138px(2)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 8,
+      "jumlahSvg": 24,
+      "warnaAksen": 1,
+      "grupKartuSeragam": 1,
+      "jumlahKartuSeragam": 4,
+      "kandidatFokus": [
+        "h3#q-0 \"Kartu bukti yang tidak punya\"",
+        "h1 \"toconnect\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 0,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "high",
+        "rule": "target-sentuh",
+        "detail": "32px, butuh minimal 44px",
+        "at": "button.topbar__waiting \"1 menunggu kamu\""
+      },
+      {
+        "sev": "high",
+        "rule": "target-sentuh",
+        "detail": "32px, butuh minimal 44px",
+        "at": "summary \"4 selesai, 3 siap\""
+      },
+      {
+        "sev": "high",
+        "rule": "scroll-horizontal",
+        "detail": "halaman melebar 664px pada viewport 375px"
+      },
+      {
+        "sev": "high",
+        "rule": "scroll-horizontal",
+        "detail": "elemen melewati tepi kanan",
+        "at": "header.topbar \"toconnect..\\demo\\clients\\toc\""
+      },
+      {
+        "sev": "high",
+        "rule": "scroll-horizontal",
+        "detail": "elemen melewati tepi kanan",
+        "at": "button.topbar__waiting \"1 menunggu kamu\""
+      },
+      {
+        "sev": "high",
+        "rule": "scroll-horizontal",
+        "detail": "elemen melewati tepi kanan",
+        "at": "span.topbar__ring"
+      },
+      {
+        "sev": "high",
+        "rule": "scroll-horizontal",
+        "detail": "elemen melewati tepi kanan",
+        "at": "div.topbar__controls \"JedaStop\""
+      },
+      {
+        "sev": "medium",
+        "rule": "target-sentuh",
+        "detail": "36px, butuh minimal 44px",
+        "at": "button.btn \"Jeda\""
+      },
+      {
+        "sev": "medium",
+        "rule": "target-sentuh",
+        "detail": "36px, butuh minimal 44px",
+        "at": "button.btn \"Stop\""
+      },
+      {
+        "sev": "medium",
+        "rule": "target-sentuh",
+        "detail": "36px, butuh minimal 44px",
+        "at": "button.agent \"ui-designeruiButuh kamu\""
+      },
+      {
+        "sev": "medium",
+        "rule": "target-sentuh",
+        "detail": "36px, butuh minimal 44px",
+        "at": "button.agent \"fefeButuh kamu, putaran 3ui-\""
+      },
+      {
+        "sev": "medium",
+        "rule": "target-sentuh",
+        "detail": "36px, butuh minimal 44px",
+        "at": "button.agent \"bebeButuh kamu, putaran 2ui-\""
+      },
+      {
+        "sev": "medium",
+        "rule": "target-sentuh",
+        "detail": "36px, butuh minimal 44px",
+        "at": "button.agent \"prdprSelesai\""
+      },
+      {
+        "sev": "medium",
+        "rule": "target-sentuh",
+        "detail": "36px, butuh minimal 44px",
+        "at": "button.agent \"uxuxSelesai\""
+      },
+      {
+        "sev": "medium",
+        "rule": "target-sentuh",
+        "detail": "36px, butuh minimal 44px",
+        "at": "button.agent \"architectarSelesai\""
+      },
+      {
+        "sev": "medium",
+        "rule": "target-sentuh",
+        "detail": "36px, butuh minimal 44px",
+        "at": "button.agent \"backlogbaSelesai\""
+      },
+      {
+        "sev": "medium",
+        "rule": "target-sentuh",
+        "detail": "36px, butuh minimal 44px",
+        "at": "button.agent \"ui-criticuiSiap\""
+      },
+      {
+        "sev": "medium",
+        "rule": "target-sentuh",
+        "detail": "36px, butuh minimal 44px",
+        "at": "button.agent \"qaqaSiap\""
+      },
+      {
+        "sev": "medium",
+        "rule": "target-sentuh",
+        "detail": "36px, butuh minimal 44px",
+        "at": "button.agent \"cybercySiap\""
+      },
+      {
+        "sev": "medium",
+        "rule": "target-sentuh",
+        "detail": "36px, butuh minimal 44px",
+        "at": "button.btn \"Grafik\""
+      },
+      {
+        "sev": "medium",
+        "rule": "target-sentuh",
+        "detail": "36px, butuh minimal 44px",
+        "at": "button.btn \"Timeline\""
+      },
+      {
+        "sev": "medium",
+        "rule": "target-sentuh",
+        "detail": "36px, butuh minimal 44px",
+        "at": "button.btn \"Perbesar\""
+      },
+      {
+        "sev": "medium",
+        "rule": "target-sentuh",
+        "detail": "36px, butuh minimal 44px",
+        "at": "button.btn \"Perkecil\""
+      },
+      {
+        "sev": "medium",
+        "rule": "target-sentuh",
+        "detail": "36px, butuh minimal 44px",
+        "at": "button.btn \"Pas layar\""
+      },
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: h3#q-0 \"Kartu bukti yang tidak punya\" vs h1 \"toconnect\""
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "counts": {
+      "high": 0,
+      "medium": 0,
+      "low": 1
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        13,
+        14,
+        16,
+        18
+      ],
+      "keluargaHuruf": [
+        "Overpass"
+      ],
+      "nilaiSpasi": 6,
+      "spasiDiLuarSkalaPersen": 1,
+      "radius": [
+        4,
+        8
+      ],
+      "bayangan": 0,
+      "warnaTeks": 5,
+      "tombolSolidDiLayarPertama": 3,
+      "elemenTerkuat": [
+        "h3#q-0 \"Kartu bukti yang tidak punya\"",
+        "h1 \"toconnect\"",
+        "h2.vh \"Chat\""
+      ],
+      "tepiKiriTerbanyak": [
+        "96px(13)",
+        "246px(4)",
+        "1100px(4)",
+        "1112px(4)",
+        "28px(3)",
+        "262px(3)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 8,
+      "jumlahSvg": 34,
+      "warnaAksen": 1,
+      "grupKartuSeragam": 1,
+      "jumlahKartuSeragam": 4,
+      "kandidatFokus": [
+        "h3#q-0 \"Kartu bukti yang tidak punya\"",
+        "h1 \"toconnect\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 0,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: h3#q-0 \"Kartu bukti yang tidak punya\" vs h1 \"toconnect\""
+      }
+    ]
+  }
+]

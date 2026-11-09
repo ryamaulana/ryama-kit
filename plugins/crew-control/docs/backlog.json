@@ -802,7 +802,7 @@
       "finishedAt": "2026-11-05T02:33:07.234Z"
     },
     {
-      "status": "todo",
+      "status": "done",
       "needs": [
         "lp12a-fe-proyek-data",
         "lp12b-fe-peta",
@@ -827,7 +827,11 @@
       "slice": "layar-proyek",
       "value": "high",
       "screen": "Layar proyek",
-      "notes": "[Fase 1] Satu-satunya ui-critic di Fase 1. Dipindah ke setelah penyambungan fe (keputusan pemilik 2026-11-05): menilai layar dengan data nyata/seed."
+      "notes": "[Fase 1] Satu-satunya ui-critic di Fase 1. Dipindah ke setelah penyambungan fe (keputusan pemilik 2026-11-05): menilai layar dengan data nyata/seed.",
+      "attempts": 1,
+      "startedAt": "2026-11-09T03:50:58.175Z",
+      "evidence": "Kritik FIX: docs/bukti/lp13-critic-proyek/ (audit.json, audit-375.png, audit-1440.png). 375: tinggi 7/sedang 18; 1440: tinggi 0. Nilai 1440: hierarki 2, kontras 4, fokus 3, kesatuan 2, proporsi 2, token 5, mobile 1. 7 perbaikan dicatat.",
+      "finishedAt": "2026-11-09T03:52:35.789Z"
     },
     {
       "status": "done",
@@ -1178,7 +1182,7 @@
       "finishedAt": "2026-11-05T02:50:45.576Z"
     },
     {
-      "status": "todo",
+      "status": "done",
       "needs": [
         "rb06-fe-run-baru",
         "lp12b-fe-peta",
@@ -1190,7 +1194,8 @@
         "nt01-fe-judul-bunyi",
         "lp04-seed-demo",
         "hapus-web-lama",
-        "lp13-critic-proyek"
+        "lp13-critic-proyek",
+        "lp13-perbaikan-kritik"
       ],
       "criteria": [
         "F2",
@@ -1215,7 +1220,11 @@
       "size": "m",
       "done": "Satu laporan uji untuk semua kriteria Fase 1 (hanya yang bertanda [Fase 1]): tiap AC lulus dengan bukti (output tes, screenshot), atau gagal dengan temuan yang dijadikan item; npm test dan typecheck bersih.",
       "notes": "[Fase 1] Pengganti rb08, lp14, ch06, ll06, pb05 (satu qa per fase).",
-      "id": "qa-fase1"
+      "id": "qa-fase1",
+      "attempts": 1,
+      "startedAt": "2026-11-09T04:02:26.909Z",
+      "evidence": "Playwright tests/e2e (45 tes): 37 lulus, 5 gagal (F2-01,F2-05,F2-03,F6-04,F13-02), 2 flaky (F5-03b,F5-04b), 1 dilewati; npm test 218/219; typecheck bersih; screenshot docs/screenshots/qa-fase1-*. Temuan jadi item.",
+      "finishedAt": "2026-11-09T04:33:02.141Z"
     },
     {
       "status": "done",
@@ -2906,14 +2915,341 @@
       "title": "Tombol bunyi mati/hidup di Pengaturan atau NavRail, tersambung ke useNotify",
       "type": "ui",
       "agent": "ui-designer",
+      "status": "rejected",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: nt01-fe-judul-bunyi; kriteria tombol bunyi baru terpenuhi di logika",
+      "reason": "Diganti fx-ui-pengaturan dan fx-fe-pengaturan"
+    },
+    {
+      "status": "done",
+      "needs": [
+        "lp13-critic-proyek"
+      ],
+      "criteria": [
+        "F4"
+      ],
+      "context": [
+        "docs/bukti/lp13-critic-proyek/audit.json",
+        "docs/UX.md#6.2 Layar proyek (bagian dashboard)",
+        "docs/DESIGN.md#Larangan khusus"
+      ],
+      "id": "lp13-perbaikan-kritik",
+      "title": "Perbaiki layar proyek sesuai kritik: status, peta berrel, bar atas, tampilan HP, target sentuh",
+      "type": "ui",
+      "agent": "ui-designer",
+      "model": "sonnet",
+      "size": "m",
+      "slice": "layar-proyek",
+      "screen": "Layar proyek",
+      "value": "high",
+      "done": "7 perbaikan tertutup, diaudit ulang di 375 dan 1440 termasuk tab Detail agent (?tab=detail&agent=fe) dengan data nyata/seed: tinggi 0 di kedua lebar, tanpa overflow horizontal di 375. Bukti lama lp12b-fe-peta/peta-12-agent.png diganti.",
+      "notes": "Jalur cepat dari kritik lp13 (FIX). Batch urut dampak: 1) Status salah: fe/be aktif per API tampil Butuh kamu oranye; pending=1 tapi 3 agent oranye. Jalan pakai --run; oranye hanya agent dengan pertanyaan/izin terbuka. 2) Peta tanpa rel: ruas antar stasiun tak tergambar, grid 4 kolom, kanvas bertitik (dilarang). Ruas 3px --text-2 untuk lewat, 4px --run dengan titik kereta, fe dan be dua rel paralel. Buang dot grid, pusatkan peta vertikal. 3) Bar atas: deret 24 stasiun dan UI 7/24 item batch 2 tak tampil (UX 6.2/F4; data ada di API). Geser /fullstack-dev:run ke title atau Detail. 4) 375 rusak: halaman melebar 664px, kolom agent dan tab bawah tampil. Ikuti Rancangan HP: kepala 2 baris, garis 24 ruas, baris Agent: 1 butuh kamu · 2 jalan, tanpa kolom kiri, tanpa tab bawah. 5) Target sentuh <44px di 375 (1 menunggu kamu, summary 32; Jeda, Stop, baris agent, tombol peta 36): min-height 44 di bawah 900px. 6) Kontrol peta bersaing: sembunyikan Timeline (Fase 2); zoom jadi ikon 32 di pojok kanan bawah kanvas; hapus tombol Grafik. 7) Label rel segera ganti Riwayat dan Kesehatan dengan penanda segera kecil. Syarat done: audit ulang 375+1440 termasuk tab Detail (belum pernah diaudit dengan data).",
+      "attempts": 1,
+      "startedAt": "2026-11-09T03:53:24.300Z",
+      "evidence": "docs/bukti/lp13-perbaikan/{proyek,detail}/audit-375|1440.png+audit.json: tinggi 0 di 4 kombinasi; typecheck bersih; npm test 218/219 lulus (1 gagal: POST /api/runs symlink EPERM Windows, sudah ada sebelumnya)",
+      "finishedAt": "2026-11-09T04:02:17.917Z"
+    },
+    {
+      "id": "park-peta-drag",
+      "title": "Peta: geser dengan drag (sekarang hanya gulir)",
       "status": "parked",
       "needs": [],
       "criteria": [],
       "context": [],
       "value": "mid",
       "size": "m",
-      "notes": "asal: nt01-fe-judul-bunyi; kriteria tombol bunyi baru terpenuhi di logika"
+      "notes": "asal: lp13-perbaikan-kritik"
+    },
+    {
+      "id": "park-langkah-alat",
+      "title": "Garis Langkah alat per agent Jalan (maks 1 baris)",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: lp13-perbaikan-kritik"
+    },
+    {
+      "id": "park-bersih-xyflow",
+      "title": "Hapus @xyflow/react dan mapView.ts yang tak terpakai",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: lp13-perbaikan-kritik"
+    },
+    {
+      "id": "park-rel-lompat",
+      "title": "Rel melompati tahap (be ke qa) berbentuk kurva; rel pembalik fork saling menimpa",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: lp13-perbaikan-kritik"
+    },
+    {
+      "id": "park-tes-symlink-win",
+      "title": "Tes server POST /api/runs gagal di Windows (symlink EPERM)",
+      "status": "rejected",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: lp13-perbaikan-kritik",
+      "reason": "Diganti fx-tes-symlink-win"
+    },
+    {
+      "status": "done",
+      "needs": [
+        "qa-fase1"
+      ],
+      "criteria": [
+        "F2"
+      ],
+      "context": [
+        "docs/ARCHITECTURE.md#6.2 Endpoint",
+        "src/contract/runs.ts",
+        "web/src/app/containers/NewRunContainer.tsx#baris 132"
+      ],
+      "id": "fx-run-projectid",
+      "title": "Perbaikan: setelah mulai run, layar pindah ke proyek yang benar (bukan /proyek/undefined)",
+      "type": "be",
+      "agent": "be",
+      "model": "sonnet",
+      "value": "high",
+      "size": "s",
+      "slice": "penutup-fase-1",
+      "done": "POST /api/runs mengembalikan projectId (kontrak zod diperbarui); NewRunContainer memakainya; tes kontrak/server baru; tests/e2e/f2-run.spec.ts F2-01 dan F2-05 lulus. Temuan qa-fase1 F2-01, F2-05.",
+      "notes": "[Fase 1] Pilihan bawaan: sisi be (kontrak). Bila ternyata lebih murah di fe, turunkan projectId dari folder dan catat alasannya.",
+      "attempts": 1,
+      "startedAt": "2026-11-09T04:34:16.957Z",
+      "evidence": "StartRunResponse di src/contract/runs.ts + server.ts; typecheck bersih; e2e F2-01 & F2-05 lulus (2/2); server.test 17/18 (1 gagal = symlink EPERM, item fx-tes-symlink-win)",
+      "finishedAt": "2026-11-09T04:36:02.184Z"
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "qa-fase1"
+      ],
+      "criteria": [
+        "F2"
+      ],
+      "context": [
+        "test/",
+        "docs/ARCHITECTURE.md#10. Threat model"
+      ],
+      "id": "fx-tes-symlink-win",
+      "title": "Perbaikan: tes server POST /api/runs portabel di Windows (symlink EPERM)",
+      "type": "be",
+      "agent": "be",
+      "model": "sonnet",
+      "value": "high",
+      "size": "s",
+      "slice": "penutup-fase-1",
+      "done": "Tes tidak lagi gagal EPERM di Windows (lewati bersyarat atau pakai junction, tanpa melemahkan pengecekan symlink di kode produksi); npm test bersih di Windows.",
+      "notes": "[Fase 1] Menutup park-tes-symlink-win. Kerjakan murah; bila perlu perubahan produksi, berhenti dan laporkan."
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "qa-fase1"
+      ],
+      "criteria": [
+        "F2",
+        "F4"
+      ],
+      "context": [
+        "docs/UX.md#6.2 Layar proyek (bagian dashboard)",
+        "docs/ARCHITECTURE.md#6.2 Endpoint",
+        "docs/KOMPONEN.md",
+        "web/src/app/containers/ProjectContainer.tsx"
+      ],
+      "id": "fx-fe-layar-proyek-model",
+      "title": "Perbaikan: layar proyek menampilkan model run, dan Orkestrator bisa dibuka Detail-nya",
+      "type": "fe",
+      "agent": "fe",
+      "model": "sonnet",
+      "value": "high",
+      "size": "m",
+      "slice": "penutup-fase-1",
+      "done": "Model run (mis. Haiku) tampil di layar proyek; klik Orkestrator membuka Detail (definisi atau data dari /api/runs/:id/agents/orchestrator); tes lib; tests/e2e F2-03 lulus. Temuan qa-fase1 F2-03.",
+      "notes": "[Fase 1] Bila API tidak melayani orkestrator, laporkan sebagai kebutuhan be, jangan mengarang data."
+    },
+    {
+      "status": "done",
+      "needs": [
+        "qa-fase1"
+      ],
+      "criteria": [
+        "F6",
+        "F13"
+      ],
+      "context": [
+        "docs/UX.md#4. Peta layar dan navigasi",
+        "docs/DESIGN.md#Dial per jenis area",
+        "docs/DESIGN.md#Komponen inti",
+        "docs/KOMPONEN.md"
+      ],
+      "id": "fx-ui-pengaturan",
+      "title": "Panel Pengaturan (bunyi dan tema): rancangan tampilan jalur cepat",
+      "type": "ui",
+      "agent": "ui-designer",
+      "model": "sonnet",
+      "value": "high",
+      "size": "s",
+      "slice": "penutup-fase-1",
+      "screen": "Pengaturan",
+      "done": "SettingsPanel samping (aria-expanded dari tombol Pengaturan) berisi saklar Bunyi dan pilihan Tema (terang/gelap/sistem) dengan data contoh; screenshot terang dan gelap; kontrak komponen di KOMPONEN.md. Hanya bunyi dan tema; notifikasi desktop, batch bawaan tetap Fase 2 (nt03).",
+      "notes": "[Fase 1] Jalur cepat, tanpa ui-critic. Menggantikan nt01-tombol-bunyi.",
+      "attempts": 1,
+      "startedAt": "2026-11-09T04:34:17.018Z",
+      "evidence": "web/src/ui/screens/SettingsPanel.tsx; screenshot docs/bukti/fx-ui-pengaturan/{terang,gelap}/audit-{375,1440}.png; audit terang tinggi 0 (gelap gagal = false positive token :root, temuan di a.skip lama)",
+      "finishedAt": "2026-11-09T04:36:29.581Z"
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "fx-ui-pengaturan"
+      ],
+      "criteria": [
+        "F6",
+        "F13"
+      ],
+      "context": [
+        "docs/KOMPONEN.md",
+        "web/src/ui/screens/NavRail.tsx",
+        "web/src/app/containers/FlowMap.tsx#hanya bila relevan"
+      ],
+      "id": "fx-fe-pengaturan",
+      "title": "Pengaturan tersambung: tombol Pengaturan membuka panel, bunyi dan tema bekerja",
+      "type": "fe",
+      "agent": "fe",
+      "model": "sonnet",
+      "value": "high",
+      "size": "s",
+      "slice": "penutup-fase-1",
+      "done": "Tombol Pengaturan (Shell.tsx:14) membuka panel; saklar Bunyi tersambung ke useNotify dan diingat di localStorage; Tema terang/gelap/sistem diterapkan dan diingat; tes lib; tests/e2e F6-04 dan F13-02 lulus. Temuan qa-fase1.",
+      "notes": "[Fase 1]"
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "qa-fase1"
+      ],
+      "criteria": [
+        "F5"
+      ],
+      "context": [
+        "tests/e2e/f5-chat.spec.ts",
+        "tests/e2e/server.ts",
+        "tests/test-results/",
+        "docs/ARCHITECTURE.md#6.1 Aturan umum"
+      ],
+      "id": "fx-selidiki-flaky-laju",
+      "title": "Selidiki dua uji Chat yang kadang gagal di putaran penuh (dugaan batas laju 60 permintaan/menit)",
+      "type": "be",
+      "agent": "be",
+      "model": "sonnet",
+      "value": "high",
+      "size": "s",
+      "slice": "penutup-fase-1",
+      "done": "Penyebab dibuktikan (log respons 429 atau waktu) lalu diperbaiki di sumbernya: tes (pemakaian permintaan) bila batas laju memang wajar, atau batas/penghitungan laju di server bila keliru. Tidak boleh menaikkan batas begitu saja atau menambah retry yang menyembunyikan. F5-03b dan F5-04b lulus 3 putaran penuh berturut-turut.",
+      "notes": "[Fase 1] Temuan qa-fase1: F5-03b, F5-04b flaky. Dugaan belum terbukti."
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "qa-fase1"
+      ],
+      "criteria": [
+        "F4"
+      ],
+      "context": [
+        "docs/UX.md#6.2 Layar proyek (bagian dashboard)",
+        "web/src/app/containers/ProjectContainer.tsx#baris 58",
+        "docs/KOMPONEN.md"
+      ],
+      "id": "fx-fe-proyek-tanpa-run",
+      "title": "Perbaikan: proyek tanpa run menampilkan ajakan Mulai run, bukan tertahan di Memuat proyek",
+      "type": "fe",
+      "agent": "fe",
+      "model": "sonnet",
+      "value": "high",
+      "size": "s",
+      "slice": "penutup-fase-1",
+      "done": "/proyek/<id> tanpa run menampilkan layar kosong dengan ajakan Mulai run (tautan ke Run baru); proyek tidak ada menampilkan galat jelas; tes lib; bukti screenshot.",
+      "notes": "[Fase 1] Dugaan bug dari qa-fase1 (belum teruji): ProjectContainer.tsx:58 menahan pesan memuat bila project belum ada. Konfirmasi dulu dengan mengulang kasusnya; bila ternyata tampil benar, tutup dengan bukti dan tambahkan tes."
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "fx-run-projectid",
+        "fx-tes-symlink-win",
+        "fx-fe-layar-proyek-model",
+        "fx-fe-pengaturan",
+        "fx-selidiki-flaky-laju",
+        "fx-fe-proyek-tanpa-run"
+      ],
+      "criteria": [
+        "F2",
+        "F4",
+        "F5",
+        "F6",
+        "F13"
+      ],
+      "context": [
+        "tests/e2e/",
+        "docs/screenshots/",
+        "docs/PRD.md#F2. Run dijalankan dashboard (harness)",
+        "docs/PRD.md#F4. Layar proyek tiga kolom",
+        "docs/PRD.md#F5. Chat: pertanyaan"
+      ],
+      "id": "qa-fase1-ulang",
+      "title": "Uji ulang penutup Fase 1: hanya kriteria yang gagal atau flaky, plus yang belum teruji",
+      "type": "qa",
+      "agent": "qa",
+      "model": "sonnet",
+      "value": "high",
+      "size": "s",
+      "slice": "penutup-fase-1",
+      "done": "Ulang F2-01, F2-03, F2-05, F6-04, F13-02, F5-03b, F5-04b (putaran penuh 3x) dan layar belum ada run; tambah cakupan yang belum teruji: status Selesai/Gagal/Dilewati di node, teks ketikan tetap saat lanjut ditolak. Semua lulus dengan bukti (output tes, screenshot), atau gagal menjadi item; npm test dan typecheck bersih. Bila lulus, Fase 1 tertutup.",
+      "notes": "[Fase 1] Hanya AC gagal/flaky/belum teruji; jangan mengulang yang sudah lulus di qa-fase1."
+    },
+    {
+      "id": "park-prd-f2-07-path-penuh",
+      "title": "Ambigu PRD F2-07: peringatan menampilkan path penuh atau hanya nama folder",
+      "type": "keputusan",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: qa-fase1; sarankan agent prd"
+    },
+    {
+      "id": "park-prd-f5-06-sudah-dijawab",
+      "title": "Ambigu PRD F5-06: perangkat kedua belum menampilkan teks 'sudah dijawab'",
+      "type": "keputusan",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: qa-fase1; sarankan agent prd"
     }
   ],
-  "updatedAt": "2026-11-05T02:50:45.625Z"
+  "updatedAt": "2026-11-09T04:36:29.583Z"
 }

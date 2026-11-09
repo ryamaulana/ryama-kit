@@ -1,0 +1,8 @@
+{
+  "name": "crew-control",
+  "version": "0.1.0",
+  "description": "Dashboard lokal untuk mengendalikan run agent Claude Code (localhost:4780). Hook sesi desktop (F10) menyusul.",
+  "author": {
+    "name": "ryama"
+  }
+}

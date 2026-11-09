@@ -1,0 +1,152 @@
+[
+  {
+    "viewport": {
+      "w": 375,
+      "h": 812
+    },
+    "counts": {
+      "high": 0,
+      "medium": 0,
+      "low": 2
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        13,
+        14,
+        16,
+        18
+      ],
+      "keluargaHuruf": [
+        "Overpass"
+      ],
+      "nilaiSpasi": 4,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [
+        4,
+        8
+      ],
+      "bayangan": 0,
+      "warnaTeks": 6,
+      "tombolSolidDiLayarPertama": 2,
+      "elemenTerkuat": [
+        "h3#q-0 \"Kartu bukti yang tidak punya\"",
+        "h1 \"toconnect\"",
+        "h2.vh \"Chat\""
+      ],
+      "tepiKiriTerbanyak": [
+        "40px(10)",
+        "16px(6)",
+        "34px(4)",
+        "48px(4)",
+        "318px(4)",
+        "334px(3)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 8,
+      "jumlahSvg": 27,
+      "warnaAksen": 2,
+      "grupKartuSeragam": 2,
+      "jumlahKartuSeragam": 28,
+      "kandidatFokus": [
+        "h3#q-0 \"Kartu bukti yang tidak punya\"",
+        "h1 \"toconnect\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 0,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "low",
+        "rule": "kartu-seragam",
+        "detail": "2 grup kartu identik (28 kartu); pastikan ada hierarki, bukan template (antislop-ui: Copy-Paste Feature Cards)"
+      },
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: h3#q-0 \"Kartu bukti yang tidak punya\" vs h1 \"toconnect\""
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "counts": {
+      "high": 0,
+      "medium": 0,
+      "low": 2
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        13,
+        14,
+        16,
+        18
+      ],
+      "keluargaHuruf": [
+        "Overpass"
+      ],
+      "nilaiSpasi": 7,
+      "spasiDiLuarSkalaPersen": 1,
+      "radius": [
+        4,
+        8
+      ],
+      "bayangan": 0,
+      "warnaTeks": 6,
+      "tombolSolidDiLayarPertama": 3,
+      "elemenTerkuat": [
+        "h3#q-0 \"Kartu bukti yang tidak punya\"",
+        "h1 \"toconnect\"",
+        "h2.vh \"Chat\""
+      ],
+      "tepiKiriTerbanyak": [
+        "96px(13)",
+        "246px(4)",
+        "1100px(4)",
+        "1112px(4)",
+        "28px(3)",
+        "176px(3)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 8,
+      "jumlahSvg": 27,
+      "warnaAksen": 2,
+      "grupKartuSeragam": 3,
+      "jumlahKartuSeragam": 31,
+      "kandidatFokus": [
+        "h3#q-0 \"Kartu bukti yang tidak punya\"",
+        "h1 \"toconnect\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 0,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "low",
+        "rule": "kartu-seragam",
+        "detail": "3 grup kartu identik (31 kartu); pastikan ada hierarki, bukan template (antislop-ui: Copy-Paste Feature Cards)"
+      },
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: h3#q-0 \"Kartu bukti yang tidak punya\" vs h1 \"toconnect\""
+      }
+    ]
+  }
+]

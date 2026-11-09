@@ -21,6 +21,10 @@ export const Run = z.object({
 });
 export type Run = z.infer<typeof Run>;
 
+// Respons POST /api/runs: Run + projectId (id proyek hasil hash folder) agar layar bisa pindah ke /proyek/:id.
+export const StartRunResponse = Run.extend({ projectId: z.string() });
+export type StartRunResponse = z.infer<typeof StartRunResponse>;
+
 export const StartRunRequest = z.object({
   project: z.string().min(1).max(500), // path absolut: folder kerja atau folder di bawahnya (kedalaman bebas)
   prompt: z.string().trim().min(1).max(20000),

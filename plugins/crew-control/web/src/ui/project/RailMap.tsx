@@ -11,6 +11,8 @@ export interface RailNode {
   statusText?: string;
   /** Satu baris langkah alat (mono) untuk agent Jalan. */
   tool?: string;
+  /** Simpul tunggal di baris dua jalur: ikut jalur simpul paralel sebelumnya (0 atas, 1 bawah), bukan di tengah. */
+  lane?: number;
 }
 
 /** Satu tahap alur tim: 1 simpul, atau beberapa yang jalan paralel (rel bercabang). */
@@ -28,9 +30,15 @@ export interface RailMapProps {
   /** Jumlah tahap per baris sebelum rel berbalik; bawaan 6. */
   perRow?: number;
   ariaLabel?: string;
+  /** Stasiun jadi tombol (buka Detail agent). */
+  onSelect?: (id: string) => void;
+  selectedId?: string | null;
 }
 
-const GAP = 104, X0 = 56, R = 24, LANE2 = 56, LANE3 = 104, LBL_BELOW = 84, LBL_ABOVE = 52, GUTTER = 72, PAD = 16;
+/** Jumlah tahap per baris: sampai 6 tahap satu baris, lebih dari itu dibagi dua rata (maks 6). */
+export const perRowFor = (n: number) => (n <= 6 ? Math.max(n, 1) : Math.min(6, Math.ceil(n / 2)));
+
+const GAP = 104, X0 = 72, R = 24, LANE2 = 56, LANE3 = 104, LBL_BELOW = 84, LBL_ABOVE = 52, GUTTER = 72, PAD = 16;
 
 interface Placed { node: RailNode; x: number; y: number; above: boolean; row: number; stage: number }
 
@@ -48,8 +56,9 @@ function layout(stages: RailStage[], perRow: number) {
     const cy = top + (above ? LBL_ABOVE : 0) + span / 2;
     row.forEach((stage, c) => {
       stage.forEach((node, k) => {
-        const y = stage.length === 1 ? cy : cy - ((stage.length - 1) * lane) / 2 + k * lane;
-        placed.push({ node, x: X0 + c * GAP, y, above: above && stage.length === 2 && k === 0, row: r, stage: r * perRow + c });
+        const laned = stage.length === 1 && maxN === 2 && node.lane !== undefined && node.lane < 2;
+        const y = laned ? cy - span / 2 + node.lane! * lane : stage.length === 1 ? cy : cy - ((stage.length - 1) * lane) / 2 + k * lane;
+        placed.push({ node, x: X0 + c * GAP, y, above: above && ((stage.length === 2 && k === 0) || (laned && node.lane === 0)), row: r, stage: r * perRow + c });
       });
     });
     const bottom = cy + span / 2 + LBL_BELOW;
@@ -57,7 +66,7 @@ function layout(stages: RailStage[], perRow: number) {
     top = bottom + GUTTER + R;
   });
   const cols = Math.min(perRow, stages.length);
-  const width = X0 * 2 + (Math.max(cols, 1) - 1) * GAP + 80;
+  const width = X0 * 2 + (Math.max(cols, 1) - 1) * GAP;
   const height = top - R - GUTTER + PAD;
   return { placed, ymids, width, height, rows: rows.length };
 }
@@ -69,7 +78,7 @@ function pathFor(a: Placed, b: Placed, ymid: number, width: number): string {
     const m = (x1 + x2) / 2;
     return `M${x1} ${a.y} C${m} ${a.y} ${m} ${b.y} ${x2} ${b.y}`;
   }
-  const xr = width - 24, xl = 24;
+  const xr = width - 12, xl = 12;
   return `M${x1} ${a.y} H${xr - R} A${R} ${R} 0 0 1 ${xr} ${a.y + R} V${ymid - R} A${R} ${R} 0 0 1 ${xr - R} ${ymid} H${xl + R} A${R} ${R} 0 0 0 ${xl} ${ymid + R} V${b.y - R} A${R} ${R} 0 0 0 ${xl + R} ${b.y} H${x2}`;
 }
 
@@ -106,7 +115,7 @@ function summary(stages: RailStage[]) {
 }
 
 /** Peta jalur: alur tim dari kiri ke kanan, rel berbalik tiap `perRow` tahap. Tanpa data: bentuk dari props. */
-export function RailMap({ stages, edges, empty = false, onStart, perRow = 6, ariaLabel }: RailMapProps) {
+export function RailMap({ stages, edges, empty = false, onStart, perRow = 6, ariaLabel, onSelect, selectedId = null }: RailMapProps) {
   const shown: RailStage[] = empty ? stages.map((s) => s.map((n) => ({ ...n, status: 'ready' as const, statusText: undefined, tool: undefined }))) : stages;
   const { placed, ymids, width, height } = layout(shown, perRow);
   const byId = new Map(placed.map((p) => [p.node.id, p]));
@@ -124,12 +133,23 @@ export function RailMap({ stages, edges, empty = false, onStart, perRow = 6, ari
   const label = ariaLabel ?? (empty ? 'Alur tim, belum ada run: semua agent siap.' : `Alur tim: ${summary(shown)}.`);
   return (
     <div className={`railmap${empty ? ' railmap--empty' : ''}`}>
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
+      <svg viewBox={`0 0 ${width} ${height}`} role={onSelect ? 'group' : 'img'} aria-label={label}>
         <TrackSegments segments={segments} />
-        {placed.map((p) => (
-          <Station key={p.node.id} x={p.x} y={p.y} status={p.node.status} name={p.node.name}
-            statusText={p.node.statusText} tool={p.node.tool} labelAbove={p.above} />
-        ))}
+        {placed.map((p) => {
+          const st = <Station x={p.x} y={p.y} status={p.node.status} name={p.node.name}
+            statusText={p.node.statusText} tool={p.node.tool} labelAbove={p.above} />;
+          if (!onSelect) return <g key={p.node.id}>{st}</g>;
+          const sel = selectedId === p.node.id;
+          return (
+            <g key={p.node.id} className={`rail-st${sel ? ' rail-st--sel' : ''}`} role="button" tabIndex={0} aria-pressed={sel}
+              aria-label={`${p.node.name}, ${p.node.statusText ?? STATUS_TEXT[p.node.status]}. Buka detail`}
+              onClick={() => onSelect(p.node.id)}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(p.node.id); } }}>
+              <rect className="rail-hit" x={p.x - 48} y={p.above ? p.y - 62 : p.y - 14} width={96} height={p.above ? 78 : 76} rx={4} />
+              {st}
+            </g>
+          );
+        })}
       </svg>
       {empty && (
         <div className="railmap__start">

@@ -244,7 +244,7 @@ Skema di kolom Request/Response adalah nama di `src/contract/`. "(ada)" = sudah 
 
 | Metode dan path | Request | Response | Galat | Auth |
 |---|---|---|---|---|
-| `POST /api/runs` (ubah) | `StartRunRequest`: `{ project, teamId, commandId, prompt: 0..20000 (wajib bila needsText), model? }` | 201 `Run` | `invalid_request`, path, `team_*`, `command_*`, `project_busy`, `capacity`, `no_backlog` (perintah backlog tanpa `docs/backlog.json`) | J |
+| `POST /api/runs` (ubah) | `StartRunRequest`: `{ project, teamId, commandId, prompt: 0..20000 (wajib bila needsText), model? }` | 201 `StartRunResponse` (`Run` + `projectId`) | `invalid_request`, path, `team_*`, `command_*`, `project_busy`, `capacity`, `no_backlog` (perintah backlog tanpa `docs/backlog.json`) | J |
 | `GET /api/runs` (ubah) | `?project=<id\|path>&status=&team=&q=&origin=&cursor=&limit=1..100` | `RunList { runs: Run[], nextCursor \| null }` terbaru dulu | | J |
 | `GET /api/runs/:id` (ubah) | | `RunDetail { run, messages, batches, milestone \| null, activities, isLatest }` | 404 | J |
 | `GET /api/runs/:id/events` (ubah) | `?after` / `Last-Event-ID` | SSE (6.3) | 404 | J |

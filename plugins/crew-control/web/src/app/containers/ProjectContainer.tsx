@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import type { Project } from '../../../../src/contract/projects.js';
 import type { Team } from '../../../../src/contract/teams.js';
@@ -21,6 +21,8 @@ import { FlowMap } from './FlowMap.js';
 /** Layar proyek /proyek/:id: run aktif atau terakhir lewat SSE. Peta dan Chat menyusul (item lain). UX 6.2. */
 export function ProjectContainer() {
   const { id = '' } = useParams();
+  const navigate = useNavigate();
+  const [qs] = useSearchParams();
   const projectQ = useQuery({ queryKey: ['project', id], queryFn: () => api<Project>('GET', `/api/projects/${encodeURIComponent(id)}`), refetchOnWindowFocus: true });
   const project = projectQ.data;
   const { state, status } = useRunStream(project?.latestRunId ?? null);
@@ -30,8 +32,8 @@ export function ProjectContainer() {
 
   const [now, setNow] = useState(() => Date.now());
   const [stopOpen, setStopOpen] = useState(false);
-  const [selected, setSelected] = useState<string | null>(null);
-  const [tab, setTab] = useState<SideTab>('chat');
+  const [selected, setSelected] = useState<string | null>(() => qs.get('agent'));
+  const [tab, setTab] = useState<SideTab>(() => (qs.get('tab') === 'detail' ? 'detail' : 'chat'));
   const pick = (aid: string) => { setSelected(aid); setTab('detail'); };
   const detailQ = useQuery({
     queryKey: ['agent', run?.id, selected], enabled: !!run && !!selected,
@@ -81,6 +83,10 @@ export function ProjectContainer() {
     : <p role="status">Memuat detail agent…</p>;
   const phase = phaseOf(run);
   const stats = topBarStats(run, now);
+  // Run lama tanpa milestone sendiri: pakai milestone aktif proyek selama run belum berakhir (deret item + batch tetap tampil).
+  const pm = project.milestone;
+  const milestone = stats.milestone ?? (pm && phase !== 'stopped' ? { name: pm.name, done: pm.done, total: pm.total, batch: pm.batch ?? undefined } : undefined);
+  const command = (run as { title?: string }).title ?? run.prompt;
   const can = allowedActions(run.status, run.sessionId);
   const desktop = (run as { origin?: string }).origin === 'desktop';
   const ask = (a: 'pause' | 'resume' | 'stop') => control.mutate(a);
@@ -93,7 +99,7 @@ export function ProjectContainer() {
         topBar={{
           name: project.name, path: project.relPath, phase,
           statusText: topBarStatusText(run, project.limitResetAt) ?? (desktop ? 'Dari desktop' : undefined),
-          milestone: stats.milestone, freeText: stats.milestone ? undefined : (run as { title?: string }).title ?? run.prompt,
+          milestone, freeText: milestone ? undefined : command, command, onBack: () => navigate('/'),
           tokens: stats.tokens, duration: stats.duration, waiting: stats.waiting,
           onPause: can.pause && !desktop ? () => ask('pause') : undefined,
           onResume: can.resume && !desktop ? () => ask('resume') : undefined,
@@ -101,7 +107,7 @@ export function ProjectContainer() {
             ? <button type="button" className="btn btn--primary" disabled={resumeRun.isPending} onClick={() => resumeRun.mutate()}>Lanjutkan</button> : undefined,
           stopOpen, onStopRequest: () => setStopOpen(true), onStopCancel: () => setStopOpen(false), onStopConfirm: () => ask('stop'),
         }}
-        agents={{ agents, selectedId: selected, onSelect: pick }}
+        agents={{ agents, selectedId: selected, onSelect: pick, teamNote: teamQ.data ? `Tim ${teamQ.data.name}` : undefined }}
         map={teamQ.data
           ? <FlowMap flow={teamQ.data.flow} rows={agents} selectedId={selected} onSelect={pick} />
           : teamQ.isError ? <p role="alert">Alur tim tidak bisa dimuat. <button type="button" className="btn" onClick={() => teamQ.refetch()}>Coba lagi</button></p> : <p role="status">Memuat alur tim…</p>}

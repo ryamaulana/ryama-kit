@@ -56,7 +56,7 @@ export function NavRail({
         <li key={dest}>
           <span className="nav-rail__item nav-rail__item--soon" title={`${label}: segera hadir`}>
             {ICON[dest]}
-            <span className="nav-rail__soon" aria-hidden="true">segera</span>
+            <span className="nav-rail__soon" aria-hidden="true" />
             <span className="vh">{label}, segera hadir</span>
           </span>
         </li>

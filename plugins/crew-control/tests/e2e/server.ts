@@ -1,0 +1,45 @@
+// Peluncur server uji e2e: sama dengan src/main.ts, tetapi `claude` = claude tiruan (test/fake-claude.mjs), DB dan folder kerja sementara.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { FreeFlow } from '../../src/conductor/free-flow.js';
+import { Harness } from '../../src/harness/index.js';
+import { createApp } from '../../src/server.js';
+import { Store } from '../../src/store/index.js';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, '..', '..');
+const port = Number(process.env.E2E_PORT ?? 4791);
+const work = process.env.E2E_ROOT ?? path.join(os.tmpdir(), 'crew-e2e-root');
+const db = path.join(os.tmpdir(), 'crew-e2e.db');
+for (const f of [db, `${db}-wal`, `${db}-shm`]) fs.rmSync(f, { force: true });
+fs.rmSync(work, { recursive: true, force: true });
+fs.mkdirSync(work, { recursive: true });
+
+// Tim 12 agent untuk AC F4 "12 agent tampil tanpa saling menimpa".
+const teams = path.join(os.tmpdir(), 'crew-e2e-teams');
+fs.rmSync(teams, { recursive: true, force: true });
+{
+  const dir = path.join(teams, 'dua-belas');
+  fs.mkdirSync(path.join(dir, 'crew'), { recursive: true });
+  fs.mkdirSync(path.join(dir, 'agents'), { recursive: true });
+  const names = Array.from({ length: 12 }, (_, i) => `agen-${String(i + 1).padStart(2, '0')}`);
+  for (const n of names) fs.writeFileSync(path.join(dir, 'agents', `${n}.md`), `---\nname: ${n}\ndescription: "Agent uji."\ntools: Read\nmodel: haiku\n---\nIsi.\n`);
+  fs.writeFileSync(path.join(dir, 'crew', 'team.json'), JSON.stringify({
+    schema: 1, id: 'dua-belas', name: 'Dua Belas', agentDirs: ['agents'], orchestrator: { id: 'orkestrator', label: 'Orkestrator' },
+    flow: { nodes: names, edges: names.slice(1).map((n, i) => [names[i], n]) },
+    commands: [{ id: 'bebas', label: 'Prompt bebas', kind: 'session', template: '{prompt}', needsText: true, placeholder: 'Apa?' }],
+    backlog: { file: 'docs/backlog.json', cli: ['node', '{home}/x.js'] }, milestoneKinds: ['Akhir'], evidence: { contract: 'SKILL.md', dir: 'docs/bukti' },
+  }));
+}
+
+const store = new Store(db);
+const harness = new Harness({ store, hookBaseUrl: `http://127.0.0.1:${port}`, bin: process.execPath, binArgs: [path.join(root, 'test', 'fake-claude.mjs')], maxRuns: 3 });
+new FreeFlow({ harness });
+const app = createApp({
+  store, harness, workRoot: work, maxRuns: 3, defaultModel: 'sonnet', distDir: path.join(root, 'web', 'dist'),
+  teamDirs: [path.resolve(root, '..'), teams], allowedHosts: [], allowedOrigins: [], tailscaleUsers: [],
+});
+await app.listen({ port, host: '127.0.0.1' });
+console.log(`e2e server http://127.0.0.1:${port} root=${work}`);

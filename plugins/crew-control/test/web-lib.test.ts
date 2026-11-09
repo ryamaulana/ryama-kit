@@ -281,3 +281,18 @@ test('tabTitle: jumlah butuh kamu + proyek tertua menunggu; kosong = judul dasar
   assert.equal(parseSound(null), true);
   assert.equal(parseSound('off'), false);
 });
+
+test('agentStates: satu pertanyaan tanpa atribusi = satu agent Jalan Butuh kamu, agent Jalan lain tetap Jalan', () => {
+  const t = team(FLOW.nodes);
+  const rows = agentStates(t, [act('ui-designer', 'running'), act('fe', 'running'), act('be', 'running')],
+    [any({ kind: 'question', state: 'pending' })], any({ status: 'needs_owner' }));
+  const by = Object.fromEntries(rows.map((r) => [r.id, r.status]));
+  assert.deepEqual([by['ui-designer'], by.fe, by.be], ['needs_owner', 'running', 'running']);
+});
+
+import { flowStages } from '../web/src/app/lib/railLayout.js';
+test('flowStages: fe dan be satu tahap, ui-critic ikut jalur atas fe', () => {
+  const { stages, lanes } = flowStages({ nodes: ['ui', 'fe', 'be', 'crit', 'qa'], edges: [['ui', 'fe'], ['ui', 'be'], ['fe', 'crit'], ['be', 'qa'], ['crit', 'qa']] });
+  assert.deepEqual(stages, [['ui'], ['fe', 'be'], ['crit'], ['qa']]);
+  assert.equal(lanes.get('crit'), 0);
+});

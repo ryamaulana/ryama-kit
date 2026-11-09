@@ -2,19 +2,23 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 45/47 selesai** · berjalan 0 · siap 1 · menunggu 1 · gagal 0
+**Progres: 50/56 selesai** · berjalan 0 · siap 5 · menunggu 1 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| lp13-critic-proyek | review | Kritik layar proyek yang sudah tersambung data (peta, Chat, Detail agent) | ui-critic | high/m |
+| fx-tes-symlink-win | be | Perbaikan: tes server POST /api/runs portabel di Windows (symlink EPERM) | be (sonnet) | high/s |
+| fx-fe-layar-proyek-model | fe | Perbaikan: layar proyek menampilkan model run, dan Orkestrator bisa dibuka Detail-nya | fe (sonnet) | high/m |
+| fx-fe-pengaturan | fe | Pengaturan tersambung: tombol Pengaturan membuka panel, bunyi dan tema bekerja | fe (sonnet) | high/s |
+| fx-selidiki-flaky-laju | be | Selidiki dua uji Chat yang kadang gagal di putaran penuh (dugaan batas laju 60 permintaan/menit) | be (sonnet) | high/s |
+| fx-fe-proyek-tanpa-run | fe | Perbaikan: proyek tanpa run menampilkan ajakan Mulai run, bukan tertahan di Memuat proyek | fe (sonnet) | high/s |
 
 ## Menunggu dependensi
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| qa-fase1 | Uji Fase 1 sekali: Run baru, layar proyek, Chat, jeda limit, Daftar proyek, judul tab dan bunyi | lp13-critic-proyek |
+| qa-fase1-ulang | Uji ulang penutup Fase 1: hanya kriteria yang gagal atau flaky, plus yang belum teruji | fx-tes-symlink-win, fx-fe-layar-proyek-model, fx-fe-pengaturan, fx-selidiki-flaky-laju, fx-fe-proyek-tanpa-run |
 
 ## Selesai
 
@@ -47,6 +51,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | lp12a-fe-proyek-data | Layar proyek: data live, bar atas, kolom agent, Jeda/Lanjut/Stop | 3 file baru ada (ProjectContainer, useRunStream, projectScreen); test/web-lib.test.ts 20/20 lulus; npm run build sukses; typecheck bersih (laporan agent). Belum dicek di browser |
 | lp12b-fe-peta | Layar proyek: peta jalur dengan zoom, geser, pas layar (tanpa timeline) | screenshot docs/bukti/lp12b-fe-peta/peta-12-agent.png ada; Playwright 12 simpul/12 ruas, zoom/geser/pas layar OK (laporan agent); web-lib 22/22 lulus; typecheck bersih |
 | lp12c-fe-detail-agent | Layar proyek: tab Detail agent dan lencana Chat | agentDetail.ts ada; web-lib 23/23 lulus; build sukses; typecheck bersih (laporan agent). Zoom tetap dan layar belum diuji di browser |
+| lp13-critic-proyek | Kritik layar proyek yang sudah tersambung data (peta, Chat, Detail agent) | Kritik FIX: docs/bukti/lp13-critic-proyek/ (audit.json, audit-375.png, audit-1440.png). 375: tinggi 7/sedang 18; 1440: tinggi 0. Nilai 1440: hierarki 2, kontras 4, fokus 3, kesatuan 2, proporsi 2, token 5, mobile 1. 7 perbaikan dicatat. |
 | ch01-pesan-jawab | Pesan Chat dan jawaban: pertanyaan dan izin, jawaban pertama menang | npm test 148/149 lulus (1 gagal lama: policy A3), tsc bersih; tes F5 dua jawaban bersamaan 200+409. SSE <2 dtk belum diukur angka |
 | ch02-izin-aturan | Izin otomatis A3 dan aturan "Selalu setujui" per proyek | npm test 188/188 lulus (termasuk policy A3 Glob absolut yang tadinya gagal, kini diperbaiki); typecheck bersih; test/rules.test.ts baru |
 | ch03-kirim-lanjutkan | Kirim pesan, lanjutkan run Selesai, tombol Lanjutkan | npm test 195/195 lulus (7 tes ch03 baru di test/server.test.ts); tsc --noEmit bersih |
@@ -59,12 +64,16 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | pb03-fe-daftar | Daftar proyek: polling 3 detik dan aksi satu klik | 3 file baru ada (ProjectListContainer, projectList, useProjects); test/web-lib.test.ts 22/22 lulus; build dan typecheck bersih (laporan agent). Belum dicek di browser |
 | hapus-web-lama | Hapus tampilan polos lama setelah rute React hidup | web/app.js, lib.js dihapus; typecheck bersih; npm test 207 lulus 0 gagal; build berhasil (web/dist/index.html) |
 | nt01-fe-judul-bunyi | Judul tab dan bunyi untuk pertanyaan, izin, run gagal/terhenti, dan batas pemakaian (bisa dimatikan) | npm test 217 lulus 0 gagal (3 tes baru notify); typecheck bersih; lib notify.ts + hook useNotify.ts. Tombol bunyi belum ada UI-nya (diparkir); belum dicoba di browser |
+| qa-fase1 | Uji Fase 1 sekali: Run baru, layar proyek, Chat, jeda limit, Daftar proyek, judul tab dan bunyi | Playwright tests/e2e (45 tes): 37 lulus, 5 gagal (F2-01,F2-05,F2-03,F6-04,F13-02), 2 flaky (F5-03b,F5-04b), 1 dilewati; npm test 218/219; typecheck bersih; screenshot docs/screenshots/qa-fase1-*. Temuan jadi item. |
 | cyber-fase1 | Tinjauan keamanan dan kode Fase 1 sekali: mulai run, Harness, izin, Chat, penyimpanan, penyajian teks agent, jaringan Tailscale | docs/bukti/cyber-fase1.md: PASS, 0 critical/high, 2 medium (M1 security.ts:61 daftar Tailscale lolos via IP; M2 policy.ts izin otomatis), 5 low; npm audit 0 vuln; panduan tailscale serve ada di README bagian 4 |
 | hp05-dokumen-jalankan | Panduan menjalankan dan memasang (laptop, tailscale serve), tanpa tampilan HP | README.md ada; npm ci, build (1.77s), npm start (GET /app/ 200) dijalankan. tailscale serve dan claude plugin disable tidak bisa diverifikasi di sandbox (Tailscale tidak terpasang); perintah diambil dari ARCHITECTURE.md#13 |
 | lp07a-keputusan-screenshot | Pemilik menilai screenshot layar proyek dengan data contoh sebelum disambung ke data | Keputusan pemilik: Setuju, sambungkan: tampilan 1440 disetujui; HP penuh di item berikutnya |
 | sc01-jaringan | Keamanan jaringan: pengguna Tailscale, CSP, batas laju | npm test 111 lulus/1 gagal (A3 lama); test/security.test.ts 6 tes; tsc bersih |
 | sec-m1-tailscale-host | Daftar pengguna Tailscale dicek untuk semua Host non-loopback (temuan M1) | npm test 214 lulus 0 gagal (8 asersi baru isAllowedTailscaleUser); typecheck bersih; catatan M1 di README bagian 4 |
 | sec-m2-izin-otomatis | Catat risiko izin otomatis A3 di README (temuan M2, terima risiko laptop sendiri) | README.md baris 57 bagian Risiko izin otomatis A3; npm test 214 lulus 0 gagal; kode policy.ts tidak diubah |
+| lp13-perbaikan-kritik | Perbaiki layar proyek sesuai kritik: status, peta berrel, bar atas, tampilan HP, target sentuh | docs/bukti/lp13-perbaikan/{proyek,detail}/audit-375/1440.png+audit.json: tinggi 0 di 4 kombinasi; typecheck bersih; npm test 218/219 lulus (1 gagal: POST /api/runs symlink EPERM Windows, sudah ada sebelumnya) |
+| fx-run-projectid | Perbaikan: setelah mulai run, layar pindah ke proyek yang benar (bukan /proyek/undefined) | StartRunResponse di src/contract/runs.ts + server.ts; typecheck bersih; e2e F2-01 & F2-05 lulus (2/2); server.test 17/18 (1 gagal = symlink EPERM, item fx-tes-symlink-win) |
+| fx-ui-pengaturan | Panel Pengaturan (bunyi dan tema): rancangan tampilan jalur cepat | web/src/ui/screens/SettingsPanel.tsx; screenshot docs/bukti/fx-ui-pengaturan/{terang,gelap}/audit-{375,1440}.png; audit terang tinggi 0 (gelap gagal = false positive token :root, temuan di a.skip lama) |
 
 ## Ide / nanti (diparkir, belum dikerjakan)
 
@@ -144,9 +153,16 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 - preview-url-docs: Betulkan URL pratinjau komponen di KOMPONEN.md dan DESIGN.md (web/preview.html) - asal: hapus-web-lama
 - ch05-screenshot: Screenshot kartu izin dan tampilan Gagal/Terputus/Jeda limit di browser (T4 2 langkah, T4b 4 langkah) - asal: ch05-fe-izin; juga alwaysRule belum diisi (kontrak Message tanpa pola), alasan panjang di TopBar terpotong 80 karakter
 - sec-low-fase1: Perbaikan low cyber: L1 batas laju serve, L3 host .ts.net, L4 replaceAll, L5 ignore agent-log - asal: cyber-fase1 L1-L5
-- nt01-tombol-bunyi: Tombol bunyi mati/hidup di Pengaturan atau NavRail, tersambung ke useNotify - asal: nt01-fe-judul-bunyi; kriteria tombol bunyi baru terpenuhi di logika
+- park-peta-drag: Peta: geser dengan drag (sekarang hanya gulir) - asal: lp13-perbaikan-kritik
+- park-langkah-alat: Garis Langkah alat per agent Jalan (maks 1 baris) - asal: lp13-perbaikan-kritik
+- park-bersih-xyflow: Hapus @xyflow/react dan mapView.ts yang tak terpakai - asal: lp13-perbaikan-kritik
+- park-rel-lompat: Rel melompati tahap (be ke qa) berbentuk kurva; rel pembalik fork saling menimpa - asal: lp13-perbaikan-kritik
+- park-prd-f2-07-path-penuh: Ambigu PRD F2-07: peringatan menampilkan path penuh atau hanya nama folder - asal: qa-fase1; sarankan agent prd
+- park-prd-f5-06-sudah-dijawab: Ambigu PRD F5-06: perangkat kedua belum menampilkan teks 'sudah dijawab' - asal: qa-fase1; sarankan agent prd
 
 ## Ditolak
 
 - tl01-timeline: Layar proyek: tampilan timeline (batang agent paralel) dan tombol alih grafik/timeline (Salah status saat impor (harus diparkir); diganti tl02-timeline)
+- nt01-tombol-bunyi: Tombol bunyi mati/hidup di Pengaturan atau NavRail, tersambung ke useNotify (Diganti fx-ui-pengaturan dan fx-fe-pengaturan)
+- park-tes-symlink-win: Tes server POST /api/runs gagal di Windows (symlink EPERM) (Diganti fx-tes-symlink-win)
 

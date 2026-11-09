@@ -17,6 +17,10 @@ export interface TopBarProps {
   /** Milestone: nama, item selesai, total, dikerjakan, batch. Kosong = prompt bebas (teks `freeText`). */
   milestone?: { name: string; done: number; total: number; now?: number; bad?: number; batch?: string };
   freeText?: string;
+  /** Perintah/prompt run; hanya tooltip nama (tidak makan tempat di bar). */
+  command?: string;
+  /** HP: tombol kembali ke daftar proyek. */
+  onBack?: () => void;
   tokens?: string;
   duration?: string;
   waiting?: number;
@@ -60,8 +64,11 @@ export function TopBar(p: TopBarProps) {
     : p.freeText;
   return (
     <header className={`topbar topbar--${p.phase}`}>
+      <a className="topbar__back" href="/" aria-label="Kembali ke daftar proyek" onClick={(e) => { if (p.onBack) { e.preventDefault(); p.onBack(); } }}>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" /></svg>
+      </a>
       <div className="topbar__title">
-        <h1>{p.name}</h1>
+        <h1 title={p.command}>{p.name}</h1>
         {p.path && <span className="topbar__path">{p.path}</span>}
         {p.sampleLabel && <span className="topbar__sample">{p.sampleLabel}</span>}
       </div>

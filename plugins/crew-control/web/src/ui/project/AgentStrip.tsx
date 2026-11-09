@@ -1,0 +1,52 @@
+import { useRef, type ReactNode } from 'react';
+import { STATUS_TEXT, StatusDot } from '../parts/StatusDot.js';
+import { withSeps } from '../parts/Sep.js';
+import { Icon } from '../parts/icons.js';
+import type { AgentRow } from './AgentColumn.js';
+
+export interface AgentStripProps {
+  agents: AgentRow[];
+  selectedId?: string | null;
+  onSelect?: (id: string) => void;
+  tokens?: string;
+  duration?: string;
+  teamNote?: ReactNode;
+}
+
+const WORD = { ask: 'butuh kamu', bad: 'gagal', run: 'jalan' } as const;
+
+/** HP (< 900): pengganti kolom agent. Satu baris 44: deret bulatan status + "1 butuh kamu · 2 jalan"; ketuk membuka daftar singkat + token, durasi, tim. */
+export function AgentStrip({ agents, selectedId = null, onSelect, tokens, duration, teamNote }: AgentStripProps) {
+  const ref = useRef<HTMLDetailsElement>(null);
+  const parts = (['ask', 'bad', 'run'] as const)
+    .map((k) => [agents.filter((a) => a.status === k).length, WORD[k]] as const)
+    .filter(([n]) => n > 0).map(([n, w]) => `${n} ${w}`);
+  const text = parts.length ? parts.join(' · ') : `${agents.filter((a) => a.status === 'done').length} selesai`;
+  const meta = [tokens, duration].filter(Boolean).join(' · ');
+  return (
+    <details className="agent-strip" ref={ref}>
+      <summary>
+        <span className="agent-strip__text"><span className="vh">Agent: </span>{withSeps(text)}</span>
+        <span className="agent-strip__dots" aria-hidden="true">
+          {agents.map((a) => <StatusDot key={a.id} status={a.status} hideLabel />)}
+        </span>
+        <Icon.chevronDown />
+      </summary>
+      <ul className="agent-strip__list">
+        {agents.map((a) => {
+          const t = a.statusText ?? STATUS_TEXT[a.status];
+          return (
+            <li key={a.id}>
+              <button type="button" className={`agent agent--${a.status}`} aria-pressed={selectedId === a.id} aria-label={`${a.name}, ${t}`}
+                onClick={() => { onSelect?.(a.id); if (ref.current) ref.current.open = false; }}>
+                <StatusDot status={a.status} hideLabel />
+                <span className="agent__name"><span>{a.name}</span><span className="agent__st">{withSeps(t)}</span></span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {(meta || teamNote) && <p className="agent-strip__meta">{[meta, teamNote].filter(Boolean).map((x, i) => <span key={i}>{x}</span>)}</p>}
+    </details>
+  );
+}

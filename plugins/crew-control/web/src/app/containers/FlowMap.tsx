@@ -1,53 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
-import {
-  Background, BaseEdge, getBezierPath, Handle, Panel, Position, ReactFlow, ReactFlowProvider, useReactFlow,
-  type Edge, type EdgeProps, type Node, type NodeProps,
-} from '@xyflow/react';
-import '@xyflow/react/dist/base.css';
+import { useMemo, useState } from 'react';
 import type { AgentRow } from '../../ui/project/AgentColumn.js';
-import { Station } from '../../ui/project/Station.js';
-import { TrackSegments } from '../../ui/project/RailMap.js';
-import type { AgentStatus } from '../../ui/parts/StatusDot.js';
-import { NODE_H, NODE_W, railLayout } from '../lib/railLayout.js';
-import { MAP_VIEW_KEY, parseMapView, type MapView } from '../lib/mapView.js';
+import { perRowFor, RailMap, type RailStage } from '../../ui/project/RailMap.js';
+import { flowStages } from '../lib/railLayout.js';
 import './FlowMap.css';
-
-// Lebar tata letak tetap: peta tidak bergeser saat kolom Chat/Detail berubah; pas layar diurus kanvas.
-const LAYOUT_W = 1000;
-
-type StationData = { row: AgentRow; selected: boolean; onSelect: (id: string) => void } & Record<string, unknown>;
-
-function StationNode({ data }: NodeProps<Node<StationData>>) {
-  const { row, selected, onSelect } = data;
-  return (
-    <button type="button" className={`flowmap__node nodrag${selected ? ' flowmap__node--sel' : ''}`} style={{ width: NODE_W, height: NODE_H }}
-      aria-label={`${row.name}, ${row.statusText ?? row.status}. Buka detail`} aria-pressed={selected} onClick={() => onSelect(row.id)}>
-      <svg width={NODE_W} height={NODE_H} aria-hidden="true">
-        <Station x={NODE_W / 2} y={12} status={row.status} name={row.name} statusText={row.statusText} />
-      </svg>
-      <Handle type="target" position={Position.Left} isConnectable={false} style={{ opacity: 0, top: 12 }} />
-      <Handle type="source" position={Position.Right} isConnectable={false} style={{ opacity: 0, top: 12 }} />
-    </button>
-  );
-}
-
-function TrackEdge({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, data }: EdgeProps<Edge<{ to: AgentStatus }>>) {
-  const [d] = getBezierPath({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition });
-  return <TrackSegments segments={[{ key: id, d, to: data?.to ?? 'ready' }]} />;
-}
-const NODE_TYPES = { station: StationNode };
-const EDGE_TYPES = { track: TrackEdge };
-
-function Toolbar() {
-  const { zoomIn, zoomOut, fitView } = useReactFlow();
-  return (
-    <Panel position="top-right" className="flowmap__tools">
-      <button type="button" className="btn" onClick={() => zoomIn()}>Perbesar</button>
-      <button type="button" className="btn" onClick={() => zoomOut()}>Perkecil</button>
-      <button type="button" className="btn" onClick={() => fitView({ padding: 0.1 })}>Pas layar</button>
-    </Panel>
-  );
-}
 
 export interface FlowMapProps {
   flow: { nodes: string[]; edges: [string, string][] };
@@ -56,43 +11,34 @@ export interface FlowMapProps {
   onSelect: (id: string) => void;
 }
 
-function Graph({ flow, rows, selectedId, onSelect }: FlowMapProps) {
-  const { nodes, edges } = useMemo(() => {
-    const byId = new Map(rows.map((r) => [r.id, r]));
-    const lay = railLayout(flow, LAYOUT_W);
-    const ns: Node<StationData>[] = lay.nodes.flatMap((n) => {
-      const row = byId.get(n.id);
-      return row ? [{ id: n.id, type: 'station', position: { x: n.x, y: n.y }, width: n.w, height: n.h, draggable: false, data: { row, selected: n.id === selectedId, onSelect } }] : [];
-    });
-    const es: Edge[] = flow.edges.map(([a, b]) => ({ id: `${a}>${b}`, source: a, target: b, type: 'track', selectable: false, focusable: false, data: { to: byId.get(b)?.status ?? 'ready' } }));
-    return { nodes: ns, edges: es };
-  }, [flow, rows, selectedId, onSelect]);
-  const key = flow.nodes.join('|');
-  const rf = useReactFlow();
-  useEffect(() => { void rf.fitView({ padding: 0.1 }); }, [key, rf]); // hanya saat susunan tim berganti, bukan tiap status
-  return (
-    <ReactFlow nodes={nodes} edges={edges} nodeTypes={NODE_TYPES} edgeTypes={EDGE_TYPES} fitView fitViewOptions={{ padding: 0.1 }}
-      nodesDraggable={false} nodesConnectable={false} elementsSelectable={false} minZoom={0.2} maxZoom={2} proOptions={{ hideAttribution: true }}
-      aria-label="Alur tim: geser untuk memindahkan, gulir atau tombol untuk zoom">
-      <Background gap={24} />
-      <Toolbar />
-    </ReactFlow>
-  );
-}
+const ZOOM_MIN = 0.6, ZOOM_MAX = 2, ZOOM_STEP = 0.2;
+const ic = (d: string) => (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+);
 
-/** Peta jalur: kanvas @xyflow/react (zoom, geser, pas layar) dengan stasiun dan ruas dari ui/. Pilihan Grafik/Timeline diingat per perangkat. */
-export function FlowMap(props: FlowMapProps) {
-  const [view, setView] = useState<MapView>(() => parseMapView(localStorage.getItem(MAP_VIEW_KEY)));
-  const pick = (v: MapView) => { setView(v); localStorage.setItem(MAP_VIEW_KEY, v); };
+/** Peta jalur dari alur tim: rel dan stasiun dari ui/RailMap (rel paralel untuk agent yang jalan bersamaan), zoom lewat tombol ikon di pojok kanan bawah, geser dengan menggulir. */
+export function FlowMap({ flow, rows, selectedId, onSelect }: FlowMapProps) {
+  const [zoom, setZoom] = useState(1);
+  const { stages, edges, perRow } = useMemo(() => {
+    const byId = new Map(rows.map((r) => [r.id, r]));
+    const { stages: cols, lanes } = flowStages(flow);
+    const st: RailStage[] = cols.map((ids) => ids.flatMap((id) => {
+      const r = byId.get(id);
+      return r ? [{ id, name: r.name, status: r.status, statusText: r.statusText, lane: lanes.get(id) }] : [];
+    })).filter((s) => s.length > 0);
+    return { stages: st, edges: flow.edges.map(([from, to]) => ({ from, to })), perRow: perRowFor(st.length) };
+  }, [flow, rows]);
+  const set = (z: number) => setZoom(Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(z * 10) / 10)));
   return (
-    <div className="flowmap">
-      <div className="flowmap__views" role="group" aria-label="Tampilan peta">
-        <button type="button" className="btn" aria-pressed={view === 'graph'} onClick={() => pick('graph')}>Grafik</button>
-        <button type="button" className="btn" aria-pressed={view === 'timeline'} onClick={() => pick('timeline')}>Timeline</button>
+    <div className="flowmap" style={{ ['--zoom' as string]: zoom }}>
+      <div className="flowmap__scroll" tabIndex={0} role="region" aria-label="Peta alur tim. Gulir untuk menggeser.">
+        <RailMap stages={stages} edges={edges} perRow={perRow} onSelect={onSelect} selectedId={selectedId} />
       </div>
-      {view === 'graph'
-        ? <div style={{ height: 'calc(100% - 48px)', minHeight: 320 }}><ReactFlowProvider><Graph {...props} /></ReactFlowProvider></div>
-        : <p className="flowmap__soon" role="status">Timeline belum tersedia. Pilih Grafik untuk melihat alur tim.</p>}
+      <div className="flowmap__zoom" role="group" aria-label="Zoom peta">
+        <button type="button" aria-label="Perbesar peta" title="Perbesar" disabled={zoom >= ZOOM_MAX} onClick={() => set(zoom + ZOOM_STEP)}>{ic('M8 3.5v9M3.5 8h9')}</button>
+        <button type="button" aria-label="Perkecil peta" title="Perkecil" disabled={zoom <= ZOOM_MIN} onClick={() => set(zoom - ZOOM_STEP)}>{ic('M3.5 8h9')}</button>
+        <button type="button" aria-label="Pas layar" title="Pas layar" disabled={zoom === 1} onClick={() => setZoom(1)}>{ic('M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10')}</button>
+      </div>
     </div>
   );
 }

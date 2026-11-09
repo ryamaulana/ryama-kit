@@ -147,6 +147,8 @@ test('model: daftar dan bawaan dari server; run memakai pilihan atau bawaan', as
   assert.equal(cfg.body.defaultModel, 'sonnet');
   const a = await s.api('POST', '/api/runs', { project: s.dir, prompt: '[ok]' });
   assert.equal(a.body.model, 'sonnet');
+  assert.match(a.body.projectId, /^[0-9a-f]{12}$/);
+  assert.equal(s.store.getProject(a.body.projectId)?.path, s.store.getRun(a.body.id)?.project, 'projectId menunjuk proyek run ini');
   await waitFor(() => s.store.getRun(a.body.id)?.status === 'done');
   const b = await s.api('POST', '/api/runs', { project: s.dir, prompt: '[ok]', model: 'haiku' });
   assert.equal(b.body.model, 'haiku');

@@ -191,6 +191,10 @@ Aturan: aksen yang disengaja = **biru ruas aktif** (hidup); oranye hanya untuk B
 - Biru hanya untuk Jalan; oranye hanya untuk Butuh kamu.
 - Tidak ada banner atau kartu KPI. Data contoh selalu berlabel.
 
+## Perbaikan kritik lp13 (layar proyek)
+- Status agent: pertanyaan tanpa atribusi hanya mewarnai satu agent Jalan (paling akhir mulai; seri: lebih awal di alur). Peta: RailMap (rel 3 px --text-2 lewat, 4 px --run + titik kereta, rel paralel fe/be, simpul sesudahnya ikut jalur fe), tanpa kanvas bertitik, dipusatkan; zoom = 3 ikon 32 kanan bawah; Grafik/Timeline dihapus (Timeline: Fase 2).
+- Bar atas: pips 24 + "UI · 7/24 item · batch 2" (milestone run, atau milestone aktif proyek); perintah run hanya tooltip nama. HP < 900: kepala 2 baris + garis 24 ruas + baris Agent (AgentStrip), tanpa tab bawah, target sentuh min 44. Rel navigasi: "segera" jadi cincin kecil di pojok ikon.
+
 ## Pelanggaran disengaja
 | Temuan audit | Di mana | Alasan |
 |---|---|---|
@@ -220,3 +224,6 @@ Aturan: aksen yang disengaja = **biru ruas aktif** (hidup); oranye hanya untuk B
 | 2026-11-04 | Mockup `daftar-proyek.html` (c) Daftar proyek, 1440 + 375 + 900-1279; data contoh di `data-mockup.md` bagian 4; token papan ditambah | Layar dashboard kedua setelah arah B dipilih. Papan jalur: deret milestone sejajar per proyek; masalah ditandai di barisnya, tanpa kartu angka |
 | 2026-11-04 | Mockup `review-milestone.html` (b) Review milestone, 1440 + 375 + 900-1279; gambar bukti contoh di `bukti-contoh/` (screenshot `layar-proyek.html`); screenshot audit di `screenshots/review/` | Layar tugas pertama. Jalur 24 item per batch di bawah kepala; galeri per batch. Tanpa token baru. Setujui di mockup menampilkan keadaan "Disetujui" di tempat (aplikasi asli kembali ke Layar proyek, UX T5) |
 | 2026-11-04 | Perbaikan dari ui-critic (satu putaran, 7 butir + copy + opsional Kirim). Review: berkas hilang = simbol Gagal + legenda + ruas `--bad` di HP; Minta perbaikan jadi tombol teks, batas tinta hanya kartu bercatatan; ringkasan HP dua baris + panel pembanding; ruas posisi 4 px; hint kepala dihapus; urutan baca ringkasan di posisi 2. Daftar proyek: "Jalan 1" + subjudul "Jeda limit 1"; angka kepala "Run aktif 2/3"; angka HP kisi 3 kolom tanpa batas; pemberitahuan satu kalimat. Layar proyek: ruas Selesai `--text-2` 3 px, ruas Jalan 4 px (token baru `--track-live`); blok "Langkah yang sedang jalan" dihapus, diganti satu baris alat mono di bawah fe/be; peta dipusatkan; label "Jalan · putaran n"; Kirim pesan tenang (`--sunk`) saat kotak kosong | Kritik: titik berkas hilang sama dengan Ada bukti; angka Jalan beda arti; ruas Selesai lebih berat dari biru; blok di luar Rancangan; 24 tombol bergaris; kepala HP terlalu tinggi |
+
+## Rancangan layar: Panel Pengaturan (SettingsPanel, jalur cepat)
+Layar tugas (dial 3/2/4). Tugas: nyalakan/matikan bunyi, pilih tema. Fokus: saklar Bunyi (baris pertama, tinta penuh saat Nyala). Baca: judul > Bunyi > Tema. Panel kanan 336 px, bayangan --shadow-pop; saklar menulis "Nyala/Mati" (bukan hanya warna); tema 3 segmen, terpilih = tinta penuh. Tidak ada: notifikasi desktop, batch bawaan, folder kerja (Fase 2 nt03). HP: lembar kanan, target 44.

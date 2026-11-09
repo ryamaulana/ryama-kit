@@ -6,7 +6,7 @@ import Fastify, { type FastifyInstance, type FastifyReply } from 'fastify';
 import { z, type ZodType } from 'zod';
 import {
   AgentDetail, AnswerRequest, ApiError, Config, EmptyBody, FolderListing, Message, MODELS, OwnerMessageRequest, Project, ProjectBoard, ProjectSettingsRequest,
-  ProjectsQuery, Run, RunDetail, RunList, SettingsRequest, SettingsResponse,
+  ProjectsQuery, Run, RunDetail, StartRunResponse, RunList, SettingsRequest, SettingsResponse,
   StartRunRequestV2, TERMINAL_STATUSES, Team, type ModelId, type Tokens,
 } from './contract/index.js';
 import { Conductor } from './conductor/index.js';
@@ -195,7 +195,7 @@ export function createApp(o: AppOptions): FastifyInstance {
     const old = store.getProject(pid);
     store.saveProject({ id: pid, path: projectDir, name: path.basename(projectDir), teamId: old?.teamId ?? team.id, batchSize: old?.batchSize ?? null,
       lastCommandId: cmd.id, lastActivityAt: run.startedAt });
-    return ok(reply, Run, run, 201);
+    return ok(reply, StartRunResponse, { ...run, projectId: pid }, 201);
   });
 
   app.get('/api/runs', async (req, reply) => {

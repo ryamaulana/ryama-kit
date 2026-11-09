@@ -26,12 +26,20 @@ export function agentStates(team: Team, activities: AgentActivity[], messages: P
     rounds.set(a.agent, Math.max(rounds.get(a.agent) ?? 0, a.round));
   }
   const attributed = new Set(pending.map((m) => m.agent).filter(Boolean) as string[]);
-  const anyUnattributed = pending.some((m) => !m.agent);
+  // Kontrak Message tidak menyimpan agent: satu pertanyaan tanpa atribusi = satu agent Jalan yang paling akhir
+  // mulai (seri: lebih awal di alur tim). Agent Jalan lain tetap Jalan.
+  const flowPos = new Map<string, number>();
+  [...team.flow.nodes, ...team.agents.map((a) => a.id)].forEach((id) => { if (!flowPos.has(id)) flowPos.set(id, flowPos.size); });
+  const askers = new Set(
+    [...latest.values()].filter((a) => a.status === 'running' && !attributed.has(a.agent))
+      .sort((x, y) => y.startedAt.localeCompare(x.startedAt) || (flowPos.get(x.agent) ?? 1e9) - (flowPos.get(y.agent) ?? 1e9))
+      .slice(0, pending.filter((m) => !m.agent).length).map((a) => a.agent),
+  );
   const finished = run?.status === 'done';
 
   const statusOf = (id: string): AgentStatus => {
     const a = latest.get(id);
-    if (a?.status === 'running') return attributed.has(id) || anyUnattributed ? 'needs_owner' : 'running';
+    if (a?.status === 'running') return attributed.has(id) || askers.has(id) ? 'needs_owner' : 'running';
     if (a?.status === 'failed') return 'failed';
     if (a?.status === 'done') return 'done';
     return finished ? 'skipped' : 'idle';
