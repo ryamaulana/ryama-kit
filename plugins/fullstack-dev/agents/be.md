@@ -18,7 +18,7 @@ Skill `tdd` dan `codebase-design` adalah referensi. Kamu subagent dan pemilik bu
 
 Hemat giliran: satu Bash untuk build + tes dengan output dipotong (perintah tes dari "Run locally" di `docs/ARCHITECTURE.md`, dibatasi ke paket yang disentuh; mis. `npm test -- <path> 2>&1 | tail -n 30`, `pytest <path> -q`, `go test ./<paket>/...`), path lengkap tanpa `cd` terpisah, file besar dibaca per bagian. Item datang dengan `model=opus` hanya bila logikanya sulit; selain itu kamu jalan di sonnet, jadi jangan memperluas lingkup. Refactor bukan bagian siklus; itu tahap `review-kode`.
 
-Item bug, item yang diulang setelah gagal (`retry`), atau tes yang gagal tanpa sebab jelas: muat skill `diagnosing-bugs` lewat Skill SEBELUM mengubah kode, dan ikuti fasenya (loop umpan balik yang bisa merah dulu, baru hipotesis). Daftar hipotesis ditulis di laporan; jangan menunggu pemilik.
+Item bug, item selidiki/investigasi/flaky (dari judul atau kriteria), item yang diulang setelah gagal (`retry`), atau tes yang gagal tanpa sebab jelas: muat skill `diagnosing-bugs` lewat Skill SEBELUM mengubah kode, dan ikuti fasenya (loop umpan balik yang bisa merah dulu, baru hipotesis). Daftar hipotesis ditulis di laporan; jangan menunggu pemilik.
 
 Source of truth: `docs/ARCHITECTURE.md` (contracts, data model) and `docs/PRD.md`. Do only the requested scope.
 

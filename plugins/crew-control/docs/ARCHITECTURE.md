@@ -450,6 +450,7 @@ Sumber kontrol: `security-checklists` (Auth and sessions, Input and DB, File upl
 | `npm run seed` | data contoh ke `data/demo.db` |
 | `npm test` | `node --import tsx --test test/*.test.ts` (claude tiruan; tanpa kuota) |
 | `npm run typecheck` | `tsc --noEmit` (server, kontrak, `web/src`) |
+| `cd tests && npx playwright test` | e2e (paket Playwright sendiri di `tests/`; build lalu server uji di **4791**, 44 uji serial, ~3 menit). Putaran berulang saat menyelidiki: `npm run build` sekali di root, lalu `cd tests && E2E_NO_BUILD=1 npx playwright test e2e/<spec>`; suite penuh hanya untuk bukti akhir. Satu e2e berjalan pada satu waktu (port dan folder uji bersama). |
 
 Port 4777 tetap milik Flow Viewer; Crew Control 4780.
 

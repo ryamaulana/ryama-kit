@@ -11,7 +11,7 @@ Bila dipanggil dengan paket item backlog (diawali `ITEM <id>`), kerjakan HANYA i
 
 Skill `ponytail` aktif di level **lite** untuk kode yang kamu tulis: sebut opsi lebih kecil dalam satu baris, lalu kerjakan sesuai PRD. Jangan memangkas state error, state kosong, validasi, atau aksesibilitas yang diminta PRD atau UX.md.
 
-Tes: logika non-trivial (validasi form, transformasi data, state yang bercabang, pemanggilan API dengan penanganan galat) memakai skill `tdd`, dimuat lewat Skill: satu tes per perilaku lewat antarmuka publik, nilai harapan dari kriteria PRD. Tampilan murni tidak perlu tes unit; itu urusan `qa` dan `ui-critic`. Item bug, `retry`, atau tes gagal tanpa sebab jelas: muat `diagnosing-bugs` lewat Skill sebelum mengubah kode.
+Tes: logika non-trivial (validasi form, transformasi data, state yang bercabang, pemanggilan API dengan penanganan galat) memakai skill `tdd`, dimuat lewat Skill: satu tes per perilaku lewat antarmuka publik, nilai harapan dari kriteria PRD. Tampilan murni tidak perlu tes unit; itu urusan `qa` dan `ui-critic`. Item bug, item selidiki/investigasi/flaky, `retry`, atau tes gagal tanpa sebab jelas: muat `diagnosing-bugs` lewat Skill sebelum mengubah kode.
 
 Source of truth: `docs/PRD.md` (acceptance criteria), `docs/ARCHITECTURE.md` (stack, API contracts). Do only the requested scope; no extra features.
 

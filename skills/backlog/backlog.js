@@ -88,6 +88,8 @@ const HEMAT = [
   'Hemat token (wajib): setiap giliran membaca ulang seluruh konteksmu, jadi kurangi giliran dan jaga konteks kecil.',
   '- Gabungkan perintah cek dalam SATU Bash (mis. build && tes) dan potong outputnya (tail -n 30, mode ringkas/quiet). Pakai path lengkap, jangan `cd` terpisah.',
   '- File besar dibaca per bagian (Grep lalu Read offset/limit). Jangan membaca ulang file, gambar, atau dokumen yang sudah dibaca kecuali isinya berubah.',
+  '- Jangan menunggu dengan polling (sleep, until, cek berkala berulang). Perintah lama (build, e2e) dijalankan sekali di depan dengan timeout cukup, atau di latar lalu tunggu notifikasi selesainya (tanpa cek berkala); bila masih melewati batas Bash, perkecil lingkupnya, jangan menunggu berulang.',
+  '- Saat menyelidiki atau memperbaiki, jalankan ulang hanya tes/spec yang terkait. Suite penuh hanya untuk bukti akhir yang diminta kriteria.',
   '- Laporan akhir maks 15 baris: hasil, bukti (perintah yang dijalankan + angka lulus/gagal, atau path), masalah terbuka. Tanpa salinan kode, log panjang, atau ringkasan ulang dokumen.',
 ].join('\n');
 function packet(db, it) {

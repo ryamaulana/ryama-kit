@@ -65,11 +65,11 @@ Sumber: riwayat Flow Viewer (`~/.claude/flow-viewer/history.db`, disalin sementa
 4. Biaya tetap per item (konteks awal agent 24-28k, baca ulang file, e2e untuk bukti, laporan ke orkestrator 80-127k) mendominasi untuk item ukuran s.
 5. Detail perintah agent terpotong di Flow Viewer (50 karakter). Transkrip lengkap: `~/.claude/projects/D--01-Workspace/022a392e-0c7d-4e8c-a5d5-534cbe2e6f32/subagents/agent-a55c65a59676fe8b4.jsonl` (belum dibaca).
 
-### Usulan (belum dikerjakan, pemilik memilih nanti)
+### Usulan ([x] = dipasang 9 Nov sore, lihat CHANGELOG "Run lebih cepat"; sisanya diukur dulu di Fase 2)
 - [ ] Batas "tanpa kemajuan", bukan batas giliran keras: checkpoint tiap ~15 menit/20 giliran (hipotesis + bukti baru); berhenti dan lapor bila dua checkpoint berturut tanpa bukti baru.
-- [ ] Larangan menunggu dengan polling (`sleep`/`until` berulang); perintah lama sekali jalan dengan timeout.
-- [ ] Orkestrator tidak memparalelkan dua item ber-e2e/port sama (atau port per agent).
-- [ ] e2e: build sekali di luar Playwright; saat menyelidiki ulang spec terkait saja, putaran penuh hanya bukti akhir.
-- [ ] `diagnosing-bugs` wajib juga untuk item selidiki/flaky/investigasi.
+- [x] Larangan menunggu dengan polling (`sleep`/`until` berulang); perintah lama sekali jalan dengan timeout.
+- [x] Orkestrator tidak memparalelkan dua item ber-e2e/port sama (atau port per agent).
+- [x] e2e: build sekali di luar Playwright; saat menyelidiki ulang spec terkait saja, putaran penuh hanya bukti akhir.
+- [x] `diagnosing-bugs` wajib juga untuk item selidiki/flaky/investigasi.
 - [ ] Item kecil (fx, ukuran s) digabung per agent dalam satu pemanggilan, atau dialihkan ke solo.
 - [ ] Sesi utama/solo: pengingat /clear saat konteks > ~150k (sesi mdo sampai 560k; akun terpisah, tidak memengaruhi jatah crew-control).

@@ -2,6 +2,14 @@
 
 ## Belum dirilis (fullstack-dev, ui-designer-kit, flow-viewer, solo)
 
+### Run lebih cepat: tunggu, e2e, dan paralel (fullstack-dev, backlog, crew-control)
+Dasar: run 9 Nov 11.49 crew-control (6 item kecil, 88 menit). `fx-selidiki-flaky-laju` 57 menit/65 giliran, ~45 menit menunggu belasan e2e penuh dengan `until`/`sleep` dan bentrok proses/port dengan agent fe paralel. Detail: `docs/EVALUASI-KIT.md` (Evaluasi 9 Nov).
+- backlog.js (aturan "Hemat token" di tiap paket): dilarang menunggu dengan polling; perintah lama sekali jalan (atau di latar + notifikasi); saat menyelidiki/memperbaiki hanya tes terkait, suite penuh untuk bukti akhir.
+- run: dua item yang sama-sama menjalankan e2e/server uji tidak diparalelkan.
+- be, fe: `diagnosing-bugs` juga untuk item selidiki/investigasi/flaky.
+- crew-control: `E2E_NO_BUILD=1` melewati build di webServer Playwright; ARCHITECTURE bagian 12 menulis perintah e2e dan cara putaran berulang.
+- Sengaja belum: batas giliran/checkpoint "tanpa kemajuan" dan penggabungan item kecil (diukur dulu di Fase 2 crew-control).
+
 ### Plugin baru: solo (agent ahli per peran)
 - `solo-prd`, `solo-ux`, `solo-architect`, `solo-ui`, `solo-ui-critic`, `solo-fe`, `solo-be`, `solo-qa`, `solo-cyber`: tiap agent = satu ahli, dipanggil manual dengan input apa pun. Membaca folder sendiri (proyek, medium, tahap), menentukan jenis pekerjaan sendiri (jawab, dari nol, lanjutkan, poles, rombak, audit), lalu langsung kerja, memberi penilaian jujur dengan opsi, atau bertanya "mau diapain" dengan rekomendasi. Tidak terbatas pada web (mobile, desktop, grafis, CLI, ML, IoT). Tanpa orkestrator, backlog, atau tahap; dokumen alur dipakai bila ada. Skill per peran dibundel di `skills:`, yang besar dimuat sendiri. Cara kerja bersama di skill lokal `solo-mode`.
 - `solo-ui` mencakup poles, rombak, arah baru (Tahap A: layar inti dulu, lalu pemilik menilai arah), dan penilaian; identitas yang sudah dipakai tidak diganti tanpa persetujuan.
