@@ -60,6 +60,7 @@ claude plugin marketplace add $KitDir
 claude plugin install ui-designer-kit@ryama-kit
 claude plugin install fullstack-dev@ryama-kit
 claude plugin install flow-viewer@ryama-kit
+claude plugin install solo@ryama-kit
 
 # Semua hook plugin ditulis dengan Node; hanya node yang wajib ada.
 foreach ($t in @("node")) {

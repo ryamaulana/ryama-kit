@@ -19,6 +19,16 @@
       "name": "flow-viewer",
       "source": "./plugins/flow-viewer",
       "description": "Graf live ala n8n: agent/skill yang beneran jalan vs flow yang diharapkan (localhost:4777)."
+    },
+    {
+      "name": "crew-control",
+      "source": "./plugins/crew-control",
+      "description": "Dashboard lokal untuk mengendalikan run agent Claude Code (localhost:4780); pengganti flow-viewer. Hook sesi desktop (F10) ikut terpasang."
+    },
+    {
+      "name": "solo",
+      "source": "./plugins/solo",
+      "description": "Agent ahli per peran (solo-prd s.d. solo-cyber), dipanggil manual dengan input apa pun; menilai sendiri, bertanya bila perlu. Butuh fullstack-dev."
     }
   ]
 }

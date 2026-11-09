@@ -5,6 +5,8 @@ const J = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch 
 const root = __dirname;
 const mk = J(path.join(root, '.claude-plugin/marketplace.json'));
 const skills = new Set(fs.readdirSync(path.join(root, 'skills')).filter((d) => fs.existsSync(path.join(root, 'skills', d, 'SKILL.md'))));
+// Skill lokal plugin mana pun di kit (mis. agent solo memakai security-checklists dari fullstack-dev).
+const pluginSkills = new Set(mk.plugins.flatMap((p) => { const d = path.join(root, p.source, 'skills'); return fs.existsSync(d) ? fs.readdirSync(d) : []; }));
 for (const p of mk.plugins) {
   const dir = path.join(root, p.source);
   const pj = J(path.join(dir, '.claude-plugin/plugin.json'));
@@ -23,7 +25,7 @@ for (const p of mk.plugins) {
     const sk = /^skills:[ \t]*\[(.*)\]/m.exec(m[1]); let names = sk ? sk[1].split(',').map((x) => x.trim()).filter(Boolean) : [];
     const blk = /^skills:[ \t]*\r?\n((?:[ \t]+- .*\r?\n?)+)/m.exec(m[1]); if (blk) names = blk[1].split(/\r?\n/).map((l) => l.replace(/^[ \t]+- /, '').trim()).filter(Boolean);
     const local = fs.existsSync(path.join(dir, 'skills')) ? fs.readdirSync(path.join(dir, 'skills')) : [];
-    names.forEach((n) => { if (!skills.has(n) && !local.includes(n) && !['design-taste-frontend', 'web-design-guidelines'].includes(n)) err(`${f}: skill "${n}" tidak ditemukan di kit`); });
+    names.forEach((n) => { if (!skills.has(n) && !local.includes(n) && !pluginSkills.has(n) && !['design-taste-frontend', 'web-design-guidelines'].includes(n)) err(`${f}: skill "${n}" tidak ditemukan di kit`); });
   }
   const cd = path.join(dir, 'commands');
   if (fs.existsSync(cd)) for (const f of fs.readdirSync(cd)) if (!/^---\r?\n[\s\S]*?description:/.test(fs.readFileSync(path.join(cd, f), 'utf8'))) err(`${p.name}/commands/${f}: description kurang`);

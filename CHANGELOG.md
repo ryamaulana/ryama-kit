@@ -1,6 +1,12 @@
 # Changelog
 
-## Belum dirilis (fullstack-dev, ui-designer-kit, flow-viewer)
+## Belum dirilis (fullstack-dev, ui-designer-kit, flow-viewer, solo)
+
+### Plugin baru: solo (agent ahli per peran)
+- `solo-prd`, `solo-ux`, `solo-architect`, `solo-ui`, `solo-ui-critic`, `solo-fe`, `solo-be`, `solo-qa`, `solo-cyber`: tiap agent = satu ahli, dipanggil manual dengan input apa pun. Membaca folder sendiri (proyek, medium, tahap), menentukan jenis pekerjaan sendiri (jawab, dari nol, lanjutkan, poles, rombak, audit), lalu langsung kerja, memberi penilaian jujur dengan opsi, atau bertanya "mau diapain" dengan rekomendasi. Tidak terbatas pada web (mobile, desktop, grafis, CLI, ML, IoT). Tanpa orkestrator, backlog, atau tahap; dokumen alur dipakai bila ada. Skill per peran dibundel di `skills:`, yang besar dimuat sendiri. Cara kerja bersama di skill lokal `solo-mode`.
+- `solo-ui` mencakup poles, rombak, arah baru (Tahap A: layar inti dulu, lalu pemilik menilai arah), dan penilaian; identitas yang sudah dipakai tidak diganti tanpa persetujuan.
+- Agent `fullstack-dev` tidak berubah. `backlog` tidak dibuat versi solo.
+- scripts-validate: skill lokal plugin lain di kit dianggap ada (solo memakai `security-checklists` dan `playwright-review` dari fullstack-dev).
 
 ### Agent ux per jenis layar + skill luar untuk landing dan dashboard (fullstack-dev)
 Dasar: TOconnect 3 Nov: landing tidak meyakinkan dan dashboard operator/admin klien penuh tabel. Agent `ux` hanya menghitung langkah; audit UX v1.5 tidak membuka satu pun referensi ux-designer. Detail: `docs/TEMUAN-2026-11-03-landing-dashboard.md`.

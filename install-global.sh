@@ -29,6 +29,7 @@ claude plugin marketplace add "$KIT_DIR" || echo "   (marketplace sudah terdafta
 claude plugin install ui-designer-kit@ryama-kit || echo "   (plugin sudah terpasang, lanjut)"
 claude plugin install fullstack-dev@ryama-kit || echo "   (fullstack-dev sudah terpasang, lanjut)"
 claude plugin install flow-viewer@ryama-kit || echo "   (flow-viewer sudah terpasang, lanjut)"
+claude plugin install solo@ryama-kit || echo "   (solo sudah terpasang, lanjut)"
 
 echo
 echo "Selesai. Cek dengan: claude plugin list"

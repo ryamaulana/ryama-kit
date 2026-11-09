@@ -7,8 +7,10 @@ ryama-kit/
 ├── .claude-plugin/marketplace.json   # daftar plugin
 ├── plugins/
 │   ├── ui-designer-kit/              # agent ui-designer + template DESIGN.md (Playwright MCP dinonaktifkan: .mcp.json.disabled)
+│   ├── solo/                         # agent mandiri per peran (solo-prd ... solo-cyber), dipanggil manual
 │   ├── fullstack-dev/                # prd, architect, fe, be, ui-critic, cyber, qa + commands + hooks
-│   └── flow-viewer/                  # graf live ala n8n di localhost:4777
+│   ├── flow-viewer/                  # DITINGGALKAN, digantikan crew-control (localhost:4777)
+│   └── crew-control/                 # dashboard kendali run agent di localhost:4780
 ├── install-global.sh                 # install semuanya secara global
 └── setup-library.sh                  # pasang / update awesome-design-md
 ```
@@ -94,7 +96,7 @@ Proyek berjalan banyak sesi: `/fullstack-dev:backlog <ide|bug|apa berikutnya>` m
 Perintah terpisah tetap ada: `/fullstack-dev:prd-check`, `:ui-direction`, `:build <scope>`.
 
 Dokumen proyek: `docs/PROJECT.md` (posisi PRD dan tahap), `UX.md`, `DESIGN.md`, `ARCHITECTURE.md`, `KEPUTUSAN.md`, `backlog.json`.
-Pantau di http://localhost:4777 (flow-viewer).
+Pantau di http://127.0.0.1:4780 (crew-control).
 
 Hooks: SessionStart nyuntik aturan routing; PostToolUse ngingetin ui-critic (file UI) dan cyber (path sensitif);
 SubagentStart nulis `.claude/agent-log.txt` buat bukti agent beneran jalan. Hook ditulis dengan Node (tanpa bash/jq), jadi jalan di Windows.
@@ -102,12 +104,21 @@ SubagentStart nulis `.claude/agent-log.txt` buat bukti agent beneran jalan. Hook
 Cek setelah install: nama field hook (`agent_type`) dan format `skills:` di agent plugin bisa beda antar versi.
 Kalau skill plugin (playwright-review, security-checklists) tidak ke-load, coba nama `fullstack-dev:<skill>`.
 
-## flow-viewer
-Buka http://localhost:4777 di tab browser saat ngoding. Server nyala otomatis tiap sesi.
-Nunjukin agent/skill yang beneran jalan dan menandai langkah flow yang kelewat. Detail: `plugins/flow-viewer/README.md`.
-Tampilan: tema terang/gelap (tombol di kanan atas) dan lima tab: **Live** (grafik agent), **Token** (per agent), **Backlog**, **Skill** (yang sedang dan terakhir dipanggil, plus yang belum terbukti), **Log**. Sidebar berisi status, percakapan, dan file yang diubah.
-Riwayat run disimpan otomatis ke `~/.claude/flow-viewer/history.db` (SQLite bawaan Node 22.5+, kalau Node lebih lama: file JSON di folder `history/`). Tab **Riwayat** untuk melihat run lama (hanya baca) dan membandingkan token dua run. Jangan di-commit ke Git.
-Install: `claude plugin install flow-viewer@ryama-kit` (butuh node).
+## crew-control
+Pengganti flow-viewer. Aplikasi mandiri (Fastify + React) di http://127.0.0.1:4780: mulai run, jawab izin/pertanyaan, pantau token dan waktu. Jalankan: `cd plugins/crew-control && npm install && npm run build && npm start`. Detail: `plugins/crew-control/README.md`.
+Plugin `crew-control@ryama-kit` berisi hook sesi desktop: server dashboard menyala otomatis di awal sesi Claude Code, sesi desktop tampil sebagai run berlabel "dari desktop", izin/pertanyaan bisa dijawab dari Chat, dan bisa di-Stop (berlaku di langkah alat berikutnya). Sesi desktop tidak bisa dikirimi prompt dari dashboard. `npm ci` dan `npm run build` tetap harus pernah dijalankan.
+Install (matikan flow-viewer agar kejadian tidak ganda):
+```
+claude plugin install crew-control@ryama-kit
+claude plugin disable flow-viewer@ryama-kit
+```
+Buka dari HP lewat Tailscale: lihat `plugins/crew-control/README.md` bagian 4.
+
+## flow-viewer (ditinggalkan)
+Digantikan crew-control. Kode masih ada di `plugins/flow-viewer` untuk rujukan; jangan dinyalakan bersamaan dengan crew-control (kejadian ganda). Riwayat lama tetap di `~/.claude/flow-viewer/history.db`. Detail: `plugins/flow-viewer/README.md`.
 
 ## Skill milik kit (`skills/`)
 `prd`, `prd-review`, `design-principles`, `ui-craft` (aturan + skrip audit terukur), `ux-writing`, `ux-designer`, `product-marketing`, `cro`, `copywriting`, `dashboard-design` (disalin dari repo MIT, lihat SOURCE.txt), `ux-writing-id`, `project-context`, `backlog` (aturan + skrip) ada di folder `skills/` dan dipakai agent lewat `skills:`. Skrip install membuat junction/symlink dari `~/.claude/skills/<nama>` ke folder ini, jadi sumbernya satu dan ikut ter-commit ke git. Setelah menambah skill baru di `skills/`, jalankan ulang `install-global`.
+
+## solo (agent mandiri per peran)
+Tiap peran crew fullstack sebagai agent ahli mandiri, dipanggil manual dengan input apa pun (mis. `pakai agent solo-ui: lihat web ini, menurutmu gimana?`). Agent membaca konteks folder, menentukan jenis pekerjaan sendiri, dan memberi penilaian jujur atau bertanya sebelum mulai. Tanpa orkestrator dan backlog. Detail: `plugins/solo/README.md`.

@@ -51,3 +51,25 @@ Pelacak bagian kit mana yang sudah dievaluasi ulang berdasarkan bukti (run TOcon
 - UX/desain v2 dibuat sebelum perbaikan kit 3 Nov; Flow Viewer adalah dashboard, jadi UX-nya perlu lewat jalur dashboard baru (sekaligus uji jalur itu).
 - Teramati di Riwayat: judul baris hanya nama flow ("run" berulang ~30 kali) sehingga run tidak bisa dibedakan; run terakhir berlabel "sedang berjalan" padahal sudah selesai (status header "Selesai", /history finished=1); tombol "Buka" pada satu baris membuka Laporan token proyek (perlu dicek ulang, bisa salah klik).
 - Teramati di Backlog: "Per fase" dikelompokkan per tipe item (be, fe, ui, review...), bukan per irisan/area/layar; "Semua item" daftar datar 258 item dengan teks bukti panjang; tidak ada pengelompokan irisan (mis. redesign-e), saring status, atau urutan "berikutnya".
+
+## Evaluasi 9 Nov: run fullstack lambat dan terasa boros (crew-control penutup Fase 1)
+Sumber: riwayat Flow Viewer (`~/.claude/flow-viewer/history.db`, disalin sementara). Sesi cloud (PR #1-#5, 5 Nov) tidak tercatat. Angka = token setara (eq) kecuali disebut mentah.
+- Token crew-control lokal sejak 4 Nov: 93 jt mentah / 21 jt eq. ui-designer 31 jt mentah (ui-direction 4 Nov: 8 pemanggilan opus, konteks 45k -> 150-230k), orkestrator 29 jt, be 15 jt, sisanya < 5 jt per agent.
+- Run 9 Nov 11.49 (`/fullstack-dev:run fase 1 sampai selesai`): 6 item kecil (fx-*, qa ulang), 88 menit, 1,9 jt eq (~0,3 eq/item). Hari itu akun crew-control ~3,9 jt eq = kira-kira setengah jatah 5 jam (kata pemilik).
+- Pemilik: run terasa ~10x lebih lama dari solo, dan sisa backlog kecil menghabiskan jatah. Solo mengerjakan tugas besar di satu sesi yang sudah hangat.
+
+### Temuan
+1. `fx-selidiki-flaky-laju` (be, sonnet): 57 menit, 65 giliran, tetapi hanya 0,6 jt eq. Hasilnya benar (429 dari batas 60 POST/menit terbukti, perbaikan di tes `spendPost`, 3 putaran 44/0). Sekitar 45 menit = menunggu: belasan putaran e2e penuh ~3 menit (webServer `npm run build` tiap jalan + 44 tes `workers: 1` + tes menunggu jatah laju), ditunggu dengan `until`/`sleep` yang mentok batas Bash 180 detik; `taskkill` dan menunggu port/proses karena agent fe menjalankan e2e bersamaan. Kesimpulan: masalahnya waktu dan lingkungan, bukan kemampuan agent. Batas giliran keras akan menggagalkan pekerjaan yang benar.
+2. `diagnosing-bugs` tidak tercatat dimuat padahal be.md mewajibkannya untuk "tes gagal tanpa sebab jelas"; judul item "Selidiki", bukan "bug". Ponytail mengatur ukuran kode, bukan kecepatan investigasi.
+3. `fx-fe-pengaturan` tertahan 22 menit karena e2e dua agent berebut port 4791.
+4. Biaya tetap per item (konteks awal agent 24-28k, baca ulang file, e2e untuk bukti, laporan ke orkestrator 80-127k) mendominasi untuk item ukuran s.
+5. Detail perintah agent terpotong di Flow Viewer (50 karakter). Transkrip lengkap: `~/.claude/projects/D--01-Workspace/022a392e-0c7d-4e8c-a5d5-534cbe2e6f32/subagents/agent-a55c65a59676fe8b4.jsonl` (belum dibaca).
+
+### Usulan (belum dikerjakan, pemilik memilih nanti)
+- [ ] Batas "tanpa kemajuan", bukan batas giliran keras: checkpoint tiap ~15 menit/20 giliran (hipotesis + bukti baru); berhenti dan lapor bila dua checkpoint berturut tanpa bukti baru.
+- [ ] Larangan menunggu dengan polling (`sleep`/`until` berulang); perintah lama sekali jalan dengan timeout.
+- [ ] Orkestrator tidak memparalelkan dua item ber-e2e/port sama (atau port per agent).
+- [ ] e2e: build sekali di luar Playwright; saat menyelidiki ulang spec terkait saja, putaran penuh hanya bukti akhir.
+- [ ] `diagnosing-bugs` wajib juga untuk item selidiki/flaky/investigasi.
+- [ ] Item kecil (fx, ukuran s) digabung per agent dalam satu pemanggilan, atau dialihkan ke solo.
+- [ ] Sesi utama/solo: pengingat /clear saat konteks > ~150k (sesi mdo sampai 560k; akun terpisah, tidak memengaruhi jatah crew-control).

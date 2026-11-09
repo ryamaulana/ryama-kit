@@ -1,0 +1,8 @@
+{
+  "name": "solo",
+  "version": "0.2.0",
+  "description": "Agent ahli per peran (prd, ux, architect, ui, ui-critic, fe, be, qa, cyber), dipanggil manual dengan input apa pun di proyek apa pun. Membaca konteks folder, menentukan jenis pekerjaan sendiri, memberi penilaian jujur atau bertanya sebelum mulai. Butuh fullstack-dev terpasang (security-checklists, playwright-review).",
+  "author": {
+    "name": "ryama"
+  }
+}
