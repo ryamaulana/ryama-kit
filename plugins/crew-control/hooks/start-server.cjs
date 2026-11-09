@@ -14,10 +14,14 @@ function launch() {
     if (!fs.existsSync(path.join(ROOT, 'node_modules'))) return process.exit(0); // belum npm ci
     fs.mkdirSync(path.join(ROOT, 'data'), { recursive: true });
     const out = fs.openSync(path.join(ROOT, 'data', 'server.log'), 'a');
+    // Plugin berjalan dari salinan cache; simpan database di lokasi tetap supaya tidak ikut terhapus saat plugin dipasang ulang.
+    const home = path.join(require('os').homedir(), '.claude', 'crew-control');
+    fs.mkdirSync(home, { recursive: true });
+    const env = { ...process.env, CREW_DB: process.env.CREW_DB || path.join(home, 'crew.db') };
     const child = spawn(
       process.execPath,
       ['--env-file-if-exists=.env', '--import', 'tsx', 'src/main.ts'],
-      { cwd: ROOT, detached: true, stdio: ['ignore', out, out], windowsHide: true },
+      { cwd: ROOT, env, detached: true, stdio: ['ignore', out, out], windowsHide: true },
     );
     child.unref();
   } catch (_) { /* jangan pernah menggagalkan sesi */ }
