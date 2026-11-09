@@ -48,12 +48,15 @@ export function agentStates(team: Team, activities: AgentActivity[], messages: P
   const order = new Map<string, number>();
   [...team.flow.nodes, ...team.agents.map((a) => a.id)].forEach((id) => { if (!order.has(id)) order.set(id, order.size); });
   const rows: AgentState[] = team.agents.map((a) => ({ id: a.id, name: a.name, status: statusOf(a.id), round: rounds.get(a.id) ?? 0, inTeam: true }));
+  const orch = team.orchestrator;
+  // Orkestrator bukan anggota team.agents tapi bisa dibuka Detail-nya (API melayani id-nya).
+  if (orch.id && !rows.some((r) => r.id === orch.id)) rows.push({ id: orch.id, name: orch.label, status: statusOf(orch.id), round: rounds.get(orch.id) ?? 0, inTeam: true });
   const known = new Set(rows.map((r) => r.id));
   for (const a of activities) {
     if (known.has(a.agent)) continue;
     known.add(a.agent);
     rows.push({ id: a.agent, name: a.agent, status: statusOf(a.agent), round: rounds.get(a.agent) ?? 0, inTeam: false });
   }
-  const ord = (r: AgentState) => order.get(r.id) ?? Number.MAX_SAFE_INTEGER;
+  const ord = (r: AgentState) => (r.id === orch.id ? -1 : order.get(r.id) ?? Number.MAX_SAFE_INTEGER);
   return rows.sort((x, y) => RANK[x.status] - RANK[y.status] || Number(y.inTeam) - Number(x.inTeam) || ord(x) - ord(y));
 }

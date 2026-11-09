@@ -91,6 +91,11 @@ async function run(prompt) {
     await tool('Bash', { command: 'ping -n 60 127.0.0.1' });
     await sleep(60000);
   }
+  if (sc === 'agen-selesai' || sc === 'agen-gagal') { // satu subagent "fe" selesai atau gagal, lalu run selesai
+    out({ type: 'assistant', message: { role: 'assistant', content: [{ type: 'tool_use', id: 'tk1', name: 'Task', input: { subagent_type: 'fe', prompt: 'kerjakan', description: 'fe' } }] } });
+    out({ type: 'user', message: { role: 'user', content: [{ type: 'tool_result', tool_use_id: 'tk1', content: sc === 'agen-gagal' ? 'gagal' : 'beres', is_error: sc === 'agen-gagal' }] } });
+    finish();
+  }
   if (sc === 'subagent') { // putar ulang stream asli (docs/SPIKE.md T1) tanpa baris init
     const f = new URL('./fixtures/stream/subagent-background-haiku.jsonl', import.meta.url);
     for (const l of fs.readFileSync(f, 'utf8').split('\n').filter(Boolean)) if (JSON.parse(l).subtype !== 'init') process.stdout.write(l + '\n');

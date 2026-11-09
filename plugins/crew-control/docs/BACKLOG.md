@@ -2,23 +2,7 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 50/56 selesai** · berjalan 0 · siap 5 · menunggu 1 · gagal 0
-
-## Siap dikerjakan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| fx-tes-symlink-win | be | Perbaikan: tes server POST /api/runs portabel di Windows (symlink EPERM) | be (sonnet) | high/s |
-| fx-fe-layar-proyek-model | fe | Perbaikan: layar proyek menampilkan model run, dan Orkestrator bisa dibuka Detail-nya | fe (sonnet) | high/m |
-| fx-fe-pengaturan | fe | Pengaturan tersambung: tombol Pengaturan membuka panel, bunyi dan tema bekerja | fe (sonnet) | high/s |
-| fx-selidiki-flaky-laju | be | Selidiki dua uji Chat yang kadang gagal di putaran penuh (dugaan batas laju 60 permintaan/menit) | be (sonnet) | high/s |
-| fx-fe-proyek-tanpa-run | fe | Perbaikan: proyek tanpa run menampilkan ajakan Mulai run, bukan tertahan di Memuat proyek | fe (sonnet) | high/s |
-
-## Menunggu dependensi
-
-| ID | Judul | Menunggu |
-|---|---|---|
-| qa-fase1-ulang | Uji ulang penutup Fase 1: hanya kriteria yang gagal atau flaky, plus yang belum teruji | fx-tes-symlink-win, fx-fe-layar-proyek-model, fx-fe-pengaturan, fx-selidiki-flaky-laju, fx-fe-proyek-tanpa-run |
+**Progres: 56/56 selesai** · berjalan 0 · siap 0 · menunggu 0 · gagal 0
 
 ## Selesai
 
@@ -73,7 +57,13 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | sec-m2-izin-otomatis | Catat risiko izin otomatis A3 di README (temuan M2, terima risiko laptop sendiri) | README.md baris 57 bagian Risiko izin otomatis A3; npm test 214 lulus 0 gagal; kode policy.ts tidak diubah |
 | lp13-perbaikan-kritik | Perbaiki layar proyek sesuai kritik: status, peta berrel, bar atas, tampilan HP, target sentuh | docs/bukti/lp13-perbaikan/{proyek,detail}/audit-375/1440.png+audit.json: tinggi 0 di 4 kombinasi; typecheck bersih; npm test 218/219 lulus (1 gagal: POST /api/runs symlink EPERM Windows, sudah ada sebelumnya) |
 | fx-run-projectid | Perbaikan: setelah mulai run, layar pindah ke proyek yang benar (bukan /proyek/undefined) | StartRunResponse di src/contract/runs.ts + server.ts; typecheck bersih; e2e F2-01 & F2-05 lulus (2/2); server.test 17/18 (1 gagal = symlink EPERM, item fx-tes-symlink-win) |
+| fx-tes-symlink-win | Perbaikan: tes server POST /api/runs portabel di Windows (symlink EPERM) | test/server.test.ts:281 pakai junction; npm test ulang: 220 lulus, 0 gagal (satu putaran sempat 2 gagal flaky, sesuai item fx-selidiki-flaky-laju); kode produksi tidak berubah |
+| fx-fe-layar-proyek-model | Perbaikan: layar proyek menampilkan model run, dan Orkestrator bisa dibuka Detail-nya | e2e F2-03 lulus (playwright, dicek ulang); npm test 220/220; typecheck+build bersih; agentStates/agentDetail/ProjectContainer diubah; peran Orkestrator teks bawaan agent perlu tinjau; model run span polos butuh penataan ui-designer |
 | fx-ui-pengaturan | Panel Pengaturan (bunyi dan tema): rancangan tampilan jalur cepat | web/src/ui/screens/SettingsPanel.tsx; screenshot docs/bukti/fx-ui-pengaturan/{terang,gelap}/audit-{375,1440}.png; audit terang tinggi 0 (gelap gagal = false positive token :root, temuan di a.skip lama) |
+| fx-fe-pengaturan | Pengaturan tersambung: tombol Pengaturan membuka panel, bunyi dan tema bekerja | Shell.tsx tersambung; playwright F6-04 dan F13-02 lulus (2/2, dijalankan ulang orkestrator); tsc dan build bersih |
+| fx-selidiki-flaky-laju | Selidiki dua uji Chat yang kadang gagal di putaran penuh (dugaan batas laju 60 permintaan/menit) | Penyebab: 429 batas laju 60 POST/menit (benar); perbaikan di tests/e2e/server.ts+helpers.ts (jatah spendPost); 3 putaran penuh 44 lulus/0 gagal; f5-chat 13/13 dicek ulang |
+| fx-fe-proyek-tanpa-run | Perbaikan: proyek tanpa run menampilkan ajakan Mulai run, bukan tertahan di Memuat proyek | Bug tidak terkonfirmasi (UI sudah benar); F4-08 diaktifkan, lulus 1/1 (dicek ulang); screenshot docs/screenshots/qa-fase1-fx-fe-proyek-tanpa-run-{kosong,404}-1440.png ada |
+| qa-fase1-ulang | Uji ulang penutup Fase 1: hanya kriteria yang gagal atau flaky, plus yang belum teruji | Kriteria sasaran 3x: 7/7; putaran penuh e2e 3x: 49 lulus; f1-ulang 4/4 (dicek ulang); npm test 220/220; typecheck bersih; screenshot docs/screenshots/qa-fase1-f4-{09,10,11}-*.png ada |
 
 ## Ide / nanti (diparkir, belum dikerjakan)
 
@@ -159,10 +149,13 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 - park-rel-lompat: Rel melompati tahap (be ke qa) berbentuk kurva; rel pembalik fork saling menimpa - asal: lp13-perbaikan-kritik
 - park-prd-f2-07-path-penuh: Ambigu PRD F2-07: peringatan menampilkan path penuh atau hanya nama folder - asal: qa-fase1; sarankan agent prd
 - park-prd-f5-06-sudah-dijawab: Ambigu PRD F5-06: perangkat kedua belum menampilkan teks 'sudah dijawab' - asal: qa-fase1; sarankan agent prd
+- fx-ui-model-run-penataan: Tata tampilan model run di bilah atas layar proyek (span polos dari fx-fe-layar-proyek-model) - asal: fx-fe-layar-proyek-model; juga tinjau teks peran Orkestrator di Detail
+- fx-fe-pengaturan-daftar-proyek: Tombol Pengaturan di Daftar proyek (onOpenSettings) belum tersambung - asal: fx-fe-pengaturan
 
 ## Ditolak
 
 - tl01-timeline: Layar proyek: tampilan timeline (batang agent paralel) dan tombol alih grafik/timeline (Salah status saat impor (harus diparkir); diganti tl02-timeline)
 - nt01-tombol-bunyi: Tombol bunyi mati/hidup di Pengaturan atau NavRail, tersambung ke useNotify (Diganti fx-ui-pengaturan dan fx-fe-pengaturan)
 - park-tes-symlink-win: Tes server POST /api/runs gagal di Windows (symlink EPERM) (Diganti fx-tes-symlink-win)
+- fx-selidiki-e2e-f5-03b: Selidiki e2e F5-03b yang gagal sekali di putaran penuh (duplikat fx-selidiki-flaky-laju (F5-03b))
 

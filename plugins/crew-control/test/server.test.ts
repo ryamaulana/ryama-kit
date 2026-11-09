@@ -278,7 +278,7 @@ test('POST /api/runs: tim, perintah, teks, backlog, model tersimpan, project_bus
   await bad({ project: s.dir, prompt: '', commandId: 'bebas' }, 400, 'command_needs_text');
   await bad({ project: s.dir, prompt: '', commandId: 'backlog' }, 409, 'no_backlog');
   await bad({ project: s.dir, prompt: 'x', model: 'gpt-5' }, 400, 'invalid_request');
-  const link = path.join(s.root, 'tautan'); fs.symlinkSync(path.dirname(s.root), link);
+  const link = path.join(s.root, 'tautan'); fs.symlinkSync(path.dirname(s.root), link, 'junction');
   await bad({ project: link, prompt: 'x' }, 400, 'project_outside_root');
   fs.mkdirSync(path.join(s.dir, 'docs')); fs.writeFileSync(path.join(s.dir, 'docs', 'backlog.json'), '{"items":[]}');
   const t0 = Date.now();

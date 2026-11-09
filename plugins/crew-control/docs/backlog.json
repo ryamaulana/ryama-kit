@@ -3038,7 +3038,7 @@
       "finishedAt": "2026-11-09T04:36:02.184Z"
     },
     {
-      "status": "todo",
+      "status": "done",
       "needs": [
         "qa-fase1"
       ],
@@ -3058,10 +3058,14 @@
       "size": "s",
       "slice": "penutup-fase-1",
       "done": "Tes tidak lagi gagal EPERM di Windows (lewati bersyarat atau pakai junction, tanpa melemahkan pengecekan symlink di kode produksi); npm test bersih di Windows.",
-      "notes": "[Fase 1] Menutup park-tes-symlink-win. Kerjakan murah; bila perlu perubahan produksi, berhenti dan laporkan."
+      "notes": "[Fase 1] Menutup park-tes-symlink-win. Kerjakan murah; bila perlu perubahan produksi, berhenti dan laporkan.",
+      "attempts": 1,
+      "startedAt": "2026-11-09T04:49:53.217Z",
+      "evidence": "test/server.test.ts:281 pakai junction; npm test ulang: 220 lulus, 0 gagal (satu putaran sempat 2 gagal flaky, sesuai item fx-selidiki-flaky-laju); kode produksi tidak berubah",
+      "finishedAt": "2026-11-09T04:51:17.866Z"
     },
     {
-      "status": "todo",
+      "status": "done",
       "needs": [
         "qa-fase1"
       ],
@@ -3084,7 +3088,11 @@
       "size": "m",
       "slice": "penutup-fase-1",
       "done": "Model run (mis. Haiku) tampil di layar proyek; klik Orkestrator membuka Detail (definisi atau data dari /api/runs/:id/agents/orchestrator); tes lib; tests/e2e F2-03 lulus. Temuan qa-fase1 F2-03.",
-      "notes": "[Fase 1] Bila API tidak melayani orkestrator, laporkan sebagai kebutuhan be, jangan mengarang data."
+      "notes": "[Fase 1] Bila API tidak melayani orkestrator, laporkan sebagai kebutuhan be, jangan mengarang data.",
+      "attempts": 1,
+      "startedAt": "2026-11-09T04:50:06.188Z",
+      "evidence": "e2e F2-03 lulus (playwright, dicek ulang); npm test 220/220; typecheck+build bersih; agentStates/agentDetail/ProjectContainer diubah; peran Orkestrator teks bawaan agent perlu tinjau; model run span polos butuh penataan ui-designer",
+      "finishedAt": "2026-11-09T04:57:36.446Z"
     },
     {
       "status": "done",
@@ -3118,7 +3126,7 @@
       "finishedAt": "2026-11-09T04:36:29.581Z"
     },
     {
-      "status": "todo",
+      "status": "done",
       "needs": [
         "fx-ui-pengaturan"
       ],
@@ -3140,10 +3148,14 @@
       "size": "s",
       "slice": "penutup-fase-1",
       "done": "Tombol Pengaturan (Shell.tsx:14) membuka panel; saklar Bunyi tersambung ke useNotify dan diingat di localStorage; Tema terang/gelap/sistem diterapkan dan diingat; tes lib; tests/e2e F6-04 dan F13-02 lulus. Temuan qa-fase1.",
-      "notes": "[Fase 1]"
+      "notes": "[Fase 1]",
+      "attempts": 1,
+      "startedAt": "2026-11-09T04:57:36.675Z",
+      "evidence": "Shell.tsx tersambung; playwright F6-04 dan F13-02 lulus (2/2, dijalankan ulang orkestrator); tsc dan build bersih",
+      "finishedAt": "2026-11-09T05:56:11.340Z"
     },
     {
-      "status": "todo",
+      "status": "done",
       "needs": [
         "qa-fase1"
       ],
@@ -3165,10 +3177,14 @@
       "size": "s",
       "slice": "penutup-fase-1",
       "done": "Penyebab dibuktikan (log respons 429 atau waktu) lalu diperbaiki di sumbernya: tes (pemakaian permintaan) bila batas laju memang wajar, atau batas/penghitungan laju di server bila keliru. Tidak boleh menaikkan batas begitu saja atau menambah retry yang menyembunyikan. F5-03b dan F5-04b lulus 3 putaran penuh berturut-turut.",
-      "notes": "[Fase 1] Temuan qa-fase1: F5-03b, F5-04b flaky. Dugaan belum terbukti."
+      "notes": "[Fase 1] Temuan qa-fase1: F5-03b, F5-04b flaky. Dugaan belum terbukti.",
+      "attempts": 1,
+      "startedAt": "2026-11-09T04:57:42.434Z",
+      "evidence": "Penyebab: 429 batas laju 60 POST/menit (benar); perbaikan di tests/e2e/server.ts+helpers.ts (jatah spendPost); 3 putaran penuh 44 lulus/0 gagal; f5-chat 13/13 dicek ulang",
+      "finishedAt": "2026-11-09T05:56:20.006Z"
     },
     {
-      "status": "todo",
+      "status": "done",
       "needs": [
         "qa-fase1"
       ],
@@ -3189,10 +3205,14 @@
       "size": "s",
       "slice": "penutup-fase-1",
       "done": "/proyek/<id> tanpa run menampilkan layar kosong dengan ajakan Mulai run (tautan ke Run baru); proyek tidak ada menampilkan galat jelas; tes lib; bukti screenshot.",
-      "notes": "[Fase 1] Dugaan bug dari qa-fase1 (belum teruji): ProjectContainer.tsx:58 menahan pesan memuat bila project belum ada. Konfirmasi dulu dengan mengulang kasusnya; bila ternyata tampil benar, tutup dengan bukti dan tambahkan tes."
+      "notes": "[Fase 1] Dugaan bug dari qa-fase1 (belum teruji): ProjectContainer.tsx:58 menahan pesan memuat bila project belum ada. Konfirmasi dulu dengan mengulang kasusnya; bila ternyata tampil benar, tutup dengan bukti dan tambahkan tes.",
+      "attempts": 1,
+      "startedAt": "2026-11-09T05:56:20.108Z",
+      "evidence": "Bug tidak terkonfirmasi (UI sudah benar); F4-08 diaktifkan, lulus 1/1 (dicek ulang); screenshot docs/screenshots/qa-fase1-fx-fe-proyek-tanpa-run-{kosong,404}-1440.png ada",
+      "finishedAt": "2026-11-09T05:57:47.406Z"
     },
     {
-      "status": "todo",
+      "status": "done",
       "needs": [
         "fx-run-projectid",
         "fx-tes-symlink-win",
@@ -3224,7 +3244,11 @@
       "size": "s",
       "slice": "penutup-fase-1",
       "done": "Ulang F2-01, F2-03, F2-05, F6-04, F13-02, F5-03b, F5-04b (putaran penuh 3x) dan layar belum ada run; tambah cakupan yang belum teruji: status Selesai/Gagal/Dilewati di node, teks ketikan tetap saat lanjut ditolak. Semua lulus dengan bukti (output tes, screenshot), atau gagal menjadi item; npm test dan typecheck bersih. Bila lulus, Fase 1 tertutup.",
-      "notes": "[Fase 1] Hanya AC gagal/flaky/belum teruji; jangan mengulang yang sudah lulus di qa-fase1."
+      "notes": "[Fase 1] Hanya AC gagal/flaky/belum teruji; jangan mengulang yang sudah lulus di qa-fase1.",
+      "attempts": 1,
+      "startedAt": "2026-11-09T05:57:52.407Z",
+      "evidence": "Kriteria sasaran 3x: 7/7; putaran penuh e2e 3x: 49 lulus; f1-ulang 4/4 (dicek ulang); npm test 220/220; typecheck bersih; screenshot docs/screenshots/qa-fase1-f4-{09,10,11}-*.png ada",
+      "finishedAt": "2026-11-09T06:11:54.403Z"
     },
     {
       "id": "park-prd-f2-07-path-penuh",
@@ -3249,7 +3273,41 @@
       "value": "mid",
       "size": "m",
       "notes": "asal: qa-fase1; sarankan agent prd"
+    },
+    {
+      "id": "fx-ui-model-run-penataan",
+      "title": "Tata tampilan model run di bilah atas layar proyek (span polos dari fx-fe-layar-proyek-model)",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: fx-fe-layar-proyek-model; juga tinjau teks peran Orkestrator di Detail"
+    },
+    {
+      "id": "fx-selidiki-e2e-f5-03b",
+      "title": "Selidiki e2e F5-03b yang gagal sekali di putaran penuh",
+      "status": "rejected",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: fx-fe-layar-proyek-model",
+      "reason": "duplikat fx-selidiki-flaky-laju (F5-03b)"
+    },
+    {
+      "id": "fx-fe-pengaturan-daftar-proyek",
+      "title": "Tombol Pengaturan di Daftar proyek (onOpenSettings) belum tersambung",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: fx-fe-pengaturan"
     }
   ],
-  "updatedAt": "2026-11-09T04:36:29.583Z"
+  "updatedAt": "2026-11-09T06:11:54.405Z"
 }

@@ -1,11 +1,13 @@
 // Peluncur server uji e2e: sama dengan src/main.ts, tetapi `claude` = claude tiruan (test/fake-claude.mjs), DB dan folder kerja sementara.
 import fs from 'node:fs';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FreeFlow } from '../../src/conductor/free-flow.js';
 import { Harness } from '../../src/harness/index.js';
 import { createApp } from '../../src/server.js';
+import { projectId } from '../../src/projects.js';
 import { Store } from '../../src/store/index.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -35,11 +37,18 @@ fs.rmSync(teams, { recursive: true, force: true });
 }
 
 const store = new Store(db);
+// Proyek terdaftar tanpa run (F4-08): id tetap 'f408-kosong'.
+const emptyDir = path.join(work, 'f408'); fs.mkdirSync(emptyDir, { recursive: true });
+store.saveProject({ id: projectId(emptyDir), path: emptyDir, name: 'f408', teamId: null, batchSize: null, lastCommandId: null, lastActivityAt: null });
 const harness = new Harness({ store, hookBaseUrl: `http://127.0.0.1:${port}`, bin: process.execPath, binArgs: [path.join(root, 'test', 'fake-claude.mjs')], maxRuns: 3 });
 new FreeFlow({ harness });
 const app = createApp({
   store, harness, workRoot: work, maxRuns: 3, defaultModel: 'sonnet', distDir: path.join(root, 'web', 'dist'),
   teamDirs: [path.resolve(root, '..'), teams], allowedHosts: [], allowedOrigins: [], tailscaleUsers: [],
 });
+// Pemantau pemakaian jatah laju (hanya e2e): hitung permintaan pengubah per 60 dtk di port+1, dibaca helpers.headroom().
+const hits: number[] = [];
+app.server.on('request', (req) => { if (req.method !== 'GET' && req.method !== 'HEAD' && !req.url?.startsWith('/hook/')) hits.push(Date.now()); });
+http.createServer((_q, res) => { const t = Date.now(); while (hits.length && t - hits[0] >= 60_000) hits.shift(); res.end(JSON.stringify({ used: hits.length, oldest: hits[0] ?? t })); }).listen(port + 1, '127.0.0.1');
 await app.listen({ port, host: '127.0.0.1' });
 console.log(`e2e server http://127.0.0.1:${port} root=${work}`);

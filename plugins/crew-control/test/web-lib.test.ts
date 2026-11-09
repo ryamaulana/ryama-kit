@@ -65,7 +65,7 @@ const FLOW = {
     ['ui-designer', 'be'], ['fe', 'ui-critic'], ['be', 'qa'], ['ui-critic', 'qa'], ['qa', 'cyber']] as [string, string][],
 };
 const team = (ids: string[], flow = FLOW) => any({
-  id: 't', name: 'T', valid: true, commands: [], orchestrator: { id: 'o', label: 'O' }, milestoneKinds: [], flow,
+  id: 't', name: 'T', valid: true, commands: [], orchestrator: { id: '', label: '' }, milestoneKinds: [], flow,
   agents: ids.map((id) => ({ id, name: id, role: '', model: null, skills: [], tools: [] })),
 });
 const act = (agent: string, status: string, round = 1, inTeam = true) =>
@@ -295,4 +295,10 @@ test('flowStages: fe dan be satu tahap, ui-critic ikut jalur atas fe', () => {
   const { stages, lanes } = flowStages({ nodes: ['ui', 'fe', 'be', 'crit', 'qa'], edges: [['ui', 'fe'], ['ui', 'be'], ['fe', 'crit'], ['be', 'qa'], ['crit', 'qa']] });
   assert.deepEqual(stages, [['ui'], ['fe', 'be'], ['crit'], ['qa']]);
   assert.equal(lanes.get('crit'), 0);
+});
+
+test('agentStates: orkestrator tampil sebagai baris yang bisa dipilih, di urutan pertama saat belum ada yang jalan', () => {
+  const t = { ...team(['prd', 'ux']), orchestrator: { id: 'orkestrator', label: 'Orkestrator' } };
+  const rows = agentStates(t, [], [], any({ status: 'running' }));
+  assert.deepEqual(rows.map((r) => [r.id, r.name]), [['orkestrator', 'Orkestrator'], ['prd', 'prd'], ['ux', 'ux']]);
 });

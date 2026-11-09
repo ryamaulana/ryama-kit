@@ -104,11 +104,15 @@ test('F4-07 Bar atas: token total, durasi, Jeda, Stop; token = jumlah token sesi
   await expect(page.getByRole('button', { name: 'Stop', exact: true })).toBeVisible();
 });
 
-test.skip('F4-08 Belum ada run -> grafik menampilkan tim diam dan satu ajakan Mulai run', async ({ page, request }) => {
-  test.info().annotations.push({ type: 'alasan', description: 'Proyek hanya lahir dari run; /proyek/<id> tanpa run tidak bisa dicapai lewat UI (layar tetap Memuat proyek)' });
+test('F4-08 Proyek terdaftar tanpa run -> ajakan Mulai run; proyek tidak ada -> galat jelas', async ({ page }) => {
   const dir = mkdir('f408');
   const { projectId } = await import('../../src/projects.js');
   await page.goto('/proyek/' + projectId(dir));
-  await expect(page.getByRole('link', { name: /Mulai run/ })).toBeVisible();
-  await expect(request).toBeTruthy();
+  await expect(page.getByText('Belum ada run di proyek ini.')).toBeVisible();
+  await expect(page.getByRole('link', { name: /Mulai run/ })).toHaveAttribute('href', '/baru');
+  await shot(page, 'fx-fe-proyek-tanpa-run-kosong');
+  await page.goto('/proyek/tidak-ada-xyz');
+  await expect(page.getByRole('alert').getByText('Proyek ini tidak ditemukan.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Kembali ke daftar proyek' })).toBeVisible();
+  await shot(page, 'fx-fe-proyek-tanpa-run-404');
 });

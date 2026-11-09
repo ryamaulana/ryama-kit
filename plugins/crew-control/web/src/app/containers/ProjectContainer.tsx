@@ -51,7 +51,7 @@ export function ProjectContainer() {
   const resumeRun = useMutation({ mutationFn: () => api('POST', `/api/runs/${run!.id}/continue`, {}) });
 
   const agents = useMemo(() => {
-    const team = teamQ.data ?? ({ agents: [], flow: { nodes: [], edges: [] } } as unknown as Team);
+    const team = teamQ.data ?? ({ agents: [], orchestrator: { id: '', label: '' }, flow: { nodes: [], edges: [] } } as unknown as Team);
     return agentRows(agentStates(team, state.activities, state.messages, run), state.activities);
   }, [teamQ.data, state.activities, state.messages, run]);
 
@@ -78,7 +78,7 @@ export function ProjectContainer() {
 
   const row = agents.find((a) => a.id === selected);
   const detailPane = !selected || !row ? <AgentDetail agent={null} />
-    : detailQ.data ? <AgentDetail agent={toDetailData(row, detailQ.data)} />
+    : detailQ.data ? <AgentDetail agent={toDetailData(row, detailQ.data, row.id === teamQ.data?.orchestrator.id)} />
     : detailQ.isError ? <div role="alert"><p>{detailQ.error.message}</p><button type="button" className="btn" onClick={() => detailQ.refetch()}>Coba lagi</button></div>
     : <p role="status">Memuat detail agent…</p>;
   const phase = phaseOf(run);
@@ -103,8 +103,10 @@ export function ProjectContainer() {
           tokens: stats.tokens, duration: stats.duration, waiting: stats.waiting,
           onPause: can.pause && !desktop ? () => ask('pause') : undefined,
           onResume: can.resume && !desktop ? () => ask('resume') : undefined,
-          children: canContinue(run, run.id === project.latestRunId)
-            ? <button type="button" className="btn btn--primary" disabled={resumeRun.isPending} onClick={() => resumeRun.mutate()}>Lanjutkan</button> : undefined,
+          children: <>
+            {run.model && <span>Model {run.model.charAt(0).toUpperCase()}{run.model.slice(1)}</span>}
+            {canContinue(run, run.id === project.latestRunId) && <button type="button" className="btn btn--primary" disabled={resumeRun.isPending} onClick={() => resumeRun.mutate()}>Lanjutkan</button>}
+          </>,
           stopOpen, onStopRequest: () => setStopOpen(true), onStopCancel: () => setStopOpen(false), onStopConfirm: () => ask('stop'),
         }}
         agents={{ agents, selectedId: selected, onSelect: pick, teamNote: teamQ.data ? `Tim ${teamQ.data.name}` : undefined }}

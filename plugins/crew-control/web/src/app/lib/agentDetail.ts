@@ -3,10 +3,10 @@ import { countTokens, formatDuration, formatTokens } from './format.js';
 
 /** Respons GET /api/runs/:id/agents/:agent -> data tab Detail. Agent belum jalan (modelUsed null, tanpa langkah) = definisi saja. */
 // Tanpa impor ui/ (tsx) agar tes node jalan; bentuk hasil = AgentDetailData, dicek saat dipakai di ProjectContainer.
-export function toDetailData<S extends string>(row: { name: string; status: S; statusText?: string; item?: string }, d: AgentDetail) {
+export function toDetailData<S extends string>(row: { name: string; status: S; statusText?: string; item?: string }, d: AgentDetail, orchestrator = false) {
   const ran = d.modelUsed !== null || d.steps.length > 0;
   return {
-    name: row.name, role: d.definition?.role ?? 'Agent di luar tim ini.',
+    name: row.name, role: d.definition?.role ?? (orchestrator ? 'Orkestrator tim: mengatur urutan dan membagi tugas ke agent lain.' : 'Agent di luar tim ini.'),
     status: row.status, statusText: row.statusText,
     task: row.item, modelDeclared: d.modelDeclared ?? 'tidak dideklarasikan', modelUsed: d.modelUsed ?? undefined,
     skills: d.definition?.skills ?? [], tools: d.definition?.tools ?? [], mcp: [],
