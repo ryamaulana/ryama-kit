@@ -60,3 +60,8 @@
   --row-proj: 72px; --row-proj-quiet: 44px; --pip: 6px; --tabbar-h: 56px; /* --tap memakai blok HP di atas */
   --col-proj-state: 216px; --col-proj-track: 236px; --col-proj-run: 168px; --col-proj-time: 88px; --col-proj-act: 132px;
 }
+
+/* Kesehatan kit: tambahan 2026-11-09 */
+:root {
+  --row-table: 40px; --col-health-issues: 360px; --chart-h: 288px; --share-w: 3px;
+}

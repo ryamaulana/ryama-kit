@@ -2,7 +2,47 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 56/56 selesai** · berjalan 0 · siap 0 · menunggu 0 · gagal 0
+**Progres: 61/91 selesai** · berjalan 0 · siap 6 · menunggu 24 · gagal 0
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
+| f08-kit-backlog-milestone | be | Skrip backlog: milestone, asal item, perbaikan | be | high/m |
+| f11-kit-kontrak-bukti | be | Kit Fullstack: skill kontrak-bukti untuk semua agent | be | high/m |
+| bk02-git-commit | be | Commit otomatis per batch dengan penolakan berkas rahasia | be | high/m |
+| rv04-ui-review | ui | Layar Review milestone dan galeri bukti (bangun dan audit dalam satu item) | ui-designer (sonnet) | high/l |
+| nt03-ui-pengaturan | ui | Panel Pengaturan dan baris Aktifkan pemberitahuan | ui-designer (sonnet) | low/s |
+| tl02-timeline | fe | Layar proyek: tampilan timeline (batang agent paralel) dan tombol alih grafik/timeline | fe | low/m |
+
+## Menunggu dependensi
+
+| ID | Judul | Menunggu |
+|---|---|---|
+| f07-kit-team-json | Kit Fullstack: crew/team.json dan agent backlog mengusulkan milestone | f08-kit-backlog-milestone |
+| f10-kit-run-crew | Kit Fullstack: /fullstack-dev:run mode --crew | f08-kit-backlog-milestone |
+| bk01-port-backlog | Server membaca dan mengubah backlog proyek lewat skrip tim | f08-kit-backlog-milestone |
+| bk03-flow-usulan | Lanjut backlog (1/3): usulan milestone dan persetujuan | bk01-port-backlog |
+| bk04-flow-batch | Lanjut backlog (2/3): batch, diff, commit, riwayat batch | bk03-flow-usulan, bk02-git-commit, f10-kit-run-crew |
+| bk05-flow-henti | Lanjut backlog (3/3): aturan berhenti, keputusan pemilik, Siap review | bk04-flow-batch |
+| bk06-fe-milestone | Chat: usulan milestone, keputusan, riwayat batch, progres di bar atas | bk03-flow-usulan, bk05-flow-henti |
+| rv01-bukti-scan | Server memindai bukti item dari kontrak bukti | f11-kit-kontrak-bukti |
+| rv02-bukti-sajikan | Menyajikan berkas bukti dan aset mockup dengan aman | rv01-bukti-scan |
+| rv03-api-review | API Review milestone: lihat, setujui, minta perbaikan | rv01-bukti-scan, bk05-flow-henti, bk01-port-backlog |
+| rv05-fe-render-bukti | Render bukti aman: Mermaid, grafik, markdown, iframe sandbox | rv04-ui-review, rv02-bukti-sajikan |
+| rv06-fe-review | Review: Setujui, Minta perbaikan per item, Kirim perbaikan | rv04-ui-review, rv03-api-review, rv05-fe-render-bukti |
+| rv07-critic-review | Kritik layar Review milestone | rv04-ui-review |
+| nt01-notifier | Pemicu pemberitahuan dan dedupe | bk05-flow-henti |
+| nt02-webpush | Web Push: kunci VAPID, kirim, berlangganan | nt01-notifier |
+| nt04-fe-pengaturan | Pengaturan tersambung: tema, bunyi, batch bawaan, judul tab, notifikasi desktop | nt03-ui-pengaturan |
+| nt05-fe-push-pwa | Push HP dan aplikasi terpasang (service worker, manifest) | nt02-webpush, nt04-fe-pengaturan |
+| hp01-ui-mobile | Tampilan HP (bangun dan audit dalam satu item) | rv04-ui-review |
+| hp02-fe-mobile | HP tersambung: ganti tampilan di bawah 900 px, bilah tab, lembar folder | hp01-ui-mobile, rv06-fe-review |
+| dk01-data-lengkap | Data fase 2 tetap lengkap: arsip run, bahan metrik Kesehatan kit, peristiwa pemberitahuan | bk05-flow-henti, rv01-bukti-scan |
+| dk02-qa-data-lengkap | Uji arsip: run lama bisa dibuka lengkap kelak dan tidak ada data yang hilang | dk01-data-lengkap |
+| qa-fase2 | Uji Fase 2 sekali: batch, milestone, Review, kontrak bukti, push HP dan PWA | bk06-fe-milestone, rv06-fe-review, nt05-fe-push-pwa, hp02-fe-mobile, f10-kit-run-crew, f11-kit-kontrak-bukti, dk01-data-lengkap, kh01b-metrik-batch |
+| cyber-fase2 | Tinjauan keamanan dan kode Fase 2 sekali: commit otomatis, CLI backlog, penyajian bukti, Web Push, jaringan (Tailscale, CSP, batas laju) | bk05-flow-henti, rv05-fe-render-bukti, rv03-api-review, nt02-webpush |
+| kh01b-metrik-batch | Kesehatan kit (lanjutan): token per milestone, waktu menunggu pemilik, revisi berulang, backlog melar | bk01-port-backlog, bk02-git-commit, bk03-flow-usulan, bk04-flow-batch, bk05-flow-henti, f08-kit-backlog-milestone, f10-kit-run-crew, f11-kit-kontrak-bukti, rv01-bukti-scan |
 
 ## Selesai
 
@@ -51,8 +91,12 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | qa-fase1 | Uji Fase 1 sekali: Run baru, layar proyek, Chat, jeda limit, Daftar proyek, judul tab dan bunyi | Playwright tests/e2e (45 tes): 37 lulus, 5 gagal (F2-01,F2-05,F2-03,F6-04,F13-02), 2 flaky (F5-03b,F5-04b), 1 dilewati; npm test 218/219; typecheck bersih; screenshot docs/screenshots/qa-fase1-*. Temuan jadi item. |
 | cyber-fase1 | Tinjauan keamanan dan kode Fase 1 sekali: mulai run, Harness, izin, Chat, penyimpanan, penyajian teks agent, jaringan Tailscale | docs/bukti/cyber-fase1.md: PASS, 0 critical/high, 2 medium (M1 security.ts:61 daftar Tailscale lolos via IP; M2 policy.ts izin otomatis), 5 low; npm audit 0 vuln; panduan tailscale serve ada di README bagian 4 |
 | hp05-dokumen-jalankan | Panduan menjalankan dan memasang (laptop, tailscale serve), tanpa tampilan HP | README.md ada; npm ci, build (1.77s), npm start (GET /app/ 200) dijalankan. tailscale serve dan claude plugin disable tidak bisa diverifikasi di sandbox (Tailscale tidak terpasang); perintah diambil dari ARCHITECTURE.md#13 |
+| kh02-api-kesehatan | API Kesehatan kit: saringan, tabel item, telusur angka | npm test 244/244 pada 2 dari 3 jalan saya (1 jalan 1 gagal, tak stabil); test/kit-health-api.test.ts 4 tes; src/contract/health.ts ada. Terbuka: milestone/revisi/backlog melar kosong (kh01b); drill waitMs tanpa messageId; partial selalu false |
+| kh03-ui-kesehatan | Layar Kesehatan kit (bangun dan audit dalam satu item) | screenshot docs/bukti/kh03-ui-kesehatan/{terang,gelap}/kesehatan/audit-1440.png + bukti.json ada; typecheck bersih; audit ui-craft --lang id 8 halaman 0 high 0 medium. Terbuka: --bad dipakai juga untuk lewat-ambang (konfirmasi pemilik), NavRail Kesehatan masih segera (kh04) |
+| kh04-fe-kesehatan | Kesehatan kit tersambung: saringan URL dan telusur | npm test 250/250 pada 3 jalan ulang (1 jalan awal 1 gagal, tak stabil, sudah diparkir); KitHealthContainer.tsx + kitHealth.ts + test/kit-health-web.test.ts ada; typecheck dan build bersih (kata agent). Belum dicek di browser |
 | lp07a-keputusan-screenshot | Pemilik menilai screenshot layar proyek dengan data contoh sebelum disambung ke data | Keputusan pemilik: Setuju, sambungkan: tampilan 1440 disetujui; HP penuh di item berikutnya |
 | sc01-jaringan | Keamanan jaringan: pengguna Tailscale, CSP, batas laju | npm test 111 lulus/1 gagal (A3 lama); test/security.test.ts 6 tes; tsc bersih |
+| pasang-usage-harness | Pasang recordSessionUsage di onSessionEnd Harness dan agregasi token per item | npm test 235/235 lulus; test/usage-harness.test.ts ada; tsc --noEmit bersih. Terbuka: baris items hanya diperbarui bila sudah ada di cermin backlog; jalur limit/detached tidak diuji langsung |
 | sec-m1-tailscale-host | Daftar pengguna Tailscale dicek untuk semua Host non-loopback (temuan M1) | npm test 214 lulus 0 gagal (8 asersi baru isAllowedTailscaleUser); typecheck bersih; catatan M1 di README bagian 4 |
 | sec-m2-izin-otomatis | Catat risiko izin otomatis A3 di README (temuan M2, terima risiko laptop sendiri) | README.md baris 57 bagian Risiko izin otomatis A3; npm test 214 lulus 0 gagal; kode policy.ts tidak diubah |
 | lp13-perbaikan-kritik | Perbaiki layar proyek sesuai kritik: status, peta berrel, bar atas, tampilan HP, target sentuh | docs/bukti/lp13-perbaikan/{proyek,detail}/audit-375/1440.png+audit.json: tinggi 0 di 4 kombinasi; typecheck bersih; npm test 218/219 lulus (1 gagal: POST /api/runs symlink EPERM Windows, sudah ada sebelumnya) |
@@ -64,37 +108,10 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | fx-selidiki-flaky-laju | Selidiki dua uji Chat yang kadang gagal di putaran penuh (dugaan batas laju 60 permintaan/menit) | Penyebab: 429 batas laju 60 POST/menit (benar); perbaikan di tests/e2e/server.ts+helpers.ts (jatah spendPost); 3 putaran penuh 44 lulus/0 gagal; f5-chat 13/13 dicek ulang |
 | fx-fe-proyek-tanpa-run | Perbaikan: proyek tanpa run menampilkan ajakan Mulai run, bukan tertahan di Memuat proyek | Bug tidak terkonfirmasi (UI sudah benar); F4-08 diaktifkan, lulus 1/1 (dicek ulang); screenshot docs/screenshots/qa-fase1-fx-fe-proyek-tanpa-run-{kosong,404}-1440.png ada |
 | qa-fase1-ulang | Uji ulang penutup Fase 1: hanya kriteria yang gagal atau flaky, plus yang belum teruji | Kriteria sasaran 3x: 7/7; putaran penuh e2e 3x: 49 lulus; f1-ulang 4/4 (dicek ulang); npm test 220/220; typecheck bersih; screenshot docs/screenshots/qa-fase1-f4-{09,10,11}-*.png ada |
+| kh01a-metrik-dasar | Kesehatan kit (dasar): token per item dan per agent, giliran, waktu kerja vs menunggu, item dan perintah terlama | npm test 240/240 lulus; test/kit-health.test.ts 5/5; src/kit-health.ts ada; tsc bersih. Terbuka: waktu menunggu izin dalam sesi terhitung kerja (kh01b); bentuk respons belum di kontrak bersama (kh02) |
 
 ## Ide / nanti (diparkir, belum dikerjakan)
 
-- f08-kit-backlog-milestone: Skrip backlog: milestone, asal item, perbaikan - [Fase 2] Skrip: ~/.claude/skills/backlog/backlog.js (sinkronkan salinan di kit bila ada). Harus kompatibel dengan backlog lama.
-- f07-kit-team-json: Kit Fullstack: crew/team.json dan agent backlog mengusulkan milestone - [Fase 2] Berkas: plugins/fullstack-dev/crew/team.json (di luar folder crew-control). Digabung dari: f09-kit-agent-backlog-milestone.
-- f10-kit-run-crew: Kit Fullstack: /fullstack-dev:run mode --crew - [Fase 2] Berkas: plugins/fullstack-dev/commands/run.md.
-- f11-kit-kontrak-bukti: Kit Fullstack: skill kontrak-bukti untuk semua agent - [Fase 2]
-- bk01-port-backlog: Server membaca dan mengubah backlog proyek lewat skrip tim - [Fase 2]
-- bk02-git-commit: Commit otomatis per batch dengan penolakan berkas rahasia - [Fase 2]
-- bk03-flow-usulan: Lanjut backlog (1/3): usulan milestone dan persetujuan - [Fase 2]
-- bk04-flow-batch: Lanjut backlog (2/3): batch, diff, commit, riwayat batch - [Fase 2]
-- bk05-flow-henti: Lanjut backlog (3/3): aturan berhenti, keputusan pemilik, Siap review - [Fase 2]
-- bk06-fe-milestone: Chat: usulan milestone, keputusan, riwayat batch, progres di bar atas - [Fase 2]
-- rv01-bukti-scan: Server memindai bukti item dari kontrak bukti - [Fase 2]
-- rv02-bukti-sajikan: Menyajikan berkas bukti dan aset mockup dengan aman - [Fase 2]
-- rv03-api-review: API Review milestone: lihat, setujui, minta perbaikan - [Fase 2]
-- rv04-ui-review: Layar Review milestone dan galeri bukti (bangun dan audit dalam satu item) - [Fase 2] Gabungan rv04 dan audit.
-- rv05-fe-render-bukti: Render bukti aman: Mermaid, grafik, markdown, iframe sandbox - [Fase 2]
-- rv06-fe-review: Review: Setujui, Minta perbaikan per item, Kirim perbaikan - [Fase 2]
-- rv07-critic-review: Kritik layar Review milestone - [Fase 2]
-- nt01-notifier: Pemicu pemberitahuan dan dedupe - [Fase 2] Fase 2: ditunda pemilik 2026-11-05 (F6 Pemberitahuan).
-- nt02-webpush: Web Push: kunci VAPID, kirim, berlangganan - [Fase 2] Fase 2: ditunda pemilik 2026-11-05 (F6 Pemberitahuan).
-- nt03-ui-pengaturan: Panel Pengaturan dan baris Aktifkan pemberitahuan - [Fase 2] Fase 2: ditunda pemilik 2026-11-05 (F6 Pemberitahuan).
-- nt04-fe-pengaturan: Pengaturan tersambung: tema, bunyi, batch bawaan, judul tab, notifikasi desktop - [Fase 2] Digabung dari: nt06-fe-judul-bunyi. Fase 2: ditunda pemilik 2026-11-05 (F6 Pemberitahuan).
-- nt05-fe-push-pwa: Push HP dan aplikasi terpasang (service worker, manifest) - [Fase 2] Fase 2: ditunda pemilik 2026-11-05 (F6 Pemberitahuan).
-- hp01-ui-mobile: Tampilan HP (bangun dan audit dalam satu item) - [Fase 2] Gabungan hp01 dan audit.
-- hp02-fe-mobile: HP tersambung: ganti tampilan di bawah 900 px, bilah tab, lembar folder - [Fase 2] Fase 2: ditunda pemilik 2026-11-05 (F11 HP versi ringkas).
-- dk01-data-lengkap: Data fase 2 tetap lengkap: arsip run, bahan metrik Kesehatan kit, peristiwa pemberitahuan - [Fase 2] Pemilik 2026-11-05: layar F12/F9/F6/F11 ditunda ke fase 2 tetapi datanya harus tetap lengkap. Tanpa layar baru.
-- dk02-qa-data-lengkap: Uji arsip: run lama bisa dibuka lengkap kelak dan tidak ada data yang hilang - [Fase 2] Pemilik 2026-11-05: layar F12/F9/F6/F11 ditunda ke fase 2 tetapi datanya harus tetap lengkap.
-- qa-fase2: Uji Fase 2 sekali: batch, milestone, Review, kontrak bukti, push HP dan PWA - [Fase 2] Pengganti bk07, rv08, nt07, hp04.
-- cyber-fase2: Tinjauan keamanan dan kode Fase 2 sekali: commit otomatis, CLI backlog, penyajian bukti, Web Push, jaringan (Tailscale, CSP, batas laju) - [Fase 2] Pengganti sc01, sc04, sc05, sc06-push-fase2.
 - dd01-plugin-hook: Crew Control sebagai plugin dengan hook sesi desktop - [Fase 3]
 - dd02-sesi-desktop: Sesi desktop tampil sebagai run berlabel dari desktop - [Fase 3]
 - dd03-izin-desktop: Jawab izin sesi desktop dari dashboard dan Stop - [Fase 3] Menahan koneksi hook: konkurensi.
@@ -102,15 +119,10 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 - rw01-api-riwayat: API Riwayat: daftar run, banding, hapus - [Fase 3] Fase 2: ditunda pemilik 2026-11-05 (F12 Riwayat).
 - rw02-ui-riwayat: Layar Riwayat dan Banding (bangun dan audit dalam satu item) - [Fase 3] Gabungan rw02 dan audit.
 - rw03-fe-riwayat: Riwayat tersambung: cari, buka run lama baca saja, banding, hapus - [Fase 3] Fase 2: ditunda pemilik 2026-11-05 (F12 Riwayat).
-- kh01-metrik: Kesehatan kit: enam angka dan pembanding periode - [Fase 3] Perhitungan yang menentukan keputusan pemilik; model opus. Fase 2: ditunda pemilik 2026-11-05 (F9 Kesehatan kit).
-- kh02-api-kesehatan: API Kesehatan kit: saringan, tabel item, telusur angka - [Fase 3] Fase 2: ditunda pemilik 2026-11-05 (F9 Kesehatan kit).
-- kh03-ui-kesehatan: Layar Kesehatan kit (bangun dan audit dalam satu item) - [Fase 3] Gabungan kh03 dan audit.
-- kh04-fe-kesehatan: Kesehatan kit tersambung: saringan URL dan telusur - [Fase 3] Fase 2: ditunda pemilik 2026-11-05 (F9 Kesehatan kit).
 - qa-fase3: Uji Fase 3 sekali: sesi desktop, Riwayat, Kesehatan kit, tim sebagai data - [Fase 3] Pengganti dd05, rw05, kh06.
 - dd07-uji-tangan-desktop: Uji tangan 2 menit sesi desktop, lalu putuskan mematikan Flow Viewer - [Fase 3] Keputusan pemilik 2026-11-04: ya, dilakukan setelah fitur dibangun. Digabung dari: dd06-matikan-flow-viewer.
 - cyber-fase3: Tinjauan keamanan dan kode Fase 3 sekali: hook sesi desktop dan transkrip, API Riwayat dan Kesehatan - [Fase 3] Pengganti sc06-push.
 - audit-akhir: Audit akhir keamanan dan kualitas kode - [Fase 3] Fase 1 dan 2 memakai satu cyber per fase; audit akhir hanya di ujung Fase 3.
-- tl02-timeline: Layar proyek: tampilan timeline (batang agent paralel) dan tombol alih grafik/timeline - [Fase 2] Jawaban Q4 pemilik 2026-11-05: timeline masuk Fase 2. Perlu ui-designer bila tata letak baru.
 - arsitektur-7a-spike: Perbarui ARCHITECTURE 7A dan T1 sesuai hasil spike (nama alat Agent, selesai lewat task_*, tutup sesi setelah tugas latar kosong) - asal: f12-spike-asumsi; harus selesai sebelum item Harness
 - hapus-web-lama-catatan: Saat hapus web lama: ganti nama web/app.html jadi index.html, base Vite ke '/', prefix static dan index di src/server.ts - asal: f04-vite-boilerplate (penyimpangan disengaja: dilayani di /app/)
 - kontrak-sisa-fase1: Skema kontrak tersisa: Config baru, RunDetail/AgentDetail/Batch/Milestone, event SSE activity/batch/milestone; ganti nama skema V2 ke nama final - asal: f03-skema-kontrak
@@ -120,7 +132,6 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 - isi-last-command-id: Isi lastCommandId di daftar folder setelah commandId disimpan di tabel runs - asal: rb02
 - sc01-celah-sse: Celah event pada SSE bila >5000 event tertunda; panduan tailscale serve tetap 127.0.0.1 - asal: sc01 (cek pengguna hanya untuk Host *.ts.net)
 - pasang-conductor-server: Pasang Conductor di server.ts/main.ts dan hapus cek busy/capacity bawaan Harness - asal: rb03a
-- pasang-usage-harness: Pasang recordSessionUsage di onSessionEnd Harness dan agregasi token per item - asal: lp01
 - rb05-lembar-folder-hp: Lembar bawah pilih folder untuk HP - asal: rb05
 - rb05-ui-critic: ui-critic untuk Run baru dan Daftar proyek (agent rb05 menyebut tidak perlu; pemilik putuskan) - asal: rb05
 - seed-07-sandbox-asli: Hubungkan impor run asli 07_Sandbox (transcriptRoot) ke npm run seed bila ada - asal: lp04
@@ -151,6 +162,14 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 - park-prd-f5-06-sudah-dijawab: Ambigu PRD F5-06: perangkat kedua belum menampilkan teks 'sudah dijawab' - asal: qa-fase1; sarankan agent prd
 - fx-ui-model-run-penataan: Tata tampilan model run di bilah atas layar proyek (span polos dari fx-fe-layar-proyek-model) - asal: fx-fe-layar-proyek-model; juga tinjau teks peran Orkestrator di Detail
 - fx-fe-pengaturan-daftar-proyek: Tombol Pengaturan di Daftar proyek (onOpenSettings) belum tersambung - asal: fx-fe-pengaturan
+- pasang-usage-harness-terbuka: Usage harness: buat baris items baru bila belum ada di cermin backlog; uji jalur limit/detached - asal: pasang-usage-harness
+- kh03-konfirmasi-merah-ambang: Konfirmasi pemilik: merah (Gagal) juga dipakai untuk angka lewat ambang di Kesehatan kit - asal: kh03-ui-kesehatan
+- kh01a-terbuka: Kesehatan kit: waktu menunggu izin di dalam sesi terhitung waktu kerja; respons belum di modul kontrak - asal: kh01a-metrik-dasar (kh01b/kh02)
+- tes-tidak-stabil-suite: Suite npm test kadang 1-2 tes gagal lalu hijau lagi: cari tes yang tidak stabil - asal: kh02-api-kesehatan
+- kh02-terbuka: API Kesehatan: drill waitMs belum memakai pertanyaan terlama (messageId); partial selalu false - asal: kh02-api-kesehatan (kh01b)
+- kh04-gaya-drill: Kesehatan kit: tata daftar asal (drill) yang masih markup polos - asal: kh04-fe-kesehatan
+- kh04-tautan-pesan: Kesehatan kit: halaman proyek membaca ?pesan= dan ?item= lalu menggulir ke sana - asal: kh04-fe-kesehatan
+- kh04-terbuka: Kesehatan kit tersambung: tanggal milestone di API, kolom tabel bisa diurut server, median waktu menunggu, run tanpa proyek tanpa tautan - asal: kh04-fe-kesehatan (kh01b)
 
 ## Ditolak
 

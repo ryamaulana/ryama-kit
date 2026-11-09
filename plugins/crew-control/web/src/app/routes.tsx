@@ -3,6 +3,7 @@ import { PageHead } from '../ui/screens/AppShell.js';
 import { Shell } from './containers/Shell.js';
 import { NewRunContainer } from './containers/NewRunContainer.js';
 import { ProjectListContainer } from './containers/ProjectListContainer.js';
+import { KitHealthContainer } from './containers/KitHealthContainer.js';
 import { ProjectContainer } from './containers/ProjectContainer.js';
 
 const Stub = ({ title, sub }: { title: string; sub?: string }) => <PageHead title={title} sub={sub} />;
@@ -20,7 +21,7 @@ export const routes = [
       { path: '/riwayat', element: <Soon title="Riwayat" /> },
       { path: '/riwayat/banding', element: <Soon title="Banding dua run" /> },
       { path: '/riwayat/:runId', element: <Soon title="Run lama" /> },
-      { path: '/kesehatan', element: <Soon title="Kesehatan kit" /> },
+      { path: '/kesehatan', element: <KitHealthContainer /> },
       { path: '/kesehatan-kit', element: <Soon title="Kesehatan kit" /> },
       { path: '*', element: <Stub title="Halaman tidak ditemukan" /> },
     ],

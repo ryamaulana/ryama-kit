@@ -1,0 +1,73 @@
+[
+  {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "counts": {
+      "high": 0,
+      "medium": 0,
+      "low": 1
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        13,
+        14,
+        16,
+        18,
+        28
+      ],
+      "keluargaHuruf": [
+        "Overpass"
+      ],
+      "nilaiSpasi": 10,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [
+        4,
+        8
+      ],
+      "bayangan": 0,
+      "warnaTeks": 5,
+      "tombolSolidDiLayarPertama": 2,
+      "elemenTerkuat": [
+        "b.kh-kpi__num \"58,9 rb\"",
+        "b.kh-kpi__num \"612 rb\"",
+        "b.kh-kpi__num \"6 j 40 mnt\""
+      ],
+      "tepiKiriTerbanyak": [
+        "104px(50)",
+        "444px(50)",
+        "858px(50)",
+        "1022px(50)",
+        "1258px(50)",
+        "1234px(47)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 4,
+      "jumlahSvg": 21,
+      "warnaAksen": 2,
+      "grupKartuSeragam": 0,
+      "jumlahKartuSeragam": 0,
+      "kandidatFokus": [
+        "b.kh-kpi__num \"58,9 rb\"",
+        "b.kh-kpi__num \"612 rb\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 0,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: b.kh-kpi__num \"58,9 rb\" vs b.kh-kpi__num \"612 rb\""
+      }
+    ]
+  }
+]

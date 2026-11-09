@@ -122,7 +122,7 @@ test('applyTheme: system menghapus atribut, selain itu memasangnya', () => {
 
 test('rel: Riwayat dan Kesehatan kit bertanda segera; destForPath memetakan rute UX 4', () => {
   assert.equal(isSoon('riwayat'), true);
-  assert.equal(isSoon('kesehatan'), true);
+  assert.equal(isSoon('kesehatan'), false);
   assert.equal(isSoon('baru'), false);
   assert.equal(isSoon('proyek'), false);
   assert.equal(destForPath('/'), 'proyek');

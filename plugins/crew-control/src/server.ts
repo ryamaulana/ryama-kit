@@ -7,8 +7,10 @@ import { z, type ZodType } from 'zod';
 import {
   AgentDetail, AnswerRequest, ApiError, Config, EmptyBody, FolderListing, Message, MODELS, OwnerMessageRequest, Project, ProjectBoard, ProjectSettingsRequest,
   ProjectsQuery, Run, RunDetail, StartRunResponse, RunList, SettingsRequest, SettingsResponse,
+  HealthDrill, HealthItems, HealthItemsQuery, HealthMetricId, HealthQuery, KitHealth,
   StartRunRequestV2, TERMINAL_STATUSES, Team, DesktopHookBody, DesktopHookResponse, type ModelId, type Tokens,
 } from './contract/index.js';
+import { healthDrill, healthItems, kitHealth } from './kit-health.js';
 import { Conductor } from './conductor/index.js';
 import { DesktopSessions } from './desktop.js';
 import { buildBoard, detail, findProject } from './board.js';
@@ -203,6 +205,24 @@ export function createApp(o: AppOptions): FastifyInstance {
     store.saveProject({ id: pid, path: projectDir, name: path.basename(projectDir), teamId: old?.teamId ?? team.id, batchSize: old?.batchSize ?? null,
       lastCommandId: cmd.id, lastActivityAt: run.startedAt });
     return ok(reply, StartRunResponse, { ...run, projectId: pid }, 201);
+  });
+
+  // ---- Kesehatan kit (F9) ----
+  const healthFilter = (q: z.infer<typeof HealthQuery>) => {
+    const to = q.to ?? new Date().toISOString();
+    const from = q.from ?? new Date(Date.parse(to) - 30 * 86_400_000).toISOString();
+    if (!(Date.parse(from) < Date.parse(to))) throw new HarnessError('invalid_request', 'Rentang tanggal tidak sah.', 400);
+    return { from, to, projectId: q.project, teamId: q.team };
+  };
+  app.get('/api/kit-health', async (req, reply) => ok(reply, KitHealth, kitHealth(store, healthFilter(parse(HealthQuery, req.query)))));
+  app.get('/api/kit-health/items', async (req, reply) => {
+    const q = parse(HealthItemsQuery, req.query);
+    return ok(reply, HealthItems, healthItems(store, healthFilter(q), q.sort, q.dir, q.page));
+  });
+  app.get('/api/kit-health/drill/:metric', async (req, reply) => {
+    const m = HealthMetricId.safeParse((req.params as { metric: string }).metric);
+    if (!m.success) throw new HarnessError('not_found', 'Angka tidak dikenal.', 404);
+    return ok(reply, HealthDrill, healthDrill(store, m.data, healthFilter(parse(HealthQuery, req.query))));
   });
 
   app.get('/api/runs', async (req, reply) => {

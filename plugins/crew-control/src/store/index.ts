@@ -100,6 +100,8 @@ export class Store {
   getNotification(key: string): NotificationRow | undefined { return q3.selectNotification(this.db, key); }
   setSetting(key: string, value: string): void { q3.upsertSetting(this.db, key, value); }
   getSetting(key: string): string | undefined { return q3.selectSetting(this.db, key); }
+  /** Baris sesi + aktivitas agent dalam rentang [from, to) untuk KitHealth. */
+  healthRows(f: q3.HealthFilter) { return q3.selectHealth(this.db, f); }
 
   addTool(runId: string, t: ToolEvent): void {
     this.emit(runId, 'tool', t);

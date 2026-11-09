@@ -1,0 +1,66 @@
+[
+  {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "counts": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        13,
+        14,
+        16,
+        18
+      ],
+      "keluargaHuruf": [
+        "Overpass"
+      ],
+      "nilaiSpasi": 9,
+      "spasiDiLuarSkalaPersen": 1,
+      "radius": [
+        4,
+        8
+      ],
+      "bayangan": 0,
+      "warnaTeks": 4,
+      "tombolSolidDiLayarPertama": 2,
+      "elemenTerkuat": [
+        "h1 \"Kesehatan kit\"",
+        "h2#kh-rinci \"Rincian\"",
+        "h2#tc-judul \"Token per milestone\""
+      ],
+      "tepiKiriTerbanyak": [
+        "88px(8)",
+        "112px(3)",
+        "28px(2)",
+        "138px(2)",
+        "326px(2)",
+        "546px(2)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 4,
+      "jumlahSvg": 14,
+      "warnaAksen": 1,
+      "grupKartuSeragam": 0,
+      "jumlahKartuSeragam": 0,
+      "kandidatFokus": [
+        "h1 \"Kesehatan kit\"",
+        "h2#kh-rinci \"Rincian\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 0,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": []
+  }
+]

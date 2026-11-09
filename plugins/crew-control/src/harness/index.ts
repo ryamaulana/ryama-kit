@@ -10,6 +10,7 @@ import { projectId, projectKey } from '../projects.js';
 import { HarnessError, type HarnessOptions, type Live } from './session.js';
 import { QuestionsInput, clip, createActivityTracker, nowIso, summarize } from './stream.js';
 import type { RunMeta } from '../store/types.js';
+import { recordSessionUsage } from '../transcripts.js';
 import { liveStatus } from '../conductor/status.js';
 import { LIMIT_DEFAULTS, detectLimit, killTree as killTreeOf, type ResolvedOptions } from './limits.js';
 
@@ -93,6 +94,10 @@ export class Harness {
     this.byKey.set(key, l);
     this.byToken.set(token, l);
     this.store.saveRun(run, meta);
+    const sid = run.sessionId ?? resumeId;
+    if (sid && !this.store.getSession(sid)) {
+      this.store.saveSession({ id: sid, runId: run.id, batchId: null, kind: resumeId ? 'continue' : 'turn', startedAt: nowIso(), endedAt: null, end: null, modelUsed: null, tokens: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 } });
+    }
     const teamId = this.store.runTeamId(run.id);
     l.tracker = createActivityTracker({
       runId: run.id, sessionId: run.sessionId ?? resumeId ?? '', teamAgents: teamId ? this.teamAgentsOf?.(teamId) ?? null : null,
@@ -517,6 +522,7 @@ export class Harness {
     l.waiters.splice(0).forEach((r) => r());
     for (const mid of l.pending.keys()) this.cancelMessage(mid);
     const detached = l.detaching && !l.stopRequested && !l.disconnect;
+    this.recordUsage(l, !!detached);
     if (!detached) for (const q of l.queued) this.cancelMessage(q.messageId);
     l.pending.clear();
     this.live.delete(l.run.id);
@@ -551,6 +557,33 @@ export class Harness {
       reason = res ? `Claude melaporkan galat (${res.subtype ?? 'error'}).` : `Proses claude berhenti tanpa hasil (kode ${code ?? 'tidak ada'}).`;
     }
     l.run = this.end(l.run, status, reason, status === 'failed' && l.stderrTail ? clip(l.stderrTail.trim(), 2000) : null);
+  }
+
+  /** Sesi berakhir: tutup baris sesi, simpan token transkrip (sesi, aktivitas), jumlahkan ke run dan item. Gagal baca = angka lama tetap. */
+  private recordUsage(l: Live, detached: boolean) {
+    const sid = l.run.sessionId;
+    const row = sid ? this.store.getSession(sid) : undefined;
+    if (!sid || !row) return;
+    const res = l.lastResult;
+    const end = detached ? 'detached' : l.disconnect ? 'disconnected' : l.stopRequested ? 'stopped' : l.limit ? 'limit' : res && !res.is_error ? 'normal' : 'failed';
+    this.store.saveSession({ ...row, endedAt: nowIso(), end });
+    try {
+      if (!recordSessionUsage(this.store, sid, undefined, this.o.transcriptRoot)) return;
+      const t = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
+      for (const s of this.store.listSessions(l.run.id)) for (const k of Object.keys(t) as (keyof typeof t)[]) t[k] += s.tokens[k];
+      this.patch(l, { tokens: t });
+      const pid = projectId(l.run.project);
+      const sums = new Map<string, typeof t>();
+      for (const r of this.store.listRuns(l.run.project, 10000)) {
+        for (const a of this.store.listActivities(r.id)) {
+          if (!a.itemKey) continue;
+          const c = sums.get(a.itemKey) ?? { ...{ input: 0, output: 0, cacheRead: 0, cacheWrite: 0 } };
+          for (const k of Object.keys(c) as (keyof typeof c)[]) c[k] += a.tokens[k];
+          sums.set(a.itemKey, c);
+        }
+      }
+      for (const it of this.store.listItems(pid)) { const c = sums.get(it.itemKey); if (c) this.store.saveItem({ ...it, tokens: c }); }
+    } catch { /* token bukan alasan run gagal berakhir */ }
   }
 
   private end(run: Run, status: Run['status'], reason: string | null, lastLog: string | null): Run {

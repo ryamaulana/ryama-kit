@@ -6,7 +6,7 @@ export const LIMIT_DEFAULTS = {
   bin: 'claude', binArgs: [] as string[], maxRuns: 1, stopSoftMs: 3000, stopKillMs: 6000, pauseDetachMs: 50 * 60_000,
   clock: { setTimeout: (fn: () => void, ms: number): unknown => setTimeout(fn, ms), clearTimeout: (h: unknown) => clearTimeout(h as NodeJS.Timeout) } as Clock,
 };
-export type ResolvedOptions = Required<Omit<HarnessOptions, 'store' | 'hookBaseUrl'>> & Pick<HarnessOptions, 'store' | 'hookBaseUrl'>;
+export type ResolvedOptions = Required<Omit<HarnessOptions, 'store' | 'hookBaseUrl' | 'transcriptRoot'>> & Pick<HarnessOptions, 'store' | 'hookBaseUrl' | 'transcriptRoot'>;
 
 export type LimitHit = { resetAt: string | null };
 type Obj = Record<string, unknown>;

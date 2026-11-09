@@ -169,6 +169,7 @@ Aturan: aksen yang disengaja = **biru ruas aktif** (hidup); oranye hanya untuk B
 - Breakpoint menurut isi: ≥ 1280 penuh; 1024-1279 kolom agent menjadi 64 (bulatan + inisial nama, nama penuh di tooltip dan Detail) supaya peta tetap lega; < 900 tata letak HP.
 - Radius: 4 (tombol, chip, input), 8 (kartu Chat, popover), 999 hanya untuk stasiun dan bulatan status. Bayangan: hanya popover.
 - Garis peta 3 px (`--track-w`); ruas Jalan 4 px (`--track-live`) supaya terbaca kedua setelah kartu oranye; rel paralel berjarak 56.
+- Kesehatan kit (2026-11-09): baris tabel 40 (`--row-table`), kolom Yang perlu diurus 360 (`--col-health-issues`), tinggi grafik 288 (`--chart-h`), bilah bagian 3 px (`--share-w`).
 
 ## Komponen inti
 - **Stasiun:** lingkaran 16 (Selesai terisi `--text-2` + centang 10 px; Jalan terisi biru + titik kereta 6 px di ruas sebelumnya; Butuh kamu cincin oranye 3 px + "?" 10 px; Gagal cincin merah + silang; Siap cincin abu 2 px). Label: nama 13/500, status 12 abu, "x3" bila berulang.
@@ -185,6 +186,7 @@ Aturan: aksen yang disengaja = **biru ruas aktif** (hidup); oranye hanya untuk B
 - Kendali: Jeda · Lanjut · Stop · Lanjutkan. Izin: Setujui · Tolak · Selalu setujui.
 - Sapaan "kamu"; tanpa tanda seru; tombol 1-3 kata; waktu "14.37"; token "1,2 rb".
 - Penanda: "1 menunggu kamu ↓". Kotak ketik: "Tulis ke orkestrator".
+- Kesehatan kit: "Yang perlu diurus", "belum ada data" (bukan 0), "sebagian", "lalu <nilai>" + "naik/turun n%" (persen) atau "n poin" (selisih persen), "dari 3 item" untuk basis < 5; Asal item: awal · ditambah · perbaikan.
 
 ## Larangan khusus
 - Tidak ada kotak di sekitar stasiun; info stasiun maks 3 (nama, status, putaran).
@@ -213,6 +215,8 @@ Aturan: aksen yang disengaja = **biru ruas aktif** (hidup); oranye hanya untuk B
 | titik-fokus: 4-5 tombol berlatar solid saat popover/menu terbuka (sedang) | Run baru `?keadaan=folder*`, `model` | Yang terhitung: [Run baru] di rel, [Mulai], [Pakai <folder>] di popover, chip terpilih, tombol folder/menu yang terbuka. Popover adalah lapisan sementara dengan aksinya sendiri; saat tertutup (`keadaan=isi`) 0 temuan sedang |
 | copy-tombol 6 kata: tombol folder dan baris Terakhir dipakai (rendah) | Run baru | Isinya data (jejak path), bukan label aksi; nama aksesnya "Folder: …" dan "Pakai <nama>" |
 | big-n 28/700 hasil tes jadi "elemen terkuat" | `review-milestone.html` | Angka lulus adalah bukti itu sendiri (fokus rancangan = bukti); 28 adalah ukuran angka besar di skala |
+| titik-fokus: dua angka 28 hampir sama kuat (rendah) | Kesehatan kit | Keenam angka memang setara ukurannya; fokus dibedakan lewat warna `--bad` + chip ambang pada angka yang melewati aturan, dan skrip menempatkan angka merah "58,9 rb" sebagai elemen terkuat |
+| `--bad` dipakai untuk "melewati ambang" selain Gagal | Kesehatan kit | Perubahan buruk pada basis >= 5 adalah hal yang harus diurus (dashboard-design: merah hanya untuk perubahan buruk); ikonnya segitiga peringatan, bukan silang Gagal, dan selalu dengan chip teks ambang |
 
 ## Decision log
 | Tanggal | Perubahan | Alasan |
@@ -227,3 +231,14 @@ Aturan: aksen yang disengaja = **biru ruas aktif** (hidup); oranye hanya untuk B
 
 ## Rancangan layar: Panel Pengaturan (SettingsPanel, jalur cepat)
 Layar tugas (dial 3/2/4). Tugas: nyalakan/matikan bunyi, pilih tema. Fokus: saklar Bunyi (baris pertama, tinta penuh saat Nyala). Baca: judul > Bunyi > Tema. Panel kanan 336 px, bayangan --shadow-pop; saklar menulis "Nyala/Mati" (bukan hanya warna); tema 3 segmen, terpilih = tinta penuh. Tidak ada: notifikasi desktop, batch bawaan, folder kerja (Fase 2 nt03). HP: lembar kanan, target 44.
+
+## Rancangan layar: Kesehatan kit `/kesehatan` (KitHealthView, aplikasi `web/src/ui/`)
+- **Jenis:** dashboard (dial 5 / 3 / 5; ENERGY 2, RHYTHM 2, MOTION 1: tanpa kereta, tidak ada yang sedang jalan di sini). Pertanyaan (UX 6.3): di mana kit boros atau membuat saya menunggu, dan apakah membaik dibanding periode sebelumnya?
+- **Titik fokus:** angka yang melewati ambang (angka 28 berwarna `--bad` + chip ambang "> 1,5× median"). Alasannya, masalah harus terbaca dalam 3 detik, dan angka sehat tetap tinta/abu supaya tenang sampai ada yang salah. Merah dipakai karena ini perubahan buruk pada basis >= 5 (sama dengan Gagal di Daftar proyek: hal yang harus diurus); ikonnya segitiga peringatan, bukan silang Gagal.
+- **Urutan baca:** 1) angka bermasalah di deret 6 angka, 2) "Yang perlu diurus" di kanan grafik (fakta + tautan bukti), 3) grafik token per milestone, lalu rincian dan tabel.
+- **Blok atas ke bawah:** PageHead "Kesehatan kit" + rentang + "dibanding <periode sebelumnya>" (menjawab "dibanding apa") · saringan Proyek / Tim / Rentang di kanan kepala (UX: saringan pertama, disimpan di URL oleh fe) · deret 6 angka tanpa kartu, di atas `--bg`, dipisah garis tipis vertikal (DESIGN: tanpa kartu KPI; label 13, angka 28, pembanding 13 "dari 36,8 rb · naik 52%") · baris dua kolom: grafik (lebar) | Yang perlu diurus (360) supaya angka, masalah, dan grafik muat di atas lipatan 1440x900 · rincian tiga kolom berbeda lebar (token per agent 2fr dengan bilah bagian 3 px, menunggu per proyek 1fr, revisi per agent 1fr) · tabel item 50/halaman (diurut lewat kepala kolom, disaring Asal + cari).
+- **Bentuk tiap angka:** token per item, token per milestone, menunggu, revisi, melar = angka + pembanding periode lalu (teks, delta abu kecuali melewati ambang); agent paling boros = nama + bagian % (bilah 3 px di peringkat). Riwayat token per milestone = posisi (garis), karena pertanyaannya "membaik atau tidak dari waktu ke waktu".
+- **Konsep terlihat:** grafik = rel peta: garis 3 px jenis milestone terpilih dengan titik stasiun 12 per milestone selesai, label langsung di ujung garis; jenis lain garis abu tipis; periode sebelumnya berlatar `--sunk` dengan label. Bilah bagian per agent = ruas rel tipis. Status di tabel memakai bulatan yang sama dengan seluruh produk.
+- **Sengaja tidak ada:** kartu KPI, donat, legenda terpisah (label langsung), kalimat penjelas di bawah angka (penjelasan aturan di `title`), warna biru (tidak ada yang Jalan), tombol perbaikan kit (aksi = membuka bukti asal).
+- **Keadaan:** belum ada data (struktur tetap, tiap angka "belum ada data", satu baris "Angka muncul setelah run pertama selesai.", tanpa Yang perlu diurus) · sebagian (angka dari data belum lengkap diberi label "sebagian"; slot kh01b token per milestone dan melar "belum ada data") · basis < 5 ("dari 3 item", tanpa persen, tanpa tanda) · memuat (angka lama diredupkan, `aria-busy`) · galat (satu catatan di bawah kepala + [Coba lagi]). HP < 900 (tanpa tab, dibuka dari tautan): angka 2 kolom, grafik selebar layar, rincian dan tabel bertumpuk; tabel menggulir di dalam wadahnya.
+- **Pratinjau:** `/app/preview.html?layar=kesehatan&tema=terang|gelap&keadaan=sebagian|kosong|memuat|galat|kecil`.

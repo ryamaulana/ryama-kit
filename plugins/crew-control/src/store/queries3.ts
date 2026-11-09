@@ -67,3 +67,20 @@ export function upsertSetting(db: DatabaseSync, key: string, value: string): voi
 }
 export const selectSetting = (db: DatabaseSync, key: string): string | undefined =>
   (db.prepare('SELECT value FROM settings WHERE key = ?').get(key) as Row | undefined)?.value;
+
+// Kesehatan kit (kh01a): hanya sessions + agent_activity; runs dipakai untuk saringan proyek/tim dan judul run.
+export interface HealthSession { id: string; runId: string; projectId: string; title: string; startedAt: string; endedAt: string | null; tokens: Tokens }
+export interface HealthActivity { runId: string; projectId: string; agent: string; itemKey: string | null; status: string; startedAt: string; endedAt: string | null; tokens: Tokens }
+export interface HealthFilter { from: string; to: string; projectId?: string; teamId?: string }
+const toks = (r: Row): Tokens => ({ input: r.tok_input, output: r.tok_output, cacheRead: r.tok_cache_read, cacheWrite: r.tok_cache_write });
+export function selectHealth(db: DatabaseSync, f: HealthFilter): { sessions: HealthSession[]; activities: HealthActivity[] } {
+  // julianday: started_at tersimpan dengan/tanpa milidetik, perbandingan string tidak aman.
+  const where = (t: string) => `julianday(${t}.started_at) >= julianday(?) AND julianday(${t}.started_at) < julianday(?)
+    AND (? IS NULL OR COALESCE(r.project_id, r.project) = ?) AND (? IS NULL OR r.team_id = ?)`;
+  const args = [f.from, f.to, f.projectId ?? null, f.projectId ?? null, f.teamId ?? null, f.teamId ?? null];
+  const sessions = (db.prepare(`SELECT s.*, COALESCE(r.project_id, r.project) AS pid, r.title FROM sessions s JOIN runs r ON r.id = s.run_id WHERE ${where('s')} ORDER BY s.run_id, julianday(s.started_at), s.rowid`).all(...args) as Row[])
+    .map((r) => ({ id: r.id, runId: r.run_id, projectId: r.pid, title: r.title, startedAt: r.started_at, endedAt: r.ended_at, tokens: toks(r) }));
+  const activities = (db.prepare(`SELECT a.*, COALESCE(r.project_id, r.project) AS pid FROM agent_activity a JOIN runs r ON r.id = a.run_id WHERE ${where('a')} ORDER BY julianday(a.started_at), a.rowid`).all(...args) as Row[])
+    .map((r) => ({ runId: r.run_id, projectId: r.pid, agent: r.agent, itemKey: r.item_key, status: r.status, startedAt: r.started_at, endedAt: r.ended_at, tokens: toks(r) }));
+  return { sessions, activities };
+}

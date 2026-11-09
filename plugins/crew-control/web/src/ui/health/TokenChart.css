@@ -1,0 +1,37 @@
+/* Grafik token per milestone (Kesehatan kit). Hanya var(--...). */
+.tc { min-width: 0; display: flex; flex-direction: column; gap: var(--sp-12); }
+.tc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-16); flex-wrap: wrap; }
+.tc-head h2 { font-size: var(--fs-16); font-weight: var(--fw-semibold); }
+.tc-sum { font-size: var(--fs-13); color: var(--text-2); margin-top: var(--sp-4); }
+.tc-kinds { display: inline-flex; gap: var(--sp-4); padding: var(--sp-4); background: var(--sunk); border-radius: var(--radius-s); }
+.tc-kind {
+  min-height: var(--sp-32); padding: 0 var(--sp-12); border: 0; border-radius: var(--radius-s); background: transparent;
+  color: var(--text-2); font-size: var(--fs-13); font-weight: var(--fw-semibold); cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.tc-kind:hover { color: var(--text); }
+.tc-kind[aria-pressed="true"] { background: var(--surface); color: var(--text); }
+.tc-box { min-width: 0; height: var(--chart-h); overflow: hidden; }
+.tc-box svg { display: block; overflow: visible; }
+
+.tc-prev { fill: var(--sunk); }
+.tc-period { font-size: var(--fs-12); fill: var(--text-2); }
+.tc-grid { stroke: var(--line); stroke-width: var(--line-w); }
+.tc-tick { font-size: var(--fs-12); fill: var(--text-2); font-variant-numeric: tabular-nums; }
+.tc-empty { font-size: var(--fs-14); fill: var(--text-2); }
+
+.tc-s path { fill: none; stroke: var(--edge); stroke-width: calc(var(--line-w) * 2); stroke-linejoin: round; stroke-linecap: round; }
+.tc-s--on path { stroke: var(--text-2); stroke-width: var(--track-w); }
+.tc-dot { fill: var(--text-2); stroke: var(--surface); stroke-width: calc(var(--line-w) * 2); }
+.tc-dot--off { fill: var(--edge); stroke: none; }
+.tc-dot--part { fill: var(--surface); stroke: var(--text-2); stroke-width: var(--track-w); stroke-dasharray: 3 2; }
+.tc-hit { fill: transparent; }
+.tc-val { font-size: var(--fs-12); font-weight: var(--fw-semibold); fill: var(--text); font-variant-numeric: tabular-nums; }
+.tc-end { font-size: var(--fs-13); fill: var(--text-2); }
+.tc-end--on { font-weight: var(--fw-bold); fill: var(--text); }
+
+.tc-pt { cursor: pointer; }
+.tc-pt:hover .tc-dot { fill: var(--text); }
+.tc-pt:focus { outline: none; }
+.tc-pt:focus-visible .tc-hit { stroke: var(--focus); stroke-width: var(--focus-w); }
+.tc-pt:focus-visible .tc-dot { fill: var(--text); }

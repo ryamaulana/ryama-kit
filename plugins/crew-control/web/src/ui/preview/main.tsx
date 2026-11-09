@@ -9,6 +9,7 @@ import { NewRunView, type NewRunNotice } from '../screens/NewRunView.js';
 import { SettingsPanel, type ThemeChoice } from '../screens/SettingsPanel.js';
 import { ProjectDemo } from './projectDemo.js';
 import { ChatDemo } from './chatDemo.js';
+import { HealthDemo } from './healthDemo.js';
 import * as fx from './fixtures.js';
 import './preview.css';
 
@@ -140,12 +141,12 @@ function Preview() {
     setTheme(t);
     if (t === 'system') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
   };
-  const current = layar === 'baru' ? 'baru' : 'proyek';
+  const current = layar === 'baru' ? 'baru' : layar === 'kesehatan' ? 'kesehatan' : 'proyek';
   if (layar === 'chat') return <div className="pv-chatonly"><ChatDemo mode={keadaan === 'jeda' ? 'paused' : keadaan === 'selesai' ? 'done' : keadaan === 'desktop' ? 'desktop' : keadaan === 'henti' ? 'stopped' : 'run'} /></div>;
   return (
-    <AppShell nav={{ current, needsYou: layar === 'daftar' && keadaan ? 0 : 1, settingsOpen: settings, onNavigate: noNav, onOpenSettings: () => setSettings((s) => !s) }}
+    <AppShell nav={{ current, needsYou: layar === 'daftar' && keadaan ? 0 : 1, settingsOpen: settings, onNavigate: noNav, soon: ['riwayat'], onOpenSettings: () => setSettings((s) => !s) }}
       panel={<SettingsPanel open={settings} sound={sound} onSoundChange={setSound} theme={theme} onThemeChange={pickTheme} onClose={() => setSettings(false)} />}>
-      {layar === 'daftar' ? <Daftar /> : layar === 'baru' ? <Baru /> : layar === 'proyek' ? <ProjectDemo keadaan={keadaan} /> : <Kerangka />}
+      {layar === 'daftar' ? <Daftar /> : layar === 'baru' ? <Baru /> : layar === 'proyek' ? <ProjectDemo keadaan={keadaan} /> : layar === 'kesehatan' ? <HealthDemo keadaan={keadaan} /> : <Kerangka />}
       {/* layar=pengaturan: Kerangka + panel terbuka; keadaan=bunyi-mati */}
     </AppShell>
   );

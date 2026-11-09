@@ -19,6 +19,7 @@ export interface HarnessOptions {
   stopSoftMs?: number; // setelah Stop: tutup stdin bila claude belum berhenti
   stopKillMs?: number; // setelah Stop: matikan paksa seluruh pohon proses
   pauseDetachMs?: number; // Jeda lebih lama dari ini: proses ditutup, sesi terlepas (bawaan 50 mnt, ARCHITECTURE 7.E)
+  transcriptRoot?: string; // default ~/.claude/projects; tempat token sesi dibaca saat sesi berakhir
   clock?: Clock; // jam untuk batas Jeda; tes memakai jam tiruan
 }
 

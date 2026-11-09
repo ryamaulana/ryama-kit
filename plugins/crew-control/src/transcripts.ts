@@ -155,6 +155,8 @@ export function recordSessionUsage(store: Store, sessionId: string, transcriptPa
   for (const a of u.agents) {
     const r = (round.get(a.agent) ?? 0) + 1;
     round.set(a.agent, r);
+    const old = store.listActivities(row.runId).find((x) => x.id === a.id);
+    if (old) { store.saveActivity({ ...old, itemKey: a.itemKey ?? old.itemKey, modelUsed: a.modelUsed ?? old.modelUsed, toolCount: Math.max(old.toolCount, a.toolCount), tokens: a.tokens }); continue; }
     store.saveActivity({ id: a.id, runId: row.runId, sessionId, agent: a.agent, inTeam: true, itemKey: a.itemKey, round: r, status: 'done', startedAt: a.startedAt, endedAt: a.endedAt, modelUsed: a.modelUsed, toolCount: a.toolCount, files: [], tokens: a.tokens });
   }
   return u;

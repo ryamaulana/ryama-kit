@@ -2,7 +2,7 @@
 type NavDest = 'baru' | 'proyek' | 'riwayat' | 'kesehatan';
 
 /** Tujuan yang baru ada di fase 2: tampil "segera" di rel dan membuka halaman "Segera hadir". */
-export const SOON_DESTS: NavDest[] = ['riwayat', 'kesehatan'];
+export const SOON_DESTS: NavDest[] = ['riwayat'];
 export const isSoon = (dest: NavDest) => SOON_DESTS.includes(dest);
 
 /** Tujuan rel untuk sebuah path (UX.md bagian 4); null bila tidak punya tujuan (mis. Pengaturan). */
