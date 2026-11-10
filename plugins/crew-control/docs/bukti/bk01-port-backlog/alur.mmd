@@ -1,0 +1,9 @@
+flowchart TD
+  A[apply ops] --> B{zod BacklogOp valid?}
+  B -- tidak --> E[tolak semua, tanpa menjalankan]
+  B -- ya --> C{sesi proyek berjalan?}
+  C -- ya --> Q[antre per proyek]
+  Q -->|sesi selesai: flush| R
+  C -- tidak --> R[cek cli[0]=node, skrip di akar tepercaya]
+  R --> X[execFile argv shell:false, cwd proyek, --file backlog.json]
+  X --> S[snapshot: baca JSON, tanpa milestone = Backlog]

@@ -95,7 +95,7 @@ export function installNetworkSecurity(app: FastifyInstance, o: { tailscaleUsers
     }
   });
   app.addHook('onSend', async (_req, reply, payload) => {
-    if (String(reply.getHeader('content-type') ?? '').startsWith('text/html')) reply.header('content-security-policy', CSP);
+    if (!reply.hasHeader('content-security-policy') && String(reply.getHeader('content-type') ?? '').startsWith('text/html')) reply.header('content-security-policy', CSP);
     return payload;
   });
 }

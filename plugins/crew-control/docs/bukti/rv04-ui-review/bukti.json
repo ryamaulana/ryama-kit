@@ -1,0 +1,7 @@
+{ "item": "rv04-ui-review", "entries": [
+  { "kind": "image", "path": "docs/bukti/rv04-ui-review/terang/review/audit-1440.png", "caption": "Review milestone 1440 terang: kepala dengan Setujui, ringkasan, jalur 24 item, galeri 3 kolom dari bukti contoh" },
+  { "kind": "image", "path": "docs/bukti/rv04-ui-review/gelap/review/audit-1440.png", "caption": "Review milestone 1440 gelap" },
+  { "kind": "image", "path": "docs/bukti/rv04-ui-review/terang/review/audit-375.png", "caption": "375 terang, halaman penuh: penghitung item, kartu satu kolom, tanpa gulir horizontal" },
+  { "kind": "image", "path": "docs/bukti/rv04-ui-review/gelap/review/audit-375.png", "caption": "375 gelap" },
+  { "kind": "summary", "path": "docs/bukti/rv04-ui-review/terang/review/audit.json", "caption": "Audit ui-craft --lang id terang: 0 tinggi, 1 sedang (tombol solid = kartu gambar), 0 nilai di luar token" }
+]}

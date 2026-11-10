@@ -43,7 +43,7 @@
   }
 }
 /* Tambahan HP (layar proyek 375) */
-:root { --tap: 44px; --seg-thin: 2px; --measure-chat: 680px; }
+:root { --tap: 44px; --seg-thin: 2px; --measure-chat: 680px; --scrim: rgb(20 26 33 / .6); /* latar Lihat penuh (Review) */ }
 
 :root[data-theme="dark"] {
   --bg: #171B21; --surface: #1E232A; --sunk: #13171C; --line: #2E353E; --edge: #6F7A86;

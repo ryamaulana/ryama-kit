@@ -91,6 +91,13 @@ async function run(prompt) {
     await tool('Bash', { command: 'ping -n 60 127.0.0.1' });
     await sleep(60000);
   }
+  if (sc === 'agen-ulang') { // subagent "fe" dipanggil 3 kali dan selesai tiap kali, lalu run selesai
+    for (const i of [1, 2, 3]) {
+      out({ type: 'assistant', message: { role: 'assistant', content: [{ type: 'tool_use', id: 'tu' + i, name: 'Task', input: { subagent_type: 'fe', prompt: 'kerjakan ' + i, description: 'fe ' + i } }] } });
+      out({ type: 'user', message: { role: 'user', content: [{ type: 'tool_result', tool_use_id: 'tu' + i, content: 'beres', is_error: false }] } });
+    }
+    finish();
+  }
   if (sc === 'agen-selesai' || sc === 'agen-gagal') { // satu subagent "fe" selesai atau gagal, lalu run selesai
     out({ type: 'assistant', message: { role: 'assistant', content: [{ type: 'tool_use', id: 'tk1', name: 'Task', input: { subagent_type: 'fe', prompt: 'kerjakan', description: 'fe' } }] } });
     out({ type: 'user', message: { role: 'user', content: [{ type: 'tool_result', tool_use_id: 'tk1', content: sc === 'agen-gagal' ? 'gagal' : 'beres', is_error: sc === 'agen-gagal' }] } });

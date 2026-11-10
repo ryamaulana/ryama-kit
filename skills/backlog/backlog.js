@@ -17,6 +17,7 @@ const MD = path.join(path.dirname(FILE), 'BACKLOG.md');
 const STATUS = ['todo', 'running', 'done', 'failed', 'rejected', 'parked'];
 const VAL = { urgent: -1, high: 0, mid: 1, low: 2 };
 const MODELS = ['opus', 'sonnet', 'haiku'];
+const ORIGINS = ['asli', 'perbaikan', 'ditambah'];
 const die = (m) => { console.error('ERROR: ' + m); process.exit(1); };
 const list = (s) => (s ? String(s).split(',').map((x) => x.trim()).filter(Boolean) : []);
 
@@ -32,6 +33,16 @@ function problems(db) {
     if (!STATUS.includes(it.status)) out.push(`${it.id}: status tidak dikenal "${it.status}"`);
     if (!it.title) out.push(`${it.id}: judul kosong`);
     if (it.model && !MODELS.includes(it.model)) out.push(`${it.id}: model tidak dikenal "${it.model}" (${MODELS.join(', ')})`);
+  }
+  const ms = new Set();
+  for (const m of db.milestones || []) {
+    if (!m || !m.id || !m.name || !m.kind) out.push(`milestone tidak lengkap (perlu id, name, kind): ${JSON.stringify(m)}`);
+    else if (ms.has(m.id)) out.push(`milestone ganda: ${m.id}`); else ms.add(m.id);
+  }
+  for (const it of db.items) {
+    if (it.milestone && !ms.has(it.milestone)) out.push(`${it.id}: milestone "${it.milestone}" tidak ada`);
+    if (it.origin && !ORIGINS.includes(it.origin)) out.push(`${it.id}: origin tidak dikenal "${it.origin}" (${ORIGINS.join(', ')})`);
+    if (it.fixOf && !ids.has(it.fixOf)) out.push(`${it.id}: fixOf "${it.fixOf}" tidak ada`);
   }
   for (const it of db.items) for (const n of it.needs || []) {
     if (!ids.has(n)) out.push(`${it.id}: needs "${n}" tidak ada`);
@@ -63,7 +74,8 @@ const sorter = (db) => {
   const rank = (i) => (i.value === 'urgent' ? -1 : VERIFY.has(i.type) ? 0 : i.slice && started.has(i.slice) ? 1 : 2);
   return (a, b) => (rank(a) - rank(b)) || (VAL[a.value || 'mid'] - VAL[b.value || 'mid']) || (db.items.indexOf(a) - db.items.indexOf(b));
 };
-const readyList = (db) => db.items.filter((i) => isReady(db, i)).sort(sorter(db));
+const readyList = (db, ms) => db.items.filter((i) => isReady(db, i) && (!ms || i.milestone === ms)).sort(sorter(db));
+const msFlag = () => (typeof flags.milestone === 'string' ? flags.milestone : undefined);
 
 function render(db) {
   const c = (s) => db.items.filter((i) => i.status === s);
@@ -125,6 +137,7 @@ switch (cmd) {
     const items = Array.isArray(plan) ? plan : plan.items; if (!Array.isArray(items)) die('rencana harus array item atau {items:[...]}');
     const db = fs.existsSync(FILE) ? load() : { version: 1, project: plan.project || '', items: [] };
     if (plan.project && !db.project) db.project = plan.project;
+    if (Array.isArray(plan.milestones)) { db.milestones = db.milestones || []; for (const m of plan.milestones) { const o = db.milestones.find((x) => x.id === m.id); if (o) Object.assign(o, m); else db.milestones.push(m); } }
     const m = byId(db); let added = 0, updated = 0, kept = 0;
     for (const n of items) {
       const it = { status: 'todo', needs: [], criteria: [], context: [], ...n }; it.needs = list(it.needs); it.criteria = list(it.criteria); it.context = list(it.context);
@@ -137,15 +150,15 @@ switch (cmd) {
     save(db); console.log(`import: ${added} baru, ${updated} diperbarui, ${kept} dipertahankan (sudah berjalan/selesai)`); break;
   }
   case 'add': {
-    const db = load(); if (!flags.id || !flags.title) die('add --id <id> --title "<judul>" [--type --agent --needs a,b --criteria AC1 --context path --value --size --done --checkpoint --slice --model --park]');
+    const db = load(); if (!flags.id || !flags.title) die('add --id <id> --title "<judul>" [--type --agent --needs a,b --criteria AC1 --context path --value --size --done --checkpoint --slice --model --park --milestone <id> --origin asli|perbaikan|ditambah --fix-of <id>]');
     if (db.items.some((x) => x.id === flags.id)) die('id sudah ada: ' + flags.id);
-    db.items.push({ id: flags.id, title: flags.title, type: flags.type, agent: flags.agent, status: flags.park ? 'parked' : 'todo', needs: list(flags.needs), criteria: list(flags.criteria), context: list(flags.context), value: flags.value || 'mid', size: flags.size || 'm', done: flags.done, screen: flags.screen, slice: flags.slice, model: typeof flags.model === 'string' ? flags.model : undefined, checkpoint: flags.checkpoint, notes: flags.notes });
+    db.items.push({ id: flags.id, title: flags.title, type: flags.type, agent: flags.agent, status: flags.park ? 'parked' : 'todo', needs: list(flags.needs), criteria: list(flags.criteria), context: list(flags.context), value: flags.value || 'mid', size: flags.size || 'm', done: flags.done, screen: flags.screen, slice: flags.slice, model: typeof flags.model === 'string' ? flags.model : undefined, checkpoint: flags.checkpoint, notes: flags.notes, milestone: msFlag(), origin: typeof flags.origin === 'string' ? flags.origin : undefined, fixOf: typeof flags['fix-of'] === 'string' ? flags['fix-of'] : undefined });
     save(db); console.log('ditambah: ' + flags.id); break;
   }
   case 'list': { const db = load(); const rd = new Set(readyList(db).map((i) => i.id)); for (const i of db.items) { if (flags.status && i.status !== flags.status) continue; console.log(`${i.id}\t${i.status}${rd.has(i.id) ? '*siap' : ''}\t${i.type || '-'}\t${i.title}\tneeds:${(i.needs || []).join(',') || '-'}`); } break; }
-  case 'ready': { const db = load(); const r = readyList(db); if (flags.json) console.log(JSON.stringify(r, null, 2)); else console.log(r.map((i) => `${i.id}\t${i.type || '-'}\t${i.agent || '-'}${i.model ? '/' + i.model : ''}\t${i.title}`).join('\n') || '(tidak ada item siap)'); break; }
+  case 'ready': { const db = load(); const r = readyList(db, msFlag()); if (flags.json) console.log(JSON.stringify(r, null, 2)); else console.log(r.map((i) => `${i.id}\t${i.type || '-'}\t${i.agent || '-'}${i.model ? '/' + i.model : ''}\t${i.title}`).join('\n') || '(tidak ada item siap)'); break; }
   case 'next': {
-    const db = load(); const r = readyList(db);
+    const db = load(); const r = readyList(db, msFlag());
     if (!r.length) { const run = db.items.filter((i) => i.status === 'running'), fl = db.items.filter((i) => i.status === 'failed'), wt = db.items.filter((i) => i.status === 'todo');
       console.log(`TIDAK ADA ITEM SIAP. berjalan:${run.length} gagal:${fl.length} menunggu:${wt.length} ${wt.length || fl.length ? '(cek: node backlog.js md; item gagal perlu keputusan pemilik)' : '(backlog selesai)'}`); process.exit(2); }
     if (flags.json) console.log(JSON.stringify(r[0], null, 2)); else console.log(packet(db, r[0])); break;

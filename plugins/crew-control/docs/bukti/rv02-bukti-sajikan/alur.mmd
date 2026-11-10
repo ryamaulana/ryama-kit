@@ -1,0 +1,15 @@
+flowchart TD
+  A[GET /api/evidence/:id/file atau /asset?path=] --> B{id ada di tabel evidence dan proyek sah?}
+  B -- tidak --> N[404 not_found]
+  B -- ya --> C{path tercantum di bukti.json item itu?}
+  C -- tidak --> F[403 file_not_allowed]
+  C -- ya --> D{asset?}
+  D -- ya --> E{mockup, path relatif tanpa .. / absolut / backslash, ekstensi allowlist?}
+  E -- tidak --> F
+  D -- tidak --> G[realpath di dalam proyek]
+  E -- ya --> H[realpath di dalam folder mockup]
+  G --> I{berkas ada? gambar: tanda tangan cocok?}
+  H --> I
+  I -- hilang --> N2[404 not_found + details.path]
+  I -- salah --> F
+  I -- ok --> S[200 + nosniff; html: CSP sandbox allow-scripts]

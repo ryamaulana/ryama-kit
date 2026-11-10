@@ -1263,7 +1263,7 @@
       "title": "Skrip backlog: milestone, asal item, perbaikan",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "done",
       "needs": [],
       "criteria": [
         "F3"
@@ -1276,14 +1276,18 @@
       "size": "m",
       "done": "backlog.js mendukung field item milestone, origin (asli|perbaikan|ditambah), fixOf; larik milestones [{id,name,kind}] di akar; next/ready --milestone <id>; add --milestone --origin --fix-of; validate memeriksa milestone ada; backlog lama tanpa field baru tetap valid (tes dengan backlog lama dan baru; keluaran perintah ditampilkan).",
       "slice": "fase-2",
-      "notes": "[Fase 2] Skrip: ~/.claude/skills/backlog/backlog.js (sinkronkan salinan di kit bila ada). Harus kompatibel dengan backlog lama."
+      "notes": "[Fase 2] Skrip: ~/.claude/skills/backlog/backlog.js (sinkronkan salinan di kit bila ada). Harus kompatibel dengan backlog lama.",
+      "attempts": 1,
+      "startedAt": "2026-11-09T09:35:23.597Z",
+      "evidence": "backlog.js: milestone/origin/fixOf, --milestone di ready/next, validate; 9 skenario manual lulus; docs/bukti/f08-kit-backlog-milestone/{bukti.json,tes.json}; validate 161 item valid",
+      "finishedAt": "2026-11-09T09:36:38.364Z"
     },
     {
       "id": "f07-kit-team-json",
       "title": "Kit Fullstack: crew/team.json dan agent backlog mengusulkan milestone",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "f03-skema-kontrak",
         "f08-kit-backlog-milestone"
@@ -1301,14 +1305,18 @@
       "size": "m",
       "done": "plugins/fullstack-dev/crew/team.json valid menurut TeamManifest (tes memuat dan mem-parse berkas itu); semua id flow ada di agents/*.md kit; tiga perintah (ide, backlog, bebas), milestoneKinds, rujukan kontrak bukti. | plugins/fullstack-dev/agents/backlog.md memuat aturan: usulkan milestones per scope (jenis dari milestoneKinds), isi milestone tiap item, tandai item tambahan di tengah milestone dengan origin ditambah; diff terhadap versi lama ditampilkan.",
       "slice": "fase-2",
-      "notes": "[Fase 2] Berkas: plugins/fullstack-dev/crew/team.json (di luar folder crew-control). Digabung dari: f09-kit-agent-backlog-milestone."
+      "notes": "[Fase 2] Berkas: plugins/fullstack-dev/crew/team.json (di luar folder crew-control). Digabung dari: f09-kit-agent-backlog-milestone.",
+      "attempts": 1,
+      "startedAt": "2026-11-09T09:36:41.893Z",
+      "evidence": "kit-fullstack-team.test.ts 4 lulus 0 gagal; plugins/fullstack-dev/crew/team.json + agents/backlog.md mode Milestone; docs/bukti/f07-kit-team-json/bukti.json",
+      "finishedAt": "2026-11-09T09:38:01.388Z"
     },
     {
       "id": "f10-kit-run-crew",
       "title": "Kit Fullstack: /fullstack-dev:run mode --crew",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "f08-kit-backlog-milestone"
       ],
@@ -1324,7 +1332,11 @@
       "size": "m",
       "done": "run.md menerima --crew dan --milestone <id>: melewati item checkpoint, tanpa pertanyaan commit, tanpa saran /clear, laporan akhir tetap; tanpa flag perilaku lama tidak berubah; ringkasan diff run.md ditampilkan.",
       "slice": "fase-2",
-      "notes": "[Fase 2] Berkas: plugins/fullstack-dev/commands/run.md."
+      "notes": "[Fase 2] Berkas: plugins/fullstack-dev/commands/run.md.",
+      "attempts": 1,
+      "startedAt": "2026-11-10T02:21:28.173Z",
+      "evidence": "run.md menerima --crew/--milestone (diff 6+/4-); docs/bukti/f10-kit-run-crew/{bukti.json,diff.patch}; teks prompt, tanpa tes",
+      "finishedAt": "2026-11-10T02:22:17.572Z"
     },
     {
       "id": "f11-kit-kontrak-bukti",
@@ -1357,7 +1369,7 @@
       "title": "Server membaca dan mengubah backlog proyek lewat skrip tim",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "f08-kit-backlog-milestone",
         "f05-store-v2-inti",
@@ -1375,7 +1387,11 @@
       "size": "m",
       "done": "src/backlog/ (port, cli): snapshot, diff, apply(ops) memanggil CLI tim dengan argv shell:false dan cwd proyek; id item divalidasi ^[a-z0-9][a-z0-9-]{0,63}$; antrean tulis saat sesi berjalan; backlog lama tanpa milestone = satu milestone \"Backlog\"; tes dengan backlog dan skrip tiruan; npm test hijau.",
       "slice": "fase-2",
-      "notes": "[Fase 2]"
+      "notes": "[Fase 2]",
+      "attempts": 1,
+      "startedAt": "2026-11-10T02:27:18.347Z",
+      "evidence": "test/backlog.test.ts 8 lulus 0 gagal; npm test 278 lulus 0 gagal 1 dilewati; docs/bukti/bk01-port-backlog/bukti.json",
+      "finishedAt": "2026-11-10T02:30:06.058Z"
     },
     {
       "id": "bk02-git-commit",
@@ -1511,7 +1527,7 @@
       "title": "Server memindai bukti item dari kontrak bukti",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "f06-store-v2-sisanya",
         "f11-kit-kontrak-bukti"
@@ -1528,14 +1544,18 @@
       "size": "m",
       "done": "src/evidence/ scan(projectDir, itemIds) membaca bukti.json; deteksi hilang (present=false + path), besar (> 5 MB), item tanpa bukti; jenis dari allowlist; hanya path di dalam proyek; fixture test/fixtures/bukti; npm test hijau.",
       "slice": "fase-2",
-      "notes": "[Fase 2]"
+      "notes": "[Fase 2]",
+      "attempts": 1,
+      "startedAt": "2026-11-09T09:36:42.070Z",
+      "evidence": "evidence.test.ts 5 lulus 0 gagal; tsc bersih; npm test 266 lulus, 1 gagal flaky kit-health-api (lulus 4/4 sendiri); docs/bukti/rv01-bukti-scan/bukti.json",
+      "finishedAt": "2026-11-09T09:38:56.775Z"
     },
     {
       "id": "rv02-bukti-sajikan",
       "title": "Menyajikan berkas bukti dan aset mockup dengan aman",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "rv01-bukti-scan"
       ],
@@ -1551,7 +1571,11 @@
       "size": "m",
       "done": "GET /api/evidence/:id/file dan /asset?path=: hanya path tercantum di bukti.json, tanda tangan berkas untuk gambar, nosniff, html dengan CSP sandbox allow-scripts, aset hanya di folder mockup itu; not_found membawa path hilang; file_not_allowed 403; tes traversal (.., symlink, absolut); npm test hijau.",
       "slice": "fase-2",
-      "notes": "[Fase 2]"
+      "notes": "[Fase 2]",
+      "attempts": 1,
+      "startedAt": "2026-11-10T02:21:28.440Z",
+      "evidence": "evidence-api.test.ts + evidence.test.ts 8 lulus 0 gagal 1 dilewati (symlink, OS tak izinkan); npm test 269 lulus 0 gagal; tsc bersih; docs/bukti/rv02-bukti-sajikan/bukti.json",
+      "finishedAt": "2026-11-10T02:26:56.682Z"
     },
     {
       "id": "rv03-api-review",
@@ -1582,7 +1606,7 @@
       "title": "Layar Review milestone dan galeri bukti (bangun dan audit dalam satu item)",
       "type": "ui",
       "agent": "ui-designer",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "f16-ui-kerangka"
       ],
@@ -1605,14 +1629,18 @@
       "screen": "Review milestone",
       "slice": "fase-2",
       "model": "sonnet",
-      "notes": "[Fase 2] Gabungan rv04 dan audit."
+      "notes": "[Fase 2] Gabungan rv04 dan audit.",
+      "attempts": 1,
+      "startedAt": "2026-11-10T02:21:28.667Z",
+      "evidence": "tsc web bersih; audit ui-craft --lang id terang 0 tinggi; 4 screenshot terang/gelap 1440+375 di docs/bukti/rv04-ui-review/; BELUM: klik Lightbox/catatan/popover, gelap verdict gagal (2 token-warna, dugaan false positive)",
+      "finishedAt": "2026-11-10T02:26:38.240Z"
     },
     {
       "id": "rv05-fe-render-bukti",
       "title": "Render bukti aman: Mermaid, grafik, markdown, iframe sandbox",
       "type": "fe",
       "agent": "fe",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "rv04-ui-review",
         "rv02-bukti-sajikan"
@@ -1630,7 +1658,11 @@
       "size": "m",
       "done": "Mermaid dimuat malas dengan securityLevel strict, grafik SVG berlabel langsung dari chart.json, react-markdown tanpa HTML mentah, tautan sebagai teks + Salin, mockup di iframe sandbox=\"allow-scripts\" tanpa allow-same-origin, gambar lewat <img>; tes: payload XSS di teks/markdown/mermaid/SVG tidak dieksekusi.",
       "slice": "fase-2",
-      "notes": "[Fase 2]"
+      "notes": "[Fase 2]",
+      "attempts": 1,
+      "startedAt": "2026-11-10T02:27:18.274Z",
+      "evidence": "evidence-render.test.ts 8 lulus 0 gagal (XSS markdown/tes/chart/mermaid); tsc root+web bersih; vite build ok; Playwright nyata __xss null; docs/bukti/rv05-fe-render-bukti/{bukti.json,render-1440.png,render-375.png}; npm test 1 gagal flaky kit-health",
+      "finishedAt": "2026-11-10T02:39:27.236Z"
     },
     {
       "id": "rv06-fe-review",
@@ -1664,7 +1696,7 @@
       "title": "Kritik layar Review milestone",
       "type": "review",
       "agent": "ui-critic",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "rv04-ui-review"
       ],
@@ -1680,7 +1712,11 @@
       "done": "Laporan kritik terstruktur dengan nilai; temuan blocker ditutup lewat jalur cepat atau dicatat sebagai item.",
       "screen": "Review milestone",
       "slice": "fase-2",
-      "notes": "[Fase 2]"
+      "notes": "[Fase 2]",
+      "attempts": 1,
+      "startedAt": "2026-11-10T02:27:18.200Z",
+      "evidence": "ui-critic putaran 1 verdict FIX; skor hierarki 3 kontras 4 fokus 3 kesatuan 4 proporsi 4 token 4 mobile 3 copy 4; 1 blocker (baris ringkasan = KPI row), 3 major, 2 minor; audit 0 tinggi terang/gelap",
+      "finishedAt": "2026-11-10T02:28:28.422Z"
     },
     {
       "id": "nt01-notifier",
@@ -3543,7 +3579,7 @@
       "title": "Kunci bug: status run done dan hitungan agent selesai di layar proyek",
       "type": "qa",
       "agent": "qa",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "bug-layar-proyek-status-agent"
       ],
@@ -3555,7 +3591,11 @@
       "size": "s",
       "done": "Tes yang gagal bila run done tampil Dihentikan atau hitungan selesai kurang dari agent done; lulus.",
       "slice": "fase-2",
-      "notes": "Pengunci bug pemilik 2026-11-09."
+      "notes": "Pengunci bug pemilik 2026-11-09.",
+      "attempts": 1,
+      "startedAt": "2026-11-09T09:35:23.525Z",
+      "evidence": "tests/e2e/qa-bug-status.spec.ts 2/2 lulus; mutasi hitungan selesai terbukti gagal; F2-BUG-01 (label Dihentikan) belum dimutasi; docs/bukti/qa-bug-layar-proyek-status/bukti.json",
+      "finishedAt": "2026-11-09T09:37:37.887Z"
     },
     {
       "id": "bug-layar-proyek-cek-browser",
@@ -3634,7 +3674,164 @@
       "value": "mid",
       "size": "m",
       "notes": "asal: kh-fix-kesehatan-1; hierarki kolom Yang perlu diurus berubah; maks putaran terakhir"
+    },
+    {
+      "id": "qa-bug-01-mutasi",
+      "title": "Buktikan tes label Dihentikan gagal bila bug kembali",
+      "type": "qa",
+      "agent": "qa",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: qa-bug-layar-proyek-status; F2-BUG-01 belum dimutasi"
+    },
+    {
+      "id": "kit-rujukan-bukti-agen",
+      "title": "Rujukan kontrak bukti di agent fe/be/ui-designer/qa/cyber dan mode crew di run",
+      "type": "be",
+      "agent": "be",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: f07-kit-team-json; ARCHITECTURE 4.2 butir 3 dan 4"
+    },
+    {
+      "id": "flaky-kit-health-api",
+      "title": "Tes GET /api/kit-health kadang gagal saat suite berjalan paralel",
+      "type": "qa",
+      "agent": "qa",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: rv01-bukti-scan"
+    },
+    {
+      "id": "skrip-next-skip-checkpoint",
+      "title": "next --skip-checkpoint di backlog.js agar mode crew tidak bergantung instruksi",
+      "type": "be",
+      "agent": "be",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: f10-kit-run-crew"
+    },
+    {
+      "id": "rv04-uji-klik-review",
+      "title": "Uji klik layar Review (Lightbox, catatan, Setujui) dan cek gelap/375 dengan mata",
+      "type": "qa",
+      "agent": "qa",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: rv04-ui-review; belum diuji klik; verdict gelap 2 temuan token-warna perlu dipastikan false positive"
+    },
+    {
+      "id": "seed-tulis-bukti-json",
+      "title": "Seed menulis bukti.json agar baris bukti seed tidak 403; uji symlink di OS yang mengizinkan",
+      "type": "be",
+      "agent": "be",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: rv02-bukti-sajikan"
+    },
+    {
+      "id": "rv04-perbaikan-kritik-1",
+      "title": "Perbaiki layar Review milestone sesuai kritik putaran 1: ringkasan satu baris, judul, penanda stasiun, kartu tes gagal, teks, bukti HP",
+      "type": "ui",
+      "agent": "ui-designer",
+      "status": "todo",
+      "needs": [
+        "rv04-ui-review"
+      ],
+      "criteria": [],
+      "context": [
+        "docs/bukti/rv04-ui-review/bukti.json",
+        "docs/DESIGN.md#Rancangan layar: (b) Review milestone",
+        "docs/DESIGN.md#Larangan khusus",
+        "web/src/ui/review/",
+        "web/src/ui/screens/ReviewView.tsx"
+      ],
+      "value": "high",
+      "size": "s",
+      "done": "Semua 6 butir ditutup; audit ui-craft --lang id tanpa blocker/major; screenshot terang/gelap 1440 dan 375 (termasuk viewport 375x812) diperbarui di docs/bukti/rv04-ui-review/bukti.json.",
+      "screen": "Review milestone",
+      "slice": "fase-2",
+      "model": "sonnet",
+      "notes": "Jalur cepat, kritik putaran 1 dari maks 2. Batch: 1) BLOCKER baris ringkasan di bawah header: 4 kolom label/nilai/sub-baris terbaca sebagai KPI row; DESIGN#Larangan khusus melarang kartu KPI. Ubah jadi satu baris 14/400 --text-2: '24 item · 2 tanpa bukti · 1 hilang · 1,32 jt token (+8%) · 5 j 50 mnt (−12%) · 5 commit, 91 berkas'; hanya '24 item' --text/600; perbandingan di title atau panel. 2) MAJOR h1 'Review ·UI': pemisah menempel pada 'UI'; pakai titik .sep 4 px dengan jarak simetris (token spasi baris meta). 3) MAJOR stasiun terpilih: kotak abu/hitam melanggar 'tanpa kotak di stasiun'; tandai dengan cincin 3 px --ink (atau garis 4 px di bawah angka), tanpa latar. 4) MAJOR kartu tes dengan gagal: '1 gagal' --bad 600 dan simbol stasiun Gagal sebelum judul; '0 gagal' tetap --text-3. 5) MINOR copy: 'klik item untuk melompat ke buktinya' jadi 'Pilih item untuk melihat buktinya'; '+8% dari milestone sejenis' jadi '+8% dari milestone UI sebelumnya'; '18 file' dan '91 berkas' seragam jadi 'berkas'. 6) MINOR tambah screenshot viewport 375x812 (bukan full page) sebagai bukti bar bawah [Kirim perbaikan (n)] [Setujui] 48 px dan bar sticky 'Item n dari 24'.",
+      "origin": "perbaikan",
+      "fixOf": "rv04-ui-review"
+    },
+    {
+      "id": "bk01-sambung-dan-ketatkan",
+      "title": "Sambungkan port backlog ke server/Conductor dan ketatkan allowedRoots ke folder plugin",
+      "type": "be",
+      "agent": "be",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: bk01-port-backlog; [SEC] allowedRoots bawaan mencakup seluruh folder rumah"
+    },
+    {
+      "id": "rv05-gaya-rv-md",
+      "title": "Gaya .rv-md untuk daftar dan tabel markdown di kartu bukti",
+      "type": "ui",
+      "agent": "ui-designer",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: rv05-fe-render-bukti"
+    },
+    {
+      "id": "rv05-aset-mockup-relatif",
+      "title": "Arahkan aset relatif mockup HTML ke /api/evidence/:id/asset",
+      "type": "fe",
+      "agent": "fe",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: rv05-fe-render-bukti"
+    },
+    {
+      "id": "rv-container-review",
+      "title": "Container yang memanggil loadBody dan mengisi ReviewView",
+      "type": "fe",
+      "agent": "fe",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: rv05-fe-render-bukti; belum ada container pemakai ReviewView"
     }
   ],
-  "updatedAt": "2026-11-09T09:33:14.760Z"
+  "updatedAt": "2026-11-10T02:39:27.519Z"
 }

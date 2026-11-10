@@ -6,8 +6,9 @@
     "strict": true,
     "allowJs": true,
     "noEmit": true,
+    "jsx": "react-jsx",
     "skipLibCheck": true,
-    "types": ["node"]
+    "types": ["node", "vite/client"]
   },
-  "include": ["src", "test"]
+  "include": ["src", "test", "web/src"]
 }

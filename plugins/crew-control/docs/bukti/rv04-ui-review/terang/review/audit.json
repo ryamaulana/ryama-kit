@@ -1,0 +1,264 @@
+[
+  {
+    "viewport": {
+      "w": 375,
+      "h": 812
+    },
+    "counts": {
+      "high": 0,
+      "medium": 1,
+      "low": 10
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        13,
+        14,
+        16,
+        18,
+        28
+      ],
+      "keluargaHuruf": [
+        "Overpass",
+        "Overpass Mono"
+      ],
+      "nilaiSpasi": 10,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [
+        4,
+        8
+      ],
+      "bayangan": 0,
+      "warnaTeks": 4,
+      "tombolSolidDiLayarPertama": 4,
+      "elemenTerkuat": [
+        "div.rv-bign \"14 lulus0 gagal\"",
+        "div.rv-bign \"22 lulus0 gagal\"",
+        "div.rv-bign \"9 lulus1 gagal\""
+      ],
+      "tepiKiriTerbanyak": [
+        "32px(47)",
+        "40px(25)",
+        "52px(25)",
+        "24px(24)",
+        "16px(21)",
+        "270px(20)"
+      ],
+      "jumlahGambar": 9,
+      "kataJudulTerpanjang": 4,
+      "jumlahSvg": 17,
+      "warnaAksen": 2,
+      "grupKartuSeragam": 2,
+      "jumlahKartuSeragam": 29,
+      "kandidatFokus": [
+        "div.rv-bign \"14 lulus0 gagal\"",
+        "h1 \"Review · UI\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 0,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "titik-fokus",
+        "detail": "4 tombol/tautan berlatar solid di layar pertama; terlalu banyak yang berebut perhatian (biasanya 1-2 aksi utama)"
+      },
+      {
+        "sev": "low",
+        "rule": "copy-ulang",
+        "detail": "kalimat yang sama muncul dua kali: \"Agent tidak menyimpan hasil yang bisa dilihat untuk item ini.\"",
+        "at": "p \"Agent tidak menyimpan hasil \""
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "tombol 6 kata (ideal 1-3): \"items idjudulstatus bukti item_idjenispath 1..nLihat penuh\"",
+        "at": "button.rv-media \"items idjudulstatus bukti it\""
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "tombol 9 kata (ideal 1-3): \"14 lulus0 gagaltest/evidence.test.ts14 tes lulus dalam 2,1 detikLihat \"",
+        "at": "button.rv-media \"14 lulus0 gagaltest/evidence\""
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "tombol 7 kata (ideal 1-3): \"22 lulus0 gagaltest/run.test.ts, test/api.test.ts22 tes lulusLihat pen\"",
+        "at": "button.rv-media \"22 lulus0 gagaltest/run.test\""
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "tombol 13 kata (ideal 1-3): \"9 lulus1 gagaltests/e2e/jeda.spec.ts1 tes gagal: tombol Lanjut belum a\"",
+        "at": "button.rv-media \"9 lulus1 gagaltests/e2e/jeda\""
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "tombol 10 kata (ideal 1-3): \"be212 rb tokenfe180 rb tokenui-designer164 rb tokenqa96 rb tokenLihat \"",
+        "at": "button.rv-media \"be212 rb tokenfe180 rb token\""
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "tombol 16 kata (ideal 1-3): \"Token API di logSedang, diperbaikiPath keluar folder kerjaSedang, dipe\"",
+        "at": "button.rv-media \"Token API di logSedang, dipe\""
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "tombol 7 kata (ideal 1-3): \"src/evidence/scan.ts+212 -18src/server/routes.ts+64 -9test/evidence.te\"",
+        "at": "button.rv-media \"src/evidence/scan.ts+212 -18\""
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "tombol 6 kata (ideal 1-3): \"31 lulus0 gagaltests/e2e/a11y.spec.ts31 tes lulusLihat penuh\"",
+        "at": "button.rv-media \"31 lulus0 gagaltests/e2e/a11\""
+      },
+      {
+        "sev": "low",
+        "rule": "kartu-seragam",
+        "detail": "2 grup kartu identik (29 kartu); pastikan ada hierarki, bukan template (antislop-ui: Copy-Paste Feature Cards)"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "counts": {
+      "high": 0,
+      "medium": 1,
+      "low": 10
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        13,
+        14,
+        16,
+        18,
+        28
+      ],
+      "keluargaHuruf": [
+        "Overpass",
+        "Overpass Mono"
+      ],
+      "nilaiSpasi": 7,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [
+        4,
+        8
+      ],
+      "bayangan": 0,
+      "warnaTeks": 4,
+      "tombolSolidDiLayarPertama": 9,
+      "elemenTerkuat": [
+        "div.rv-bign \"14 lulus0 gagal\"",
+        "div.rv-bign \"22 lulus0 gagal\"",
+        "div.rv-bign \"9 lulus1 gagal\""
+      ],
+      "tepiKiriTerbanyak": [
+        "172px(20)",
+        "574px(17)",
+        "582px(17)",
+        "156px(14)",
+        "164px(10)",
+        "192px(10)"
+      ],
+      "jumlahGambar": 9,
+      "kataJudulTerpanjang": 7,
+      "jumlahSvg": 17,
+      "warnaAksen": 2,
+      "grupKartuSeragam": 3,
+      "jumlahKartuSeragam": 15,
+      "kandidatFokus": [
+        "div.rv-bign \"14 lulus0 gagal\"",
+        "h1 \"Review · UI\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 0,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "titik-fokus",
+        "detail": "9 tombol/tautan berlatar solid di layar pertama; terlalu banyak yang berebut perhatian (biasanya 1-2 aksi utama)"
+      },
+      {
+        "sev": "low",
+        "rule": "copy-ulang",
+        "detail": "kalimat yang sama muncul dua kali: \"Agent tidak menyimpan hasil yang bisa dilihat untuk item ini.\"",
+        "at": "p \"Agent tidak menyimpan hasil \""
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "tombol 6 kata (ideal 1-3): \"items idjudulstatus bukti item_idjenispath 1..nLihat penuh\"",
+        "at": "button.rv-media \"items idjudulstatus bukti it\""
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "tombol 9 kata (ideal 1-3): \"14 lulus0 gagaltest/evidence.test.ts14 tes lulus dalam 2,1 detikLihat \"",
+        "at": "button.rv-media \"14 lulus0 gagaltest/evidence\""
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "tombol 7 kata (ideal 1-3): \"22 lulus0 gagaltest/run.test.ts, test/api.test.ts22 tes lulusLihat pen\"",
+        "at": "button.rv-media \"22 lulus0 gagaltest/run.test\""
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "tombol 13 kata (ideal 1-3): \"9 lulus1 gagaltests/e2e/jeda.spec.ts1 tes gagal: tombol Lanjut belum a\"",
+        "at": "button.rv-media \"9 lulus1 gagaltests/e2e/jeda\""
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "tombol 10 kata (ideal 1-3): \"be212 rb tokenfe180 rb tokenui-designer164 rb tokenqa96 rb tokenLihat \"",
+        "at": "button.rv-media \"be212 rb tokenfe180 rb token\""
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "tombol 16 kata (ideal 1-3): \"Token API di logSedang, diperbaikiPath keluar folder kerjaSedang, dipe\"",
+        "at": "button.rv-media \"Token API di logSedang, dipe\""
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "tombol 7 kata (ideal 1-3): \"src/evidence/scan.ts+212 -18src/server/routes.ts+64 -9test/evidence.te\"",
+        "at": "button.rv-media \"src/evidence/scan.ts+212 -18\""
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "tombol 6 kata (ideal 1-3): \"31 lulus0 gagaltests/e2e/a11y.spec.ts31 tes lulusLihat penuh\"",
+        "at": "button.rv-media \"31 lulus0 gagaltests/e2e/a11\""
+      },
+      {
+        "sev": "low",
+        "rule": "kartu-seragam",
+        "detail": "3 grup kartu identik (15 kartu); pastikan ada hierarki, bukan template (antislop-ui: Copy-Paste Feature Cards)"
+      }
+    ]
+  }
+]

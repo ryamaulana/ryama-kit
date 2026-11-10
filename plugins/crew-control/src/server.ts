@@ -16,6 +16,7 @@ import { DesktopSessions } from './desktop.js';
 import { buildBoard, detail, findProject } from './board.js';
 import { createCatalog } from './teams/catalog.js';
 import { HarnessError, type Harness } from './harness/index.js';
+import { open as openEvidence, EvidenceFileError } from './evidence/index.js';
 import { browseFolder, createFolder, listProjects, projectId, PathError, resolveProject } from './projects.js';
 import { installNetworkSecurity, isAllowedHost, isAllowedOrigin, isAllowedPeer, isLoopback } from './security.js';
 import type { Store } from './store/index.js';
@@ -93,6 +94,7 @@ export function createApp(o: AppOptions): FastifyInstance {
 
   app.setErrorHandler((e: any, _req, reply) => {
     if (e instanceof HarnessError) return err(reply, e.status, e.code, e.message, e.details);
+    if (e instanceof EvidenceFileError) return err(reply, e.status, e.code, e.message, e.details);
     if (e instanceof PathError) return err(reply, e.code === 'folder_exists' ? 409 : 400, e.code, e.message);
     if (e instanceof z.ZodError) return err(reply, 500, 'internal_error', 'Galat internal.'); // respons gagal kontrak: bug server
     if (e.statusCode && e.statusCode < 500) return err(reply, e.statusCode, 'invalid_request', 'Permintaan tidak valid.');
@@ -264,6 +266,21 @@ export function createApp(o: AppOptions): FastifyInstance {
       evidence: [...keys].flatMap((k) => store.listEvidence(pid, k)).map(({ id, itemKey, kind, path, caption, size, present }) => ({ id, itemKey, kind, path, caption, size, present })),
     });
   });
+
+  // [SEC] Berkas bukti: id -> baris bukti -> proyek sah -> hanya path yang tercantum di bukti.json.
+  const sendEvidence = (req: { params: unknown; query: unknown }, reply: FastifyReply, asset: boolean) => {
+    const row = store.getEvidence((req.params as { id: string }).id);
+    const proj = row && store.getProject(row.projectId);
+    if (!row || !proj) throw new HarnessError('not_found', 'Bukti tidak ditemukan.', 404);
+    let dir: string;
+    try { dir = resolveProject(o.workRoot, proj.path); } catch { throw new HarnessError('not_found', 'Folder proyek tidak ditemukan.', 404); }
+    const q = (req.query as { path?: unknown }).path;
+    if (asset && typeof q !== 'string') throw new EvidenceFileError('file_not_allowed', 'Path aset wajib diisi.', 403);
+    const f = openEvidence(dir, row.itemKey, row.path, asset ? (q as string) : undefined);
+    return reply.header('Content-Length', f.size).type(f.contentType).headers(f.headers).send(f.stream);
+  };
+  app.get('/api/evidence/:id/file', async (req, reply) => sendEvidence(req, reply, false));
+  app.get('/api/evidence/:id/asset', async (req, reply) => sendEvidence(req, reply, true));
 
   app.post('/api/runs/:id/messages', async (req, reply) => {
     const { text } = parse(OwnerMessageRequest, req.body);

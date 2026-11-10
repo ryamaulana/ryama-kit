@@ -1,0 +1,3 @@
+{"item":"f08-kit-backlog-milestone","entries":[
+{"kind":"mermaid","path":"docs/bukti/f08-kit-backlog-milestone/alur.mmd","caption":"Alur add dan validasi milestone, origin, fixOf serta filter ready/next."},
+{"kind":"tests","path":"docs/bukti/f08-kit-backlog-milestone/tes.json","caption":"Skenario backlog lama dan baru lulus, input tidak valid ditolak."}]}

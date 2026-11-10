@@ -20,6 +20,12 @@ Ikuti skill `project-context` (cari PRD dulu) dan skill `backlog` (aturan, bentu
 
 5. **Atur model** (pemilik minta hemat token, atau backlog lama tanpa `model`): tentukan model tiap item `todo` sesuai tabel aturan 7 skill, lalu `set <id,id2,...> --model <x>` per kelompok. Item `l` untuk be/fe/qa yang belum dipecah (`validate` menyebutnya): pecah per seam sesuai aturan 3. Layar baru `ui-designer` yang besar dan belum dipecah: pecah sesuai aturan 8 (rencana JSON lewat `import`, termasuk memindahkan `needs` item yang bergantung). Laporkan jumlah item per model dan layar yang dipecah.
 
+6. **Milestone** (saat Susun awal atau scope baru): bila `crew/team.json` tim ada, baca `milestoneKinds` darinya (tanpa berkas itu, lewati bagian ini).
+   - Usulkan `milestones: [{id, name, kind}]` di rencana JSON per scope; `kind` HARUS salah satu `milestoneKinds`. Ukuran lazim 10-25 item per milestone (mis. "UI 24 item"). Pemilik menyetujuinya sekali di awal; tampilkan usulan sebagai tabel (id, nama, jenis, jumlah item).
+   - Isi `milestone` pada setiap item (`add --milestone <id>` atau di rencana JSON); item `origin: asli` kecuali jelas lain. Perbaikan atas item lain: `--origin perbaikan --fix-of <id>`.
+   - Item yang ditambah di tengah milestone yang sedang berjalan: beri `--milestone <id milestone itu>` dan `--origin ditambah` agar masuk milestone yang sama dan penambahannya tercatat. Tanpa tanda ini item tidak boleh masuk milestone yang sedang berjalan.
+   - Saat memperbarui backlog yang sudah ada, tampilkan diff terhadap versi lama (milestone baru/berubah, item yang pindah milestone, item `ditambah`) sebelum menyimpulkan; jalankan `validate` sesudahnya.
+
 Perbarui `docs/PROJECT.md` (tahap, jumlah selesai/total). Jangan mengubah PRD. Jangan mengedit `backlog.json` atau `BACKLOG.md` dengan tangan.
 
 Laporan akhir (Indonesia, ringkas): progres (selesai/total), batch berikutnya, item yang menunggu keputusan pemilik, dan satu langkah berikutnya.

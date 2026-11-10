@@ -1,0 +1,1 @@
+{"passed":4,"failed":0,"command":"node --import tsx --test test/kit-fullstack-team.test.ts","files":["test/kit-fullstack-team.test.ts"]}

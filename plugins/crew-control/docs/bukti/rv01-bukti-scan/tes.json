@@ -1,0 +1,1 @@
+{"passed":5,"failed":0,"command":"node --import tsx --test test/evidence.test.ts","files":["test/evidence.test.ts"]}

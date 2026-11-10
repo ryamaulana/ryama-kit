@@ -88,6 +88,7 @@ export class Store {
   }
 
   saveEvidence(e: EvidenceRow): void { q3.upsertEvidence(this.db, e); }
+  getEvidence(id: string): EvidenceRow | undefined { return q3.selectEvidenceById(this.db, id); }
   listEvidence(projectId: string, itemKey?: string): EvidenceRow[] { return q3.selectEvidence(this.db, projectId, itemKey); }
   saveActivity(a: ActivityRow): void { q3.upsertActivity(this.db, a); this.emit(a.runId, 'activity', a); }
   listActivities(runId: string): ActivityRow[] { return q3.selectActivities(this.db, runId); }

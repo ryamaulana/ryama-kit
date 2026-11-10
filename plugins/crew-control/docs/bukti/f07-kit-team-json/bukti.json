@@ -1,0 +1,4 @@
+{ "item": "f07-kit-team-json", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/f07-kit-team-json/alur.mmd", "caption": "Hubungan team.json dengan agent kit, kontrak bukti, dan aturan agent backlog" },
+  { "kind": "tests", "path": "docs/bukti/f07-kit-team-json/tes.json", "caption": "Empat tes atas team.json nyata dan backlog.md lulus" }
+]}

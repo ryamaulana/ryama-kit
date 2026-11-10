@@ -1,0 +1,4 @@
+{ "item": "rv02-bukti-sajikan", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/rv02-bukti-sajikan/alur.mmd", "caption": "Alur pemeriksaan penyajian berkas bukti dan aset mockup." },
+  { "kind": "tests", "path": "docs/bukti/rv02-bukti-sajikan/tes.json", "caption": "npm test hijau, termasuk tes traversal dan tanda tangan gambar." }
+]}

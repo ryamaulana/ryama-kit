@@ -84,3 +84,8 @@ export function selectHealth(db: DatabaseSync, f: HealthFilter): { sessions: Hea
     .map((r) => ({ runId: r.run_id, projectId: r.pid, agent: r.agent, itemKey: r.item_key, status: r.status, startedAt: r.started_at, endedAt: r.ended_at, tokens: toks(r) }));
   return { sessions, activities };
 }
+
+export const selectEvidenceById = (db: DatabaseSync, id: string) => {
+  const r = db.prepare('SELECT * FROM evidence WHERE id = ?').get(id) as Row | undefined;
+  return r ? toEvidence(r) : undefined;
+};

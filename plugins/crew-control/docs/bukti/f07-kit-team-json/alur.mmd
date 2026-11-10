@@ -1,0 +1,6 @@
+flowchart LR
+  A[crew/team.json] -->|JSON.parse| B[TeamManifest zod]
+  A -->|flow.nodes| C[agents/*.md kit + ui-designer-kit]
+  A -->|evidence.contract| D[skills/kontrak-bukti/SKILL.md]
+  E[agents/backlog.md aturan 6] -->|milestoneKinds| A
+  E --> F[backlog.js add --milestone --origin ditambah]
