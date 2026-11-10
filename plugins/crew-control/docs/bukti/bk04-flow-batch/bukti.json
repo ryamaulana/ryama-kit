@@ -1,0 +1,4 @@
+{ "item": "bk04-flow-batch", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/bk04-flow-batch/alur-batch.mmd", "caption": "Alur satu batch dari snapshot sampai commit, termasuk limit yang mengulang batch yang sama." },
+  { "kind": "tests", "path": "docs/bukti/bk04-flow-batch/tes.json", "caption": "Suite penuh lulus, termasuk 3 tes batch baru dengan claude tiruan, backlog tiruan, dan repo git sementara." }
+]}

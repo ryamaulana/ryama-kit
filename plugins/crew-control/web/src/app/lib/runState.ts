@@ -1,16 +1,17 @@
 // Port web/lib.js: state run dari event SSE. Murni, tanpa DOM.
 import { TERMINAL_STATUSES, STATUS_LABEL, type RunStatus } from '../../../../src/contract/common.js';
-import type { Message, ToolEvent } from '../../../../src/contract/messages.js';
+import type { Batch, Message, Milestone, ToolEvent } from '../../../../src/contract/messages.js';
 import type { Run } from '../../../../src/contract/runs.js';
 import type { AgentActivity } from './types.js';
 
 export { STATUS_LABEL };
-export type RunState = { run: Run | null; messages: Message[]; tools: ToolEvent[]; activities: AgentActivity[] };
+export type RunState = { run: Run | null; messages: Message[]; tools: ToolEvent[]; activities: AgentActivity[]; batches: Batch[]; milestone: Milestone | null };
 export type RunEventInput =
   | { type: 'run'; data: Run } | { type: 'message'; data: Message }
-  | { type: 'tool'; data: ToolEvent } | { type: 'activity'; data: AgentActivity };
+  | { type: 'tool'; data: ToolEvent } | { type: 'activity'; data: AgentActivity }
+  | { type: 'batch'; data: Batch } | { type: 'milestone'; data: Milestone };
 
-export const emptyState = (): RunState => ({ run: null, messages: [], tools: [], activities: [] });
+export const emptyState = (): RunState => ({ run: null, messages: [], tools: [], activities: [], batches: [], milestone: null });
 
 const upsert = <T extends { id: string }>(list: T[], item: T): T[] =>
   list.some((x) => x.id === item.id) ? list.map((x) => (x.id === item.id ? item : x)) : [...list, item];
@@ -26,6 +27,8 @@ export function applyEvent(state: RunState, ev: RunEventInput): RunState {
     }
     case 'message': return { ...state, messages: upsert(state.messages, ev.data) };
     case 'activity': return { ...state, activities: upsert(state.activities, ev.data) };
+    case 'batch': return { ...state, batches: upsert(state.batches, ev.data) };
+    case 'milestone': return { ...state, milestone: ev.data };
     default: return state;
   }
 }

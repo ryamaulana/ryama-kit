@@ -1,0 +1,1 @@
+{ "passed": 3, "failed": 0, "command": "node --import tsx --test test/web-lib.test.ts (32 lulus, termasuk buildTimeline) + playwright e2e/tl02-timeline.spec.ts, f4-layar.spec.ts -g F4-06", "files": ["test/web-lib.test.ts", "tests/e2e/tl02-timeline.spec.ts", "tests/e2e/f4-layar.spec.ts"] }

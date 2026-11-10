@@ -66,4 +66,13 @@ export function migrate(db: DatabaseSync): void {
       COMMIT;
     `);
   }
+  if (v < 4) {
+    // Aditif: hasil diff batch (json { done, failed, added }); baris lama = NULL.
+    db.exec(`
+      BEGIN;
+      ALTER TABLE batches ADD COLUMN result TEXT;
+      PRAGMA user_version = 4;
+      COMMIT;
+    `);
+  }
 }

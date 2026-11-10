@@ -22,6 +22,7 @@ button.rv-media:hover .rv-zoom, button.rv-media:focus-visible .rv-zoom { opacity
 .rv-pad { height: 100%; padding: var(--sp-16) var(--sp-24); display: flex; flex-direction: column; justify-content: center; gap: var(--sp-8); }
 .rv-bign { font-size: var(--fs-28); font-weight: var(--fw-bold); line-height: var(--lh-title); }
 .rv-bign span { font-size: var(--fs-16); font-weight: var(--fw-semibold); color: var(--text-2); margin-left: var(--sp-8); }
+.rv-bign .rv-fail { font-style: normal; font-weight: var(--fw-semibold); color: var(--bad); }
 .rv-file { color: var(--text-2); overflow-wrap: anywhere; font-family: var(--font-mono); font-size: var(--fs-13); }
 .rv-pad ul { margin: 0; padding: 0; list-style: none; }
 .rv-pad li { display: flex; justify-content: space-between; gap: var(--sp-12); padding: var(--sp-4) 0; }

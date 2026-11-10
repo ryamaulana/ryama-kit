@@ -5,15 +5,18 @@ import fastifyStatic from '@fastify/static';
 import Fastify, { type FastifyInstance, type FastifyReply } from 'fastify';
 import { z, type ZodType } from 'zod';
 import {
-  AgentDetail, AnswerRequest, ApiError, Config, EmptyBody, FolderListing, Message, MODELS, OwnerMessageRequest, Project, ProjectBoard, ProjectSettingsRequest,
+  AgentDetail, AnswerRequest, AnswerRequestV2, ApiError, MessageV2, Config, EmptyBody, FolderListing, Message, MODELS, OwnerMessageRequest, Project, ProjectBoard, ProjectSettingsRequest,
   ProjectsQuery, Run, RunDetail, StartRunResponse, RunList, SettingsRequest, SettingsResponse,
   HealthDrill, HealthItems, HealthItemsQuery, HealthMetricId, HealthQuery, KitHealth,
-  StartRunRequestV2, TERMINAL_STATUSES, Team, DesktopHookBody, DesktopHookResponse, type ModelId, type Tokens,
+  StartRunRequestV2, TERMINAL_STATUSES, Review, FixesRequest, FixesResponse, Milestone, Team, DesktopHookBody, DesktopHookResponse, type ModelId, type Tokens,
 } from './contract/index.js';
 import { healthDrill, healthItems, kitHealth } from './kit-health.js';
 import { Conductor } from './conductor/index.js';
+import { BacklogFlow } from './conductor/backlog-flow.js';
+import { createBacklogPort } from './backlog/index.js';
 import { DesktopSessions } from './desktop.js';
-import { buildBoard, detail, findProject } from './board.js';
+import { buildReview, itemInfo } from './review.js';
+import { buildBoard, detail, effectiveBatchSize, findProject } from './board.js';
 import { createCatalog } from './teams/catalog.js';
 import { HarnessError, type Harness } from './harness/index.js';
 import { open as openEvidence, EvidenceFileError } from './evidence/index.js';
@@ -70,6 +73,11 @@ export function createApp(o: AppOptions): FastifyInstance {
   const conductor = new Conductor({ store, harness, maxRuns: o.maxRuns });
   const catalog = createCatalog(o.teamDirs ?? []);
   harness.teamAgentsOf = (id) => catalog.get(id)?.agents.map((a) => a.id) ?? null;
+  // shortcut: berkas dan CLI backlog kit Fullstack untuk semua tim; baca dari team.json `backlog` bila katalog menyimpannya.
+  const backlogCfg = { file: 'docs/backlog.json', cli: ['node', '{home}/.claude/skills/backlog/backlog.js'] };
+  const backlog = new BacklogFlow({ store, harness, conductor, config: () => backlogCfg,
+    batchSize: (pid) => effectiveBatchSize(store, o.defaultBatchSize ?? 5, store.getProject(pid)),
+    port: createBacklogPort({ sessionActive: (d) => !!harness.activeRunId(d) }) });
   const desktop = new DesktopSessions({
     store, harness, workRoot: o.workRoot, transcriptRoot: o.transcriptRoot, teamAgentsOf: harness.teamAgentsOf,
     teamIdFor: (pid) => store.getProject(pid)?.teamId ?? catalog.list().find((t) => t.valid)?.id ?? null, // tim default proyek, atau tim sah pertama
@@ -195,14 +203,14 @@ export function createApp(o: AppOptions): FastifyInstance {
     const cmd = catalog.command(team, body.commandId);
     if (!cmd) throw new HarnessError('command_not_found', 'Perintah tidak ada di tim ini.', 400);
     if (cmd.needsText && !body.prompt) throw new HarnessError('command_needs_text', 'Perintah ini perlu teks.', 400);
-    if (cmd.kind === 'backlog' && !fs.existsSync(path.join(projectDir, 'docs', 'backlog.json'))) {
-      throw new HarnessError('no_backlog', 'Folder ini belum punya docs/backlog.json.', 409);
-    }
     const pid = projectId(projectDir);
-    // shortcut: hanya {prompt} dan {batchSize} diisi; {milestone}/{note}/{home} menunggu item orkestrasi.
-    const prompt = cmd.template.replaceAll('{prompt}', body.prompt).replaceAll('{batchSize}', String(store.getProject(pid)?.batchSize ?? defBatch));
-    const run = harness.startRun({ projectDir, prompt, model: body.model ?? defaultModel,
-      meta: { projectId: pid, teamId: team.id, commandId: cmd.id, title: body.prompt.slice(0, 80) || cmd.label, origin: 'dashboard' } });
+    const meta = { projectId: pid, teamId: team.id, commandId: cmd.id, title: body.prompt.slice(0, 80) || cmd.label, origin: 'dashboard' as const };
+    let run: Run;
+    if (cmd.kind === 'backlog') run = backlog.start({ projectDir, model: body.model ?? defaultModel, meta }); // 409 no_backlog
+    else {
+      conductor.admit(projectDir, null); // run tertahan tanpa proses (usulan milestone) juga memegang proyek
+      run = harness.startRun({ projectDir, prompt: cmd.template.replaceAll('{prompt}', body.prompt), model: body.model ?? defaultModel, meta });
+    }
     const old = store.getProject(pid);
     store.saveProject({ id: pid, path: projectDir, name: path.basename(projectDir), teamId: old?.teamId ?? team.id, batchSize: old?.batchSize ?? null,
       lastCommandId: cmd.id, lastActivityAt: run.startedAt });
@@ -267,6 +275,30 @@ export function createApp(o: AppOptions): FastifyInstance {
     });
   });
 
+  // Review milestone (F7): bukti dipindai saat dibuka; setujui/perbaikan lewat BacklogFlow.
+  const milestoneOr404 = (id: string) => {
+    const ms = store.getMilestone(id);
+    if (!ms) throw new HarnessError('not_found', 'Milestone tidak ditemukan.', 404);
+    return ms;
+  };
+  app.get('/api/milestones/:id', async (req, reply) => {
+    const ms = milestoneOr404((req.params as { id: string }).id);
+    const proj = store.getProject(ms.projectId);
+    let dir: string;
+    try { dir = resolveProject(o.workRoot, proj?.path ?? ''); } catch { throw new HarnessError('not_found', 'Folder proyek tidak ditemukan.', 404); }
+    const teamId = ms.runId ? store.runTeamId(ms.runId) : null;
+    return ok(reply, Review, buildReview(store, dir, ms, backlog.fixNotes(dir, teamId)));
+  });
+  app.post('/api/milestones/:id/approve', async (req, reply) => {
+    parse(EmptyBody, req.body);
+    return ok(reply, Milestone, backlog.accept(milestoneOr404((req.params as { id: string }).id).id));
+  });
+  app.post('/api/milestones/:id/fixes', async (req, reply) => {
+    const { notes } = parse(FixesRequest, req.body);
+    const r = backlog.requestFixes(milestoneOr404((req.params as { id: string }).id).id, notes);
+    return ok(reply, FixesResponse, { milestone: r.milestone, fixItems: r.fixItems.map(itemInfo) });
+  });
+
   // [SEC] Berkas bukti: id -> baris bukti -> proyek sah -> hanya path yang tercantum di bukti.json.
   const sendEvidence = (req: { params: unknown; query: unknown }, reply: FastifyReply, asset: boolean) => {
     const row = store.getEvidence((req.params as { id: string }).id);
@@ -287,6 +319,7 @@ export function createApp(o: AppOptions): FastifyInstance {
     const id = (req.params as { id: string }).id;
     const run = store.getRun(id);
     if (run && TERMINAL_STATUSES.includes(run.status)) resolveProject(o.workRoot, run.project); // folder harus masih sah sebelum sesi dilanjutkan
+    if (backlog.holds(id)) return ok(reply, Message, backlog.change(id, text), 201); // Ubah usulan milestone
     return ok(reply, Message, conductor.chat(id, text), 201);
   });
 
@@ -299,6 +332,14 @@ export function createApp(o: AppOptions): FastifyInstance {
 
   app.post('/api/runs/:id/messages/:mid/answer', async (req, reply) => {
     const p = req.params as { id: string; mid: string };
+    if ((req.body as { kind?: unknown } | null)?.kind === 'milestone') {
+      parse(AnswerRequestV2, req.body);
+      return ok(reply, MessageV2, backlog.approve(p.id, p.mid));
+    }
+    if ((req.body as { kind?: unknown } | null)?.kind === 'decision') {
+      const body = parse(AnswerRequestV2, req.body) as { answer: string };
+      return ok(reply, MessageV2, backlog.answerDecision(p.id, p.mid, body.answer));
+    }
     return ok(reply, Message, (desktop.owns(p.id) ? desktop : harness).answer(p.id, p.mid, parse(AnswerRequest, req.body)));
   });
 
@@ -306,7 +347,8 @@ export function createApp(o: AppOptions): FastifyInstance {
     app.post(`/api/runs/:id/${action}`, async (req, reply) => {
       parse(EmptyBody, req.body);
       const id = (req.params as { id: string }).id;
-      return ok(reply, Run, action === 'stop' && desktop.owns(id) ? desktop.stop(id) : harness[action](id));
+      if (action !== 'pause' && !desktop.owns(id) && backlog.parked(id)) return ok(reply, Run, backlog[action](id)); // tertahan di antara batch, tanpa sesi
+      return ok(reply, Run, action === 'stop' && desktop.owns(id) ? desktop.stop(id) : action === 'stop' && backlog.holds(id) ? backlog.stop(id) : harness[action](id));
     });
   }
 

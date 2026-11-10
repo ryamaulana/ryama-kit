@@ -9,17 +9,20 @@ import { z } from 'zod';
 export const ITEM_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const Id = z.string().regex(ITEM_ID);
 const Txt = z.string().min(1).max(500).refine((s) => !s.startsWith('--'), 'teks tidak boleh diawali "--"');
+const Txt2 = z.string().min(1).max(2000).refine((s) => !s.startsWith('--'), 'teks tidak boleh diawali "--"');
 const Ids = z.array(Id).max(50).optional();
 
 export const BacklogOp = z.discriminatedUnion('op', [
   z.object({
     op: z.literal('add'), id: Id, title: Txt, type: Txt.optional(), agent: Txt.optional(), needs: Ids, criteria: z.array(Txt).max(50).optional(),
     context: z.array(Txt).max(50).optional(), value: z.enum(['urgent', 'high', 'mid', 'low']).optional(), size: z.enum(['s', 'm', 'l']).optional(),
-    done: Txt.optional(), model: z.enum(['opus', 'sonnet', 'haiku']).optional(), milestone: Id.optional(),
+    done: Txt.optional(), model: z.enum(['opus', 'sonnet', 'haiku']).optional(), milestone: Id.optional(), notes: Txt2.optional(),
     origin: z.enum(['asli', 'perbaikan', 'ditambah']).optional(), fixOf: Id.optional(), park: z.boolean().optional(),
   }).strict(),
   z.object({ op: z.literal('reject'), id: Id, reason: Txt }).strict(),
   z.object({ op: z.literal('retry'), id: Id }).strict(),
+  // jawaban item checkpoint (AnswerRequestV2 decision: 1..2000); diawali "--" ditolak agar tidak dibaca sebagai flag
+  z.object({ op: z.literal('decide'), id: Id, answer: z.string().trim().min(1).max(2000).refine((s) => !s.startsWith('--'), 'teks tidak boleh diawali "--"') }).strict(),
   z.object({ op: z.literal('unpark'), id: Id }).strict(),
   z.object({ op: z.literal('set'), ids: z.array(Id).min(1).max(50), model: z.enum(['opus', 'sonnet', 'haiku', 'bawaan']).optional(), size: z.enum(['s', 'm', 'l']).optional() }).strict(),
 ]);
@@ -87,13 +90,14 @@ export function createBacklogPort(opts: BacklogPortOptions = {}) {
         const a = ['add', '--id', op.id, '--title', op.title];
         const kv: [string, string | undefined][] = [['type', op.type], ['agent', op.agent], ['needs', op.needs?.join(',')], ['criteria', op.criteria?.join(',')],
           ['context', op.context?.join(',')], ['value', op.value], ['size', op.size], ['done', op.done], ['model', op.model], ['milestone', op.milestone],
-          ['origin', op.origin], ['fix-of', op.fixOf]];
+          ['origin', op.origin], ['fix-of', op.fixOf], ['notes', op.notes]];
         for (const [k, v] of kv) if (v) a.push('--' + k, v);
         if (op.park) a.push('--park');
         return a;
       }
       case 'reject': return ['reject', op.id, '--reason', op.reason];
       case 'retry': return ['retry', op.id];
+      case 'decide': return ['decide', op.id, '--answer', op.answer];
       case 'unpark': return ['unpark', op.id];
       case 'set': return ['set', op.ids.join(','), ...(op.model ? ['--model', op.model] : []), ...(op.size ? ['--size', op.size] : [])];
     }

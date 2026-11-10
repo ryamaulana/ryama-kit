@@ -34,3 +34,12 @@ export function tabTitle(projects: ProjectSummary[], base = 'Crew Control'): str
   const oldest = waiting.reduce((a, b) => ((b.oldestPendingAt ?? '') < (a.oldestPendingAt ?? '') ? b : a));
   return `(${waiting.reduce((n, p) => n + p.pending, 0)}) Butuh kamu · ${oldest.name}`;
 }
+
+const WHY = { pending: 'ada pertanyaan menunggu jawabanmu', failed: 'run berhenti karena galat', limit: 'run berhenti: batas pemakaian' } as const;
+/** Isi satu notifikasi desktop per pembaruan (pemicu pertama); tanpa pemicu = null. Batch selesai bukan pemicu. */
+export function notifyMessage(triggers: Trigger[], projects: ProjectSummary[]): { title: string; body: string } | null {
+  const t = triggers[0];
+  if (!t) return null;
+  const name = projects.find((p) => p.id === t.projectId)?.name ?? 'Proyek';
+  return { title: `Butuh kamu · ${name}`, body: `${name}: ${WHY[t.kind]}.` };
+}

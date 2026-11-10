@@ -80,13 +80,16 @@ test('F4-05 Tab Detail terbuka lalu pertanyaan baru masuk -> tab Chat diberi len
   expect(await vp.getAttribute('style')).toBe(before);
 });
 
-test('F4-06 Di Fase 1 kolom tengah hanya grafik; tombol alih timeline tidak tampil', async ({ page, request }) => {
+test('F4-06 Tombol alih Timeline ada; menekannya menampilkan timeline, Grafik kembali; pilihan diingat', async ({ page, request }) => {
   const { pid } = await start(request, 'f406', '[stop] x');
   await page.goto('/proyek/' + pid);
   await expect(page.getByRole('region', { name: 'Alur tim', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: /timeline/i })).toHaveCount(0);
-  await expect(page.getByRole('tab', { name: /timeline/i })).toHaveCount(0);
-  await expect(page.getByRole('radio', { name: /timeline/i })).toHaveCount(0);
+  await page.getByRole('radio', { name: 'Timeline' }).click();
+  await expect(page.getByRole('radio', { name: 'Timeline' })).toHaveAttribute('aria-checked', 'true');
+  await page.reload();
+  await expect(page.getByRole('radio', { name: 'Timeline' })).toHaveAttribute('aria-checked', 'true');
+  await page.getByRole('radio', { name: 'Grafik' }).click();
+  await expect(page.getByRole('radio', { name: 'Grafik' })).toHaveAttribute('aria-checked', 'true');
 });
 
 test('F4-07 Bar atas: token total, durasi, Jeda, Stop; token = jumlah token sesi run', async ({ page, request }) => {

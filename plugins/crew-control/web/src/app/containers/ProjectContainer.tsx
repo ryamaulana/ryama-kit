@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { Project } from '../../../../src/contract/projects.js';
 import type { Team } from '../../../../src/contract/teams.js';
 import { PageHead } from '../../ui/screens/AppShell.js';
@@ -17,6 +17,7 @@ import type { SideTab } from '../../ui/chat/ChatPanel.js';
 import { AgentDetail } from '../../ui/chat/AgentDetail.js';
 import { ChatContainer } from './ChatContainer.js';
 import { FlowMap } from './FlowMap.js';
+import { MapPane } from './MapPane.js';
 
 /** Layar proyek /proyek/:id: run aktif atau terakhir lewat SSE. Peta dan Chat menyusul (item lain). UX 6.2. */
 export function ProjectContainer() {
@@ -40,6 +41,10 @@ export function ProjectContainer() {
     queryFn: () => api<AgentDetailResp>('GET', `/api/runs/${run!.id}/agents/${encodeURIComponent(selected!)}`),
     refetchInterval: 5000,
   });
+  // Progres bar atas datang dari ringkasan proyek: segarkan saat batch atau milestone berubah.
+  const qc = useQueryClient();
+  const progressKey = `${state.batches.map((b) => `${b.id}${b.endedAt ?? ''}`).join()}|${state.milestone?.status ?? ''}`;
+  useEffect(() => { if (progressKey !== '|') qc.invalidateQueries({ queryKey: ['project', id] }); }, [progressKey, qc, id]);
   const live = run && phaseOf(run) !== 'stopped';
   useEffect(() => { if (!live) return; const t = setInterval(() => setNow(Date.now()), 5000); return () => clearInterval(t); }, [live]);
 
@@ -113,10 +118,10 @@ export function ProjectContainer() {
         }}
         agents={{ agents, selectedId: selected, onSelect: pick, teamNote: teamQ.data ? `Tim ${teamQ.data.name}` : undefined }}
         map={teamQ.data
-          ? <FlowMap flow={teamQ.data.flow} rows={agents} selectedId={selected} onSelect={pick} />
+          ? <MapPane graph={<FlowMap flow={teamQ.data.flow} rows={agents} selectedId={selected} onSelect={pick} />} activities={state.activities} now={now} selectedId={selected} onSelect={pick} />
           : teamQ.isError ? <p role="alert">Alur tim tidak bisa dimuat. <button type="button" className="btn" onClick={() => teamQ.refetch()}>Coba lagi</button></p> : <p role="status">Memuat alur tim…</p>}
         chat={
-          <ChatContainer run={run} messages={state.messages} tools={state.tools} latestRunId={project.latestRunId} projectId={project.id} limitResetAt={project.limitResetAt}
+          <ChatContainer run={run} messages={state.messages} tools={state.tools} batches={state.batches} latestRunId={project.latestRunId} projectId={project.id} limitResetAt={project.limitResetAt}
             tab={tab} onTabChange={setTab} waiting={stats.waiting} detail={detailPane} />
         }
       />

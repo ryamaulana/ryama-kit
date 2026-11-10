@@ -38,6 +38,33 @@ async function tool(name, input) {
 async function run(prompt) {
     const cwd = process.cwd();
   if (sc === 'ok') { say('halo dari fake'); finish(); }
+  if (sc === 'ubah-backlog') { // agent backlog tiruan: menulis usulan baru dari docs/backlog.next.json
+    fs.copyFileSync(path.join(cwd, 'docs', 'backlog.next.json'), path.join(cwd, 'docs', 'backlog.json'));
+    say('usulan diubah'); finish();
+  }
+  if (sc === 'batch') { // `/fullstack-dev:run N --crew --milestone M` tiruan; langkah dari docs/fake-plan.json (fail, add, limit)
+    const [, size, ms] = /run (\d+) --crew --milestone (\S+)/.exec(prompt);
+    const planF = path.join(cwd, 'docs', 'fake-plan.json');
+    const plan = fs.existsSync(planF) ? JSON.parse(fs.readFileSync(planF, 'utf8')) : [];
+    const step = plan.shift() ?? {};
+    if (fs.existsSync(planF)) fs.writeFileSync(planF, JSON.stringify(plan));
+    if (step.limit) { say('mulai batch'); finish({ is_error: true, result: 'Claude AI usage limit reached|' + step.limit }); return; }
+    const f = path.join(cwd, 'docs', 'backlog.json');
+    const db = JSON.parse(fs.readFileSync(f, 'utf8'));
+    // mode --crew: item checkpoint dilewati (ditanyakan dashboard), item yang `needs`-nya belum done tidak siap
+    const st = new Map(db.items.map((i) => [i.id, i]));
+    const open = db.items.filter((i) => (i.milestone ?? ms) === ms && !['done', 'rejected', 'parked', 'failed'].includes(i.status) && !i.checkpoint).slice(0, Number(size));
+    for (const i of open) {
+      if (!(i.needs ?? []).every((n) => st.get(n)?.status === 'done')) continue;
+      const failed = (step.fail ?? []).includes(i.id);
+      i.status = failed ? 'failed' : 'done';
+      if (failed) i.lastFailure = step.reason ?? 'tes merah';
+    }
+    db.items = db.items.filter((i) => !(step.drop ?? []).includes(i.id));
+    db.items.push(...(step.add ?? []));
+    fs.writeFileSync(f, JSON.stringify(db, null, 2));
+    say('batch selesai'); finish();
+  }
   if (sc === 'limit') { say('mulai kerja'); finish({ is_error: true, result: 'Claude AI usage limit reached' + (process.env.FAKE_LIMIT_EPOCH ? '|' + process.env.FAKE_LIMIT_EPOCH : '') }); }
   if (sc === 'html') { say('<img src=x onerror=alert(1)> **tebal**'); finish(); }
   if (sc === 'tanya' || sc === 'cancel' || sc === 'tanya6') {
@@ -126,7 +153,7 @@ readline.createInterface({ input: process.stdin }).on('line', (line) => {
     if (!started) {
       started = true;
       const resumed = args.includes('--resume') ? args[args.indexOf('--resume') + 1] : null;
-      sc = /\[([\w-]+)\]/.exec(text)?.[1] ?? (resumed ? 'lanjut' : 'ok');
+      sc = / --crew --milestone /.test(text) ? 'batch' : /\[([\w-]+)\]/.exec(text)?.[1] ?? (resumed ? 'lanjut' : 'ok');
       out({ type: 'system', subtype: 'init', session_id: resumed ?? (args.includes('--session-id') ? args[args.indexOf('--session-id') + 1] : 'sess-fake'), model: 'fake', permissionMode: 'default' });
       if (sc === 'lanjut') { say(`lanjut:${resumed}:${text}:${args.includes('--model') ? args[args.indexOf('--model') + 1] : '-'}`); finish(); return; }
       run(text);

@@ -1,0 +1,6 @@
+{ "item": "bk06-fe-milestone", "entries": [
+  { "kind": "image", "path": "docs/bukti/bk06-fe-milestone/chat-milestone-1440.png", "caption": "Layar proyek 1440 px: bar atas UI 7/24 item batch 2, rincian batch 1 terbuka, kartu milestone dan keputusan." },
+  { "kind": "image", "path": "docs/bukti/bk06-fe-milestone/chat-milestone-375.png", "caption": "Layar proyek 375 px dengan kartu milestone dan rincian batch." },
+  { "kind": "image", "path": "docs/bukti/bk06-fe-milestone/chat-terjawab-1440.png", "caption": "Kartu milestone dan keputusan sesudah dijawab menjadi baris ringkas." },
+  { "kind": "tests", "path": "docs/bukti/bk06-fe-milestone/tes.json", "caption": "Tes lib Chat (milestone, keputusan, rincian batch, event SSE) lulus." }
+]}

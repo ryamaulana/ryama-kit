@@ -39,7 +39,28 @@
 .settings__opt[aria-checked='true'] { background: var(--ink); color: var(--on-ink); }
 .settings__opt:focus-visible, .settings__switch:focus-visible { outline-offset: calc(var(--focus-w) * -1); }
 
+/* Pemberitahuan: aksi garis; status Aktif = teks + centang. */
+.settings__action { flex: none; min-height: calc(var(--sp-32) + var(--sp-8)); padding: 0 var(--sp-16); border: var(--line-w) solid var(--edge); border-radius: var(--radius-s); background: var(--surface); color: var(--text); font-size: var(--fs-13); font-weight: var(--fw-semibold); cursor: pointer; }
+.settings__action:hover:not(:disabled) { background: var(--sunk); }
+.settings__action:disabled { color: var(--text-3); cursor: not-allowed; }
+.settings__badge { flex: none; display: inline-flex; align-items: center; gap: var(--sp-4); font-size: var(--fs-13); font-weight: var(--fw-semibold); }
+.settings__badge svg, .settings__hint svg { width: var(--sp-16); height: var(--sp-16); flex: none; }
+.settings__hint { display: flex; gap: var(--sp-8); margin: 0; padding: var(--sp-8) var(--sp-12); border-radius: var(--radius-s); background: var(--sunk); font-size: var(--fs-13); line-height: var(--lh-body); color: var(--text-2); }
+
+/* Ukuran batch: stepper. */
+.settings__step { flex: none; display: inline-flex; align-items: center; border: var(--line-w) solid var(--edge); border-radius: var(--radius-s); overflow: hidden; }
+.settings__stepbtn { width: calc(var(--sp-32) + var(--sp-8)); min-height: calc(var(--sp-32) + var(--sp-8)); border: 0; background: var(--surface); color: var(--text); font-size: var(--fs-16); cursor: pointer; }
+.settings__stepbtn:hover:not(:disabled) { background: var(--sunk); }
+.settings__stepbtn:disabled { color: var(--text-3); cursor: not-allowed; }
+.settings__stepval { min-width: var(--sp-32); text-align: center; font-size: var(--fs-14); font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
+
+/* Folder kerja: hanya dibaca, mono. */
+.settings__path { margin: 0; padding: var(--sp-8) var(--sp-12); border-radius: var(--radius-s); background: var(--sunk); font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+.settings__action:focus-visible, .settings__stepbtn:focus-visible { outline-offset: calc(var(--focus-w) * -1); }
+
 @media (max-width: 899px) {
+  .settings__action, .settings__stepbtn { min-height: var(--tap, 44px); }
+  .settings__stepbtn { min-width: var(--tap, 44px); }
   .settings { z-index: 40; }
   .settings__switch, .settings__opt, .settings__close { min-height: var(--tap, 44px); }
   .settings__close { min-width: var(--tap, 44px); }

@@ -76,12 +76,11 @@ const batches: ReviewBatch[] = B.map((b, k) => ({
   items: b.rows.map(([title, agent, description, evidence]): ReviewItem => { n++; return { id: `rv${n}`, index: n, title, agent, description, evidence }; }),
 }));
 
-const summary = [
-  { label: 'Item', value: '24', compare: '2 tanpa bukti · 1 hilang' },
-  { label: 'Token', value: '1,32 jt', emphasis: '+8%', compare: 'dari milestone sejenis' },
-  { label: 'Waktu', value: '5 j 50 mnt', emphasis: '-12%', compare: 'dari milestone sejenis' },
-  { label: 'Perubahan', value: '5 commit', compare: '91 berkas' },
-];
+const summary = {
+  lead: '24 item',
+  rest: '2 tanpa bukti · 1 hilang · 1,32 jt token (+8%) · 5 j 50 mnt (−12%) · 5 commit, 91 berkas',
+  hint: 'Perbandingan dengan milestone UI sebelumnya: token +8%, waktu −12%',
+};
 
 const qs = new URLSearchParams(location.search);
 const keadaan = qs.get('keadaan') ?? '';
@@ -101,7 +100,6 @@ export function ReviewDemo() {
       statusLabel={st === 'approved' ? 'Disetujui 4 Nov, 16.20' : st === 'sent' ? 'Perbaikan dikirim' : 'Siap review'}
       sampleLabel="Data contoh"
       summary={summary}
-      summaryShort={['24 item · 2 tanpa bukti · 1 hilang', '1,32 jt token · 5 j 50 mnt · 5 commit']}
       batches={batches}
       notes={notes}
       doneText={st === 'sent' ? `${count} catatan diteruskan ke agent. Milestone ini dikerjakan ulang.` : 'Milestone berikutnya mulai otomatis.'}

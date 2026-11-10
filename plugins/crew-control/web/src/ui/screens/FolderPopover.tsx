@@ -37,6 +37,8 @@ export interface FolderPopoverProps {
   defaultCreating?: boolean;
   /** Pratinjau: isi awal kotak cari. */
   defaultQuery?: string;
+  /** sheet = lembar bawah HP (dirender FolderSheet): kepala + Tutup, target 44, tanpa fokus otomatis ke Cari. */
+  variant?: 'popover' | 'sheet';
 }
 
 /** Popover pilih folder (UX.md 5a): Cari, Terakhir dipakai, Jelajah dengan jejak dari folder kerja, Folder baru. */
@@ -54,7 +56,10 @@ export function FolderPopover(p: FolderPopoverProps) {
   const recent = useMemo(() => p.recent.filter((f) => f.name.toLowerCase().includes(q)), [p.recent, q]);
   const folders = useMemo(() => p.folders.filter((f) => f.name.toLowerCase().includes(q)), [p.folders, q]);
 
-  useEffect(() => { search.current?.focus(); }, []);
+  const sheet = p.variant === 'sheet';
+  const root = useRef<HTMLDivElement>(null);
+  // Lembar HP: fokus ke lembar, bukan ke Cari, supaya papan ketik tidak menutupi daftar.
+  useEffect(() => { if (sheet) root.current?.focus(); else search.current?.focus(); }, [sheet]);
   useEffect(() => { if (creating) nameInput.current?.focus(); }, [creating]);
   useEffect(() => { setCreating(p.defaultCreating ?? false); setNewName(''); }, [here?.path, p.defaultCreating]);
 
@@ -70,6 +75,14 @@ export function FolderPopover(p: FolderPopoverProps) {
     const t = e.target as HTMLElement;
     const row = t.closest('[data-row]');
     const inText = t.tagName === 'INPUT';
+    if (e.key === 'Tab' && sheet) {
+      // Lembar modal: fokus berputar di dalam lembar.
+      const f = Array.from(root.current?.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled])') ?? []);
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (t === first || t === root.current)) { e.preventDefault(); last?.focus(); }
+      else if (!e.shiftKey && t === last) { e.preventDefault(); first?.focus(); }
+      return;
+    }
     if (e.key === 'Escape') {
       e.preventDefault(); e.stopPropagation();
       if (creating && t === nameInput.current) { setCreating(false); return; }
@@ -85,7 +98,16 @@ export function FolderPopover(p: FolderPopoverProps) {
   const tag = (f: FolderItem) => (f.running ? <span className="fp-running"><span className="fp-running__dot" aria-hidden="true" />sedang jalan</span> : null);
 
   return (
-    <div id={p.id} className="fp" role="dialog" aria-label="Pilih folder" onKeyDown={onKey}>
+    <div
+      id={p.id} ref={root} className={sheet ? 'fp fp--sheet' : 'fp'} role="dialog" onKeyDown={onKey}
+      aria-label={sheet ? undefined : 'Pilih folder'} aria-labelledby={sheet ? 'fp-judul' : undefined} aria-modal={sheet || undefined} tabIndex={sheet ? -1 : undefined}
+    >
+      {sheet && (
+        <div className="fp-sheet-head">
+          <h2 id="fp-judul">Pilih folder</h2>
+          <button type="button" className="fp-sheet-close" aria-label="Tutup" onClick={p.onClose}>{Icon.close()}</button>
+        </div>
+      )}
       <div className="fp-search">
         {Icon.search()}
         <label className="vh" htmlFor="fp-cari">Cari folder</label>

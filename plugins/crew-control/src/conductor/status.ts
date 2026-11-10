@@ -11,7 +11,7 @@ const NEXT: Record<RunStatus | 'new', RunStatus[]> = {
   paused: ['running', 'needs_owner', ...END],
   needs_owner: ['running', 'paused', 'limit_paused', 'ready_review', ...END],
   limit_paused: ['running', 'stopped', 'failed', 'disconnected'],
-  ready_review: ['running', 'done', 'stopped'],
+  ready_review: ['running', 'needs_owner', 'done', 'stopped'],
   done: ['running'], // ketik-lanjut run terakhir (A13)
   failed: ['running'], // Lanjutkan
   disconnected: ['running'], // Lanjutkan

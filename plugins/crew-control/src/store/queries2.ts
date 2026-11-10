@@ -33,7 +33,7 @@ export const selectProjects = (db: DatabaseSync): ProjectRow[] =>
 export function upsertSession(db: DatabaseSync, s: SessionRow): void {
   db.prepare(
     `INSERT INTO sessions (id, run_id, batch_id, kind, started_at, ended_at, "end", model_used, tok_input, tok_output, tok_cache_read, tok_cache_write) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
-     ON CONFLICT(id) DO UPDATE SET batch_id = excluded.batch_id, ended_at = excluded.ended_at, "end" = excluded."end", model_used = excluded.model_used, ${TOK_COLS}`,
+     ON CONFLICT(id) DO UPDATE SET batch_id = excluded.batch_id, kind = excluded.kind, ended_at = excluded.ended_at, "end" = excluded."end", model_used = excluded.model_used, ${TOK_COLS}`,
   ).run(s.id, s.runId, s.batchId, s.kind, s.startedAt, s.endedAt, s.end, s.modelUsed, ...tv(s.tokens));
 }
 const toSession = (r: Row): SessionRow => ({ id: r.id, runId: r.run_id, batchId: r.batch_id, kind: r.kind, startedAt: r.started_at, endedAt: r.ended_at, end: r.end, modelUsed: r.model_used, tokens: T(r) });
@@ -54,12 +54,12 @@ export const selectMilestones = (db: DatabaseSync, projectId: string) => (db.pre
 
 export function upsertBatch(db: DatabaseSync, b: BatchRow): void {
   db.prepare(
-    `INSERT INTO batches (id, run_id, milestone_id, number, session_id, item_keys, commit_hash, commit_error, started_at, ended_at, tok_input, tok_output, tok_cache_read, tok_cache_write) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+    `INSERT INTO batches (id, run_id, milestone_id, number, session_id, item_keys, commit_hash, commit_error, started_at, ended_at, result, tok_input, tok_output, tok_cache_read, tok_cache_write) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
      ON CONFLICT(id) DO UPDATE SET milestone_id = excluded.milestone_id, session_id = excluded.session_id, item_keys = excluded.item_keys, commit_hash = excluded.commit_hash,
-       commit_error = excluded.commit_error, ended_at = excluded.ended_at, ${TOK_COLS}`,
-  ).run(b.id, b.runId, b.milestoneId, b.number, b.sessionId, JSON.stringify(b.itemKeys), b.commitHash, b.commitError, b.startedAt, b.endedAt, ...tv(b.tokens));
+       commit_error = excluded.commit_error, ended_at = excluded.ended_at, result = excluded.result, ${TOK_COLS}`,
+  ).run(b.id, b.runId, b.milestoneId, b.number, b.sessionId, JSON.stringify(b.itemKeys), b.commitHash, b.commitError, b.startedAt, b.endedAt, b.result ? JSON.stringify(b.result) : null, ...tv(b.tokens));
 }
-const toBatch = (r: Row): BatchRow => ({ id: r.id, runId: r.run_id, milestoneId: r.milestone_id, number: r.number, sessionId: r.session_id, itemKeys: JSON.parse(r.item_keys), commitHash: r.commit_hash, commitError: r.commit_error, startedAt: r.started_at, endedAt: r.ended_at, tokens: T(r) });
+const toBatch = (r: Row): BatchRow => ({ id: r.id, runId: r.run_id, milestoneId: r.milestone_id, number: r.number, sessionId: r.session_id, itemKeys: JSON.parse(r.item_keys), commitHash: r.commit_hash, commitError: r.commit_error, startedAt: r.started_at, endedAt: r.ended_at, result: r.result ? JSON.parse(r.result) : null, tokens: T(r) });
 export const selectBatches = (db: DatabaseSync, runId: string) => (db.prepare('SELECT * FROM batches WHERE run_id = ? ORDER BY number').all(runId) as Row[]).map(toBatch);
 
 export function upsertItem(db: DatabaseSync, i: ItemRow): void {

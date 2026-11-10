@@ -1,0 +1,1 @@
+{ "passed": 299, "failed": 0, "skipped": 1, "command": "npm test (node --import tsx --test test/*.test.ts); npx tsc --noEmit -p . lulus", "files": ["test/backlog-flow.test.ts", "test/store.test.ts", "test/fake-claude.mjs"] }

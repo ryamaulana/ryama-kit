@@ -1,25 +1,21 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useMutation } from '@tanstack/react-query';
-import type { Message, MessageV2, ToolEvent } from '../../../../src/contract/messages.js';
+import type { Batch, Message, MessageV2, ToolEvent } from '../../../../src/contract/messages.js';
 import type { Run } from '../../../../src/contract/runs.js';
 import { ChatPanel, type ChatActions, type SideTab } from '../../ui/chat/ChatPanel.js';
 import { api, ApiError } from '../api.js';
-import { answerFailure, sendFailureText, canContinue, composerMode, panelItems, permissionAnswer, questionAnswer, runNotice } from '../lib/answers.js';
-
-const NOOP = () => {};
-// Kartu milestone, keputusan: item bk06.
-const ACTIONS_REST = { approveMilestone: NOOP, editMilestone: NOOP, answerDecision: NOOP };
+import { EDIT_MILESTONE_PREFIX, answerFailure, decisionAnswer, milestoneAnswer, sendFailureText, canContinue, composerMode, panelItems, permissionAnswer, questionAnswer, runNotice } from '../lib/answers.js';
 
 interface Props {
-  run: Run; messages: (Message | MessageV2)[]; tools: ToolEvent[];
+  run: Run; messages: (Message | MessageV2)[]; tools: ToolEvent[]; batches: Batch[];
   /** id run terakhir proyek; beda dengan run ini = Baca saja. */
   latestRunId: string | null; projectId: string; limitResetAt: string | null;
   tab: SideTab; onTabChange: (t: SideTab) => void; waiting: number; detail: ReactNode;
 }
 
 /** Chat layar proyek: jawab kartu pertanyaan, kotak ketik (draf per run), banner Baca saja. UX 5b. */
-export function ChatContainer({ run, messages, tools, latestRunId, projectId, limitResetAt, tab, onTabChange, waiting, detail }: Props) {
+export function ChatContainer({ run, messages, tools, batches, latestRunId, projectId, limitResetAt, tab, onTabChange, waiting, detail }: Props) {
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [conflicts, setConflicts] = useState<ReadonlySet<string>>(new Set());
   const [error, setError] = useState<string | null>(null);
@@ -58,12 +54,15 @@ export function ChatContainer({ run, messages, tools, latestRunId, projectId, li
   });
 
   const actions: ChatActions = {
-    ...ACTIONS_REST,
+    approveMilestone: (id) => answer.mutate({ id, body: milestoneAnswer() }),
+    // Ubah = isi kotak ketik; pesan pemilik dikirim lewat Kirim (server mengubah usulan).
+    editMilestone: () => setDrafts((d) => ({ ...d, [run.id]: EDIT_MILESTONE_PREFIX })),
+    answerDecision: (id, a) => answer.mutate({ id, body: decisionAnswer(a) }),
     allow: (id) => decide(id, 'allow'), deny: (id, r) => decide(id, 'deny', r), always: (id) => decide(id, 'always'),
     answerQuestion: (id, byIndex) => { const m = byId.current.get(id); if (m) answer.mutate({ id, body: questionAnswer(m, byIndex) }); },
   };
   const notice = runNotice(run, limitResetAt);
-  const items = [...panelItems(messages, tools, conflicts), ...(notice ? [notice] : [])].map((it) => {
+  const items = [...panelItems(messages, tools, conflicts, batches), ...(notice ? [notice] : [])].map((it) => {
     if (it.kind !== 'system') return it;
     const { ruleId, continueRun, ...rest } = it;
     if (ruleId && !undone.has(ruleId)) return { ...rest, action: { label: 'Batalkan', onClick: () => undo.mutate(ruleId) } };

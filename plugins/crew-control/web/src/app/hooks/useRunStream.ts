@@ -3,7 +3,7 @@ import { applyEvent, emptyState, type RunEventInput, type RunState } from '../li
 import { backoffMs } from '../lib/projectScreen.js';
 
 export type StreamStatus = 'connecting' | 'live' | 'reconnecting';
-const TYPES = ['run', 'message', 'tool', 'activity'] as const;
+const TYPES = ['run', 'message', 'tool', 'activity', 'batch', 'milestone'] as const;
 
 /**
  * Ikuti SSE satu run (ARCHITECTURE 6.3). Server memutar ulang dari awal, jadi tanpa seed.

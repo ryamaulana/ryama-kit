@@ -15,7 +15,7 @@ export interface AgentStripProps {
 
 const WORD = { ask: 'butuh kamu', bad: 'gagal', run: 'jalan' } as const;
 
-/** HP (< 900): pengganti kolom agent. Satu baris 44: deret bulatan status + "1 butuh kamu · 2 jalan"; ketuk membuka daftar singkat + token, durasi, tim. */
+/** HP (< 900): pengganti kolom agent. Tanpa onSelect = daftar status saja (baris bukan tombol). Satu baris 44: deret bulatan status + "1 butuh kamu · 2 jalan"; ketuk membuka daftar singkat + token, durasi, tim. */
 export function AgentStrip({ agents, selectedId = null, onSelect, tokens, duration, teamNote }: AgentStripProps) {
   const ref = useRef<HTMLDetailsElement>(null);
   const parts = (['ask', 'bad', 'run'] as const)
@@ -37,11 +37,18 @@ export function AgentStrip({ agents, selectedId = null, onSelect, tokens, durati
           const t = a.statusText ?? STATUS_TEXT[a.status];
           return (
             <li key={a.id}>
-              <button type="button" className={`agent agent--${a.status}`} aria-pressed={selectedId === a.id} aria-label={`${a.name}, ${t}`}
-                onClick={() => { onSelect?.(a.id); if (ref.current) ref.current.open = false; }}>
-                <StatusDot status={a.status} hideLabel />
-                <span className="agent__name"><span>{a.name}</span><span className="agent__st">{withSeps(t)}</span></span>
-              </button>
+              {onSelect ? (
+                <button type="button" className={`agent agent--${a.status}`} aria-pressed={selectedId === a.id} aria-label={`${a.name}, ${t}`}
+                  onClick={() => { onSelect(a.id); if (ref.current) ref.current.open = false; }}>
+                  <StatusDot status={a.status} hideLabel />
+                  <span className="agent__name"><span>{a.name}</span><span className="agent__st">{withSeps(t)}</span></span>
+                </button>
+              ) : (
+                <div className={`agent agent--${a.status} agent--static`}>
+                  <StatusDot status={a.status} hideLabel />
+                  <span className="agent__name"><span>{a.name}</span><span className="agent__st">{withSeps(t)}</span></span>
+                </div>
+              )}
             </li>
           );
         })}

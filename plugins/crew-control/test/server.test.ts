@@ -280,16 +280,43 @@ test('POST /api/runs: tim, perintah, teks, backlog, model tersimpan, project_bus
   await bad({ project: s.dir, prompt: 'x', model: 'gpt-5' }, 400, 'invalid_request');
   const link = path.join(s.root, 'tautan'); fs.symlinkSync(path.dirname(s.root), link, 'junction');
   await bad({ project: link, prompt: 'x' }, 400, 'project_outside_root');
-  fs.mkdirSync(path.join(s.dir, 'docs')); fs.writeFileSync(path.join(s.dir, 'docs', 'backlog.json'), '{"items":[]}');
+  fs.mkdirSync(path.join(s.dir, 'docs')); fs.writeFileSync(path.join(s.dir, 'docs', 'backlog.json'), '{"items":[{"id":"a","title":"A","status":"done"}]}');
+  await bad({ project: s.dir, prompt: '', commandId: 'backlog' }, 409, 'no_backlog'); // tanpa item tersisa
+  fs.writeFileSync(path.join(s.dir, 'docs', 'backlog.json'), '{"items":[{"id":"a","title":"A","status":"todo"}]}');
   const t0 = Date.now();
   const r = await s.api('POST', '/api/runs', { project: s.dir, prompt: '', commandId: 'backlog', model: 'opus' });
   assert.equal(r.status, 201, JSON.stringify(r.body));
   assert.ok(Date.now() - t0 < 1000);
   assert.equal(r.body.model, 'opus');
-  assert.equal(r.body.prompt, '/backlog run 5');
+  assert.equal(r.body.status, 'needs_owner'); // usulan milestone menunggu, tanpa sesi
+  assert.equal(r.body.sessionId, null);
   const busy = await bad({ project: s.dir, prompt: 'x' }, 409, 'project_busy');
   assert.equal(busy.error.details.activeRunId, r.body.id);
-  await s.api('POST', `/api/runs/${r.body.id}/stop`, {});
+  const msg = s.store.listMessages(r.body.id).find((m) => (m.kind as string) === 'milestone')!;
+  assert.equal((await s.api('POST', `/api/runs/${r.body.id}/messages/${msg.id}/answer`, { kind: 'milestone', decision: 'tolak' })).status, 400);
+  const ans = await s.api('POST', `/api/runs/${r.body.id}/messages/${msg.id}/answer`, { kind: 'milestone', decision: 'approve' });
+  assert.equal(ans.status, 200, JSON.stringify(ans.body));
+  assert.equal(ans.body.state, 'answered');
+  assert.equal(ans.body.kind, 'milestone');
+  assert.equal(s.store.getRun(r.body.id)!.status, 'running');
+  assert.equal((await s.api('POST', `/api/runs/${r.body.id}/messages/${msg.id}/answer`, { kind: 'milestone', decision: 'approve' })).body.error.code, 'already_answered');
+});
+
+test('backlog: pesan pemilik saat usulan menunggu = Ubah (sesi singkat); Stop run tertahan melepas proyek', async (t) => {
+  const s = await setup(); t.after(s.close);
+  fs.mkdirSync(path.join(s.dir, 'docs'));
+  const db = { milestones: [{ id: 'ui', name: 'UI', kind: 'UI' }], items: [{ id: 'a', title: 'A', status: 'todo', milestone: 'ui' }] };
+  fs.writeFileSync(path.join(s.dir, 'docs', 'backlog.json'), JSON.stringify(db));
+  fs.writeFileSync(path.join(s.dir, 'docs', 'backlog.next.json'), JSON.stringify({ ...db, milestones: [{ id: 'ui', name: 'UI baru', kind: 'UI' }] }));
+  const r = await s.api('POST', '/api/runs', { project: s.dir, prompt: '', commandId: 'backlog' });
+  const m = await s.api('POST', `/api/runs/${r.body.id}/messages`, { text: '[ubah-backlog] ganti nama' });
+  assert.equal(m.status, 201, JSON.stringify(m.body));
+  assert.equal(m.body.kind, 'owner');
+  await waitFor(() => s.store.listMessages(r.body.id).some((x: any) => x.kind === 'milestone' && x.state === 'pending' && x.proposal.name === 'UI baru'), 8000, 'usulan baru');
+  const st = await s.api('POST', `/api/runs/${r.body.id}/stop`, {});
+  assert.equal(st.status, 200, JSON.stringify(st.body));
+  assert.equal(st.body.status, 'stopped');
+  assert.equal((await s.api('POST', '/api/runs', { project: s.dir, prompt: '[ok]' })).status, 201);
 });
 
 test('F5: dua jawaban bersamaan, satu menang (200) dan satu 409 already_answered dengan details.state; pilihan > 4 dan multi-pilih tersimpan', async (t) => {

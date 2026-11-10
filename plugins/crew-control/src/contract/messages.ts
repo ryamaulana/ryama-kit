@@ -71,6 +71,8 @@ export const Batch = z.object({
   id: z.string(), runId: z.string(), milestoneId: z.string().nullable(), number: z.number().int(), sessionId: z.string().nullable(),
   itemKeys: z.array(z.string()), commitHash: z.string().nullable(), commitError: z.string().nullable(),
   startedAt: z.string(), endedAt: z.string().nullable(), tokens: Tokens,
+  /** Hasil diff setelah sesi batch; null selama batch berjalan dan untuk baris lama. */
+  result: z.object({ done: z.array(z.string()), failed: z.array(z.string()), added: z.array(z.string()) }).strict().nullable().optional(),
 }).strict();
 export type Batch = z.infer<typeof Batch>;
 export const Milestone = z.object({

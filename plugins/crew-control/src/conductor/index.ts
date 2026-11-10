@@ -58,8 +58,8 @@ export class Conductor {
     return this.o.store.listActiveRuns().filter((a) => a.origin !== 'desktop').map((a) => a.run);
   }
 
-  /** Data (cek DB) + memori Harness; run `except` (yang dilanjutkan) tidak dihitung. */
-  private admit(projectDir: string, except: string | null) {
+  /** Data (cek DB) + memori Harness; run `except` (yang dilanjutkan) tidak dihitung. Melempar project_busy/capacity. */
+  admit(projectDir: string, except: string | null) {
     const active = this.dashboardActive().filter((r) => r.id !== except);
     const busy = this.o.harness.activeRunId(projectDir) ?? active.find((r) => projectKey(r.project) === projectKey(projectDir))?.id;
     if (busy && busy !== except) throw new HarnessError('project_busy', 'Proyek ini sudah punya run aktif.', 409, { activeRunId: busy });

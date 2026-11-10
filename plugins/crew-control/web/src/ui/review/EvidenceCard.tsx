@@ -104,7 +104,7 @@ export function EvidenceMedia({ body, full = false }: { body: EvidenceBody; full
     case 'tests':
       return (
         <div className="rv-pad">
-          <div className="rv-bign">{body.passed} lulus<span>{body.failed} gagal{body.skipped ? `, ${body.skipped} dilewati` : ''}</span></div>
+          <div className="rv-bign">{body.passed} lulus<span>{body.failed > 0 ? <em className="rv-fail">{body.failed} gagal</em> : `${body.failed} gagal`}{body.skipped ? `, ${body.skipped} dilewati` : ''}</span></div>
           <code className="rv-file" translate="no">{body.files.join(', ')}</code>
           <span className="rv-note-line">{body.note ?? body.command}</span>
         </div>
@@ -170,7 +170,7 @@ export function EvidenceCard({ item, note, readOnly = false, onOpen, onNoteSave,
     if (e.key === 'Escape') { e.stopPropagation(); stop(); }
   };
 
-  const cls = ['rv-card', b.kind === 'none' && 'rv-card--none', b.kind === 'missing' && 'rv-card--miss', note && 'rv-card--noted'].filter(Boolean).join(' ');
+  const cls = ['rv-card', b.kind === 'none' && 'rv-card--none', b.kind === 'missing' && 'rv-card--miss', b.kind === 'tests' && b.failed > 0 && 'rv-card--miss', note && 'rv-card--noted'].filter(Boolean).join(' ');
   const inner = <EvidenceMedia body={b} />;
   const zoom = <span className="rv-zoom" aria-hidden="true">Lihat penuh</span>;
 
@@ -201,7 +201,7 @@ export function EvidenceCard({ item, note, readOnly = false, onOpen, onNoteSave,
       )}
       <div className="rv-body">
         <h3 id={`rv-t-${item.id}`}>
-          <span className="rv-dot" aria-hidden="true">{b.kind === 'missing' && <Mark kind="bad" small />}</span>
+          <span className="rv-dot" aria-hidden="true">{(b.kind === 'missing' || (b.kind === 'tests' && b.failed > 0)) && <Mark kind="bad" small />}</span>
           {item.title}
         </h3>
         <p className="rv-meta">{withSeps(`Item ${item.index} · `)}<b>{item.agent}</b>{withSeps(` · ${label}`)}</p>

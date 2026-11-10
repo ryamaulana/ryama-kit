@@ -2,37 +2,27 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 77/97 selesai** · berjalan 0 · siap 5 · menunggu 15 · gagal 0
+**Progres: 87/97 selesai** · berjalan 0 · siap 4 · menunggu 6 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| bk03-flow-usulan | be | Lanjut backlog (1/3): usulan milestone dan persetujuan | be (opus) | high/m |
-| rv04-perbaikan-kritik-1 | ui | Perbaiki layar Review milestone sesuai kritik putaran 1: ringkasan satu baris, judul, penanda stasiun, kartu tes gagal, teks, bukti HP | ui-designer (sonnet) | high/s |
-| nt03-ui-pengaturan | ui | Panel Pengaturan dan baris Aktifkan pemberitahuan | ui-designer (sonnet) | low/s |
-| hp01-ui-mobile | ui | Tampilan HP (bangun dan audit dalam satu item) | ui-designer (opus) | low/l |
-| tl02-timeline | fe | Layar proyek: tampilan timeline (batang agent paralel) dan tombol alih grafik/timeline | fe | low/m |
+| rv06-fe-review | fe | Review: Setujui, Minta perbaikan per item, Kirim perbaikan | fe | high/m |
+| dk01-data-lengkap | be | Data fase 2 tetap lengkap: arsip run, bahan metrik Kesehatan kit, peristiwa pemberitahuan | be | high/m |
+| kh01b-metrik-batch | be | Kesehatan kit (lanjutan): token per milestone, waktu menunggu pemilik, revisi berulang, backlog melar | be (opus) | high/m |
+| nt01-notifier | be | Pemicu pemberitahuan dan dedupe | be | low/m |
 
 ## Menunggu dependensi
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| bk04-flow-batch | Lanjut backlog (2/3): batch, diff, commit, riwayat batch | bk03-flow-usulan |
-| bk05-flow-henti | Lanjut backlog (3/3): aturan berhenti, keputusan pemilik, Siap review | bk04-flow-batch |
-| bk06-fe-milestone | Chat: usulan milestone, keputusan, riwayat batch, progres di bar atas | bk03-flow-usulan, bk05-flow-henti |
-| rv03-api-review | API Review milestone: lihat, setujui, minta perbaikan | bk05-flow-henti |
-| rv06-fe-review | Review: Setujui, Minta perbaikan per item, Kirim perbaikan | rv03-api-review |
-| nt01-notifier | Pemicu pemberitahuan dan dedupe | bk05-flow-henti |
 | nt02-webpush | Web Push: kunci VAPID, kirim, berlangganan | nt01-notifier |
-| nt04-fe-pengaturan | Pengaturan tersambung: tema, bunyi, batch bawaan, judul tab, notifikasi desktop | nt03-ui-pengaturan |
-| nt05-fe-push-pwa | Push HP dan aplikasi terpasang (service worker, manifest) | nt02-webpush, nt04-fe-pengaturan |
-| hp02-fe-mobile | HP tersambung: ganti tampilan di bawah 900 px, bilah tab, lembar folder | hp01-ui-mobile, rv06-fe-review |
-| dk01-data-lengkap | Data fase 2 tetap lengkap: arsip run, bahan metrik Kesehatan kit, peristiwa pemberitahuan | bk05-flow-henti |
+| nt05-fe-push-pwa | Push HP dan aplikasi terpasang (service worker, manifest) | nt02-webpush |
+| hp02-fe-mobile | HP tersambung: ganti tampilan di bawah 900 px, bilah tab, lembar folder | rv06-fe-review |
 | dk02-qa-data-lengkap | Uji arsip: run lama bisa dibuka lengkap kelak dan tidak ada data yang hilang | dk01-data-lengkap |
-| qa-fase2 | Uji Fase 2 sekali: batch, milestone, Review, kontrak bukti, push HP dan PWA | bk06-fe-milestone, rv06-fe-review, nt05-fe-push-pwa, hp02-fe-mobile, dk01-data-lengkap, kh01b-metrik-batch |
-| cyber-fase2 | Tinjauan keamanan dan kode Fase 2 sekali: commit otomatis, CLI backlog, penyajian bukti, Web Push, jaringan (Tailscale, CSP, batas laju) | bk05-flow-henti, rv03-api-review, nt02-webpush |
-| kh01b-metrik-batch | Kesehatan kit (lanjutan): token per milestone, waktu menunggu pemilik, revisi berulang, backlog melar | bk03-flow-usulan, bk04-flow-batch, bk05-flow-henti |
+| qa-fase2 | Uji Fase 2 sekali: batch, milestone, Review, kontrak bukti, push HP dan PWA | rv06-fe-review, nt05-fe-push-pwa, hp02-fe-mobile, dk01-data-lengkap, kh01b-metrik-batch |
+| cyber-fase2 | Tinjauan keamanan dan kode Fase 2 sekali: commit otomatis, CLI backlog, penyajian bukti, Web Push, jaringan (Tailscale, CSP, batas laju) | nt02-webpush |
 
 ## Selesai
 
@@ -86,17 +76,26 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | f11-kit-kontrak-bukti | Kit Fullstack: skill kontrak-bukti untuk semua agent | SKILL.md kontrak-bukti ada di plugins/fullstack-dev/skills; dirujuk agent fe, be, qa, cyber, ui-designer (grep ok). Rujukan team.json belum: team.json belum ada, diisi f07-kit-team-json (evidence.contract=skills/kontrak-bukti/SKILL.md). |
 | bk01-port-backlog | Server membaca dan mengubah backlog proyek lewat skrip tim | test/backlog.test.ts 8 lulus 0 gagal; npm test 278 lulus 0 gagal 1 dilewati; docs/bukti/bk01-port-backlog/bukti.json |
 | bk02-git-commit | Commit otomatis per batch dengan penolakan berkas rahasia | test/git.test.ts 7/7 lulus; npm test agent: 257 lulus, 1 gagal (kit-health-api, selisih 1 ms, lulus 4/4 saat dijalankan ulang = tes waktu rapuh) |
+| bk03-flow-usulan | Lanjut backlog (1/3): usulan milestone dan persetujuan | backlog-flow.test.ts 7/7 lulus; npm test 294 lulus 0 gagal (laporan agent); docs/bukti/bk03-flow-usulan/bukti.json |
+| bk04-flow-batch | Lanjut backlog (2/3): batch, diff, commit, riwayat batch | npm test 299 lulus 0 gagal 1 dilewati (diperiksa ulang); tes 12 item batch 5 = 3 batch + 3 commit; docs/bukti/bk04-flow-batch/bukti.json |
+| bk05-flow-henti | Lanjut backlog (3/3): aturan berhenti, keputusan pemilik, Siap review | npm test 303 lulus 0 gagal 1 dilewati (diperiksa ulang); backlog-flow.test.ts 14/14; docs/bukti/bk05-flow-henti/bukti.json |
+| bk06-fe-milestone | Chat: usulan milestone, keputusan, riwayat batch, progres di bar atas | web-lib.test.ts 38 lulus 0 gagal (diperiksa ulang); tsc web bersih; docs/bukti/bk06-fe-milestone/bukti.json + screenshot 1440/375. Catatan: API tiruan, belum e2e dengan server asli |
 | rv01-bukti-scan | Server memindai bukti item dari kontrak bukti | evidence.test.ts 5 lulus 0 gagal; tsc bersih; npm test 266 lulus, 1 gagal flaky kit-health-api (lulus 4/4 sendiri); docs/bukti/rv01-bukti-scan/bukti.json |
 | rv02-bukti-sajikan | Menyajikan berkas bukti dan aset mockup dengan aman | evidence-api.test.ts + evidence.test.ts 8 lulus 0 gagal 1 dilewati (symlink, OS tak izinkan); npm test 269 lulus 0 gagal; tsc bersih; docs/bukti/rv02-bukti-sajikan/bukti.json |
+| rv03-api-review | API Review milestone: lihat, setujui, minta perbaikan | npm test (diperiksa ulang, lihat hasil di laporan batch); test/review-api.test.ts 5 tes; docs/bukti/rv03-api-review/bukti.json. BEDA dari kriteria: setelah Setujui milestone berikutnya diusulkan (needs_owner), tidak mulai otomatis (ARCHITECTURE 7.C langkah 3) |
 | rv04-ui-review | Layar Review milestone dan galeri bukti (bangun dan audit dalam satu item) | tsc web bersih; audit ui-craft --lang id terang 0 tinggi; 4 screenshot terang/gelap 1440+375 di docs/bukti/rv04-ui-review/; BELUM: klik Lightbox/catatan/popover, gelap verdict gagal (2 token-warna, dugaan false positive) |
 | rv05-fe-render-bukti | Render bukti aman: Mermaid, grafik, markdown, iframe sandbox | evidence-render.test.ts 8 lulus 0 gagal (XSS markdown/tes/chart/mermaid); tsc root+web bersih; vite build ok; Playwright nyata __xss null; docs/bukti/rv05-fe-render-bukti/{bukti.json,render-1440.png,render-375.png}; npm test 1 gagal flaky kit-health |
 | rv07-critic-review | Kritik layar Review milestone | ui-critic putaran 1 verdict FIX; skor hierarki 3 kontras 4 fokus 3 kesatuan 4 proporsi 4 token 4 mobile 3 copy 4; 1 blocker (baris ringkasan = KPI row), 3 major, 2 minor; audit 0 tinggi terang/gelap |
+| nt03-ui-pengaturan | Panel Pengaturan dan baris Aktifkan pemberitahuan | docs/bukti/nt03-ui-pengaturan/bukti.json + screenshot terang/gelap 1440/375, keadaan ditolak/tak-didukung; ui-craft 0 tinggi; typecheck lulus |
+| nt04-fe-pengaturan | Pengaturan tersambung: tema, bunyi, batch bawaan, judul tab, notifikasi desktop | web-lib.test.ts 33 lulus 0 gagal; tsc web bersih; build berhasil; docs/bukti/nt04-fe-pengaturan/bukti.json. KURANG: kontras WCAG AA belum diukur, pintu Pengaturan di HP belum ada, hook Notification belum dites (diparkir: nt04-tindak-lanjut, nt04-ui-pintu-hp) |
+| hp01-ui-mobile | Tampilan HP (bangun dan audit dalam satu item) | docs/bukti/hp01-ui-mobile/bukti.json (7 screenshot terang/gelap proyek/folder/pengaturan); typecheck web lulus; build lulus; ui-craft 375/768 0 tinggi |
 | hp05-dokumen-jalankan | Panduan menjalankan dan memasang (laptop, tailscale serve), tanpa tampilan HP | README.md ada; npm ci, build (1.77s), npm start (GET /app/ 200) dijalankan. tailscale serve dan claude plugin disable tidak bisa diverifikasi di sandbox (Tailscale tidak terpasang); perintah diambil dari ARCHITECTURE.md#13 |
 | kh02-api-kesehatan | API Kesehatan kit: saringan, tabel item, telusur angka | npm test 244/244 pada 2 dari 3 jalan saya (1 jalan 1 gagal, tak stabil); test/kit-health-api.test.ts 4 tes; src/contract/health.ts ada. Terbuka: milestone/revisi/backlog melar kosong (kh01b); drill waitMs tanpa messageId; partial selalu false |
 | kh03-ui-kesehatan | Layar Kesehatan kit (bangun dan audit dalam satu item) | screenshot docs/bukti/kh03-ui-kesehatan/{terang,gelap}/kesehatan/audit-1440.png + bukti.json ada; typecheck bersih; audit ui-craft --lang id 8 halaman 0 high 0 medium. Terbuka: --bad dipakai juga untuk lewat-ambang (konfirmasi pemilik), NavRail Kesehatan masih segera (kh04) |
 | kh04-fe-kesehatan | Kesehatan kit tersambung: saringan URL dan telusur | npm test 250/250 pada 3 jalan ulang (1 jalan awal 1 gagal, tak stabil, sudah diparkir); KitHealthContainer.tsx + kitHealth.ts + test/kit-health-web.test.ts ada; typecheck dan build bersih (kata agent). Belum dicek di browser |
 | lp07a-keputusan-screenshot | Pemilik menilai screenshot layar proyek dengan data contoh sebelum disambung ke data | Keputusan pemilik: Setuju, sambungkan: tampilan 1440 disetujui; HP penuh di item berikutnya |
 | sc01-jaringan | Keamanan jaringan: pengguna Tailscale, CSP, batas laju | npm test 111 lulus/1 gagal (A3 lama); test/security.test.ts 6 tes; tsc bersih |
+| tl02-timeline | Layar proyek: tampilan timeline (batang agent paralel) dan tombol alih grafik/timeline | test/web-lib.test.ts 32 lulus 0 gagal; e2e tl02-timeline + F4-06 2 lulus (laporan agent); tsc web bersih; docs/bukti/tl02-timeline/bukti.json |
 | pasang-usage-harness | Pasang recordSessionUsage di onSessionEnd Harness dan agregasi token per item | npm test 235/235 lulus; test/usage-harness.test.ts ada; tsc --noEmit bersih. Terbuka: baris items hanya diperbarui bila sudah ada di cermin backlog; jalur limit/detached tidak diuji langsung |
 | sec-m1-tailscale-host | Daftar pengguna Tailscale dicek untuk semua Host non-loopback (temuan M1) | npm test 214 lulus 0 gagal (8 asersi baru isAllowedTailscaleUser); typecheck bersih; catatan M1 di README bagian 4 |
 | sec-m2-izin-otomatis | Catat risiko izin otomatis A3 di README (temuan M2, terima risiko laptop sendiri) | README.md baris 57 bagian Risiko izin otomatis A3; npm test 214 lulus 0 gagal; kode policy.ts tidak diubah |
@@ -115,6 +114,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | bug-layar-proyek-status-agent | Perbaikan: layar proyek salah menampilkan 'Dihentikan' untuk run selesai, dan bar Agent salah hitung 'selesai' | web-lib.test.ts 31/31 lulus (tes baru done->Selesai, rounds be4+fe1=5); tsc web bersih. Cek browser belum: API minta sesi masuk. |
 | qa-bug-layar-proyek-status | Kunci bug: status run done dan hitungan agent selesai di layar proyek | tests/e2e/qa-bug-status.spec.ts 2/2 lulus; mutasi hitungan selesai terbukti gagal; F2-BUG-01 (label Dihentikan) belum dimutasi; docs/bukti/qa-bug-layar-proyek-status/bukti.json |
 | kh-fix-kesehatan-1 | Perbaiki layar Kesehatan kit sesuai kritik (putaran 1 dari 2) | Temuan 1-5 dan 7 selesai, 6 sebagian (basis dari jumlah per agent). kit-health-web.test 6/6; audit ui-craft terang 0 tinggi/0 sedang; screenshot docs/screenshots/kesehatan{,-gelap}/audit-{1440,375}.png ada. Terbuka: selisih tokensTotal vs jumlah per agent. |
+| rv04-perbaikan-kritik-1 | Perbaiki layar Review milestone sesuai kritik putaran 1: ringkasan satu baris, judul, penanda stasiun, kartu tes gagal, teks, bukti HP | 6 butir ditutup; docs/bukti/rv04-ui-review/bukti.json + screenshot 1440/375/375x812 terang-gelap; ui-craft 0 tinggi; typecheck lulus |
 
 ## Ide / nanti (diparkir, belum dikerjakan)
 
@@ -189,6 +189,14 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 - rv05-gaya-rv-md: Gaya .rv-md untuk daftar dan tabel markdown di kartu bukti - asal: rv05-fe-render-bukti
 - rv05-aset-mockup-relatif: Arahkan aset relatif mockup HTML ke /api/evidence/:id/asset - asal: rv05-fe-render-bukti
 - rv-container-review: Container yang memanggil loadBody dan mengisi ReviewView - asal: rv05-fe-render-bukti; belum ada container pemakai ReviewView
+- bk03-follow-team-json: Template Ubah backlog dan konfigurasi backlog dibaca dari team.json (bukan di kode) - asal: bk03-flow-usulan (jalan pintas ditandai di kode; pemulihan khusus bila sesi Ubah gagal juga belum ada)
+- hp01-kritik: ui-critic: nilai tampilan HP (FolderSheet dan MobileProjectView) - asal: hp01-ui-mobile (komponen baru belum dinilai kritikus)
+- tl02-ui-gaya: ui-designer: bentuk akhir timeline dan tombol alih Grafik/Timeline (gaya sementara; perbarui DESIGN.md baris 'dihapus' dan KOMPONEN.md) - asal: tl02-timeline (MapPane memakai token yang ada tanpa desain)
+- nt04-tindak-lanjut: Ukur kontras WCAG AA panel Pengaturan terang/gelap dan tes hook notifikasi - asal: nt04-fe-pengaturan
+- nt04-ui-pintu-hp: ui-designer: pintu Pengaturan di tab bar HP - asal: nt04-fe-pengaturan
+- bk05-tindak-lanjut: Batch yang sesinya gagal/dihentikan ditutup (endedAt), run jeda karena commit gagal tidak memakai kapasitas, tes rute HTTP decision, tes kit-health tidak stabil - asal: bk05-flow-henti dan bk04-flow-batch
+- bk06-tindak-lanjut: Pesan 'Batch N selesai' membawa ref.batchId; id ganda DecisionCard; fokus otomatis kotak ketik setelah Ubah (ui-designer); uji e2e alur backlog dengan fake-claude - asal: bk06-fe-milestone
+- rv03-tindak-lanjut: Setelah Setujui: milestone berikutnya mulai otomatis atau diusulkan dulu (selaraskan kriteria F7 dan ARCHITECTURE 7.C); tes review-api tidak bergantung skrip backlog di home - asal: rv03-api-review; butuh keputusan pemilik
 
 ## Ditolak
 

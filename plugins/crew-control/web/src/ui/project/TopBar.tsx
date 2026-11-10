@@ -77,6 +77,7 @@ export function TopBar(p: TopBarProps) {
       <span className="topbar__status">
         <PhaseDot phase={p.phase} />
         <span>{p.statusText ?? PHASE_TEXT[p.phase]}</span>
+        {p.sampleLabel && <span className="topbar__sample topbar__sample--hp">{p.sampleLabel}</span>}
       </span>
       {(m || p.freeText) && (
         <div className="topbar__progress">

@@ -1,6 +1,7 @@
 // Data contoh + peta/Chat tiruan untuk pratinjau Layar proyek (rangka). Peta dan Chat sungguhan adalah item berikutnya.
 import { useState } from 'react';
 import { ProjectView } from '../project/ProjectView.js';
+import { MobileProjectView } from '../project/MobileProjectView.js';
 import { Sep } from '../parts/Sep.js';
 import { Station } from '../project/Station.js';
 import { RailMap, type RailStage } from '../project/RailMap.js';
@@ -110,6 +111,30 @@ export function ProjectDemo({ keadaan }: { keadaan: string }) {
       mapCaption={sandbox || empty ? undefined : 'Data contoh untuk keadaan berat, bukan run asli.'}
       map={sandbox ? <SandboxMap /> : peta ? <RailMap stages={twelveStages} empty={empty} onStart={() => undefined} /> : <HeavyMap />}
       chat={<ChatDemo key={phase} agentId={sel} mode={phase === 'paused' ? 'paused' : phase === 'stopped' ? 'stopped' : 'run'} />}
+    />
+  );
+}
+
+/** HP 375: layar=hp-proyek  keadaan: (kosong = berat, pertanyaan) | jeda | henti | stop */
+export function MobileProjectDemo({ keadaan }: { keadaan: string }) {
+  const [stopOpen, setStopOpen] = useState(keadaan === 'stop');
+  const [phase, setPhase] = useState<RunPhase>(keadaan === 'jeda' ? 'paused' : keadaan === 'henti' ? 'stopped' : 'run');
+  const sandbox = keadaan === 'henti';
+  const topBar: TopBarProps = sandbox
+    ? { name: '07_Sandbox', path: '07_Sandbox', phase, freeText: 'Prompt bebas · 9 langkah', tokens: '1,2 rb token', duration: '2 mnt 9 dtk' }
+    : { name: 'toconnect', path: 'clients › toconnect', sampleLabel: 'Data contoh', phase,
+        milestone: { name: 'UI', done: 7, total: 24, now: 2, batch: 'batch 2' }, tokens: '412,6 rb token', duration: '1 j 48 mnt', waiting: 1 };
+  return (
+    <MobileProjectView
+      phase={phase}
+      topBar={{
+        ...topBar, stopOpen, onBack: () => undefined,
+        onPause: () => setPhase('paused'), onResume: () => setPhase('run'),
+        onStopRequest: () => setStopOpen(true), onStopCancel: () => setStopOpen(false),
+        onStopConfirm: () => { setStopOpen(false); setPhase('stopped'); },
+      }}
+      agents={{ agents: sandbox ? sandboxAgents : heavyAgents, teamNote: <>Tim <b>Fullstack</b><Sep />Orkestrator <b>Sonnet</b></> }}
+      chat={<ChatDemo key={phase} tabs={false} mode={phase === 'paused' ? 'paused' : phase === 'stopped' ? 'stopped' : 'run'} />}
     />
   );
 }

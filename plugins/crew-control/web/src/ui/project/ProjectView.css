@@ -12,7 +12,7 @@
   position: relative; display: flex; align-items: center; gap: var(--sp-16);
   padding: 0 var(--sp-16) 0 var(--sp-24); background: var(--surface); border-bottom: var(--line-w) solid var(--line);
 }
-.topbar__back, .agent-strip { display: none; }
+.topbar__back, .agent-strip, .topbar__sample--hp { display: none; }
 .topbar__title { display: flex; align-items: baseline; gap: var(--sp-12); flex: none; min-width: 0; }
 .topbar__title h1 { font-size: var(--fs-18); font-weight: var(--fw-semibold); line-height: var(--lh-title); }
 .topbar__path { font-size: var(--fs-13); color: var(--text-3); white-space: nowrap; }
@@ -140,7 +140,9 @@
   .topbar__back svg { width: var(--sp-24); height: var(--sp-24); }
   .topbar__title { grid-area: title; flex-wrap: nowrap; gap: var(--sp-8); align-items: baseline; }
   .topbar__title h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-  .topbar__path, .topbar__meta, .topbar__waiting { display: none; }
+  .topbar__path, .topbar__meta, .topbar__waiting, .topbar__title .topbar__sample { display: none; }
+  .topbar__sample--hp { display: inline; font-weight: var(--fw-regular); }
+  .topbar__sample--hp::before { content: "·"; margin-inline: var(--sp-4) var(--sp-8); color: var(--text-3); }
   .topbar__status { grid-area: status; font-size: var(--fs-13); }
   .topbar__controls { grid-area: ctl; }
   .project-view .btn { min-height: var(--tap); min-width: var(--tap); }

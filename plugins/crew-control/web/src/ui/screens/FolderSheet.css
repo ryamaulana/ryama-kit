@@ -1,0 +1,30 @@
+/* Lembar bawah pilih folder (HP). Isi dan gaya baris dari FolderPopover.css; di sini posisi, kepala, dan target 44. */
+.fsheet { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end; }
+.fsheet__scrim { position: absolute; inset: 0; background: var(--scrim); animation: fsheet-fade var(--dur-base) var(--ease-out); }
+.fp--sheet {
+  position: relative; top: auto; left: auto; z-index: 1; width: 100%; max-width: none; max-height: 85dvh;
+  border-width: var(--line-w) 0 0; border-radius: var(--radius-m) var(--radius-m) 0 0;
+  padding-bottom: env(safe-area-inset-bottom); animation: fsheet-up var(--dur-base) var(--ease-out);
+}
+.fp--sheet:focus { outline: none; }
+.fp-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8); padding: var(--sp-8) var(--sp-8) 0 var(--sp-16); }
+.fp-sheet-head h2 { font-size: var(--fs-16); font-weight: var(--fw-semibold); }
+.fp-sheet-close {
+  display: grid; place-items: center; width: var(--tap); height: var(--tap); border: 0; border-radius: var(--radius-s);
+  background: none; color: var(--text-2); cursor: pointer;
+}
+.fp-sheet-close:hover { background: var(--sunk); color: var(--text); }
+.fp-sheet-close svg { width: calc(var(--sp-16) + var(--sp-4)); height: calc(var(--sp-16) + var(--sp-4)); }
+.fp--sheet .fp-search { padding-inline: var(--sp-16); }
+.fp--sheet .fp-search > svg { left: calc(var(--sp-16) + var(--sp-12)); top: calc(var(--sp-12) + var(--sp-16) - var(--sp-4)); }
+.fp--sheet .fp-search input, .fp--sheet .fp-new__input { height: var(--tap); font-size: var(--fs-16); }
+.fp--sheet .fp-row, .fp--sheet .fp-crumb, .fp--sheet .btn { min-height: var(--tap); }
+.fp--sheet .fp-pick { min-width: var(--tap); }
+.fp--sheet .fp-body { padding-inline: var(--sp-8); }
+.fp--sheet .fp-foot { padding: var(--sp-12) var(--sp-16) var(--sp-16); }
+.fp--sheet .fp-foot .btn--primary { flex: 1 1 auto; justify-content: center; }
+.fp--sheet .fp-here { max-width: calc(var(--sp-48) * 3); }
+
+@keyframes fsheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes fsheet-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fp--sheet, .fsheet__scrim { animation: none; } }

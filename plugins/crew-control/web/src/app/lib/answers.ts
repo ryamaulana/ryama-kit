@@ -1,8 +1,9 @@
 // Logika murni Chat: jawaban, pesan galat, mode kotak ketik, susunan item panel (PRD F5, UX 5b).
-import type { MessageV2, Message, ToolEvent, AnswerRequestV2 } from '../../../../src/contract/messages.js';
+import type { MessageV2, Message, ToolEvent, AnswerRequestV2, Batch } from '../../../../src/contract/messages.js';
 import type { RunStatus } from '../../../../src/contract/common.js';
 import type { Run } from '../../../../src/contract/runs.js';
 import { chatItems } from './chatItems.js';
+import { countTokens, formatDuration, formatTokens } from './format.js';
 
 type Msg = MessageV2 | Message;
 // Bentuk struktural sama dengan ChatItem (ui/chat/ChatPanel.tsx) dan ComposerMode; tidak diimpor agar tes node tanpa JSX tetap jalan.
@@ -12,10 +13,18 @@ export type PanelItem =
   | { kind: 'user'; id: string; text: string; pending?: string }
   | { kind: 'agent'; id: string; from: string; body: string }
   | { kind: 'tools'; id: string; steps: { agent: string; tool: string; summary: string }[] }
-  | { kind: 'system'; id: string; variant: 'info' | 'rule' | 'limit' | 'bad'; text: string; ruleId?: string; detail?: { label: string; value: string }[]; continueRun?: boolean }
+  | { kind: 'system'; id: string; variant: 'info' | 'rule' | 'limit' | 'bad' | 'batch'; text: string; ruleId?: string; detail?: { label: string; value: string }[]; continueRun?: boolean }
   | { kind: 'permission'; id: string; from: string; tool: string; command: string; why: string; resolved?: Resolved }
-  | { kind: 'question'; id: string; from: string; questions: Q[]; resolved?: Resolved };
+  | { kind: 'question'; id: string; from: string; questions: Q[]; resolved?: Resolved }
+  | { kind: 'milestone'; id: string; from: string; name: string; items: string[]; resolved?: Resolved }
+  | { kind: 'decision'; id: string; from: string; question: string; context?: string; resolved?: Resolved };
 export type ComposerMode = 'run' | 'paused' | 'done' | 'desktop' | 'stopped';
+
+export const EDIT_MILESTONE_PREFIX = 'Ubah milestone: ';
+
+/** Isi POST .../answer untuk usulan milestone (Setujui) dan keputusan checkpoint (jawaban bebas). */
+export const milestoneAnswer = (): AnswerRequestV2 => ({ kind: 'milestone', decision: 'approve' });
+export const decisionAnswer = (answer: string): AnswerRequestV2 => ({ kind: 'decision', answer: answer.trim() });
 
 export const ALREADY_ANSWERED = 'Sudah dijawab dari perangkat lain';
 
@@ -85,10 +94,24 @@ export function composerMode(status: RunStatus, sessionId: string | null, origin
   return 'run';
 }
 
+/** Rincian batch selesai untuk pesan sistem yang bisa dibuka: item, commit, token, durasi (F3). Pesan batch tidak membawa ref.batchId, jadi dicocokkan lewat nomor di teks. */
+export function batchDetail(text: string, batches: Batch[]): { label: string; value: string }[] | undefined {
+  const no = /^Batch (\d+) selesai/.exec(text)?.[1];
+  const b = no ? batches.find((x) => x.number === Number(no)) : undefined;
+  if (!b) return undefined;
+  const commit = b.commitHash ? b.commitHash.slice(0, 7) : b.commitError ? `Gagal: ${b.commitError}` : 'Tidak ada perubahan';
+  return [
+    { label: 'Item', value: b.itemKeys.join(', ') || '-' },
+    { label: 'Commit', value: commit },
+    { label: 'Token', value: `${formatTokens(countTokens(b.tokens))} token` },
+    { label: 'Durasi', value: b.endedAt ? formatDuration(Date.parse(b.endedAt) - Date.parse(b.startedAt)) : 'Berjalan' },
+  ];
+}
+
 const ownerNote = (m: Msg) => (m.state === 'queued' ? 'Menunggu Lanjut' : m.sentOnResume ? 'Terkirim saat lanjut' : undefined);
 
-/** Susun item panel Chat dari pesan + langkah alat. Kartu izin/milestone/keputusan belum dirender di sini (item ch05, bk06). */
-export function panelItems(messages: Msg[], tools: ToolEvent[], conflicts: ReadonlySet<string> = new Set()): PanelItem[] {
+/** Susun item panel Chat dari pesan + langkah alat. Kartu pertanyaan, izin, milestone, keputusan. */
+export function panelItems(messages: Msg[], tools: ToolEvent[], conflicts: ReadonlySet<string> = new Set(), batches: Batch[] = []): PanelItem[] {
   const out: PanelItem[] = [];
   for (const it of chatItems(messages, tools)) {
     if (it.type === 'steps') {
@@ -97,9 +120,19 @@ export function panelItems(messages: Msg[], tools: ToolEvent[], conflicts: Reado
     }
     const m = it.message;
     if (it.type === 'card') {
-      if (m.kind !== 'question' && m.kind !== 'permission') continue;
       const resolved = it.status === 'pending' ? (conflicts.has(m.id) ? { text: ALREADY_ANSWERED, tone: 'cancel' as const } : undefined)
         : { text: it.summary, tone: it.status === 'cancelled' ? 'cancel' as const : 'ok' as const };
+      if (m.kind === 'milestone') {
+        const done = it.status === 'answered' ? { text: 'Milestone disetujui', tone: 'ok' as const } : resolved;
+        out.push({ kind: 'milestone', id: m.id, from: 'orkestrator', name: (m as MessageV2).proposal?.name ?? m.text, items: ((m as MessageV2).proposal?.items ?? []).map((i) => i.title), resolved: done });
+        continue;
+      }
+      if (m.kind === 'decision') {
+        const done = it.status === 'answered' ? { text: `Dijawab: ${Object.values(m.answer?.answers ?? {})[0] ?? ''}`, tone: 'ok' as const } : resolved;
+        const itemId = (m as MessageV2).ref?.itemId;
+        out.push({ kind: 'decision', id: m.id, from: 'orkestrator', question: m.text, context: itemId ? `Item ${itemId}` : undefined, resolved: done });
+        continue;
+      }
       if (m.kind === 'permission') {
         out.push({ kind: 'permission', id: m.id, from: 'orkestrator', tool: m.tool?.name ?? 'Alat', command: m.tool?.summary ?? m.text, why: m.tool?.why ?? '', resolved });
         continue;
@@ -115,7 +148,9 @@ export function panelItems(messages: Msg[], tools: ToolEvent[], conflicts: Reado
     else if (m.kind === 'agent') out.push({ kind: 'agent', id: m.id, from: 'orkestrator', body: m.text });
     else if (m.kind === 'system') {
       const ruleId = m.ref?.ruleId;
-      out.push(ruleId ? { kind: 'system', id: m.id, variant: 'rule', text: m.text, ruleId } : { kind: 'system', id: m.id, variant: 'info', text: m.text });
+      const detail = batchDetail(m.text, batches);
+      out.push(ruleId ? { kind: 'system', id: m.id, variant: 'rule', text: m.text, ruleId }
+        : detail ? { kind: 'system', id: m.id, variant: 'batch', text: m.text, detail } : { kind: 'system', id: m.id, variant: 'info', text: m.text });
     }
   }
   return out;

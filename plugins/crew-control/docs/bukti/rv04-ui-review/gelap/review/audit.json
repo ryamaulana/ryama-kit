@@ -29,7 +29,7 @@
         8
       ],
       "bayangan": 0,
-      "warnaTeks": 4,
+      "warnaTeks": 5,
       "tombolSolidDiLayarPertama": 4,
       "elemenTerkuat": [
         "div.rv-bign \"14 lulus0 gagal\"",
@@ -41,8 +41,8 @@
         "40px(25)",
         "52px(25)",
         "24px(24)",
-        "16px(21)",
-        "270px(20)"
+        "270px(20)",
+        "16px(15)"
       ],
       "jumlahGambar": 9,
       "kataJudulTerpanjang": 4,
@@ -52,7 +52,7 @@
       "jumlahKartuSeragam": 29,
       "kandidatFokus": [
         "div.rv-bign \"14 lulus0 gagal\"",
-        "h1 \"Review · UI\""
+        "h1 \"Review, UI\""
       ],
       "blokWarnaJenuhLayarPertamaPersen": 0,
       "token": {
@@ -144,7 +144,7 @@
     "counts": {
       "high": 0,
       "medium": 2,
-      "low": 10
+      "low": 11
     },
     "stats": {
       "ukuranHuruf": [
@@ -166,8 +166,8 @@
         8
       ],
       "bayangan": 0,
-      "warnaTeks": 4,
-      "tombolSolidDiLayarPertama": 9,
+      "warnaTeks": 5,
+      "tombolSolidDiLayarPertama": 8,
       "elemenTerkuat": [
         "div.rv-bign \"14 lulus0 gagal\"",
         "div.rv-bign \"22 lulus0 gagal\"",
@@ -177,19 +177,19 @@
         "172px(20)",
         "574px(17)",
         "582px(17)",
-        "156px(14)",
+        "156px(13)",
         "164px(10)",
         "192px(10)"
       ],
       "jumlahGambar": 9,
-      "kataJudulTerpanjang": 7,
+      "kataJudulTerpanjang": 6,
       "jumlahSvg": 17,
       "warnaAksen": 2,
       "grupKartuSeragam": 3,
       "jumlahKartuSeragam": 15,
       "kandidatFokus": [
         "div.rv-bign \"14 lulus0 gagal\"",
-        "h1 \"Review · UI\""
+        "div.rv-bign \"22 lulus0 gagal\""
       ],
       "blokWarnaJenuhLayarPertamaPersen": 0,
       "token": {
@@ -204,7 +204,7 @@
       {
         "sev": "medium",
         "rule": "titik-fokus",
-        "detail": "9 tombol/tautan berlatar solid di layar pertama; terlalu banyak yang berebut perhatian (biasanya 1-2 aksi utama)"
+        "detail": "8 tombol/tautan berlatar solid di layar pertama; terlalu banyak yang berebut perhatian (biasanya 1-2 aksi utama)"
       },
       {
         "sev": "medium",
@@ -270,6 +270,11 @@
         "sev": "low",
         "rule": "kartu-seragam",
         "detail": "3 grup kartu identik (15 kartu); pastikan ada hierarki, bukan template (antislop-ui: Copy-Paste Feature Cards)"
+      },
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: div.rv-bign \"14 lulus0 gagal\" vs div.rv-bign \"22 lulus0 gagal\""
       }
     ]
   }

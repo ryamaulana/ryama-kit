@@ -7,4 +7,5 @@ export type AgentActivity = {
   round: number;
   status: 'running' | 'done' | 'failed';
   startedAt: string;
+  endedAt?: string | null;
 };

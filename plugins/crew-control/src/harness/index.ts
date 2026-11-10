@@ -21,6 +21,10 @@ export class Harness {
   onTurn?: (runId: string, ev: 'activity' | 'result' | 'end') => void;
   /** Id agent anggota tim (dipasang server dari katalog tim); null = tim tak dikenal, semua agent in_team=false. */
   teamAgentsOf?: (teamId: string) => string[] | null;
+  /** Sesi selesai normal: true = alur (BacklogFlow) mengambil alih status run, Harness tidak menutup run sebagai done. */
+  onSessionDone?: (run: Run) => boolean;
+  /** Run limit_paused jalan lagi: prompt = sesi BARU dengan prompt itu (BacklogFlow mengulang batch), null = --resume sesi lama. */
+  limitRestart?: (run: Run) => string | null;
   private live = new Map<string, Live>();
   private byKey = new Map<string, Live>();
   private byToken = new Map<string, Live>();
@@ -44,6 +48,14 @@ export class Harness {
       pending: 0, tokens: null, startedAt: nowIso(), endedAt: null, durationMs: null,
     };
     return this.launch(run, req.prompt, null, req.meta);
+  }
+
+  /** Sesi baru (bukan --resume) untuk run yang sudah ada tanpa proses (BacklogFlow: Ubah usulan, batch). */
+  startSession(runId: string, prompt: string): Run {
+    const old = this.store.getRun(runId);
+    if (!old) throw new HarnessError('not_found', 'Run tidak ditemukan.', 404);
+    if (this.live.has(runId)) throw new HarnessError('run_active', 'Run ini masih punya sesi berjalan.', 409);
+    return this.launch({ ...old, status: 'running', reason: null, lastLog: null, sessionId: null, pending: 0, endedAt: null, durationMs: null }, prompt, null);
   }
 
   /** Id run aktif di folder ini, atau null. */
@@ -293,7 +305,7 @@ export class Harness {
     const d = this.detached.get(runId);
     if (!d || d.run.status !== 'limit_paused') return;
     try {
-      this.resumeDetached(runId, { ...d, run: { ...d.run, reason: null, limitResetAt: null } as Run });
+      this.resumeDetached(runId, { ...d, run: { ...d.run, reason: null, limitResetAt: null } as Run }, this.limitRestart?.(d.run) ?? null);
     } catch { // kapasitas penuh dsb.: coba lagi 30 mnt
       this.limitTimers.set(runId, this.o.clock.setTimeout(() => this.fireLimit(runId), 30 * 60_000));
     }
@@ -316,13 +328,13 @@ export class Harness {
   }
 
   /** Sesi terlepas: proses baru `--resume` sesi yang sama; pesan antrean (digabung) atau "Lanjutkan.". */
-  private resumeDetached(runId: string, d: { run: Run; key: string; queued: Live['queued'] }): Run {
+  private resumeDetached(runId: string, d: { run: Run; key: string; queued: Live['queued'] }, fresh: string | null = null): Run {
     this.detached.delete(runId);
     this.clearLimitTimer(runId);
-    const text = d.queued.length ? d.queued.map((q) => q.text).join('\n\n') : 'Lanjutkan.';
+    const text = fresh ?? (d.queued.length ? d.queued.map((q) => q.text).join('\n\n') : 'Lanjutkan.');
     let run: Run;
     try {
-      run = this.launch({ ...d.run, status: 'running' }, text, d.run.sessionId);
+      run = this.launch({ ...d.run, status: 'running' }, text, fresh ? null : d.run.sessionId);
     } catch (e) {
       this.detached.set(runId, d);
       throw e;
@@ -556,6 +568,7 @@ export class Harness {
       status = 'failed';
       reason = res ? `Claude melaporkan galat (${res.subtype ?? 'error'}).` : `Proses claude berhenti tanpa hasil (kode ${code ?? 'tidak ada'}).`;
     }
+    if (status === 'done' && this.onSessionDone?.(l.run)) return;
     l.run = this.end(l.run, status, reason, status === 'failed' && l.stderrTail ? clip(l.stderrTail.trim(), 2000) : null);
   }
 

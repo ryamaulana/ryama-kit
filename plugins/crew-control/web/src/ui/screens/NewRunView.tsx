@@ -4,6 +4,7 @@ import { PathTrail } from '../parts/PathTrail.js';
 import { Icon } from '../parts/icons.js';
 import { PageHead } from './AppShell.js';
 import { FolderPopover, type FolderPopoverProps } from './FolderPopover.js';
+import { FolderSheet } from './FolderSheet.js';
 import './NewRunView.css';
 
 export interface RunCommandOption {
@@ -34,6 +35,8 @@ export interface NewRunViewProps {
   /** Galat yang menempel di tombol folder (400: folder sudah tidak ada). */
   folderError?: string | null;
   folderOpen: boolean;
+  /** HP (< 900): pemilih folder tampil sebagai lembar bawah (FolderSheet), bukan popover. */
+  folderSheet?: boolean;
   onFolderOpenChange: (open: boolean) => void;
   /** Isi popover folder; onClose diisi komponen ini. */
   folderPicker: Omit<FolderPopoverProps, 'onClose' | 'id'>;
@@ -75,7 +78,8 @@ export function NewRunView(p: NewRunViewProps) {
     el.style.height = `${Math.min(Math.max(el.scrollHeight, lh * 3 + pad), lh * MAX_LINES + pad)}px`;
   }, [p.text]);
 
-  useEffect(() => { box.current?.focus(); }, []);
+  // HP (folderSheet): tanpa fokus otomatis supaya papan ketik tidak langsung muncul.
+  useEffect(() => { if (!p.folderSheet) box.current?.focus(); }, []);
 
   useEffect(() => {
     if (!p.folderOpen) return;
@@ -147,7 +151,9 @@ export function NewRunView(p: NewRunViewProps) {
                 {Icon.chevronDown()}
               </button>
               {p.folderError && <p className="nr-folder__err" id="nr-folder-galat">{Icon.alert()}{p.folderError}</p>}
-              {p.folderOpen && <FolderPopover {...p.folderPicker} id="nr-folder-pop" onClose={closeFolder} />}
+              {p.folderOpen && (p.folderSheet
+                ? <FolderSheet {...p.folderPicker} id="nr-folder-pop" onClose={closeFolder} />
+                : <FolderPopover {...p.folderPicker} id="nr-folder-pop" onClose={closeFolder} />)}
             </div>
             <div className="nr-bar__end">
               <ChoiceMenu title="Tim" choices={p.teams} value={p.teamId} onChange={p.onTeamChange} align="end" defaultOpen={p.openMenu === 'team'} />

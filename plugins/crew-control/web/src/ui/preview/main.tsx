@@ -1,13 +1,13 @@
 // Pratinjau komponen ui/ dengan data contoh (bukan API).
-// ?layar=kerangka|daftar|baru|proyek  &tema=gelap  &keadaan=…  (lihat KEADAAN di bawah)
+// ?layar=kerangka|daftar|baru|proyek|hp-proyek  &tema=gelap  &lembar=1 (Run baru: folder sebagai lembar bawah)  &pengaturan=1  &keadaan=…  (lihat KEADAAN di bawah)
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../styles/index.css';
 import { AppShell, PageHead } from '../screens/AppShell.js';
 import { ProjectListView } from '../screens/ProjectListView.js';
 import { NewRunView, type NewRunNotice } from '../screens/NewRunView.js';
-import { SettingsPanel, type ThemeChoice } from '../screens/SettingsPanel.js';
-import { ProjectDemo } from './projectDemo.js';
+import { SettingsPanel, type NotifyState, type ThemeChoice } from '../screens/SettingsPanel.js';
+import { ProjectDemo, MobileProjectDemo } from './projectDemo.js';
 import { ChatDemo } from './chatDemo.js';
 import { HealthDemo } from './healthDemo.js';
 import { ReviewDemo } from './reviewDemo.js';
@@ -23,7 +23,7 @@ document.documentElement.dataset.theme = tema === 'gelap' ? 'dark' : 'light';
 const noNav = (_d: unknown, e: { preventDefault(): void }) => e.preventDefault();
 
 /** Daftar proyek. keadaan: kosong | memuat | galat | diam | tutup-pemberitahuan */
-function Daftar() {
+function Daftar({ onOpenSettings }: { onOpenSettings?: () => void }) {
   const [notify, setNotify] = useState(keadaan !== 'tutup-pemberitahuan');
   const [why, setWhy] = useState('');
   const [resuming, setResuming] = useState<string | null>(null);
@@ -46,7 +46,7 @@ function Daftar() {
       resumingId={resuming}
       onResume={(id) => { setResuming(id); setWhy(`${id} dilanjutkan dengan sesi baru.`); }}
       onOpen={(_h, e) => e.preventDefault()}
-      onOpenSettings={() => setWhy('Panel Pengaturan dibuka.')}
+      onOpenSettings={onOpenSettings ?? (() => setWhy('Panel Pengaturan dibuka.'))}
       announce={why}
     />
   );
@@ -118,6 +118,7 @@ function Baru() {
       }}
       onNavigate={(_h, e) => e.preventDefault()}
       openMenu={keadaan === 'model' ? 'model' : undefined}
+      folderSheet={qs.get('lembar') === '1'}
     />
   );
 }
@@ -135,8 +136,10 @@ function Kerangka() {
 }
 
 function Preview() {
-  const [settings, setSettings] = useState(layar === 'pengaturan');
+  const [settings, setSettings] = useState(layar === 'pengaturan' || qs.get('pengaturan') === '1');
   const [sound, setSound] = useState(keadaan !== 'bunyi-mati');
+  const [notify, setNotify] = useState<NotifyState>(keadaan === 'ditolak' ? 'denied' : keadaan === 'tak-didukung' ? 'unsupported' : 'default');
+  const [batch, setBatch] = useState(5);
   const [theme, setTheme] = useState<ThemeChoice>(tema === 'gelap' ? 'dark' : 'light');
   const pickTheme = (t: ThemeChoice) => {
     setTheme(t);
@@ -146,8 +149,8 @@ function Preview() {
   if (layar === 'chat') return <div className="pv-chatonly"><ChatDemo mode={keadaan === 'jeda' ? 'paused' : keadaan === 'selesai' ? 'done' : keadaan === 'desktop' ? 'desktop' : keadaan === 'henti' ? 'stopped' : 'run'} /></div>;
   return (
     <AppShell nav={{ current, needsYou: layar === 'daftar' && keadaan ? 0 : 1, settingsOpen: settings, onNavigate: noNav, soon: ['riwayat'], onOpenSettings: () => setSettings((s) => !s) }}
-      panel={<SettingsPanel open={settings} sound={sound} onSoundChange={setSound} theme={theme} onThemeChange={pickTheme} onClose={() => setSettings(false)} />}>
-      {layar === 'daftar' ? <Daftar /> : layar === 'baru' ? <Baru /> : layar === 'proyek' ? <ProjectDemo keadaan={keadaan} /> : layar === 'kesehatan' ? <HealthDemo keadaan={keadaan} /> : layar === 'review' ? <ReviewDemo /> : <Kerangka />}
+      panel={<SettingsPanel open={settings} notify={notify} onEnableNotify={() => setNotify('granted')} workRoot={fx.WORK_ROOT} batchSize={batch} onBatchSizeChange={setBatch} sound={sound} onSoundChange={setSound} theme={theme} onThemeChange={pickTheme} onClose={() => setSettings(false)} />}>
+      {layar === 'daftar' ? <Daftar onOpenSettings={() => setSettings(true)} /> : layar === 'hp-proyek' ? <MobileProjectDemo keadaan={keadaan} /> : layar === 'baru' ? <Baru /> : layar === 'proyek' ? <ProjectDemo keadaan={keadaan} /> : layar === 'kesehatan' ? <HealthDemo keadaan={keadaan} /> : layar === 'review' ? <ReviewDemo /> : <Kerangka />}
       {/* layar=pengaturan: Kerangka + panel terbuka; keadaan=bunyi-mati */}
     </AppShell>
   );

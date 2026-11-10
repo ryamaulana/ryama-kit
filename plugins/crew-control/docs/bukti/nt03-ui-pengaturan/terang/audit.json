@@ -1,0 +1,154 @@
+[
+  {
+    "viewport": {
+      "w": 375,
+      "h": 812
+    },
+    "counts": {
+      "high": 0,
+      "medium": 1,
+      "low": 1
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        13,
+        14,
+        16,
+        18
+      ],
+      "keluargaHuruf": [
+        "Overpass",
+        "Overpass Mono"
+      ],
+      "nilaiSpasi": 9,
+      "spasiDiLuarSkalaPersen": 7,
+      "radius": [
+        4,
+        8
+      ],
+      "bayangan": 1,
+      "warnaTeks": 4,
+      "tombolSolidDiLayarPertama": 8,
+      "elemenTerkuat": [
+        "h1.page-head__title \"Proyek\"",
+        "h2#settings-title \"Pengaturan\"",
+        "h2#pv-judul \"Pratinjau kerangka\""
+      ],
+      "tepiKiriTerbanyak": [
+        "64px(12)",
+        "16px(2)",
+        "24px(2)",
+        "8px(1)",
+        "44px(1)",
+        "66px(1)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 3,
+      "jumlahSvg": 9,
+      "warnaAksen": 1,
+      "grupKartuSeragam": 1,
+      "jumlahKartuSeragam": 3,
+      "kandidatFokus": [
+        "h1.page-head__title \"Proyek\"",
+        "h2#settings-title \"Pengaturan\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 0,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "titik-fokus",
+        "detail": "8 tombol/tautan berlatar solid di layar pertama; terlalu banyak yang berebut perhatian (biasanya 1-2 aksi utama)"
+      },
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: h1.page-head__title \"Proyek\" vs h2#settings-title \"Pengaturan\""
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "counts": {
+      "high": 0,
+      "medium": 1,
+      "low": 1
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        13,
+        14,
+        16,
+        18
+      ],
+      "keluargaHuruf": [
+        "Overpass",
+        "Overpass Mono"
+      ],
+      "nilaiSpasi": 8,
+      "spasiDiLuarSkalaPersen": 7,
+      "radius": [
+        4,
+        8
+      ],
+      "bayangan": 1,
+      "warnaTeks": 4,
+      "tombolSolidDiLayarPertama": 9,
+      "elemenTerkuat": [
+        "h1.page-head__title \"Proyek\"",
+        "h2#settings-title \"Pengaturan\"",
+        "h2#pv-judul \"Pratinjau kerangka\""
+      ],
+      "tepiKiriTerbanyak": [
+        "1130px(13)",
+        "80px(4)",
+        "28px(2)",
+        "8px(1)",
+        "1226px(1)",
+        "1304px(1)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 3,
+      "jumlahSvg": 9,
+      "warnaAksen": 1,
+      "grupKartuSeragam": 1,
+      "jumlahKartuSeragam": 3,
+      "kandidatFokus": [
+        "h1.page-head__title \"Proyek\"",
+        "h2#settings-title \"Pengaturan\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 0,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "titik-fokus",
+        "detail": "9 tombol/tautan berlatar solid di layar pertama; terlalu banyak yang berebut perhatian (biasanya 1-2 aksi utama)"
+      },
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: h1.page-head__title \"Proyek\" vs h2#settings-title \"Pengaturan\""
+      }
+    ]
+  }
+]

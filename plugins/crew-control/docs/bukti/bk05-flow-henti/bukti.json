@@ -1,0 +1,4 @@
+{ "item": "bk05-flow-henti", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/bk05-flow-henti/alur.mmd", "caption": "Urutan keputusan sesudah batch (langkah 5-6) di BacklogFlow.decide." },
+  { "kind": "tests", "path": "docs/bukti/bk05-flow-henti/tes.json", "caption": "Tes tiap cabang keputusan lulus; suite penuh 302 lulus, 1 gagal tidak terkait." }
+]}

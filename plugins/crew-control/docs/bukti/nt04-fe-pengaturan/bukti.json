@@ -1,0 +1,4 @@
+{"item":"nt04-fe-pengaturan","entries":[
+{"kind":"image","path":"docs/bukti/nt04-fe-pengaturan/pengaturan-1440.png","caption":"Panel Pengaturan di 1440 px dengan folder kerja dan batch bawaan dari server, izin notifikasi ditolak di browser uji."},
+{"kind":"image","path":"docs/bukti/nt04-fe-pengaturan/pengaturan-375.png","caption":"Layar 375 px: tidak ada pintu ke Pengaturan di tab bar, jadi panel tidak terbuka di mobile."},
+{"kind":"tests","path":"docs/bukti/nt04-fe-pengaturan/tes.json","caption":"Tes lib web (termasuk notifyMessage) lulus."}]}

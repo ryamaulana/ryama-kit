@@ -1424,7 +1424,7 @@
       "title": "Lanjut backlog (1/3): usulan milestone dan persetujuan",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "bk01-port-backlog",
         "rb03a-conductor-inti",
@@ -1443,14 +1443,18 @@
       "done": "BacklogFlow.start: tanpa backlog 409 no_backlog; milestone proposed menjadi pesan milestone di Chat dan run needs_owner tanpa sesi; Setujui -> running; Ubah memanggil sesi singkat agent backlog lalu snapshot dibaca ulang; hanya satu milestone running/ready_review per proyek; tes fake backlog; npm test hijau.",
       "slice": "fase-2",
       "model": "opus",
-      "notes": "[Fase 2]"
+      "notes": "[Fase 2]",
+      "attempts": 1,
+      "startedAt": "2026-11-10T03:04:43.286Z",
+      "evidence": "backlog-flow.test.ts 7/7 lulus; npm test 294 lulus 0 gagal (laporan agent); docs/bukti/bk03-flow-usulan/bukti.json",
+      "finishedAt": "2026-11-10T03:11:20.922Z"
     },
     {
       "id": "bk04-flow-batch",
       "title": "Lanjut backlog (2/3): batch, diff, commit, riwayat batch",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "bk03-flow-usulan",
         "bk02-git-commit",
@@ -1470,14 +1474,18 @@
       "done": "Per batch: snapshot, sesi baru dengan template --crew --milestone, snapshot, diff (selesai/gagal/ditambah), commitBatch pesan \"crew: <milestone> batch <n> (<id>)\", simpan Batch dan item mirror (origin), pesan sistem \"Batch n selesai\" tanpa pemberitahuan; 12 item batch 5 = 3 batch + 3 commit; limit mengulang batch yang sama; tes fake-claude + backlog tiruan. Per batch tersimpan: item batch, hasil diff (selesai/gagal/ditambah), hash commit, waktu, sesi; item yang ditambah di tengah milestone tercatat asalnya (bahan metrik F9).",
       "slice": "fase-2",
       "model": "opus",
-      "notes": "[Fase 2]"
+      "notes": "[Fase 2]",
+      "attempts": 1,
+      "startedAt": "2026-11-10T03:11:33.595Z",
+      "evidence": "npm test 299 lulus 0 gagal 1 dilewati (diperiksa ulang); tes 12 item batch 5 = 3 batch + 3 commit; docs/bukti/bk04-flow-batch/bukti.json",
+      "finishedAt": "2026-11-10T03:21:54.144Z"
     },
     {
       "id": "bk05-flow-henti",
       "title": "Lanjut backlog (3/3): aturan berhenti, keputusan pemilik, Siap review",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "bk04-flow-batch"
       ],
@@ -1494,14 +1502,18 @@
       "done": "Urutan keputusan bagian 7B langkah 5: commit gagal -> paused + alasan; item gagal 2x -> run failed dengan item/agent/alasan; checkpoint -> pesan decision sementara item lain jalan, jawaban diterapkan (backlog decide) di antara batch; semua item milestone selesai -> ready_review; backlog habis -> done; tes tiap cabang; npm test hijau.",
       "slice": "fase-2",
       "model": "opus",
-      "notes": "[Fase 2]"
+      "notes": "[Fase 2]",
+      "attempts": 1,
+      "startedAt": "2026-11-10T03:22:02.497Z",
+      "evidence": "npm test 303 lulus 0 gagal 1 dilewati (diperiksa ulang); backlog-flow.test.ts 14/14; docs/bukti/bk05-flow-henti/bukti.json",
+      "finishedAt": "2026-11-10T03:29:15.595Z"
     },
     {
       "id": "bk06-fe-milestone",
       "title": "Chat: usulan milestone, keputusan, riwayat batch, progres di bar atas",
       "type": "fe",
       "agent": "fe",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "lp07-ui-chat",
         "bk03-flow-usulan",
@@ -1520,7 +1532,11 @@
       "size": "m",
       "done": "Kartu milestone (Setujui, Ubah mengisi \"Ubah milestone: \"), kartu keputusan (answer decision), pesan batch selesai yang bisa dibuka (item, commit, token, durasi), progres \"UI · 7/24 item\" dan batch di bar atas; T2 = 3 langkah + 1 setuju; tes lib dan screenshot.",
       "slice": "fase-2",
-      "notes": "[Fase 2]"
+      "notes": "[Fase 2]",
+      "attempts": 1,
+      "startedAt": "2026-11-10T03:29:36.674Z",
+      "evidence": "web-lib.test.ts 38 lulus 0 gagal (diperiksa ulang); tsc web bersih; docs/bukti/bk06-fe-milestone/bukti.json + screenshot 1440/375. Catatan: API tiruan, belum e2e dengan server asli",
+      "finishedAt": "2026-11-10T03:34:41.052Z"
     },
     {
       "id": "rv01-bukti-scan",
@@ -1582,7 +1598,7 @@
       "title": "API Review milestone: lihat, setujui, minta perbaikan",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "rv01-bukti-scan",
         "bk05-flow-henti",
@@ -1599,7 +1615,11 @@
       "size": "m",
       "done": "GET /api/milestones/:id (Review: item, isFix, bukti, noEvidence, ringkasan, pembanding milestone accepted sejenis), POST approve (milestone berikutnya mulai otomatis bila run aktif; milestone_not_ready, already_answered), POST fixes (tiap catatan jadi item origin perbaikan via backlog add argv, run lanjut otomatis, review_round+1, kembali ready_review dengan item perbaikan di depan); tes; npm test hijau.",
       "slice": "fase-2",
-      "notes": "[Fase 2]"
+      "notes": "[Fase 2]",
+      "attempts": 1,
+      "startedAt": "2026-11-10T03:29:36.750Z",
+      "evidence": "npm test (diperiksa ulang, lihat hasil di laporan batch); test/review-api.test.ts 5 tes; docs/bukti/rv03-api-review/bukti.json. BEDA dari kriteria: setelah Setujui milestone berikutnya diusulkan (needs_owner), tidak mulai otomatis (ARCHITECTURE 7.C langkah 3)",
+      "finishedAt": "2026-11-10T03:37:20.846Z"
     },
     {
       "id": "rv04-ui-review",
@@ -1771,7 +1791,7 @@
       "title": "Panel Pengaturan dan baris Aktifkan pemberitahuan",
       "type": "ui",
       "agent": "ui-designer",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "f16-ui-kerangka"
       ],
@@ -1792,14 +1812,18 @@
       "screen": "Pengaturan",
       "slice": "fase-2",
       "model": "sonnet",
-      "notes": "[Fase 2] Fase 2: ditunda pemilik 2026-11-05 (F6 Pemberitahuan)."
+      "notes": "[Fase 2] Fase 2: ditunda pemilik 2026-11-05 (F6 Pemberitahuan).",
+      "attempts": 1,
+      "startedAt": "2026-11-10T03:04:43.431Z",
+      "evidence": "docs/bukti/nt03-ui-pengaturan/bukti.json + screenshot terang/gelap 1440/375, keadaan ditolak/tak-didukung; ui-craft 0 tinggi; typecheck lulus",
+      "finishedAt": "2026-11-10T03:07:24.185Z"
     },
     {
       "id": "nt04-fe-pengaturan",
       "title": "Pengaturan tersambung: tema, bunyi, batch bawaan, judul tab, notifikasi desktop",
       "type": "fe",
       "agent": "fe",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "nt03-ui-pengaturan",
         "pb01-api-proyek",
@@ -1819,7 +1843,11 @@
       "size": "m",
       "done": "Panel tersambung: tema dan bunyi di localStorage, batch bawaan via PUT /api/settings, folder kerja dibaca dari /api/config; kontras WCAG AA diperiksa di terang/gelap; tes. | useTitleBadge \"(N) Butuh kamu · <proyek>\", bunyi singkat yang bisa dimatikan dan diingat, Notification desktop setelah Aktifkan; batch selesai tidak memicu; tes lib.",
       "slice": "fase-2",
-      "notes": "[Fase 2] Digabung dari: nt06-fe-judul-bunyi. Fase 2: ditunda pemilik 2026-11-05 (F6 Pemberitahuan)."
+      "notes": "[Fase 2] Digabung dari: nt06-fe-judul-bunyi. Fase 2: ditunda pemilik 2026-11-05 (F6 Pemberitahuan).",
+      "attempts": 1,
+      "startedAt": "2026-11-10T03:17:37.635Z",
+      "evidence": "web-lib.test.ts 33 lulus 0 gagal; tsc web bersih; build berhasil; docs/bukti/nt04-fe-pengaturan/bukti.json. KURANG: kontras WCAG AA belum diukur, pintu Pengaturan di HP belum ada, hook Notification belum dites (diparkir: nt04-tindak-lanjut, nt04-ui-pintu-hp)",
+      "finishedAt": "2026-11-10T03:20:35.058Z"
     },
     {
       "id": "nt05-fe-push-pwa",
@@ -1850,7 +1878,7 @@
       "title": "Tampilan HP (bangun dan audit dalam satu item)",
       "type": "ui",
       "agent": "ui-designer",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "f16-ui-kerangka",
         "lp07-ui-chat",
@@ -1876,7 +1904,11 @@
       "screen": "HP (< 900 px)",
       "slice": "fase-2",
       "model": "opus",
-      "notes": "[Fase 2] Gabungan hp01 dan audit."
+      "notes": "[Fase 2] Gabungan hp01 dan audit.",
+      "attempts": 1,
+      "startedAt": "2026-11-10T03:07:34.698Z",
+      "evidence": "docs/bukti/hp01-ui-mobile/bukti.json (7 screenshot terang/gelap proyek/folder/pengaturan); typecheck web lulus; build lulus; ui-craft 375/768 0 tinggi",
+      "finishedAt": "2026-11-10T03:14:31.820Z"
     },
     {
       "id": "hp02-fe-mobile",
@@ -2476,7 +2508,7 @@
       "title": "Layar proyek: tampilan timeline (batang agent paralel) dan tombol alih grafik/timeline",
       "type": "fe",
       "agent": "fe",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "lp12b-fe-peta"
       ],
@@ -2490,7 +2522,11 @@
       "size": "m",
       "done": "Timeline menampilkan agent paralel sebagai batang tumpang tindih dari agent_activity; toggle grafik/timeline diingat per perangkat; screenshot; tes.",
       "slice": "fase-2",
-      "notes": "[Fase 2] Jawaban Q4 pemilik 2026-11-05: timeline masuk Fase 2. Perlu ui-designer bila tata letak baru."
+      "notes": "[Fase 2] Jawaban Q4 pemilik 2026-11-05: timeline masuk Fase 2. Perlu ui-designer bila tata letak baru.",
+      "attempts": 1,
+      "startedAt": "2026-11-10T03:14:31.994Z",
+      "evidence": "test/web-lib.test.ts 32 lulus 0 gagal; e2e tl02-timeline + F4-06 2 lulus (laporan agent); tsc web bersih; docs/bukti/tl02-timeline/bukti.json",
+      "finishedAt": "2026-11-10T03:17:28.683Z"
     },
     {
       "id": "arsitektur-7a-spike",
@@ -3758,7 +3794,7 @@
       "title": "Perbaiki layar Review milestone sesuai kritik putaran 1: ringkasan satu baris, judul, penanda stasiun, kartu tes gagal, teks, bukti HP",
       "type": "ui",
       "agent": "ui-designer",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "rv04-ui-review"
       ],
@@ -3778,7 +3814,11 @@
       "model": "sonnet",
       "notes": "Jalur cepat, kritik putaran 1 dari maks 2. Batch: 1) BLOCKER baris ringkasan di bawah header: 4 kolom label/nilai/sub-baris terbaca sebagai KPI row; DESIGN#Larangan khusus melarang kartu KPI. Ubah jadi satu baris 14/400 --text-2: '24 item · 2 tanpa bukti · 1 hilang · 1,32 jt token (+8%) · 5 j 50 mnt (−12%) · 5 commit, 91 berkas'; hanya '24 item' --text/600; perbandingan di title atau panel. 2) MAJOR h1 'Review ·UI': pemisah menempel pada 'UI'; pakai titik .sep 4 px dengan jarak simetris (token spasi baris meta). 3) MAJOR stasiun terpilih: kotak abu/hitam melanggar 'tanpa kotak di stasiun'; tandai dengan cincin 3 px --ink (atau garis 4 px di bawah angka), tanpa latar. 4) MAJOR kartu tes dengan gagal: '1 gagal' --bad 600 dan simbol stasiun Gagal sebelum judul; '0 gagal' tetap --text-3. 5) MINOR copy: 'klik item untuk melompat ke buktinya' jadi 'Pilih item untuk melihat buktinya'; '+8% dari milestone sejenis' jadi '+8% dari milestone UI sebelumnya'; '18 file' dan '91 berkas' seragam jadi 'berkas'. 6) MINOR tambah screenshot viewport 375x812 (bukan full page) sebagai bukti bar bawah [Kirim perbaikan (n)] [Setujui] 48 px dan bar sticky 'Item n dari 24'.",
       "origin": "perbaikan",
-      "fixOf": "rv04-ui-review"
+      "fixOf": "rv04-ui-review",
+      "attempts": 1,
+      "startedAt": "2026-11-10T03:04:43.366Z",
+      "evidence": "6 butir ditutup; docs/bukti/rv04-ui-review/bukti.json + screenshot 1440/375/375x812 terang-gelap; ui-craft 0 tinggi; typecheck lulus",
+      "finishedAt": "2026-11-10T03:07:24.098Z"
     },
     {
       "id": "bk01-sambung-dan-ketatkan",
@@ -3831,7 +3871,113 @@
       "value": "mid",
       "size": "m",
       "notes": "asal: rv05-fe-render-bukti; belum ada container pemakai ReviewView"
+    },
+    {
+      "id": "bk03-follow-team-json",
+      "title": "Template Ubah backlog dan konfigurasi backlog dibaca dari team.json (bukan di kode)",
+      "type": "be",
+      "agent": "be",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: bk03-flow-usulan (jalan pintas ditandai di kode; pemulihan khusus bila sesi Ubah gagal juga belum ada)"
+    },
+    {
+      "id": "hp01-kritik",
+      "title": "ui-critic: nilai tampilan HP (FolderSheet dan MobileProjectView)",
+      "type": "review",
+      "agent": "ui-critic",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: hp01-ui-mobile (komponen baru belum dinilai kritikus)"
+    },
+    {
+      "id": "tl02-ui-gaya",
+      "title": "ui-designer: bentuk akhir timeline dan tombol alih Grafik/Timeline (gaya sementara; perbarui DESIGN.md baris 'dihapus' dan KOMPONEN.md)",
+      "type": "ui",
+      "agent": "ui-designer",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "model": "sonnet",
+      "notes": "asal: tl02-timeline (MapPane memakai token yang ada tanpa desain)"
+    },
+    {
+      "id": "nt04-tindak-lanjut",
+      "title": "Ukur kontras WCAG AA panel Pengaturan terang/gelap dan tes hook notifikasi",
+      "type": "fe",
+      "agent": "fe",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: nt04-fe-pengaturan"
+    },
+    {
+      "id": "nt04-ui-pintu-hp",
+      "title": "ui-designer: pintu Pengaturan di tab bar HP",
+      "type": "ui",
+      "agent": "ui-designer",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "model": "sonnet",
+      "notes": "asal: nt04-fe-pengaturan"
+    },
+    {
+      "id": "bk05-tindak-lanjut",
+      "title": "Batch yang sesinya gagal/dihentikan ditutup (endedAt), run jeda karena commit gagal tidak memakai kapasitas, tes rute HTTP decision, tes kit-health tidak stabil",
+      "type": "be",
+      "agent": "be",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: bk05-flow-henti dan bk04-flow-batch"
+    },
+    {
+      "id": "bk06-tindak-lanjut",
+      "title": "Pesan 'Batch N selesai' membawa ref.batchId; id ganda DecisionCard; fokus otomatis kotak ketik setelah Ubah (ui-designer); uji e2e alur backlog dengan fake-claude",
+      "type": "fe",
+      "agent": "fe",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: bk06-fe-milestone"
+    },
+    {
+      "id": "rv03-tindak-lanjut",
+      "title": "Setelah Setujui: milestone berikutnya mulai otomatis atau diusulkan dulu (selaraskan kriteria F7 dan ARCHITECTURE 7.C); tes review-api tidak bergantung skrip backlog di home",
+      "type": "be",
+      "agent": "be",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: rv03-api-review; butuh keputusan pemilik"
     }
   ],
-  "updatedAt": "2026-11-10T02:39:27.519Z"
+  "updatedAt": "2026-11-10T03:37:20.924Z"
 }

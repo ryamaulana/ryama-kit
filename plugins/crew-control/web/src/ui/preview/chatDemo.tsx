@@ -59,7 +59,7 @@ const RESOLVED: ChatItem[] = [
   { kind: 'question', id: 'r4', from: 'ui-designer', questions: [], resolved: { text: 'Pilih bentuk kartu · Dibatalkan: run berakhir', tone: 'cancel' } },
 ];
 
-export function ChatDemo({ mode, agentId }: { mode: ComposerMode; agentId?: string | null }) {
+export function ChatDemo({ mode, agentId, tabs }: { mode: ComposerMode; agentId?: string | null; tabs?: boolean }) {
   const c = qs.get('chat') ?? 'pertanyaan';
   const base: ChatItem[] = [...NOTE];
   if (c === 'pertanyaan' || c === 'lainnya') base.push(c === 'lainnya' ? ({ ...Q1, defaultOther: true } as ChatItem) : Q1);
@@ -90,7 +90,7 @@ export function ChatDemo({ mode, agentId }: { mode: ComposerMode; agentId?: stri
   useEffect(() => { if (agentId) setTab('detail'); }, [agentId]);
   return (
     <ChatPanel
-      tab={tab} onTabChange={setTab} items={items} actions={actions} waiting={waiting}
+      tabs={tabs} tab={tab} onTabChange={setTab} items={items} actions={actions} waiting={waiting}
       readOnly={c === 'bacasaja' ? 'Run lama dari Riwayat. Pesan tidak bisa dikirim dari sini.' : undefined}
       composer={{ mode, value: text, onChange: setText, onSend: () => { setItems((xs) => [...xs, { kind: 'user', id: `u-${xs.length}`, text, pending: mode === 'paused' ? 'Menunggu Lanjut' : undefined }]); setText(''); }, onNewRun: () => undefined }}
       detail={<AgentDetail agent={agentData[sel] ?? null} />}

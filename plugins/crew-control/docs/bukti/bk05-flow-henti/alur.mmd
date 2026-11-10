@@ -1,0 +1,15 @@
+flowchart TD
+  A[Sesi batch selesai: snapshot sesudah, diff, commit] --> B{Commit gagal?}
+  B -- ya --> P[Run paused + alasan Commit gagal<br/>Lanjut = resume]
+  B -- tidak --> C{Item milestone failed - gagal 2x?}
+  C -- ya --> F[Run failed: item, agent, lastFailure]
+  C -- tidak --> D[Terapkan jawaban decision yang tercatat<br/>backlog decide]
+  D --> E[Checkpoint siap belum ditanya -> pesan decision]
+  E --> G{Semua item milestone selesai?}
+  G -- ya, milestone berisi --> R[Milestone + run ready_review + pemberitahuan]
+  G -- milestone kosong, backlog tanpa item tersisa --> H[Run done: Backlog habis]
+  G -- tidak --> I{Item non-checkpoint terbuka + ada kemajuan?}
+  I -- ya --> N[Batch berikutnya]
+  I -- tidak --> J{Keputusan menunggu?}
+  J -- ya --> W[Run needs_owner tanpa sesi<br/>jawaban terakhir -> ulang keputusan]
+  J -- tidak --> X[Run failed: tanpa kemajuan]

@@ -33,7 +33,7 @@ test('berkas v1 (2 run) tetap terbaca setelah migrasi dengan nilai bawaan', () =
   assert.equal(s.getRun('a')?.prompt, 'x');
   s.close();
   const raw = new DatabaseSync(file);
-  assert.equal((raw.prepare('PRAGMA user_version').get() as any).user_version, 3);
+  assert.equal((raw.prepare('PRAGMA user_version').get() as any).user_version, 4);
   const row = raw.prepare("SELECT origin, title, project_id, team_id FROM runs WHERE id = 'a'").get() as any;
   assert.deepEqual({ ...row }, { origin: 'dashboard', title: '', project_id: null, team_id: null });
   raw.close();
@@ -62,7 +62,7 @@ test('entitas v2 tersimpan dan terbaca utuh; upsert memperbarui', () => {
   assert.deepEqual(s.getSession('sess1'), { ...sess, end: 'limit', endedAt: '2026-01-01T01:00:00Z' });
   const b = { id: 'b1', runId: 'r1', milestoneId: 'm1', number: 1, sessionId: 'sess1', itemKeys: ['f01', 'f02'], commitHash: null, commitError: null, startedAt: '2026-01-01T00:00:00Z', endedAt: null, tokens: tok };
   s.saveBatch(b);
-  assert.deepEqual(s.listBatches('r1'), [b]);
+  assert.deepEqual(s.listBatches('r1'), [{ ...b, result: null }]);
   const it = { projectId: 'p1', itemKey: 'f01', milestoneId: 'm1', title: 't', agent: 'be', type: 'fitur', status: 'todo', attempts: 0, origin: 'asli' as const, fixOf: null, firstSeenAt: 'x', doneAt: null, doneBatchId: null, tokens: tok };
   s.saveItem(it);
   s.saveItem({ ...it, status: 'done', attempts: 1 });
@@ -111,7 +111,7 @@ test('v3: pesan lama (v2) tetap terbaca dan kolom baru terisi dari json', () => 
   s0.close();
   const db = new DatabaseSync(file);
   db.exec('PRAGMA user_version = 2; DROP TABLE settings; DROP TABLE notifications; DROP TABLE push_subscriptions; DROP TABLE permission_rules; DROP TABLE agent_activity; DROP TABLE evidence;');
-  db.exec('ALTER TABLE messages DROP COLUMN kind; ALTER TABLE messages DROP COLUMN state; ALTER TABLE messages DROP COLUMN answered_at; ALTER TABLE messages DROP COLUMN ref_item; ALTER TABLE messages DROP COLUMN ref_milestone;');
+  db.exec('ALTER TABLE messages DROP COLUMN kind; ALTER TABLE messages DROP COLUMN state; ALTER TABLE messages DROP COLUMN answered_at; ALTER TABLE messages DROP COLUMN ref_item; ALTER TABLE messages DROP COLUMN ref_milestone; ALTER TABLE batches DROP COLUMN result;');
   const m = msg('m1', 'r1', { state: 'answered', answeredAt: '2026-01-01T00:01:00.000Z' });
   db.prepare('INSERT INTO messages (id, run_id, created_at, json) VALUES (?,?,?,?)').run(m.id, m.runId, m.createdAt, JSON.stringify(m));
   db.close();

@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SettingsPanel } from '../../ui/screens/SettingsPanel.js';
+import { useQuery } from '@tanstack/react-query';
+import { api } from '../api.js';
 import { Outlet, useLocation, useNavigate } from 'react-router';
 import { AppShell } from '../../ui/screens/AppShell.js';
 import { destForPath, SOON_DESTS } from '../lib/nav.js';
@@ -13,9 +15,16 @@ export function Shell() {
   const navigate = useNavigate();
   const board = useProjects().data;
   const needsYou = board?.totals.needsOwner ?? 0;
-  const { soundOn, setSoundOn } = useNotify(board?.projects); // judul tab + bunyi
+  const { soundOn, setSoundOn, notify, enableNotify } = useNotify(board?.projects); // judul tab + bunyi
   const { theme, setTheme } = useSettings(); // menerapkan tema sejak render pertama
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const cfg = useQuery({ queryKey: ['config'], queryFn: () => api<{ workRoot: string; defaultBatchSize: number }>('GET', '/api/config') }).data;
+  const [batch, setBatch] = useState<number>();
+  useEffect(() => { if (cfg) setBatch((b) => b ?? cfg.defaultBatchSize); }, [cfg]);
+  const saveBatch = (n: number) => { // optimistis; gagal: kembali ke nilai sebelumnya
+    const before = batch; setBatch(n);
+    api('PUT', '/api/settings', { batchSize: n }).catch(() => setBatch(before));
+  };
   return (
     <AppShell
       panel={
@@ -25,6 +34,11 @@ export function Shell() {
           onSoundChange={setSoundOn}
           theme={theme}
           onThemeChange={setTheme}
+          notify={notify}
+          onEnableNotify={enableNotify}
+          workRoot={cfg?.workRoot}
+          batchSize={batch}
+          onBatchSizeChange={saveBatch}
           onClose={() => setSettingsOpen(false)}
         />
       }

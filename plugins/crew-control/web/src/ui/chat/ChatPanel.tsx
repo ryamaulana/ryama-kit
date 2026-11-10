@@ -47,6 +47,8 @@ export interface ChatPanelProps {
   noAlways?: boolean;
   /** Pratinjau: tidak menggulir otomatis ke bawah. */
   loading?: boolean;
+  /** false = HP: Chat saja, tanpa tab Detail (DESIGN.md Rancangan HP 375). Bawaan true. */
+  tabs?: boolean;
 }
 
 function Item({ it, a, noAlways }: { it: ChatItem; a: ChatActions; noAlways?: boolean }) {
@@ -62,7 +64,8 @@ function Item({ it, a, noAlways }: { it: ChatItem; a: ChatActions; noAlways?: bo
   }
 }
 
-export function ChatPanel({ tab, onTabChange, items, actions, composer, detail, waiting = 0, readOnly, noAlways, loading }: ChatPanelProps) {
+export function ChatPanel({ tab, onTabChange, items, actions, composer, detail, waiting = 0, readOnly, noAlways, loading, tabs = true }: ChatPanelProps) {
+  if (!tabs) tab = 'chat';
   const log = useRef<HTMLDivElement>(null);
   const [offscreen, setOffscreen] = useState(0);
   const [unseen, setUnseen] = useState(false);
@@ -95,16 +98,16 @@ export function ChatPanel({ tab, onTabChange, items, actions, composer, detail, 
 
   return (
     <div className="chatp">
-      <div className="tabs" role="tablist" aria-label="Chat dan detail agent" onKeyDown={tabKey}>
+      {tabs && <div className="tabs" role="tablist" aria-label="Chat dan detail agent" onKeyDown={tabKey}>
         <button type="button" role="tab" id="tab-chat" aria-selected={tab === 'chat'} aria-controls="panel-chat" tabIndex={tab === 'chat' ? 0 : -1} className="tab" onClick={() => onTabChange('chat')}>
           Chat{tab === 'detail' && waiting > 0 && <span className="tab__badge">{waiting}<span className="vh"> menunggu kamu</span></span>}
         </button>
         <button type="button" role="tab" id="tab-detail" aria-selected={tab === 'detail'} aria-controls="panel-detail" tabIndex={tab === 'detail' ? 0 : -1} className="tab" onClick={() => onTabChange('detail')}>Detail</button>
-      </div>
+      </div>}
 
       {readOnly && <p className="readonly" role="note"><Icon.alert /><span><b>Baca saja.</b> {readOnly}</span></p>}
 
-      <div className="panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" hidden={tab !== 'chat'}>
+      <div className="panel" id="panel-chat" role={tabs ? 'tabpanel' : undefined} aria-labelledby={tabs ? 'tab-chat' : undefined} hidden={tab !== 'chat'}>
         <h2 className="vh">Chat</h2>
         <div className="chat" ref={log} role="log" aria-live="polite" tabIndex={-1} onScroll={measure}>
           {items.map((it) => <Item key={it.id} it={it} a={actions} noAlways={noAlways} />)}
@@ -116,7 +119,7 @@ export function ChatPanel({ tab, onTabChange, items, actions, composer, detail, 
           </div>
         )}
       </div>
-      <div className="panel" id="panel-detail" role="tabpanel" aria-labelledby="tab-detail" hidden={tab !== 'detail'}>{detail}</div>
+      {tabs && <div className="panel" id="panel-detail" role="tabpanel" aria-labelledby="tab-detail" hidden={tab !== 'detail'}>{detail}</div>}
 
       {!readOnly && <Composer {...composer} />}
     </div>

@@ -1,7 +1,9 @@
 { "item": "rv04-ui-review", "entries": [
-  { "kind": "image", "path": "docs/bukti/rv04-ui-review/terang/review/audit-1440.png", "caption": "Review milestone 1440 terang: kepala dengan Setujui, ringkasan, jalur 24 item, galeri 3 kolom dari bukti contoh" },
+  { "kind": "image", "path": "docs/bukti/rv04-ui-review/terang/review/audit-1440.png", "caption": "Review milestone 1440 terang: ringkasan satu baris, stasiun terpilih bergaris bawah, galeri 3 kolom" },
   { "kind": "image", "path": "docs/bukti/rv04-ui-review/gelap/review/audit-1440.png", "caption": "Review milestone 1440 gelap" },
   { "kind": "image", "path": "docs/bukti/rv04-ui-review/terang/review/audit-375.png", "caption": "375 terang, halaman penuh: penghitung item, kartu satu kolom, tanpa gulir horizontal" },
-  { "kind": "image", "path": "docs/bukti/rv04-ui-review/gelap/review/audit-375.png", "caption": "375 gelap" },
+  { "kind": "image", "path": "docs/bukti/rv04-ui-review/gelap/review/audit-375.png", "caption": "375 gelap, halaman penuh" },
+  { "kind": "image", "path": "docs/bukti/rv04-ui-review/terang/review/viewport-375x812.png", "caption": "Viewport 375x812 terang: bar sticky Item 3 dari 24 dan bar bawah Kirim perbaikan (2) + Setujui 48 px di atas tab bar" },
+  { "kind": "image", "path": "docs/bukti/rv04-ui-review/gelap/review/viewport-375x812.png", "caption": "Viewport 375x812 gelap" },
   { "kind": "summary", "path": "docs/bukti/rv04-ui-review/terang/review/audit.json", "caption": "Audit ui-craft --lang id terang: 0 tinggi, 1 sedang (tombol solid = kartu gambar), 0 nilai di luar token" }
 ]}

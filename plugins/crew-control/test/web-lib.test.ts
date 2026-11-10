@@ -216,7 +216,7 @@ test('backoffMs: naik dua kali lipat, maksimum 15 detik', () => {
   assert.deepEqual([0, 1, 3, 10].map(backoffMs), [1000, 2000, 8000, 15000]);
 });
 
-import { parseMapView } from '../web/src/app/lib/mapView.js';
+import { parseMapView, buildTimeline } from '../web/src/app/lib/mapView.js';
 test('parseMapView: bawaan grafik; timeline diingat; nilai asing = grafik', () => {
   assert.equal(parseMapView(null), 'graph');
   assert.equal(parseMapView('timeline'), 'timeline');
@@ -254,7 +254,7 @@ test('toDetailData: agent belum jalan menampilkan definisi, tanpa token dan dura
   assert.equal(ran.modelUsed, 'opus'); assert.equal(ran.tokens, '20'); assert.equal(ran.duration, '1 mnt 5 dtk'); assert.deepEqual(ran.files, [{ path: 'a.ts', change: 'ubah' }]);
 });
 
-import { newTriggers, snapshot, tabTitle, parseSound } from '../web/src/app/lib/notify.js';
+import { newTriggers, snapshot, tabTitle, parseSound, notifyMessage } from '../web/src/app/lib/notify.js';
 const proj = (o: object) => any({ id: 'p1', name: 'Alfa', pending: 0, oldestPendingAt: null, status: 'running', latestRunId: 'r1', ...o });
 
 test('notify: muatan pertama tanpa pemicu; pertanyaan baru memicu sekali, polling berikutnya tidak mengulang', () => {
@@ -316,4 +316,70 @@ test('run done: bar atas "Selesai" (bukan Dihentikan) dan agentRows memuat jumla
   const rows = agentRows(
     [{ id: 'be', name: 'be', status: 'done', round: 4, inTeam: false }, { id: 'fe', name: 'fe', status: 'done', round: 1, inTeam: false }] as any, []);
   assert.equal(rows.reduce((n, r) => n + (r.rounds ?? 0), 0), 5);
+});
+
+test('buildTimeline: dua agent berjalan bersamaan tumpang tindih di lajur berbeda; berurutan berbagi lajur', () => {
+  const t = (m: number) => new Date(Date.UTC(2026, 0, 1, 10, m)).toISOString();
+  const now = Date.parse(t(10));
+  const r = buildTimeline([
+    { id: 'a', agent: 'fe', round: 1, status: 'running', startedAt: t(0) },
+    { id: 'b', agent: 'be', round: 1, status: 'done', startedAt: t(2), endedAt: t(6) },
+    { id: 'c', agent: 'qa', round: 1, status: 'done', startedAt: t(7), endedAt: t(8) },
+  ], now);
+  const by = Object.fromEntries(r.bars.map((b) => [b.id, b]));
+  assert.notEqual(by.a.lane, by.b.lane);
+  assert.equal(by.c.lane, by.b.lane);
+  assert.equal(r.lanes, 2);
+  assert.equal(by.a.left, 0); assert.equal(by.a.width, 100);
+  assert.equal(by.b.left, 20); assert.equal(by.b.width, 40);
+  assert.equal(buildTimeline([], now).lanes, 0);
+});
+
+test('notifyMessage: pemicu memberi pesan bernama proyek; tanpa pemicu atau batch selesai = null', () => {
+  const base = snapshot([proj({})]);
+  const now = [proj({ pending: 1 })];
+  assert.deepEqual(notifyMessage(newTriggers(base, now), now), { title: 'Butuh kamu · Alfa', body: 'Alfa: ada pertanyaan menunggu jawabanmu.' });
+  const done = [proj({ status: 'done' })];
+  assert.equal(notifyMessage(newTriggers(base, done), done), null);
+});
+
+// ---- bk06: milestone, keputusan, riwayat batch (PRD F3) ----
+import { panelItems, milestoneAnswer, decisionAnswer, batchDetail } from '../web/src/app/lib/answers.js';
+
+const bmsg = (o: object) => any({ id: 'm', runId: 'r', source: 'backlog', createdAt: '2026-01-01T00:00:00Z', state: null, questions: null, tool: null, answer: null, ref: null, proposal: null, ...o });
+
+test('panelItems: usulan milestone jadi kartu dengan judul item, setelah disetujui ringkas', () => {
+  const proposal = { milestoneId: 'x', name: 'UI', items: [{ id: 'a', title: 'Layar A' }, { id: 'b', title: 'Layar B' }] };
+  const [pending] = panelItems([bmsg({ kind: 'milestone', text: 't', state: 'pending', proposal })], []);
+  assert.deepEqual(pending, { kind: 'milestone', id: 'm', from: 'orkestrator', name: 'UI', items: ['Layar A', 'Layar B'], resolved: undefined });
+  const [done] = panelItems([bmsg({ kind: 'milestone', text: 't', state: 'answered', proposal, answer: { from: 'dashboard', answers: null, decision: null, reason: null } })], []);
+  assert.equal((done as any).resolved.text, 'Milestone disetujui');
+});
+
+test('panelItems: keputusan checkpoint memuat id item; terjawab menampilkan jawaban', () => {
+  const [p] = panelItems([bmsg({ kind: 'decision', text: 'Lanjut?', state: 'pending', ref: { itemId: 'bk05' } })], []);
+  assert.equal((p as any).context, 'Item bk05');
+  const [d] = panelItems([bmsg({ kind: 'decision', text: 'Lanjut?', state: 'answered', answer: { from: 'dashboard', answers: { 'Lanjut?': 'Ya' }, decision: null, reason: null } })], []);
+  assert.equal((d as any).resolved.text, 'Dijawab: Ya');
+});
+
+test('isi jawaban milestone dan keputusan sesuai kontrak', () => {
+  assert.deepEqual(milestoneAnswer(), { kind: 'milestone', decision: 'approve' });
+  assert.deepEqual(decisionAnswer('  Ya '), { kind: 'decision', answer: 'Ya' });
+});
+
+test('pesan batch selesai: rincian item, commit, token, durasi dari batch bernomor sama', () => {
+  const b = any({ number: 2, itemKeys: ['a', 'b'], commitHash: 'abcdef1234', commitError: null, startedAt: '2026-01-01T00:00:00Z', endedAt: '2026-01-01T00:02:05Z', tokens: { input: 1000, output: 2000, cacheRead: 9, cacheWrite: 500 } });
+  const d = batchDetail('Batch 2 selesai: 2 selesai, 0 gagal, 0 ditambah.', [b])!;
+  assert.deepEqual(d.map((x) => x.value), ['a, b', 'abcdef1', `${formatTokens(countTokens(b.tokens))} token`, '2 mnt 5 dtk']);
+  assert.equal(batchDetail('Batch 3 selesai: x', [b]), undefined);
+  const [sys] = panelItems([bmsg({ kind: 'system', source: 'system', text: 'Batch 2 selesai: ok.' })], [], new Set(), [b]);
+  assert.equal((sys as any).variant, 'batch');
+});
+
+test('applyEvent: event batch diganti per id, milestone disimpan', () => {
+  let s = applyEvent(emptyState(), { type: 'batch', data: any({ id: 'b1', endedAt: null }) });
+  s = applyEvent(s, { type: 'batch', data: any({ id: 'b1', endedAt: 'x' }) });
+  s = applyEvent(s, { type: 'milestone', data: any({ id: 'ms', status: 'running' }) });
+  assert.equal(s.batches.length, 1); assert.equal(s.batches[0].endedAt, 'x'); assert.equal(s.milestone?.status, 'running');
 });

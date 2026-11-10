@@ -51,3 +51,10 @@
 .nr-line b { font-weight: var(--fw-semibold); }
 .nr-hint { margin-left: auto; font-size: var(--fs-12); color: var(--text-3); white-space: nowrap; display: flex; gap: var(--sp-12); }
 .nr-count { color: var(--text-2); }
+
+/* HP (< 900): target 44, jarak atas register HP; folder dipilih lewat FolderSheet (prop folderSheet). */
+@media (max-width: 899px) {
+  .nr-col { padding: var(--sp-24) var(--sp-16) var(--sp-48); }
+  .nr-chip, .nr-folder__btn, .nr .cmenu__btn, .nr-start { min-height: var(--tap); }
+  .nr-start { min-width: calc(var(--tap) + var(--sp-24)); }
+}

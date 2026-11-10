@@ -3,11 +3,12 @@ import { EvidenceCard, isOpenable, type ReviewItem } from '../review/EvidenceCar
 import { Lightbox } from '../review/Lightbox.js';
 import { Mark } from '../parts/Mark.js';
 import { Icon } from '../parts/icons.js';
-import { withSeps } from '../parts/Sep.js';
+import { Sep, withSeps } from '../parts/Sep.js';
 import './ReviewView.css';
 
 export interface ReviewBatch { id: string; name: string; commit: string; files: number; items: ReviewItem[] }
-export interface ReviewSummaryCell { label: string; value: string; compare?: string; emphasis?: string; hint?: string }
+/** Ringkasan satu baris: `lead` tebal ("24 item"), `rest` biasa ("2 tanpa bukti · 1 hilang · ..."). */
+export interface ReviewSummary { lead: string; rest: string; hint?: string }
 
 export interface ReviewViewProps {
   /** ready = siap review; approved / sent = baca saja. */
@@ -19,10 +20,8 @@ export interface ReviewViewProps {
   statusLabel: string;
   sampleLabel?: string;
   error?: string;
-  /** Empat sel ringkasan (item, token, waktu, perubahan). */
-  summary: ReviewSummaryCell[];
-  /** Dua baris HP, mis. ["24 item · 2 tanpa bukti · 1 hilang", "1,32 jt token · 5 j 50 mnt · 5 commit"]. */
-  summaryShort: [string, string];
+  /** Ringkasan satu baris di bawah kepala. */
+  summary: ReviewSummary;
   batches: ReviewBatch[];
   /** Catatan perbaikan per id item. */
   notes: Record<string, string>;
@@ -123,7 +122,7 @@ export function ReviewView(p: ReviewViewProps) {
           </div>
           <div className="rv-headrow">
             <div className="rv-ttl">
-              <h1>{empty ? 'Review' : p.title}</h1>
+              <h1>{empty ? 'Review' : withSeps(p.title)}</h1>
               {!empty && <span className="rv-status"><span className="rv-ring" aria-hidden="true" />{p.statusLabel}</span>}
             </div>
             {p.status === 'ready' && (
@@ -152,28 +151,13 @@ export function ReviewView(p: ReviewViewProps) {
 
           {!empty && p.status !== 'error' && (
             <>
-              <dl className="rv-sum">
-                {p.summary.map((c) => (
-                  <div key={c.label}>
-                    <dt>{c.label}</dt>
-                    <dd><span className="rv-sum__v" title={c.hint}>{c.value}</span>
-                      {c.compare && <span className="rv-sum__c">{c.emphasis && <><b>{c.emphasis}</b>{' '}<span className="vh">,</span></>}{withSeps(c.compare)}</span>}</dd>
-                  </div>
-                ))}
-              </dl>
-              <details className="rv-sum-m">
-                <summary>
-                  <span className="rv-sum-m__lines"><span>{withSeps(p.summaryShort[0])}</span><span>{withSeps(p.summaryShort[1])}</span></span>
-                  {Icon.chevronRight()}
-                </summary>
-                <dl>{p.summary.slice(1).map((c) => <div key={c.label}><dt>{c.label}</dt><dd>{[c.emphasis, c.compare].filter(Boolean).join(' · ')}</dd></div>)}</dl>
-              </details>
+              <p className="rv-sum" title={p.summary.hint}><b>{p.summary.lead}</b><Sep />{withSeps(p.summary.rest)}</p>
             </>
           )}
 
           {showBody && (
             <nav className="rv-route" aria-labelledby="rv-route-h">
-              <h2 id="rv-route-h">Item milestone<span>klik item untuk melompat ke buktinya</span></h2>
+              <h2 id="rv-route-h">Item milestone<span>Pilih item untuk melihat buktinya</span></h2>
               <ol className="rv-lines">
                 {p.batches.map((b, k) => (
                   <li key={b.id} className={b.items.length < 5 ? 'rv-lines__short' : undefined} style={{ flexGrow: Math.max(b.items.length, 1) }}>
@@ -242,7 +226,7 @@ export function ReviewView(p: ReviewViewProps) {
               <section key={b.id} className="rv-batch" id={`batch-${k + 1}`} aria-labelledby={`rv-bh-${k}`}>
                 <div className="rv-bh">
                   <h2 id={`rv-bh-${k}`}>{b.name}</h2>
-                  <p>{withSeps(`Item ${b.items[0]?.index}–${b.items[b.items.length - 1]?.index} · commit `)}<code translate="no">{b.commit}</code>{withSeps(` · ${b.files} file`)}</p>
+                  <p>{withSeps(`Item ${b.items[0]?.index}–${b.items[b.items.length - 1]?.index} · commit `)}<code translate="no">{b.commit}</code>{withSeps(` · ${b.files} berkas`)}</p>
                 </div>
                 <div className="rv-grid">
                   {b.items.map((it) => (

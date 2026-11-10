@@ -1,0 +1,14 @@
+flowchart TD
+  A["POST /api/runs (perintah backlog)"] --> B{"BacklogPort.snapshot"}
+  B -- "tanpa berkas / tanpa item tersisa" --> E409["409 no_backlog"]
+  B -- "ada milestone dengan item tersisa" --> C["milestones: baris proposed"]
+  C --> D["Run needs_owner, tanpa sesi + pesan milestone (pending)"]
+  D -- "Setujui (answer kind=milestone)" --> F{"Milestone lain running/ready_review?"}
+  F -- ya --> E2["409 invalid_transition"]
+  F -- tidak --> G["Milestone running, run running (batch: bk04)"]
+  D -- "Ubah (pesan pemilik)" --> H["Harness.startSession: sesi singkat agent backlog"]
+  H --> I["onSessionDone: snapshot dibaca ulang"]
+  I --> J["Usulan lama cancelled, usulan baru pending, run needs_owner tanpa sesi"]
+  J --> D
+  I -- "backlog habis" --> K["Run done: Backlog habis"]
+  D -- "Stop" --> L["Run stopped, usulan cancelled"]
