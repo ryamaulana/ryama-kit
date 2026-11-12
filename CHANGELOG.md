@@ -2,6 +2,24 @@
 
 ## Belum dirilis (fullstack-dev, ui-designer-kit, flow-viewer, solo)
 
+### Dua gerbang desain di FigCraft: lo-fi lalu hi-fi, baru kode (fullstack-dev, ui-designer-kit)
+Dasar: pemilik 11-12 Nov: arah desain disetujui tetapi layar sisanya dirancang di tengah build, jadi fe/be revisi berulang. Isi/alur (yang memengaruhi be dan fe) belum pernah dikunci sebelum kode.
+- Skill baru `figcraft-desain`: FigCraft (storytold/figcraft, alpha) lewat MCP `figcraft-live` (attach, layar bergerak) atau `figcraft` (headless); tool, hemat token (`list_commands` selalu ber-filter), nama file/frame/ekspor, aturan lo-fi dan hi-fi, selalu berurutan. Butuh install-global dijalankan ulang + `claude mcp add` per komputer.
+- Perintah baru `/fullstack-dev:lofi` (gerbang 1): lo-fi SEMUA layar (abu-abu, isi, field, aksi, alur, state), `docs/desain/LOFI.md` Approved. Bisa dibuka ulang per layar.
+- `ui-direction` (gerbang 2): syarat LOFI.md Approved; 3 arah dibangun BERURUTAN di FigCraft di atas lo-fi (bukan HTML paralel); arah terpilih dilengkapi page Komponen + layar kunci per jenis; disimpan sebagai `docs/desain/hifi.figcraft`. Proyek lama tanpa `docs/desain/` tetap memakai alur HTML.
+- `start`: tahap 2b lo-fi; arsitektur dan backlog hanya setelah dua gerbang; architect menerima LOFI.md sebagai masukan kontrak data.
+- `ui-designer`: mode `lofi` dan `lengkapi arah`; `bangun arah X` di FigCraft; tool MCP FigCraft; saat build tidak merancang ulang, kebutuhan ubah dilaporkan `PERLU-GERBANG 1|2`.
+- `run`: item `PERLU-GERBANG` = `fail` dengan alasan, tidak ditambal agent lain. `backlog`: Susun awal butuh dua gerbang, tanpa item perancangan, paket layar membawa ekspor lo-fi/hi-fi; permintaan ubah isi/alur = item keputusan buka ulang gerbang 1.
+- `ui-critic`: menilai desain FigCraft dari ekspor PNG; layar aplikasi dibandingkan dengan desain yang disetujui (`LOFI-DRIFT`, `HIFI-DRIFT`).
+- Template DESIGN.md: rujukan file desain dan baris Motion per gerakan (FigCraft tidak punya timeline/easing; spesifikasi ditulis, kode yang mewujudkan).
+- Uji pertama 12 Nov (portofolio Tuan V): lo-fi ~14 menit, konsep-3 ~5 menit, arah A ~11 menit (Home penuh 7.000 px + gambar). Pemilik: masih ada pola slop, lambat, live melompat per bagian. Perbaikan:
+  - lo-fi memuat `antislop-ui` + `antislop-layoutmobile` + skill per jenis (`dashboard-design`, `cro`) dan memakai checklist struktur; `bangun arah X` memuat `antislop` core + `antislop-ui` + `design-taste-frontend` (pencegah slop penuh dari lo-fi sampai hi-fi).
+  - Tahap pilih arah hanya atas lipatan + dua bagian pembeda; halaman penuh di `lengkapi arah`.
+  - FigCraft: kerangka semua bagian dulu (kotak berlabel), lalu isi per bagian, supaya progres terlihat di mode live.
+  - `/fullstack-dev:lofi` memanggil ui-designer dengan `model: sonnet`.
+  - Hook baru `log-skill.js` (PostToolUse Skill): setiap skill yang dimuat lewat tool Skill dicatat di `.claude/agent-log.txt` proyek beserta agent-nya.
+- `ui-designer` dipecah: inti di agent (26,5 -> 17,5 KB); mode desain, jenis layar, layar di aplikasi, dan template DESIGN.md pindah ke skill `ui-designer-ref` yang dibaca per file sesuai tugas.
+
 ### Run lebih cepat: tunggu, e2e, dan paralel (fullstack-dev, backlog, crew-control)
 Dasar: run 9 Nov 11.49 crew-control (6 item kecil, 88 menit). `fx-selidiki-flaky-laju` 57 menit/65 giliran, ~45 menit menunggu belasan e2e penuh dengan `until`/`sleep` dan bentrok proses/port dengan agent fe paralel. Detail: `docs/EVALUASI-KIT.md` (Evaluasi 9 Nov).
 - backlog.js (aturan "Hemat token" di tiap paket): dilarang menunggu dengan polling; perintah lama sekali jalan (atau di latar + notifikasi); saat menyelidiki/memperbaiki hanya tes terkait, suite penuh untuk bukti akhir.

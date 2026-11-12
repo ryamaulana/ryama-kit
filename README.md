@@ -76,12 +76,14 @@ Dokumen kerja per project ada di `docs/`: PRD.md, ARCHITECTURE.md, TASKS.md, DES
 
 Command (scope): `/fullstack-dev:build <all|boilerplate|ui-only|fe-only|be-only|review>`,
 pintasan `/fullstack-dev:boilerplate`, `:ui-only`, `:fe-only`, `/fullstack-dev:prd-check`, dan
-**`/fullstack-dev:ui-direction`** (brief selera -> satu desainer menulis 3 konsep -> 3 desainer membangun paralel, 1 layar kunci desktop -> kamu pilih satu -> arah terpilih dilengkapi satu layar per jenis layar (tugas, dashboard, pemasaran) dan dinilai kritikus). Orkestrator hanya kurir: kata-katamu diteruskan apa adanya, keputusan visual milik ui-designer. `ui-only` menolak jalan sebelum ada `docs/DESIGN.md` berstatus Approved.
+**`/fullstack-dev:lofi`** (gerbang 1: lo-fi SEMUA layar di FigCraft, abu-abu, isi + field + aksi + alur + state; kamu setujui sebelum apa pun lainnya). **`/fullstack-dev:ui-direction`** (gerbang 2, hi-fi di FigCraft: brief selera -> satu desainer menulis 3 konsep -> 3 arah dibangun berurutan di atas lo-fi, 1 layar kunci desktop -> kamu pilih satu -> arah terpilih dilengkapi satu layar per jenis layar (tugas, dashboard, pemasaran) dan dinilai kritikus). Orkestrator hanya kurir: kata-katamu diteruskan apa adanya, keputusan visual milik ui-designer. `ui-only` menolak jalan sebelum ada `docs/DESIGN.md` berstatus Approved.
 
 ### Alur yang disarankan (pemilik: ide, jawaban PRD, referensi, penilaian arah)
-Satu pintu: **`/fullstack-dev:start <ide atau lanjut>`**. Urutannya PRD (dicari dulu di mana pun ia berada) -> UX -> arah desain (3 opsi dari referensimu) -> arsitektur + ringkasan keputusan -> backlog -> build. Persetujuanmu diminta di UX, arah desain, dan keputusan arsitektur.
+Satu pintu: **`/fullstack-dev:start <ide atau lanjut>`**. Urutannya PRD (dicari dulu di mana pun ia berada) -> UX -> **lo-fi semua layar (gerbang 1)** -> **arah hi-fi (gerbang 2, 3 opsi dari referensimu)** -> arsitektur + ringkasan keputusan -> backlog -> build. Persetujuanmu diminta di UX, lo-fi, hi-fi, dan keputusan arsitektur. Tidak ada kode (be/fe) sebelum kedua gerbang Approved.
 
-Aturan desain: sebelum kamu menyetujui arah, desainer hanya membuat **Tahap A** (token, sheet komponen, layar inti: alur utama produk, tanpa batas angka). Layar sisanya (Tahap B) baru dibuat setelah arah disetujui. Ganti arah di tengah jalan mengulang Tahap A saja. Referensi desain ditanya sebelum desainer mulai; `ui-critic` maksimal 2 putaran perbaikan per layar. Ide di luar PRD diparkir di backlog (`--park`, status `parked`, tidak ikut persen) sampai kamu setuju.
+Aturan desain: lo-fi (gerbang 1) mengunci isi, field, aksi, alur, dan state SEMUA layar; hi-fi (gerbang 2) mengunci gaya lewat page Komponen + satu layar kunci per jenis (tugas, dashboard, pemasaran), di atas lo-fi tanpa mengubah isinya. Layar sisanya (Tahap B) dibangun langsung di aplikasi dari frame lo-fi + pola layar kunci. Saat build, agent tidak merancang ulang: kebutuhan ubah isi/alur dilaporkan `PERLU-GERBANG 1` (lalu `/fullstack-dev:lofi <id layar>`), ubah gaya `PERLU-GERBANG 2`.
+
+FigCraft (storytold/figcraft, open source, alpha) lewat MCP, skill `figcraft-desain`. Pasang sekali per komputer: `claude mcp add figcraft -- "<path>\figcraft-cli.exe" mcp` (headless) dan `claude mcp add figcraft-live -- "<path>\figcraft-cli.exe" mcp --attach 47800` (layar bergerak; buka FigCraft dengan `figcraft.exe --control 47800`). Agent memakai `figcraft-live` bila menjawab, selain itu headless. File: `docs/desain/lofi.figcraft`, `arah-x.figcraft`, `hifi.figcraft`, ekspor PNG di `docs/desain/ekspor/`. Pekerjaan FigCraft selalu berurutan (satu sesi dokumen). Ganti arah di tengah jalan mengulang Tahap A saja. Referensi desain ditanya sebelum desainer mulai; `ui-critic` maksimal 2 putaran perbaikan per layar. Ide di luar PRD diparkir di backlog (`--park`, status `parked`, tidak ikut persen) sampai kamu setuju.
 
 Ponytail (MIT, DietrichGebert) dipakai terbatas: skill `ponytail` (level lite) hanya di `fe` dan `be`; `ponytail-review` dan `ponytail-audit` hanya di `cyber` lewat item backlog `review-kode` dan `audit-akhir`. Hook, ledger, dan webhook plugin aslinya tidak dipasang. `ui-designer` bisa mencobanya lewat catatan `ponytail: kode-mockup` (opsional, uji). Bila kamu memasang plugin ponytail penuh, set `PONYTAIL_SUBAGENT_MATCHER` ke `fe|be` agar agent desain dan PRD tidak ikut.
 
@@ -93,9 +95,9 @@ Matt Pocock skills (MIT): `codebase-design` dan `domain-modeling` di `architect`
 
 Proyek berjalan banyak sesi: `/fullstack-dev:backlog <ide|bug|apa berikutnya>` mengatur antrean, `/fullstack-dev:run [N]` mengerjakan item siap (satu agent per item dengan paket konteks kecil; kritikus, QA, dan cyber ikut karena mereka item di backlog). Status ada di `docs/backlog.json` (jangan diedit tangan; skrip `skills/backlog/backlog.js`) dan `docs/BACKLOG.md`.
 
-Perintah terpisah tetap ada: `/fullstack-dev:prd-check`, `:ui-direction`, `:build <scope>`.
+Perintah terpisah tetap ada: `/fullstack-dev:prd-check`, `:lofi`, `:ui-direction`, `:build <scope>`.
 
-Dokumen proyek: `docs/PROJECT.md` (posisi PRD dan tahap), `UX.md`, `DESIGN.md`, `ARCHITECTURE.md`, `KEPUTUSAN.md`, `backlog.json`.
+Dokumen proyek: `docs/PROJECT.md` (posisi PRD dan tahap), `UX.md`, `desain/LOFI.md`, `DESIGN.md`, `ARCHITECTURE.md`, `KEPUTUSAN.md`, `backlog.json`.
 Pantau di http://127.0.0.1:4780 (crew-control).
 
 Hooks: SessionStart nyuntik aturan routing; PostToolUse ngingetin ui-critic (file UI) dan cyber (path sensitif);
@@ -118,7 +120,7 @@ Buka dari HP lewat Tailscale: lihat `plugins/crew-control/README.md` bagian 4.
 Digantikan crew-control. Kode masih ada di `plugins/flow-viewer` untuk rujukan; jangan dinyalakan bersamaan dengan crew-control (kejadian ganda). Riwayat lama tetap di `~/.claude/flow-viewer/history.db`. Detail: `plugins/flow-viewer/README.md`.
 
 ## Skill milik kit (`skills/`)
-`prd`, `prd-review`, `design-principles`, `ui-craft` (aturan + skrip audit terukur), `ux-writing`, `ux-designer`, `product-marketing`, `cro`, `copywriting`, `dashboard-design` (disalin dari repo MIT, lihat SOURCE.txt), `ux-writing-id`, `project-context`, `backlog` (aturan + skrip) ada di folder `skills/` dan dipakai agent lewat `skills:`. Skrip install membuat junction/symlink dari `~/.claude/skills/<nama>` ke folder ini, jadi sumbernya satu dan ikut ter-commit ke git. Setelah menambah skill baru di `skills/`, jalankan ulang `install-global`.
+`prd`, `prd-review`, `design-principles`, `ui-craft` (aturan + skrip audit terukur), `ux-writing`, `ux-designer`, `product-marketing`, `cro`, `copywriting`, `dashboard-design` (disalin dari repo MIT, lihat SOURCE.txt), `ux-writing-id`, `project-context`, `backlog` (aturan + skrip), `figcraft-desain` ada di folder `skills/` dan dipakai agent lewat `skills:`. Skrip install membuat junction/symlink dari `~/.claude/skills/<nama>` ke folder ini, jadi sumbernya satu dan ikut ter-commit ke git. Setelah menambah skill baru di `skills/`, jalankan ulang `install-global`.
 
 ## solo (agent mandiri per peran)
 Tiap peran crew fullstack sebagai agent ahli mandiri, dipanggil manual dengan input apa pun (mis. `pakai agent solo-ui: lihat web ini, menurutmu gimana?`). Agent membaca konteks folder, menentukan jenis pekerjaan sendiri, dan memberi penilaian jujur atau bertanya sebelum mulai. Tanpa orkestrator dan backlog. Detail: `plugins/solo/README.md`.
