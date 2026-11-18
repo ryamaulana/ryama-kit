@@ -1,0 +1,4 @@
+{ "item": "dk02-qa-data-lengkap", "entries": [
+  { "kind": "tests", "path": "docs/bukti/dk02/tes.json", "caption": "6 tes arsip lulus: pertanyaan, izin, Stop, restart, jeda limit, batch, migrasi v1, dan pemindaian kode." },
+  { "kind": "summary", "path": "docs/bukti/dk02/kode-hapus.txt", "caption": "Hasil pencarian kode: tidak ada jalur DELETE/DROP/TRUNCATE/pangkas pada runs, messages, events." }
+]}

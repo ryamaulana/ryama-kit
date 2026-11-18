@@ -1,0 +1,4 @@
+{ "item": "sec-rendah-push-klien", "entries": [
+  { "kind": "summary", "path": "docs/bukti/sec-rendah-push-klien/ringkasan.md", "caption": "Penutupan 4 temuan rendah push klien dan satu sisa visual." },
+  { "kind": "tests", "path": "docs/bukti/sec-rendah-push-klien/tes.json", "caption": "Tes push-pwa lulus 7 dari 7, termasuk kunci VAPID dan batas path klik." }
+]}

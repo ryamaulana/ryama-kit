@@ -4416,48 +4416,196 @@
     },
     {
       "id": "sec-rendah-push-klien",
-      "title": "Rapikan 4 temuan rendah push klien (cek kunci VAPID, berhenti berlangganan, batas path klik, versi cache offline)",
-      "status": "parked",
+      "title": "Rapikan 4 temuan rendah push klien (kunci VAPID, berhenti berlangganan, batas path klik, versi cache offline)",
+      "status": "done",
       "needs": [],
-      "criteria": [],
-      "context": [],
-      "value": "mid",
-      "size": "m",
-      "notes": "asal: sec-tinjau-push-klien; lihat docs/bukti/cyber-fase2/laporan-klien.md"
+      "criteria": [
+        "F6"
+      ],
+      "context": [
+        "docs/bukti/cyber-fase2/laporan-klien.md"
+      ],
+      "value": "low",
+      "size": "s",
+      "notes": "asal: sec-tinjau-push-klien; lihat docs/bukti/cyber-fase2/laporan-klien.md",
+      "type": "fe",
+      "agent": "fe",
+      "slice": "fase-2",
+      "origin": "perbaikan",
+      "fixOf": "sec-tinjau-push-klien",
+      "done": "4 temuan rendah di laporan-klien.md tertutup satu per satu dengan tes atau bukti; npm test lulus.",
+      "model": "sonnet",
+      "attempts": 1,
+      "startedAt": "2026-11-18T03:35:54.027Z",
+      "evidence": "4 temuan: 3 tertutup dengan tes, berhenti-berlangganan hanya logika (tombol diparkir); npm test 350 lulus 0 gagal; docs/bukti/sec-rendah-push-klien/bukti.json",
+      "finishedAt": "2026-11-18T03:41:06.576Z"
     },
     {
       "id": "bug-run-detail-milestone-500",
-      "title": "GET /api/runs/:id error 500 pada run backlog (skema RunDetail menolak pesan jenis milestone/decision)",
-      "status": "parked",
+      "title": "Perbaiki error 500 pada detail run backlog (pesan milestone/keputusan ditolak skema)",
+      "status": "done",
       "needs": [],
-      "criteria": [],
-      "context": [],
-      "value": "mid",
-      "size": "m",
-      "notes": "asal: qa-fase2; tes server tidak mencakup endpoint ini untuk run backlog"
+      "criteria": [
+        "F8"
+      ],
+      "context": [
+        "src/contract/messages.ts",
+        "src/server.ts",
+        "test/run-detail-api.test.ts",
+        "docs/bukti/qa-fase2/bukti.json"
+      ],
+      "value": "urgent",
+      "size": "s",
+      "notes": "asal: qa-fase2; tes server tidak mencakup endpoint ini untuk run backlog",
+      "type": "be",
+      "agent": "be",
+      "slice": "fase-2",
+      "origin": "perbaikan",
+      "fixOf": "qa-fase2",
+      "done": "GET /api/runs/:id untuk run backlog dengan pesan kind milestone dan decision mengembalikan 200; tes baru di test/run-detail-api.test.ts mencakup run backlog; npm test lulus.",
+      "model": "sonnet",
+      "attempts": 1,
+      "startedAt": "2026-11-18T03:35:53.874Z",
+      "evidence": "npm test 351 tes, 350 lulus, 0 gagal; tes baru run-detail-api; docs/bukti/bug-run-detail-milestone-500/bukti.json",
+      "finishedAt": "2026-11-18T03:41:06.388Z"
     },
     {
       "id": "bukti-tunggakan-f8",
-      "title": "Lengkapi bukti 7 item selesai tanpa bukti.json dan diagram bk02-git-commit (F8-02/F8-03)",
-      "status": "parked",
+      "title": "Lengkapi bukti 7 item selesai dan diagram bk02-git-commit",
+      "status": "done",
       "needs": [],
-      "criteria": [],
-      "context": [],
-      "value": "mid",
+      "criteria": [
+        "F8"
+      ],
+      "context": [
+        "docs/bukti/qa-fase2/bukti.json",
+        "docs/bukti/dk02/bukti.json"
+      ],
+      "value": "high",
       "size": "m",
-      "notes": "asal: qa-fase2; item: bk02-git-commit,rv07-critic-review,dk02-qa-data-lengkap,kh-critic-kesehatan,bug-layar-proyek-status-agent,kh-fix-kesehatan-1,rv04-perbaikan-kritik-1"
+      "notes": "f10-kit-run-crew non-visual jadi pengecualian rasio bukti.",
+      "type": "qa",
+      "agent": "qa",
+      "slice": "fase-2",
+      "origin": "perbaikan",
+      "fixOf": "qa-fase2",
+      "done": "bukti.json ada untuk bk02-git-commit, rv07-critic-review, dk02-qa-data-lengkap, kh-critic-kesehatan, bug-layar-proyek-status-agent, kh-fix-kesehatan-1, rv04-perbaikan-kritik-1; diagram bk02-git-commit ada; f10-kit-run-crew (non-visual) dikecualikan.",
+      "model": "sonnet",
+      "attempts": 1,
+      "startedAt": "2026-11-18T03:41:07.186Z",
+      "evidence": "bukti.json ada untuk 7 item + docs/bukti/bk02-git-commit/alur.mmd; tes git 9/9, web-lib 38/38, kh-web 6/6, arsip 6/6; f10 dikecualikan",
+      "finishedAt": "2026-11-18T03:42:32.349Z"
     },
     {
       "id": "prd-f7-03-milestone-otomatis",
-      "title": "Klarifikasi PRD F7-03: milestone berikutnya mulai otomatis atau diusulkan di Chat (implementasi: diusulkan)",
+      "title": "Pemilik memutuskan: milestone berikutnya mulai otomatis atau diusulkan di Chat?",
+      "status": "done",
+      "needs": [],
+      "criteria": [
+        "F7"
+      ],
+      "context": [
+        "docs/PRD.md#F7"
+      ],
+      "value": "mid",
+      "size": "s",
+      "notes": "asal: qa-fase2; keputusan pemilik",
+      "type": "keputusan",
+      "checkpoint": "Setelah satu milestone selesai, apakah milestone berikutnya langsung mulai sendiri, atau agen mengusulkannya di Chat dan menunggu persetujuan? (Rekomendasi: diusulkan di Chat.) PRD F7-03 ditulis otomatis sesuai jawaban; implementasi saat ini mengusulkan.",
+      "done": "Jawaban pemilik tercatat; PRD F7-03 diperbarui otomatis.",
+      "evidence": "Keputusan pemilik: Diusulkan di Chat dan menunggu persetujuan pemilik (rekomendasi)",
+      "finishedAt": "2026-11-18T03:36:52.617Z"
+    },
+    {
+      "status": "done",
+      "needs": [
+        "bug-run-detail-milestone-500"
+      ],
+      "criteria": [
+        "F8"
+      ],
+      "context": [
+        "test/run-detail-api.test.ts",
+        "docs/bukti/qa-fase2/bukti.json"
+      ],
+      "id": "qa-ulang-runs-id",
+      "title": "Uji ulang GET /api/runs/:id untuk run backlog",
+      "type": "qa",
+      "agent": "qa",
+      "value": "high",
+      "size": "s",
+      "slice": "fase-2",
+      "origin": "perbaikan",
+      "fixOf": "bug-run-detail-milestone-500",
+      "done": "Endpoint 200 pada run backlog nyata dengan pesan milestone/decision; bukti.json tercatat.",
+      "model": "sonnet",
+      "attempts": 1,
+      "startedAt": "2026-11-18T03:42:36.413Z",
+      "evidence": "run-detail-api 5 lulus 0 gagal; server nyata GET /api/runs/rb-real 200 (data ditanam via Store), nope 404; docs/bukti/qa-ulang-runs-id/bukti.json",
+      "finishedAt": "2026-11-18T03:43:59.020Z"
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "bukti-tunggakan-f8"
+      ],
+      "criteria": [
+        "F8"
+      ],
+      "context": [
+        "docs/bukti/qa-fase2/bukti.json"
+      ],
+      "id": "qa-ulang-f8-02-03",
+      "title": "Uji ulang F8-02 (rasio bukti) dan F8-03 (diagram be)",
+      "type": "qa",
+      "agent": "qa",
+      "value": "high",
+      "size": "s",
+      "slice": "fase-2",
+      "origin": "perbaikan",
+      "fixOf": "bukti-tunggakan-f8",
+      "done": "F8-02 rasio bukti >= 0.9 dan F8-03 semua item be punya diagram; bukti.json tercatat.",
+      "model": "sonnet"
+    },
+    {
+      "id": "ui-tombol-berhenti-push",
+      "title": "Tombol berhenti langganan notifikasi di panel Pengaturan",
+      "type": "ui",
+      "agent": "ui-designer",
       "status": "parked",
       "needs": [],
       "criteria": [],
       "context": [],
       "value": "mid",
       "size": "m",
-      "notes": "asal: qa-fase2; keputusan pemilik"
+      "notes": "asal: sec-rendah-push-klien; hook unsubscribe() sudah ada, tombol belum"
+    },
+    {
+      "id": "be-skema-sse-message-v2",
+      "title": "Skema event SSE message masih Message v1 (milestone/decision berisiko gagal validasi)",
+      "type": "be",
+      "agent": "be",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: bug-run-detail-milestone-500; src/contract/messages.ts baris 92"
+    },
+    {
+      "id": "sdb-skema-lama-messages-source",
+      "title": "DB lokal lama (crew.db, demo.db, real-test.db) tanpa kolom source di tabel messages; tidak ada run backlog nyata untuk diuji",
+      "type": "be",
+      "agent": "be",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: qa-ulang-runs-id"
     }
   ],
-  "updatedAt": "2026-11-18T03:32:10.860Z"
+  "updatedAt": "2026-11-18T03:43:59.196Z"
 }

@@ -1,7 +1,8 @@
 // Service worker Crew Control: push + klik notifikasi. Sengaja TANPA cache API/data (ARCHITECTURE 7.I);
 // satu-satunya yang disimpan: halaman offline.
 const OFFLINE = '/offline.html';
-const CACHE = 'crew-offline-v1';
+// Naikkan versi ini setiap offline.html berubah, supaya salinan lama dibuang saat activate.
+const CACHE = 'crew-offline-v2';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.add(OFFLINE)).then(() => self.skipWaiting()));
@@ -39,6 +40,7 @@ self.addEventListener('notificationclick', (e) => {
   e.notification.close();
   const url = new URL((e.notification.data && e.notification.data.url) || '/', self.location.origin);
   if (url.origin !== self.location.origin) return; // hanya alamat aplikasi ini
+  if (url.pathname !== '/' && !url.pathname.startsWith('/proyek/')) url.href = new URL('/', self.location.origin).href; // path lain dialihkan ke beranda
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((cs) => {
     const open = cs.find((c) => 'focus' in c);
     if (open) return open.navigate(url.href).then((c) => (c || open).focus()).catch(() => open.focus());

@@ -138,7 +138,7 @@ export type AnswerRequestV2 = z.infer<typeof AnswerRequestV2>;
 export const OwnerMessageRequest= z.object({ text: z.string().trim().min(1).max(8000) }).strict();
 
 export const RunDetail = z.object({
-  run: Run, messages: z.array(Message), batches: z.array(Batch), milestone: Milestone.nullable(), activities: z.array(AgentActivity), isLatest: z.boolean(),
+  run: Run, messages: z.array(z.union([MessageV2, Message])), batches: z.array(Batch), milestone: Milestone.nullable(), activities: z.array(AgentActivity), isLatest: z.boolean(),
 });
 
 // GET /api/runs/:id/agents/:agent (6.2). definition null = agent di luar tim; modelUsed null = belum jalan.

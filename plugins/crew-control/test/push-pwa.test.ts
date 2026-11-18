@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { pushSupport, toSubscribeBody, urlBase64ToBytes } from '../web/src/app/lib/push.js';
+import vm from 'node:vm';
+import { pushSupport, sameKey, toSubscribeBody, urlBase64ToBytes } from '../web/src/app/lib/push.js';
 import { PushSubscribeRequest } from '../src/contract/push.js';
 
 const pub = (f: string) => new URL(`../web/public/${f}`, import.meta.url);
@@ -42,4 +43,34 @@ test('sw.js: tanpa cache API, klik membuka url, offline berpesan Tailscale', () 
   assert.match(sw, /getNotifications/);
   assert.doesNotMatch(sw.replace(/^\s*\/\/.*$/gm, ''), /\.put\(|\/api/); // kode saja; satu-satunya cache: offline.html
   assert.match(fs.readFileSync(pub('offline.html'), 'utf8'), /Tailscale/);
+});
+
+test('langganan lama dipakai ulang hanya bila kunci VAPID sama', () => {
+  const cur = Uint8Array.from([1, 2, 3]);
+  assert.equal(sameKey(Uint8Array.from([1, 2, 3]).buffer, cur), true);
+  assert.equal(sameKey(Uint8Array.from([1, 2, 4]).buffer, cur), false);
+  assert.equal(sameKey(Uint8Array.from([1, 2]).buffer, cur), false);
+  assert.equal(sameKey(null, cur), false);
+});
+
+test('sw.js: klik notifikasi hanya ke / atau /proyek/*, selain itu ke /; cache offline v2', () => {
+  const src = fs.readFileSync(pub('sw.js'), 'utf8');
+  assert.match(src, /CACHE = 'crew-offline-v2'/);
+  const opened: string[] = [];
+  const handlers: Record<string, (e: unknown) => void> = {};
+  const self = {
+    location: { origin: 'http://h.test' },
+    addEventListener: (n: string, f: (e: unknown) => void) => { handlers[n] = f; },
+    clients: { matchAll: async () => [], openWindow: async (u: string) => { opened.push(u); } },
+  };
+  vm.runInNewContext(src, { self, URL });
+  const click = async (url: string) => {
+    let p: Promise<unknown> = Promise.resolve();
+    handlers.notificationclick({ notification: { close() {}, data: { url } }, waitUntil: (x: Promise<unknown>) => { p = x; } });
+    await p;
+  };
+  return (async () => {
+    await click('/proyek/abc?x=1'); await click('/'); await click('/api/runs'); await click('http://evil.test/proyek/a');
+    assert.deepEqual(opened, ['http://h.test/proyek/abc?x=1', 'http://h.test/', 'http://h.test/']);
+  })();
 });

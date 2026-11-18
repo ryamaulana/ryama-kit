@@ -10,7 +10,7 @@ import { Harness } from '../src/harness/index.js';
 import { createApp } from '../src/server.js';
 import { Store } from '../src/store/index.js';
 import { projectId } from '../src/projects.js';
-import { AgentDetail, RunDetail, RunEvent, type Run } from '../src/contract/index.js';
+import { AgentDetail, RunDetail, RunEvent, type MessageV2, type Run } from '../src/contract/index.js';
 import { FAKE, tmpProject, waitFor } from './helpers.js';
 
 const Z = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
@@ -59,6 +59,19 @@ test('RunDetail: batches, milestone, activities, isLatest', async (t) => {
   assert.equal((await s.get('/api/runs/r1')).body.isLatest, false);
   assert.equal((await s.get('/api/runs/r1')).body.milestone, null);
   assert.equal((await s.get('/api/runs/tidak-ada')).status, 404);
+});
+
+test('RunDetail: run backlog dengan pesan milestone dan decision mengembalikan 200', async (t) => {
+  const s = await setup(); t.after(s.close);
+  s.store.saveRun(mkRun('rb', s.dir, '2026-01-03T00:00:00.000Z'));
+  const base = { runId: 'rb', createdAt: '2026-01-03T00:00:00.000Z', state: 'pending' as const, questions: null, tool: null, answer: null, answeredAt: null, sentOnResume: false, source: 'backlog' as const };
+  s.store.saveMessage({ ...base, id: 'mm1', kind: 'milestone', text: 'Usulan milestone', ref: { milestoneId: 'm1' }, proposal: { milestoneId: 'm1', name: 'M1', items: [{ id: 'a', title: 'Item A' }] } } as any);
+  s.store.saveMessage({ ...base, id: 'md1', kind: 'decision', text: 'Pilih?', ref: { itemId: 'a' }, proposal: null } as any);
+  const r = await s.get('/api/runs/rb');
+  assert.equal(r.status, 200);
+  const d = RunDetail.parse(r.body);
+  assert.deepEqual(d.messages.map((m) => m.kind).sort(), ['decision', 'milestone']);
+  assert.equal((d.messages.find((m) => m.kind === 'milestone') as MessageV2).proposal?.name, 'M1');
 });
 
 test('AgentDetail: model deklarasi vs terpakai, putaran, jumlah, langkah digabung dan <= 200, bukti', async (t) => {

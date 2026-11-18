@@ -1,0 +1,6 @@
+{ "item": "kh-fix-kesehatan-1", "entries": [
+  { "kind": "image", "path": "docs/screenshots/kesehatan/audit-1440.png", "caption": "Kesehatan kit 1440 terang setelah perbaikan putaran 1." },
+  { "kind": "image", "path": "docs/screenshots/kesehatan/audit-375.png", "caption": "Kesehatan kit 375 terang setelah perbaikan putaran 1." },
+  { "kind": "image", "path": "docs/screenshots/kesehatan-gelap/audit-1440.png", "caption": "Kesehatan kit 1440 gelap setelah perbaikan putaran 1." },
+  { "kind": "tests", "path": "docs/bukti/kh-fix-kesehatan-1/tes.json", "caption": "kit-health-web.test.ts 6 tes lulus." }
+]}

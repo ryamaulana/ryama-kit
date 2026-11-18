@@ -2,7 +2,13 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 100/100 selesai** · berjalan 0 · siap 0 · menunggu 0 · gagal 0
+**Progres: 105/106 selesai** · berjalan 0 · siap 1 · menunggu 0 · gagal 0
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
+| qa-ulang-f8-02-03 | qa | Uji ulang F8-02 (rasio bukti) dan F8-03 (diagram be) | qa (sonnet) | high/s |
 
 ## Selesai
 
@@ -108,6 +114,11 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | sec-tailscale-daftar-kosong | Tolak atau beri peringatan keras bila akses jaringan terbuka tanpa daftar pengguna Tailscale | start ditolak bila host non-loopback + CREW_TAILSCALE_USERS kosong (exposureError di src/security.ts); test/security.test.ts + git.test.ts 17/17 lulus dicek ulang; npm test 347/348 0 gagal; docs/bukti/sec-tailscale-daftar-kosong/bukti.json |
 | sec-penahan-rahasia-commit | Perkuat penahan rahasia pada commit otomatis (nama dan isi berkas) | isSecretName diperluas + pindai isi (AKIA, ghp_, PRIVATE KEY, sk-) tolak sebelum git add; test/git.test.ts lulus; docs/bukti/sec-penahan-rahasia-commit/bukti.json |
 | sec-tinjau-push-klien | Tinjauan keamanan sisi klien Web Push (service worker, berlangganan, manifest) | PASS: 0 critical/high/medium, 4 rendah + 1 info; laporan docs/bukti/cyber-fase2/laporan-klien.md |
+| sec-rendah-push-klien | Rapikan 4 temuan rendah push klien (kunci VAPID, berhenti berlangganan, batas path klik, versi cache offline) | 4 temuan: 3 tertutup dengan tes, berhenti-berlangganan hanya logika (tombol diparkir); npm test 350 lulus 0 gagal; docs/bukti/sec-rendah-push-klien/bukti.json |
+| bug-run-detail-milestone-500 | Perbaiki error 500 pada detail run backlog (pesan milestone/keputusan ditolak skema) | npm test 351 tes, 350 lulus, 0 gagal; tes baru run-detail-api; docs/bukti/bug-run-detail-milestone-500/bukti.json |
+| bukti-tunggakan-f8 | Lengkapi bukti 7 item selesai dan diagram bk02-git-commit | bukti.json ada untuk 7 item + docs/bukti/bk02-git-commit/alur.mmd; tes git 9/9, web-lib 38/38, kh-web 6/6, arsip 6/6; f10 dikecualikan |
+| prd-f7-03-milestone-otomatis | Pemilik memutuskan: milestone berikutnya mulai otomatis atau diusulkan di Chat? | Keputusan pemilik: Diusulkan di Chat dan menunggu persetujuan pemilik (rekomendasi) |
+| qa-ulang-runs-id | Uji ulang GET /api/runs/:id untuk run backlog | run-detail-api 5 lulus 0 gagal; server nyata GET /api/runs/rb-real 200 (data ditanam via Store), nope 404; docs/bukti/qa-ulang-runs-id/bukti.json |
 
 ## Ide / nanti (diparkir, belum dikerjakan)
 
@@ -202,10 +213,9 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 - sec-low-vapid-mermaid: Catat vapid.json di Windows dan naikkan mermaid bila perbaikan tersedia - RENDAH cyber-fase2 (webpush.ts:31, package.json). CSP unsafe-inline dibiarkan. Asal: cyber-fase2.
 - kh01b-fe-tampil: Kesehatan kit: tampilkan 5 angka baru (token per milestone, waktu menunggu pemilik total/median, revisi berulang, backlog melar) di layar - asal: kh01b-metrik-batch (buildMetrics di web/src/app/lib/kitHealth.ts masih value null; pertanyaan dari run tanpa sesi/milestone tidak dihitung)
 - sec-db-ditolak: Commit otomatis: berkas *.db kini selalu ditolak; proyek yang sengaja menyimpan .db di git perlu pengecualian, dan sambungan exit(1) di main.ts belum diuji sebagai proses - asal: sec-penahan-rahasia-commit dan sec-tailscale-daftar-kosong
-- sec-rendah-push-klien: Rapikan 4 temuan rendah push klien (cek kunci VAPID, berhenti berlangganan, batas path klik, versi cache offline) - asal: sec-tinjau-push-klien; lihat docs/bukti/cyber-fase2/laporan-klien.md
-- bug-run-detail-milestone-500: GET /api/runs/:id error 500 pada run backlog (skema RunDetail menolak pesan jenis milestone/decision) - asal: qa-fase2; tes server tidak mencakup endpoint ini untuk run backlog
-- bukti-tunggakan-f8: Lengkapi bukti 7 item selesai tanpa bukti.json dan diagram bk02-git-commit (F8-02/F8-03) - asal: qa-fase2; item: bk02-git-commit,rv07-critic-review,dk02-qa-data-lengkap,kh-critic-kesehatan,bug-layar-proyek-status-agent,kh-fix-kesehatan-1,rv04-perbaikan-kritik-1
-- prd-f7-03-milestone-otomatis: Klarifikasi PRD F7-03: milestone berikutnya mulai otomatis atau diusulkan di Chat (implementasi: diusulkan) - asal: qa-fase2; keputusan pemilik
+- ui-tombol-berhenti-push: Tombol berhenti langganan notifikasi di panel Pengaturan - asal: sec-rendah-push-klien; hook unsubscribe() sudah ada, tombol belum
+- be-skema-sse-message-v2: Skema event SSE message masih Message v1 (milestone/decision berisiko gagal validasi) - asal: bug-run-detail-milestone-500; src/contract/messages.ts baris 92
+- sdb-skema-lama-messages-source: DB lokal lama (crew.db, demo.db, real-test.db) tanpa kolom source di tabel messages; tidak ada run backlog nyata untuk diuji - asal: qa-ulang-runs-id
 
 ## Ditolak
 

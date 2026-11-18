@@ -1,0 +1,5 @@
+{ "item": "bug-layar-proyek-status-agent", "entries": [
+  { "kind": "tests", "path": "docs/bukti/bug-layar-proyek-status-agent/tes.json", "caption": "web-lib.test.ts lulus, termasuk kasus run done tampil Selesai dan hitungan agent selesai." },
+  { "kind": "tests", "path": "docs/bukti/qa-bug-layar-proyek-status/tes.json", "caption": "Dua tes pengunci dari QA untuk status run done dan hitungan agent selesai lulus." },
+  { "kind": "image", "path": "docs/bukti/qa-fase2/proyek-375.png", "caption": "Layar proyek 375 px setelah perbaikan, dari QA Fase 2." }
+]}

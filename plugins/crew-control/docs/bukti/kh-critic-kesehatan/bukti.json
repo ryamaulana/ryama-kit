@@ -1,0 +1,5 @@
+{ "item": "kh-critic-kesehatan", "entries": [
+  { "kind": "summary", "path": "docs/bukti/kh-critic-kesehatan/kritik.md", "caption": "Laporan kritik Kesehatan kit: verdict FIX, 7 temuan, blocker F9 AC3." },
+  { "kind": "image", "path": "docs/bukti/kh03-ui-kesehatan/terang/kesehatan/audit-1440.png", "caption": "Layar Kesehatan kit 1440 terang yang dikritik." },
+  { "kind": "image", "path": "docs/bukti/kh03-ui-kesehatan/terang/kesehatan/audit-375.png", "caption": "Layar Kesehatan kit 375 terang yang dikritik." }
+]}

@@ -1,0 +1,1 @@
+{"passed":5,"failed":0,"command":"node --import tsx --test test/run-detail-api.test.ts; plus server sungguhan (src/main.ts, port 47932, salinan data/crew.db + run dengan pesan milestone & decision): GET /api/runs/rb-real = 200, GET /api/runs/nope = 404","files":["test/run-detail-api.test.ts"]}

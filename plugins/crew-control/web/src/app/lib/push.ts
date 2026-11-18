@@ -22,3 +22,10 @@ export function pushSupport(env: { serviceWorker: boolean; pushManager: boolean 
   if (!env.serviceWorker || !env.pushManager) return 'unsupported';
   return publicKey ? 'ok' : 'no-key';
 }
+
+/** Langganan lama hanya dipakai ulang bila kunci VAPID-nya sama dengan kunci server sekarang. */
+export function sameKey(existing: ArrayBuffer | null | undefined, current: Uint8Array): boolean {
+  if (!existing) return false;
+  const a = new Uint8Array(existing);
+  return a.length === current.length && a.every((v, i) => v === current[i]);
+}

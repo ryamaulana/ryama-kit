@@ -1,0 +1,4 @@
+{ "item": "bk02-git-commit", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/bk02-git-commit/alur.mmd", "caption": "Alur commitBatch dengan penolakan repo bukan git, konflik, berkas rahasia, dan perubahan kosong." },
+  { "kind": "tests", "path": "docs/bukti/bk02-git-commit/tes.json", "caption": "9 tes git.test.ts lulus pada repo sementara, termasuk penolakan berkas rahasia." }
+]}

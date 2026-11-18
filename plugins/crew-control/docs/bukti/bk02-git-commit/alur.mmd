@@ -1,0 +1,11 @@
+flowchart TD
+  A[commitBatch dir, pesan] --> B{Repo git?}
+  B -- tidak --> E1[GitError not_repo]
+  B -- ya --> C{Status konflik DD AU UD UA DU AA UU?}
+  C -- ya --> E2[GitError conflict]
+  C -- tidak --> D[Daftar berkas yang akan masuk, hormati .gitignore]
+  D --> F{Nama rahasia: .env* kecuali .env.example, pem, key, pfx, id_rsa*, berkas > 50 MB, atau isi kunci pribadi?}
+  F -- ya --> E3[GitError secrets + daftar berkas, tanpa commit]
+  F -- tidak --> G{Ada perubahan?}
+  G -- tidak --> E4[GitError empty]
+  G -- ya --> H[git add lalu git commit, argv saja] --> I[Hash commit]
