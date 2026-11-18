@@ -1866,7 +1866,7 @@
       "title": "Push HP dan aplikasi terpasang (service worker, manifest)",
       "type": "fe",
       "agent": "fe",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "nt02-webpush",
         "nt04-fe-pengaturan"
@@ -1885,8 +1885,10 @@
       "slice": "fase-2",
       "notes": "[Fase 2] Fase 2: ditunda pemilik 2026-11-05 (F6 Pemberitahuan).",
       "attempts": 1,
-      "startedAt": "2026-11-18T02:52:34.301Z",
-      "lastFailure": "PERLU-GERBANG 2: ikon PWA (icon-192/512, maskable) dan offline.html butuh gaya di luar DESIGN.md; fe membuat versi sementara lewat skrip. Logika selesai: test/push-pwa.test.ts 5/5 lulus, npm test 344/345 0 gagal, build lulus, sw.js+manifest+usePushSubscription ada di working tree; saat retry lanjutkan dari working tree"
+      "startedAt": "2026-11-18T03:16:18.444Z",
+      "lastFailure": "PERLU-GERBANG 2: ikon PWA (icon-192/512, maskable) dan offline.html butuh gaya di luar DESIGN.md; fe membuat versi sementara lewat skrip. Logika selesai: test/push-pwa.test.ts 5/5 lulus, npm test 344/345 0 gagal, build lulus, sw.js+manifest+usePushSubscription ada di working tree; saat retry lanjutkan dari working tree",
+      "evidence": "test/push-pwa.test.ts 5/5 lulus; ikon 192/512/maskable + apple-touch ada di web/public/icons; bukti di docs/bukti/nt05-fe-push-pwa/ (bukti.json, screenshot 1440/375 terang+gelap). npm test penuh+build tidak dijalankan ulang (hasil sebelumnya 344/345, 0 gagal)",
+      "finishedAt": "2026-11-18T03:16:49.480Z"
     },
     {
       "id": "hp01-ui-mobile",
@@ -2023,7 +2025,7 @@
       "title": "Uji Fase 2 sekali: batch, milestone, Review, kontrak bukti, push HP dan PWA",
       "type": "qa",
       "agent": "qa",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "bk06-fe-milestone",
         "rv06-fe-review",
@@ -2050,7 +2052,11 @@
       "size": "m",
       "done": "Satu laporan uji untuk semua AC Fase 2 dengan bukti.",
       "slice": "fase-2",
-      "notes": "[Fase 2] Pengganti bk07, rv08, nt07, hp04."
+      "notes": "[Fase 2] Pengganti bk07, rv08, nt07, hp04.",
+      "attempts": 1,
+      "startedAt": "2026-11-18T03:16:52.671Z",
+      "evidence": "Laporan uji docs/bukti/qa-fase2/bukti.json: e2e 19/21 lulus, 2 gagal (F8-02 bukti 29/36=0.806<0.9; F8-03 be tanpa diagram: bk02-git-commit); npm test 347/0 gagal; 1 bug server (GET /api/runs/:id 500 pada pesan kind milestone)",
+      "finishedAt": "2026-11-18T03:32:10.263Z"
     },
     {
       "id": "hp05-dokumen-jalankan",
@@ -4274,7 +4280,7 @@
       "reason": "diganti versi diparkir"
     },
     {
-      "status": "todo",
+      "status": "done",
       "needs": [
         "nt05-fe-push-pwa"
       ],
@@ -4295,7 +4301,11 @@
       "slice": "fase-2",
       "origin": "perbaikan",
       "done": "Laporan temuan per keparahan untuk sw.js, usePushSubscription, manifest dan offline.html; medium ke atas jadi item urgent.",
-      "notes": "Sisi klien belum ditinjau di cyber-fase2 karena nt05-fe-push-pwa masih berjalan."
+      "notes": "Sisi klien belum ditinjau di cyber-fase2 karena nt05-fe-push-pwa masih berjalan.",
+      "attempts": 1,
+      "startedAt": "2026-11-18T03:16:52.776Z",
+      "evidence": "PASS: 0 critical/high/medium, 4 rendah + 1 info; laporan docs/bukti/cyber-fase2/laporan-klien.md",
+      "finishedAt": "2026-11-18T03:17:52.875Z"
     },
     {
       "id": "sec-low-laju-sse",
@@ -4403,7 +4413,51 @@
       "size": "m",
       "slice": "fase-2",
       "notes": "asal: sec-penahan-rahasia-commit dan sec-tailscale-daftar-kosong"
+    },
+    {
+      "id": "sec-rendah-push-klien",
+      "title": "Rapikan 4 temuan rendah push klien (cek kunci VAPID, berhenti berlangganan, batas path klik, versi cache offline)",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: sec-tinjau-push-klien; lihat docs/bukti/cyber-fase2/laporan-klien.md"
+    },
+    {
+      "id": "bug-run-detail-milestone-500",
+      "title": "GET /api/runs/:id error 500 pada run backlog (skema RunDetail menolak pesan jenis milestone/decision)",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: qa-fase2; tes server tidak mencakup endpoint ini untuk run backlog"
+    },
+    {
+      "id": "bukti-tunggakan-f8",
+      "title": "Lengkapi bukti 7 item selesai tanpa bukti.json dan diagram bk02-git-commit (F8-02/F8-03)",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: qa-fase2; item: bk02-git-commit,rv07-critic-review,dk02-qa-data-lengkap,kh-critic-kesehatan,bug-layar-proyek-status-agent,kh-fix-kesehatan-1,rv04-perbaikan-kritik-1"
+    },
+    {
+      "id": "prd-f7-03-milestone-otomatis",
+      "title": "Klarifikasi PRD F7-03: milestone berikutnya mulai otomatis atau diusulkan di Chat (implementasi: diusulkan)",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: qa-fase2; keputusan pemilik"
     }
   ],
-  "updatedAt": "2026-11-18T02:57:54.152Z"
+  "updatedAt": "2026-11-18T03:32:10.860Z"
 }

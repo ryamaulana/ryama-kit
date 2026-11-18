@@ -1,0 +1,1 @@
+{"passed":19,"failed":2,"command":"cd tests && npx playwright test e2e/fase2.spec.ts e2e/tl02-timeline.spec.ts --reporter=line,json","files":["tests/e2e/fase2.spec.ts","tests/e2e/tl02-timeline.spec.ts"]}

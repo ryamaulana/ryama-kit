@@ -1,5 +1,9 @@
 { "item": "nt05-fe-push-pwa", "entries": [
-  { "kind": "image", "path": "docs/bukti/nt05-fe-push-pwa/offline-1440.png", "caption": "Halaman offline berpesan Tailscale di 1440 px." },
-  { "kind": "image", "path": "docs/bukti/nt05-fe-push-pwa/offline-375.png", "caption": "Halaman offline berpesan Tailscale di 375 px." },
-  { "kind": "tests", "path": "docs/bukti/nt05-fe-push-pwa/tes.json", "caption": "Tes lib push, manifest valid, dan isi sw.js lulus bersama suite penuh." }
+  { "kind": "image", "path": "docs/bukti/nt05-fe-push-pwa/ikon-pratinjau.png", "caption": "Usulan ikon peta jalur di ukuran asli, zona aman maskable, dan contoh di layar utama HP terang dan gelap (menunggu persetujuan)." },
+  { "kind": "image", "path": "docs/bukti/nt05-fe-push-pwa/audit-1440.png", "caption": "Halaman offline tema terang di 1440 px: judul, jalur Tailscale terputus, dua langkah, Muat ulang." },
+  { "kind": "image", "path": "docs/bukti/nt05-fe-push-pwa/audit-375.png", "caption": "Halaman offline tema terang di 375 px, satu kolom dengan tombol selebar kolom." },
+  { "kind": "image", "path": "docs/bukti/nt05-fe-push-pwa/offline-gelap-1440.png", "caption": "Halaman offline tema gelap di 1440 px." },
+  { "kind": "image", "path": "docs/bukti/nt05-fe-push-pwa/offline-gelap-375.png", "caption": "Halaman offline tema gelap di 375 px." },
+  { "kind": "tests", "path": "docs/bukti/nt05-fe-push-pwa/tes-desain.json", "caption": "Tes manifest, ikon, dan pesan Tailscale offline lulus setelah desain diganti." },
+  { "kind": "tests", "path": "docs/bukti/nt05-fe-push-pwa/tes.json", "caption": "Tes lib push, manifest valid, dan isi sw.js lulus bersama suite penuh (versi fe)." }
 ]}

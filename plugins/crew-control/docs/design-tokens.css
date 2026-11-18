@@ -65,3 +65,6 @@
 :root {
   --row-table: 40px; --col-health-issues: 360px; --chart-h: 288px; --chart-empty-h: 120px; --share-w: 3px;
 }
+
+/* Halaman offline (nt05, menunggu persetujuan): tambahan 2026-11-18 */
+:root { --measure-note: 480px; --tile-radius: 22%; /* sudut ubin ikon purpose any */ }

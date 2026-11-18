@@ -1,0 +1,122 @@
+[
+  {
+    "viewport": {
+      "w": 375,
+      "h": 812
+    },
+    "counts": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "stats": {
+      "ukuranHuruf": [
+        13,
+        14,
+        16,
+        28
+      ],
+      "keluargaHuruf": [
+        "Overpass"
+      ],
+      "nilaiSpasi": 6,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [
+        4
+      ],
+      "bayangan": 0,
+      "warnaTeks": 4,
+      "tombolSolidDiLayarPertama": 1,
+      "elemenTerkuat": [
+        "h1 \"Crew Control tidak terjangka\"",
+        "a.btn \"Muat ulang\"",
+        "div.stop \"Perangkat ini\""
+      ],
+      "tepiKiriTerbanyak": [
+        "16px(6)",
+        "136px(1)",
+        "192px(1)",
+        "286px(1)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 4,
+      "jumlahSvg": 1,
+      "warnaAksen": 1,
+      "grupKartuSeragam": 0,
+      "jumlahKartuSeragam": 0,
+      "kandidatFokus": [
+        "h1 \"Crew Control tidak terjangka\"",
+        "a.btn \"Muat ulang\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 0,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": []
+  },
+  {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "counts": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "stats": {
+      "ukuranHuruf": [
+        13,
+        14,
+        16,
+        28
+      ],
+      "keluargaHuruf": [
+        "Overpass"
+      ],
+      "nilaiSpasi": 5,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [
+        4
+      ],
+      "bayangan": 0,
+      "warnaTeks": 4,
+      "tombolSolidDiLayarPertama": 1,
+      "elemenTerkuat": [
+        "h1 \"Crew Control tidak terjangka\"",
+        "a.btn \"Muat ulang\"",
+        "div.stop \"Perangkat ini\""
+      ],
+      "tepiKiriTerbanyak": [
+        "480px(6)",
+        "668px(1)",
+        "724px(1)",
+        "886px(1)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 4,
+      "jumlahSvg": 1,
+      "warnaAksen": 1,
+      "grupKartuSeragam": 0,
+      "jumlahKartuSeragam": 0,
+      "kandidatFokus": [
+        "h1 \"Crew Control tidak terjangka\"",
+        "a.btn \"Muat ulang\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 0,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": []
+  }
+]

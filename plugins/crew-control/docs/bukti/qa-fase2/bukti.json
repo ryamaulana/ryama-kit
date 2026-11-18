@@ -1,0 +1,8 @@
+{"item":"qa-fase2","entries":[
+{"kind":"tests","path":"docs/bukti/qa-fase2/tes.json","caption":"Playwright Fase 2: 19 lulus, 2 gagal (F8-02 dan F8-03, data bukti item backlog)."},
+{"kind":"image","path":"docs/bukti/qa-fase2/usulan-milestone-1440.png","caption":"Usulan milestone di Chat sebelum batch pertama (F3-02)."},
+{"kind":"image","path":"docs/bukti/qa-fase2/batch-siap-review-1440.png","caption":"Milestone 12 item selesai 3 batch dan berstatus Siap review (F3-01)."},
+{"kind":"image","path":"docs/bukti/qa-fase2/review-1440.png","caption":"Layar Review dengan bukti, tanpa bukti, dan berkas hilang di 1440 px (F7-01)."},
+{"kind":"image","path":"docs/bukti/qa-fase2/review-375.png","caption":"Review di HP 375 px tanpa geser horizontal (F7-05)."},
+{"kind":"image","path":"docs/bukti/qa-fase2/proyek-375.png","caption":"Layar proyek di 375 px dengan Jeda dan Stop (F11-01)."}
+]}

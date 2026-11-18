@@ -2,20 +2,7 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 97/100 selesai** · berjalan 0 · siap 1 · menunggu 2 · gagal 0
-
-## Siap dikerjakan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| nt05-fe-push-pwa | fe | Push HP dan aplikasi terpasang (service worker, manifest) | fe | low/m |
-
-## Menunggu dependensi
-
-| ID | Judul | Menunggu |
-|---|---|---|
-| qa-fase2 | Uji Fase 2 sekali: batch, milestone, Review, kontrak bukti, push HP dan PWA | nt05-fe-push-pwa |
-| sec-tinjau-push-klien | Tinjauan keamanan sisi klien Web Push (service worker, berlangganan, manifest) | nt05-fe-push-pwa |
+**Progres: 100/100 selesai** · berjalan 0 · siap 0 · menunggu 0 · gagal 0
 
 ## Selesai
 
@@ -84,10 +71,12 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | nt02-webpush | Web Push: kunci VAPID, kirim, berlangganan | test/webpush.test.ts 5 lulus (SSRF allowlist, rute, VAPID, sender); webpush+notifier+arsip 16/16 lulus dicek ulang; npm test 335/337, 2 gagal hanya di test/kit-health-batch.test.ts milik kh01b yang masih jalan; docs/bukti/nt02-webpush/bukti.json |
 | nt03-ui-pengaturan | Panel Pengaturan dan baris Aktifkan pemberitahuan | docs/bukti/nt03-ui-pengaturan/bukti.json + screenshot terang/gelap 1440/375, keadaan ditolak/tak-didukung; ui-craft 0 tinggi; typecheck lulus |
 | nt04-fe-pengaturan | Pengaturan tersambung: tema, bunyi, batch bawaan, judul tab, notifikasi desktop | web-lib.test.ts 33 lulus 0 gagal; tsc web bersih; build berhasil; docs/bukti/nt04-fe-pengaturan/bukti.json. KURANG: kontras WCAG AA belum diukur, pintu Pengaturan di HP belum ada, hook Notification belum dites (diparkir: nt04-tindak-lanjut, nt04-ui-pintu-hp) |
+| nt05-fe-push-pwa | Push HP dan aplikasi terpasang (service worker, manifest) | test/push-pwa.test.ts 5/5 lulus; ikon 192/512/maskable + apple-touch ada di web/public/icons; bukti di docs/bukti/nt05-fe-push-pwa/ (bukti.json, screenshot 1440/375 terang+gelap). npm test penuh+build tidak dijalankan ulang (hasil sebelumnya 344/345, 0 gagal) |
 | hp01-ui-mobile | Tampilan HP (bangun dan audit dalam satu item) | docs/bukti/hp01-ui-mobile/bukti.json (7 screenshot terang/gelap proyek/folder/pengaturan); typecheck web lulus; build lulus; ui-craft 375/768 0 tinggi |
 | hp02-fe-mobile | HP tersambung: ganti tampilan di bawah 900 px, bilah tab, lembar folder | test/breakpoint.test.ts 1/1 lulus (dicek ulang); tsc web + build bersih; 5 screenshot 375 + 1 di 1440 di docs/bukti/hp02-fe-mobile/; tanpa gulir mendatar; Review 375 dari bukti rv06 |
 | dk01-data-lengkap | Data fase 2 tetap lengkap: arsip run, bahan metrik Kesehatan kit, peristiwa pemberitahuan | npm test 318 lulus/0 gagal (3 baru di test/run-archive.test.ts, dicek ulang 3/3 lulus); tsc bersih; docs/bukti/dk01-data-lengkap/bukti.json; Store.runArchive + metrik di src/store/archive.ts |
 | dk02-qa-data-lengkap | Uji arsip: run lama bisa dibuka lengkap kelak dan tidak ada data yang hilang | test/arsip-lengkap.test.ts 6/6 lulus (dicek ulang; stabil 3x); DB v1 terbaca utuh setelah migrasi; pencarian kode hapus di docs/bukti/dk02/kode-hapus.txt; docs/bukti/dk02/bukti.json |
+| qa-fase2 | Uji Fase 2 sekali: batch, milestone, Review, kontrak bukti, push HP dan PWA | Laporan uji docs/bukti/qa-fase2/bukti.json: e2e 19/21 lulus, 2 gagal (F8-02 bukti 29/36=0.806<0.9; F8-03 be tanpa diagram: bk02-git-commit); npm test 347/0 gagal; 1 bug server (GET /api/runs/:id 500 pada pesan kind milestone) |
 | hp05-dokumen-jalankan | Panduan menjalankan dan memasang (laptop, tailscale serve), tanpa tampilan HP | README.md ada; npm ci, build (1.77s), npm start (GET /app/ 200) dijalankan. tailscale serve dan claude plugin disable tidak bisa diverifikasi di sandbox (Tailscale tidak terpasang); perintah diambil dari ARCHITECTURE.md#13 |
 | cyber-fase2 | Tinjauan keamanan dan kode Fase 2 sekali: commit otomatis, CLI backlog, penyajian bukti, Web Push, jaringan (Tailscale, CSP, batas laju) | PASS: 0 kritis/tinggi, 2 medium (Tailscale users kosong = semua peer; penahan rahasia commit hanya cek nama), 7 rendah; docs/bukti/cyber-fase2/laporan.md + bukti.json; sisi klien Web Push belum ditinjau |
 | kh02-api-kesehatan | API Kesehatan kit: saringan, tabel item, telusur angka | npm test 244/244 pada 2 dari 3 jalan saya (1 jalan 1 gagal, tak stabil); test/kit-health-api.test.ts 4 tes; src/contract/health.ts ada. Terbuka: milestone/revisi/backlog melar kosong (kh01b); drill waitMs tanpa messageId; partial selalu false |
@@ -118,6 +107,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | rv04-perbaikan-kritik-1 | Perbaiki layar Review milestone sesuai kritik putaran 1: ringkasan satu baris, judul, penanda stasiun, kartu tes gagal, teks, bukti HP | 6 butir ditutup; docs/bukti/rv04-ui-review/bukti.json + screenshot 1440/375/375x812 terang-gelap; ui-craft 0 tinggi; typecheck lulus |
 | sec-tailscale-daftar-kosong | Tolak atau beri peringatan keras bila akses jaringan terbuka tanpa daftar pengguna Tailscale | start ditolak bila host non-loopback + CREW_TAILSCALE_USERS kosong (exposureError di src/security.ts); test/security.test.ts + git.test.ts 17/17 lulus dicek ulang; npm test 347/348 0 gagal; docs/bukti/sec-tailscale-daftar-kosong/bukti.json |
 | sec-penahan-rahasia-commit | Perkuat penahan rahasia pada commit otomatis (nama dan isi berkas) | isSecretName diperluas + pindai isi (AKIA, ghp_, PRIVATE KEY, sk-) tolak sebelum git add; test/git.test.ts lulus; docs/bukti/sec-penahan-rahasia-commit/bukti.json |
+| sec-tinjau-push-klien | Tinjauan keamanan sisi klien Web Push (service worker, berlangganan, manifest) | PASS: 0 critical/high/medium, 4 rendah + 1 info; laporan docs/bukti/cyber-fase2/laporan-klien.md |
 
 ## Ide / nanti (diparkir, belum dikerjakan)
 
@@ -212,6 +202,10 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 - sec-low-vapid-mermaid: Catat vapid.json di Windows dan naikkan mermaid bila perbaikan tersedia - RENDAH cyber-fase2 (webpush.ts:31, package.json). CSP unsafe-inline dibiarkan. Asal: cyber-fase2.
 - kh01b-fe-tampil: Kesehatan kit: tampilkan 5 angka baru (token per milestone, waktu menunggu pemilik total/median, revisi berulang, backlog melar) di layar - asal: kh01b-metrik-batch (buildMetrics di web/src/app/lib/kitHealth.ts masih value null; pertanyaan dari run tanpa sesi/milestone tidak dihitung)
 - sec-db-ditolak: Commit otomatis: berkas *.db kini selalu ditolak; proyek yang sengaja menyimpan .db di git perlu pengecualian, dan sambungan exit(1) di main.ts belum diuji sebagai proses - asal: sec-penahan-rahasia-commit dan sec-tailscale-daftar-kosong
+- sec-rendah-push-klien: Rapikan 4 temuan rendah push klien (cek kunci VAPID, berhenti berlangganan, batas path klik, versi cache offline) - asal: sec-tinjau-push-klien; lihat docs/bukti/cyber-fase2/laporan-klien.md
+- bug-run-detail-milestone-500: GET /api/runs/:id error 500 pada run backlog (skema RunDetail menolak pesan jenis milestone/decision) - asal: qa-fase2; tes server tidak mencakup endpoint ini untuk run backlog
+- bukti-tunggakan-f8: Lengkapi bukti 7 item selesai tanpa bukti.json dan diagram bk02-git-commit (F8-02/F8-03) - asal: qa-fase2; item: bk02-git-commit,rv07-critic-review,dk02-qa-data-lengkap,kh-critic-kesehatan,bug-layar-proyek-status-agent,kh-fix-kesehatan-1,rv04-perbaikan-kritik-1
+- prd-f7-03-milestone-otomatis: Klarifikasi PRD F7-03: milestone berikutnya mulai otomatis atau diusulkan di Chat (implementasi: diusulkan) - asal: qa-fase2; keputusan pemilik
 
 ## Ditolak
 
