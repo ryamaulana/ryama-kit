@@ -99,3 +99,10 @@ export function installNetworkSecurity(app: FastifyInstance, o: { tailscaleUsers
     return payload;
   });
 }
+
+/** Pesan galat bila host terbuka (bukan loopback) tanpa daftar pengguna Tailscale; null bila aman. Dipakai main.ts saat start. */
+export function exposureError(host: string, users: string[]): string | null {
+  const h = host.trim().toLowerCase().replace(/^\[|\]$/g, '');
+  if (h === 'localhost' || isLoopback(h) || users.length) return null;
+  return `CREW_HOST=${host} membuka server di luar localhost tetapi CREW_TAILSCALE_USERS kosong. Isi daftar login Tailscale, atau pakai 127.0.0.1 dengan "tailscale serve".`;
+}

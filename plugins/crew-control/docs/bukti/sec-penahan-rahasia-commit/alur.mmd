@@ -1,0 +1,5 @@
+flowchart TD
+  A[commitBatch] --> B[status porcelain per berkas]
+  B --> C{nama rahasia, terlalu besar, atau isi berpola kunci?}
+  C -- ya --> X[GitError secrets, tanpa git add]
+  C -- tidak --> D[git add dan commit]

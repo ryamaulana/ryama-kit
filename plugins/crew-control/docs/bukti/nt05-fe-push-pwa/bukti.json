@@ -1,0 +1,5 @@
+{ "item": "nt05-fe-push-pwa", "entries": [
+  { "kind": "image", "path": "docs/bukti/nt05-fe-push-pwa/offline-1440.png", "caption": "Halaman offline berpesan Tailscale di 1440 px." },
+  { "kind": "image", "path": "docs/bukti/nt05-fe-push-pwa/offline-375.png", "caption": "Halaman offline berpesan Tailscale di 375 px." },
+  { "kind": "tests", "path": "docs/bukti/nt05-fe-push-pwa/tes.json", "caption": "Tes lib push, manifest valid, dan isi sw.js lulus bersama suite penuh." }
+]}

@@ -9,8 +9,10 @@ import { migrate } from './migrations.js';
 import * as q from './queries.js';
 import * as q2 from './queries2.js';
 import * as q3 from './queries3.js';
+import { archiveTokens, selectRunMeta, type RunArchive } from './archive.js';
 import type { ActivityRow, BatchRow, EvidenceRow, ItemRow, NotificationRow, PushSubRow, RuleRow, MilestoneRow, ProjectRow, RunMeta, SessionRow } from './types.js';
 export type * from './types.js';
+export type { RunArchive } from './archive.js';
 
 const ALL = Symbol('all');
 
@@ -96,6 +98,7 @@ export class Store {
   listRules(projectId: string, includeRevoked = false): RuleRow[] { return q3.selectRules(this.db, projectId, includeRevoked); }
   savePushSub(s: PushSubRow): void { q3.upsertPushSub(this.db, s); }
   listPushSubs(): PushSubRow[] { return q3.selectPushSubs(this.db); }
+  runMeta(runId: string) { return selectRunMeta(this.db, runId); }
   /** true bila kunci baru (belum pernah dikirim); false bila duplikat, jadi pemicu sama tidak dikirim dua kali (F6). */
   saveNotification(n: NotificationRow): boolean { return q3.upsertNotification(this.db, n); }
   getNotification(key: string): NotificationRow | undefined { return q3.selectNotification(this.db, key); }
@@ -103,6 +106,26 @@ export class Store {
   getSetting(key: string): string | undefined { return q3.selectSetting(this.db, key); }
   /** Baris sesi + aktivitas agent dalam rentang [from, to) untuk KitHealth. */
   healthRows(f: q3.HealthFilter) { return q3.selectHealth(this.db, f); }
+
+  /** Satu run lengkap untuk riwayat (F12) dan bahan metrik (F9). Hanya baca; undefined bila run tidak ada. */
+  runArchive(runId: string): RunArchive | undefined {
+    const run = this.getRun(runId);
+    const meta = selectRunMeta(this.db, runId);
+    if (!run || !meta) return undefined;
+    const sessions = this.listSessions(runId), activities = this.listActivities(runId), batches = this.listBatches(runId);
+    const miles = new Set(batches.map((b) => b.milestoneId).filter((x): x is string => !!x));
+    const milestones = meta.projectId ? this.listMilestones(meta.projectId).filter((m) => m.runId === runId || miles.has(m.id)) : [];
+    const keys = new Set<string>([...batches.flatMap((b) => [...b.itemKeys, ...(b.result?.added ?? []), ...(b.result?.done ?? []), ...(b.result?.failed ?? [])]), ...activities.map((a) => a.itemKey).filter((x): x is string => !!x)]);
+    const ids = new Set(milestones.map((m) => m.id));
+    const items = meta.projectId ? this.listItems(meta.projectId).filter((i) => keys.has(i.itemKey) || (i.milestoneId !== null && ids.has(i.milestoneId))) : [];
+    const evidence = meta.projectId ? this.listEvidence(meta.projectId).filter((e) => items.some((i) => i.itemKey === e.itemKey)) : [];
+    return {
+      run, ...meta, sessions, activities, batches, milestones, items, evidence, messages: this.listMessages(runId),
+      events: this.eventsAfter(runId, 0, Number.MAX_SAFE_INTEGER),
+      durationMs: run.durationMs ?? (run.endedAt ? Math.max(0, Date.parse(run.endedAt) - Date.parse(run.startedAt)) : null),
+      tokens: archiveTokens(sessions, activities),
+    };
+  }
 
   addTool(runId: string, t: ToolEvent): void {
     this.emit(runId, 'tool', t);

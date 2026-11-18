@@ -1689,7 +1689,7 @@
       "title": "Review: Setujui, Minta perbaikan per item, Kirim perbaikan",
       "type": "fe",
       "agent": "fe",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "rv04-ui-review",
         "rv03-api-review",
@@ -1709,7 +1709,11 @@
       "size": "m",
       "done": "ReviewContainer di /proyek/:id/review: Setujui = 2 langkah (T5), catatan per kartu dan Kirim perbaikan (n) (T5b = 6 langkah), lightbox, item tanpa bukti dihitung di ringkasan, bukti hilang menyebut path, besar tampil pratinjau + Buka berkas asli; memuat/galat/kosong; typecheck dan build bersih.",
       "slice": "fase-2",
-      "notes": "[Fase 2]"
+      "notes": "[Fase 2]",
+      "attempts": 1,
+      "startedAt": "2026-11-18T02:41:04.561Z",
+      "evidence": "typecheck+build bersih; test/review-web.test.ts 2/2 lulus (dicek ulang); screenshot 1440/375 di docs/bukti/rv06-fe-review/ (API dimock); POST fixes terbukti",
+      "finishedAt": "2026-11-18T02:45:27.603Z"
     },
     {
       "id": "rv07-critic-review",
@@ -1743,7 +1747,7 @@
       "title": "Pemicu pemberitahuan dan dedupe",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "f06-store-v2-sisanya",
         "ch01-pesan-jawab",
@@ -1760,14 +1764,18 @@
       "size": "m",
       "done": "Notifier berlangganan subscribeAll: pemicu question/permission/milestone/decision pending dan run ready_review/failed/disconnected/limit_paused; dedupe per kunci; resolved_at saat dijawab; batch selesai dan commit bukan pemicu; PushSender tiruan; tes; npm test hijau.",
       "slice": "fase-2",
-      "notes": "[Fase 2] Fase 2: ditunda pemilik 2026-11-05 (F6 Pemberitahuan)."
+      "notes": "[Fase 2] Fase 2: ditunda pemilik 2026-11-05 (F6 Pemberitahuan).",
+      "attempts": 1,
+      "startedAt": "2026-11-18T02:44:42.082Z",
+      "evidence": "npm test 324/325 lulus 0 gagal; test/notifier.test.ts 5/5 lulus (dicek ulang); tsc bersih; docs/bukti/nt01-notifier/bukti.json; src/notifier/index.ts startNotifier",
+      "finishedAt": "2026-11-18T02:47:56.005Z"
     },
     {
       "id": "nt02-webpush",
       "title": "Web Push: kunci VAPID, kirim, berlangganan",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "nt01-notifier",
         "f03-skema-kontrak"
@@ -1784,7 +1792,11 @@
       "size": "m",
       "done": "web-push dengan data/vapid.json (gitignored, dibuat otomatis, hanya kunci publik ke klien); POST/DELETE /api/push/subscriptions; endpoint harus https dan host allowlist, timeout 10 dtk, tanpa redirect; 404/410 menghapus langganan; push \"selesaikan\" bertag sama; isi push < 120 karakter; tes SSRF dan kirim tiruan; npm test hijau.",
       "slice": "fase-2",
-      "notes": "[Fase 2] Fase 2: ditunda pemilik 2026-11-05 (F6 Pemberitahuan)."
+      "notes": "[Fase 2] Fase 2: ditunda pemilik 2026-11-05 (F6 Pemberitahuan).",
+      "attempts": 1,
+      "startedAt": "2026-11-18T02:48:00.891Z",
+      "evidence": "test/webpush.test.ts 5 lulus (SSRF allowlist, rute, VAPID, sender); webpush+notifier+arsip 16/16 lulus dicek ulang; npm test 335/337, 2 gagal hanya di test/kit-health-batch.test.ts milik kh01b yang masih jalan; docs/bukti/nt02-webpush/bukti.json",
+      "finishedAt": "2026-11-18T02:51:01.978Z"
     },
     {
       "id": "nt03-ui-pengaturan",
@@ -1871,7 +1883,10 @@
       "size": "m",
       "done": "sw.js (push, klik membuka url, tutup notifikasi bertag, tanpa cache API), manifest.webmanifest, ikon, offline.html berpesan Tailscale; usePushSubscription meminta izin hanya saat Aktifkan; petunjuk bila ditolak; tes lib dan manifest valid.",
       "slice": "fase-2",
-      "notes": "[Fase 2] Fase 2: ditunda pemilik 2026-11-05 (F6 Pemberitahuan)."
+      "notes": "[Fase 2] Fase 2: ditunda pemilik 2026-11-05 (F6 Pemberitahuan).",
+      "attempts": 1,
+      "startedAt": "2026-11-18T02:52:34.301Z",
+      "lastFailure": "PERLU-GERBANG 2: ikon PWA (icon-192/512, maskable) dan offline.html butuh gaya di luar DESIGN.md; fe membuat versi sementara lewat skrip. Logika selesai: test/push-pwa.test.ts 5/5 lulus, npm test 344/345 0 gagal, build lulus, sw.js+manifest+usePushSubscription ada di working tree; saat retry lanjutkan dari working tree"
     },
     {
       "id": "hp01-ui-mobile",
@@ -1915,7 +1930,7 @@
       "title": "HP tersambung: ganti tampilan di bawah 900 px, bilah tab, lembar folder",
       "type": "fe",
       "agent": "fe",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "hp01-ui-mobile",
         "lp12a-fe-proyek-data",
@@ -1936,14 +1951,18 @@
       "size": "m",
       "done": "Satu set rute dan container memilih komponen HP di < 900 px; semua aksi F11 (daftar proyek, Chat, Run baru, Jeda/Stop, Review) bisa dilakukan di 375 px; tes lib breakpoint; screenshot 375.",
       "slice": "fase-2",
-      "notes": "[Fase 2] Fase 2: ditunda pemilik 2026-11-05 (F11 HP versi ringkas)."
+      "notes": "[Fase 2] Fase 2: ditunda pemilik 2026-11-05 (F11 HP versi ringkas).",
+      "attempts": 1,
+      "startedAt": "2026-11-18T02:45:32.288Z",
+      "evidence": "test/breakpoint.test.ts 1/1 lulus (dicek ulang); tsc web + build bersih; 5 screenshot 375 + 1 di 1440 di docs/bukti/hp02-fe-mobile/; tanpa gulir mendatar; Review 375 dari bukti rv06",
+      "finishedAt": "2026-11-18T02:52:33.874Z"
     },
     {
       "id": "dk01-data-lengkap",
       "title": "Data fase 2 tetap lengkap: arsip run, bahan metrik Kesehatan kit, peristiwa pemberitahuan",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "lp01-transkrip",
         "lp02-aktivitas-agent",
@@ -1967,14 +1986,18 @@
       "size": "m",
       "done": "Store.runArchive(runId) (hanya baca, belum ada rute/layar) mengembalikan satu run lengkap: prompt, tim, model, semua sesi (id, jenis, mulai, selesai, akhir), semua pesan (agent/pertanyaan/izin/jawaban/pemilik/sistem), semua event (alat, status+alasan, aktivitas agent, batch, milestone), token 4 jenis per sesi dan per agent, durasi, status akhir + alasan, bukti dan milestone/item terkait; run desktop dan run Selesai yang dilanjut juga lengkap; fungsi dasar metrik (token per item, waktu menunggu pemilik dari pesan, item ditambah, revisi) dapat dihitung dari data yang tersimpan (tes dengan data berhitung tangan, tanpa layar); tipe event status ada di kontrak; npm test hijau.",
       "slice": "fase-2",
-      "notes": "[Fase 2] Pemilik 2026-11-05: layar F12/F9/F6/F11 ditunda ke fase 2 tetapi datanya harus tetap lengkap. Tanpa layar baru."
+      "notes": "[Fase 2] Pemilik 2026-11-05: layar F12/F9/F6/F11 ditunda ke fase 2 tetapi datanya harus tetap lengkap. Tanpa layar baru.",
+      "attempts": 1,
+      "startedAt": "2026-11-18T02:41:08.352Z",
+      "evidence": "npm test 318 lulus/0 gagal (3 baru di test/run-archive.test.ts, dicek ulang 3/3 lulus); tsc bersih; docs/bukti/dk01-data-lengkap/bukti.json; Store.runArchive + metrik di src/store/archive.ts",
+      "finishedAt": "2026-11-18T02:44:32.778Z"
     },
     {
       "id": "dk02-qa-data-lengkap",
       "title": "Uji arsip: run lama bisa dibuka lengkap kelak dan tidak ada data yang hilang",
       "type": "qa",
       "agent": "qa",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "dk01-data-lengkap",
         "ll03-limit-jadwal"
@@ -1989,7 +2012,11 @@
       "size": "s",
       "done": "Tes memutar run fake-claude penuh (batch, pertanyaan, izin, Stop, restart server, jeda limit) lalu memeriksa runArchive tanpa celah; basis data v1 lama tetap terbaca utuh setelah migrasi; tidak ada jalur kode yang menghapus atau memangkas runs/messages/events (pencarian kode dilampirkan); hasil di docs/bukti/dk02/bukti.json.",
       "slice": "fase-2",
-      "notes": "[Fase 2] Pemilik 2026-11-05: layar F12/F9/F6/F11 ditunda ke fase 2 tetapi datanya harus tetap lengkap."
+      "notes": "[Fase 2] Pemilik 2026-11-05: layar F12/F9/F6/F11 ditunda ke fase 2 tetapi datanya harus tetap lengkap.",
+      "attempts": 1,
+      "startedAt": "2026-11-18T02:44:42.178Z",
+      "evidence": "test/arsip-lengkap.test.ts 6/6 lulus (dicek ulang; stabil 3x); DB v1 terbaca utuh setelah migrasi; pencarian kode hapus di docs/bukti/dk02/kode-hapus.txt; docs/bukti/dk02/bukti.json",
+      "finishedAt": "2026-11-18T02:48:28.766Z"
     },
     {
       "id": "qa-fase2",
@@ -2058,7 +2085,7 @@
       "title": "Tinjauan keamanan dan kode Fase 2 sekali: commit otomatis, CLI backlog, penyajian bukti, Web Push, jaringan (Tailscale, CSP, batas laju)",
       "type": "sec",
       "agent": "cyber",
-      "status": "todo",
+      "status": "done",
       "needs": [
         "bk05-flow-henti",
         "rv05-fe-render-bukti",
@@ -2075,7 +2102,11 @@
       "size": "m",
       "done": "Laporan temuan per keparahan, termasuk jaringan (pengguna Tailscale, CSP, batas laju; dulu sc01); medium ke atas jadi item urgent.",
       "slice": "fase-2",
-      "notes": "[Fase 2] Pengganti sc01, sc04, sc05, sc06-push-fase2."
+      "notes": "[Fase 2] Pengganti sc01, sc04, sc05, sc06-push-fase2.",
+      "attempts": 1,
+      "startedAt": "2026-11-18T02:51:07.858Z",
+      "evidence": "PASS: 0 kritis/tinggi, 2 medium (Tailscale users kosong = semua peer; penahan rahasia commit hanya cek nama), 7 rendah; docs/bukti/cyber-fase2/laporan.md + bukti.json; sisi klien Web Push belum ditinjau",
+      "finishedAt": "2026-11-18T02:53:09.839Z"
     },
     {
       "id": "dd01-plugin-hook",
@@ -3416,7 +3447,7 @@
       "finishedAt": "2026-11-09T09:03:59.527Z"
     },
     {
-      "status": "todo",
+      "status": "done",
       "needs": [
         "kh01a-metrik-dasar",
         "bk01-port-backlog",
@@ -3446,7 +3477,11 @@
       "title": "Kesehatan kit (lanjutan): token per milestone, waktu menunggu pemilik, revisi berulang, backlog melar",
       "value": "high",
       "done": "src/kit-health.ts metricsBatch(filter) menambah: token per milestone per jenis, waktu menunggu pemilik (total dan median per pertanyaan, dari pesan), revisi berulang %, backlog melar %, ambang masalah UX 6.3; digabung ke keluaran kh01a tanpa mengubah angka dasar; basis < 5 tanpa persen; null = \"belum ada data\"; label sebagian; tes dengan data berhitung tangan; npm test hijau.",
-      "notes": "[Fase 2 biasa] Pecahan kh01: angka yang butuh batch/milestone/review; boleh menunggu rantai bk/f08/f10/f11/rv01. Model opus."
+      "notes": "[Fase 2 biasa] Pecahan kh01: angka yang butuh batch/milestone/review; boleh menunggu rantai bk/f08/f10/f11/rv01. Model opus.",
+      "attempts": 1,
+      "startedAt": "2026-11-18T02:44:32.907Z",
+      "evidence": "npm test 339 lulus/0 gagal/1 skip; kit-health-batch + kit-health-api 8/8 lulus (dicek ulang); docs/bukti/kh01b-metrik-batch/bukti.json; metricsBatch di src/kit-health.ts",
+      "finishedAt": "2026-11-18T02:54:21.913Z"
     },
     {
       "id": "pasang-usage-harness-terbuka",
@@ -3647,13 +3682,14 @@
     {
       "id": "kh-tes-waktu-rapuh",
       "title": "Tes kit-health-api bawaan 30 hari rapuh (selisih 1 ms)",
-      "status": "parked",
+      "status": "rejected",
       "needs": [],
       "criteria": [],
       "context": [],
       "value": "mid",
       "size": "m",
-      "notes": "asal: bk02-git-commit; GET /api/kit-health bawaan 30 hari gagal sesekali 7200001 vs 7200000"
+      "notes": "asal: bk02-git-commit; GET /api/kit-health bawaan 30 hari gagal sesekali 7200001 vs 7200000",
+      "reason": "diperbaiki di kh01b-metrik-batch (satu NOW bersama di test/kit-health-api.test.ts)"
     },
     {
       "status": "done",
@@ -3977,7 +4013,397 @@
       "value": "mid",
       "size": "m",
       "notes": "asal: rv03-api-review; butuh keputusan pemilik"
+    },
+    {
+      "id": "rv06a-bukti-multi",
+      "title": "Review: tampilkan semua entri bukti per item, bukan hanya yang pertama",
+      "type": "fe",
+      "agent": "fe",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "slice": "fase-2",
+      "notes": "asal: rv06-fe-review (shortcut di ReviewItem)"
+    },
+    {
+      "id": "rv06b-jumlah-berkas",
+      "title": "Review: jumlah berkas commit asli di kepala batch (field baru di kontrak Batch)",
+      "type": "be",
+      "agent": "be",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "slice": "fase-2",
+      "notes": "asal: rv06-fe-review (sementara memakai jumlah item berbukti)"
+    },
+    {
+      "id": "rv06c-catatan-tersimpan",
+      "title": "Review: catatan perbaikan tidak hilang saat halaman dimuat ulang; status Disetujui dari server",
+      "type": "fe",
+      "agent": "fe",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "slice": "fase-2",
+      "notes": "asal: rv06-fe-review (catatan hanya di state, jam klien)"
+    },
+    {
+      "id": "rv06d-uji-milestone-asli",
+      "title": "Review: uji dengan milestone asli (seed demo tanpa folder proyek, kini 404)",
+      "type": "qa",
+      "agent": "qa",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "slice": "fase-2",
+      "notes": "asal: rv06-fe-review (diuji lewat mock API saja)"
+    },
+    {
+      "id": "nt01a-langganan-mati",
+      "title": "Pemberitahuan: langganan HP mati (404/410) ditandai, bukan dihapus; selaraskan ARCHITECTURE H.2 dan kriteria nt02 dengan aturan arsip tanpa DELETE",
+      "type": "be",
+      "agent": "be",
+      "status": "rejected",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "slice": "fase-2",
+      "notes": "asal: nt01-notifier (penyimpangan spec; kriteria nt02 masih menyebut hapus)",
+      "reason": "dikerjakan di nt02-webpush: 404/410 dan DELETE menandai DEAD, ARCHITECTURE diperbarui"
+    },
+    {
+      "id": "nt01b-pasang-notifier",
+      "title": "Pemberitahuan: pasang startNotifier saat server mulai (main.ts)",
+      "type": "be",
+      "agent": "be",
+      "status": "rejected",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "slice": "fase-2",
+      "notes": "asal: nt01-notifier (belum dipasang; mungkin masuk nt02)",
+      "reason": "dikerjakan di nt02-webpush: startNotifier dipasang di main.ts"
+    },
+    {
+      "id": "dk02a-arsip-volume",
+      "title": "Uji arsip pada volume besar (run panjang, ribuan event)",
+      "type": "qa",
+      "agent": "qa",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "slice": "fase-2",
+      "notes": "asal: dk02-qa-data-lengkap (volume besar dan tes mutasi belum diuji)"
+    },
+    {
+      "id": "nt02a-vapid-subjek",
+      "title": "Pemberitahuan: isi CREW_VAPID_SUBJECT asli (bawaan mailto:admin@localhost.invalid) dan uji kirim ke HP sungguhan",
+      "type": "be",
+      "agent": "be",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "slice": "fase-2",
+      "notes": "asal: nt02-webpush (belum dicoba ke layanan push asli; baris langganan mati tetap di DB)"
+    },
+    {
+      "id": "hp02a-cek-stop-375",
+      "title": "HP: periksa konfirmasi Stop dan layar Review di 375 px dengan data nyata",
+      "type": "qa",
+      "agent": "qa",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "slice": "fase-2",
+      "notes": "asal: hp02-fe-mobile (screenshot Stop tidak diperiksa; Review 375 memakai screenshot rv06)"
+    },
+    {
+      "status": "done",
+      "needs": [],
+      "criteria": [],
+      "context": [
+        "docs/bukti/cyber-fase2/laporan.md#Temuan",
+        "src/security.ts",
+        "src/main.ts"
+      ],
+      "id": "sec-tailscale-daftar-kosong",
+      "title": "Tolak atau beri peringatan keras bila akses jaringan terbuka tanpa daftar pengguna Tailscale",
+      "type": "be",
+      "agent": "be",
+      "value": "urgent",
+      "size": "s",
+      "slice": "fase-2",
+      "origin": "perbaikan",
+      "done": "Bila CREW_HOST bukan loopback dan CREW_TAILSCALE_USERS kosong, start ditolak (atau peringatan keras, sesuai keputusan di notes); loopback tetap jalan. Tes regresi lulus (host loopback, host non-loopback+daftar kosong, non-loopback+daftar terisi).",
+      "notes": "Temuan MEDIUM cyber-fase2 (security.ts:62, main.ts:29).",
+      "attempts": 1,
+      "startedAt": "2026-11-18T02:54:25.833Z",
+      "evidence": "start ditolak bila host non-loopback + CREW_TAILSCALE_USERS kosong (exposureError di src/security.ts); test/security.test.ts + git.test.ts 17/17 lulus dicek ulang; npm test 347/348 0 gagal; docs/bukti/sec-tailscale-daftar-kosong/bukti.json",
+      "finishedAt": "2026-11-18T02:57:53.910Z"
+    },
+    {
+      "status": "done",
+      "needs": [],
+      "criteria": [],
+      "context": [
+        "docs/bukti/cyber-fase2/laporan.md#Temuan",
+        "src/git.ts"
+      ],
+      "id": "sec-penahan-rahasia-commit",
+      "title": "Perkuat penahan rahasia pada commit otomatis (nama dan isi berkas)",
+      "type": "be",
+      "agent": "be",
+      "value": "urgent",
+      "size": "s",
+      "slice": "fase-2",
+      "origin": "perbaikan",
+      "done": "isSecretName mencakup .npmrc, .pgpass, id_ed25519, *.p12, credentials*.json, service-account*.json, secrets.*, *.sqlite, *.db; isi berkas baru/berubah dipindai pola kunci (AKIA, ghp_, BEGIN PRIVATE KEY, sk-) dan commit ditolak bila cocok. Tes regresi lulus (nama baru, isi berpola, berkas bersih tetap ter-commit).",
+      "notes": "Temuan MEDIUM cyber-fase2 (git.ts:19).",
+      "attempts": 1,
+      "startedAt": "2026-11-18T02:54:25.948Z",
+      "evidence": "isSecretName diperluas + pindai isi (AKIA, ghp_, PRIVATE KEY, sk-) tolak sebelum git add; test/git.test.ts lulus; docs/bukti/sec-penahan-rahasia-commit/bukti.json",
+      "finishedAt": "2026-11-18T02:57:54.032Z"
+    },
+    {
+      "status": "rejected",
+      "needs": [],
+      "criteria": [],
+      "context": [
+        "docs/bukti/cyber-fase2/laporan.md#Temuan",
+        "src/security.ts"
+      ],
+      "id": "sec-batas-laju-sse",
+      "title": "Batas laju per pengguna Tailscale, batas koneksi SSE, sapu kunci kedaluwarsa",
+      "type": "be",
+      "agent": "be",
+      "value": "low",
+      "size": "s",
+      "slice": "fase-2",
+      "origin": "perbaikan",
+      "done": "Kunci batas laju memakai Tailscale-User-Login bila ada; koneksi SSE bersamaan dibatasi; Map hits disapu berkala; tes.",
+      "notes": "RENDAH cyber-fase2 (security.ts:73). Asal: cyber-fase2.",
+      "reason": "diganti versi diparkir"
+    },
+    {
+      "status": "rejected",
+      "needs": [],
+      "criteria": [],
+      "context": [
+        "docs/bukti/cyber-fase2/laporan.md#Temuan",
+        "src/server.ts",
+        "src/notifier/index.ts"
+      ],
+      "id": "sec-batas-langganan-push",
+      "title": "Batasi jumlah langganan push dan kirim notifikasi paralel terbatas",
+      "type": "be",
+      "agent": "be",
+      "value": "low",
+      "size": "s",
+      "slice": "fase-2",
+      "origin": "perbaikan",
+      "done": "Maks ~20 langganan (409 bila penuh); pengiriman paralel via Promise.allSettled; tes.",
+      "notes": "RENDAH cyber-fase2 (server.ts:195, notifier/index.ts:26). Asal: cyber-fase2.",
+      "reason": "diganti versi diparkir"
+    },
+    {
+      "status": "rejected",
+      "needs": [],
+      "criteria": [],
+      "context": [
+        "docs/bukti/cyber-fase2/laporan.md#Temuan",
+        "src/backlog/index.ts",
+        "src/evidence/files.ts",
+        "src/git.ts"
+      ],
+      "id": "sec-sempit-akses-berkas",
+      "title": "Sempitkan allowedRoots CLI backlog dan tolak symlink ke berkas rahasia pada bukti",
+      "type": "be",
+      "agent": "be",
+      "value": "low",
+      "size": "s",
+      "slice": "fase-2",
+      "origin": "perbaikan",
+      "done": "allowedRoots hanya ~/.claude dan path plugin tim terdaftar; evidence/files.ts menolak target realpath bernama rahasia (daftar sama dengan git.ts); tes.",
+      "notes": "RENDAH cyber-fase2 (backlog/index.ts:51, evidence/files.ts:50). Asal: cyber-fase2.",
+      "reason": "diganti versi diparkir"
+    },
+    {
+      "status": "rejected",
+      "needs": [],
+      "criteria": [],
+      "context": [
+        "docs/bukti/cyber-fase2/laporan.md#Temuan",
+        "src/notifier/webpush.ts",
+        "package.json"
+      ],
+      "id": "sec-catatan-vapid-mermaid",
+      "title": "Catat vapid.json di Windows dan naikkan mermaid bila perbaikan tersedia",
+      "type": "be",
+      "agent": "be",
+      "value": "low",
+      "size": "s",
+      "slice": "fase-2",
+      "origin": "perbaikan",
+      "done": "Dokumen mencatat bahwa mode 0o600 vapid.json tak berlaku di Windows dan data/ tidak boleh di-commit atau disinkron cloud; mermaid dinaikkan bila ada versi tanpa temuan npm audit --omit=dev; audit dicatat.",
+      "notes": "RENDAH cyber-fase2 (webpush.ts:31, package.json). CSP unsafe-inline dibiarkan (tidak jadi item). Asal: cyber-fase2.",
+      "reason": "diganti versi diparkir"
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "nt05-fe-push-pwa"
+      ],
+      "criteria": [
+        "F6",
+        "F11"
+      ],
+      "context": [
+        "docs/bukti/cyber-fase2/laporan.md#Temuan",
+        "docs/ARCHITECTURE.md#[SEC]"
+      ],
+      "id": "sec-tinjau-push-klien",
+      "title": "Tinjauan keamanan sisi klien Web Push (service worker, berlangganan, manifest)",
+      "type": "sec",
+      "agent": "cyber",
+      "value": "mid",
+      "size": "s",
+      "slice": "fase-2",
+      "origin": "perbaikan",
+      "done": "Laporan temuan per keparahan untuk sw.js, usePushSubscription, manifest dan offline.html; medium ke atas jadi item urgent.",
+      "notes": "Sisi klien belum ditinjau di cyber-fase2 karena nt05-fe-push-pwa masih berjalan."
+    },
+    {
+      "id": "sec-low-laju-sse",
+      "title": "Batas laju per pengguna Tailscale, batas koneksi SSE, sapu kunci kedaluwarsa",
+      "type": "be",
+      "agent": "be",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [
+        "docs/bukti/cyber-fase2/laporan.md#Temuan",
+        "src/security.ts"
+      ],
+      "value": "low",
+      "size": "s",
+      "done": "Kunci batas laju memakai Tailscale-User-Login bila ada; koneksi SSE dibatasi; Map hits disapu berkala; tes.",
+      "slice": "fase-2",
+      "notes": "RENDAH cyber-fase2 (security.ts:73). Asal: cyber-fase2.",
+      "origin": "perbaikan"
+    },
+    {
+      "id": "sec-low-langganan-push",
+      "title": "Batasi jumlah langganan push dan kirim notifikasi paralel terbatas",
+      "type": "be",
+      "agent": "be",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [
+        "docs/bukti/cyber-fase2/laporan.md#Temuan",
+        "src/server.ts",
+        "src/notifier/index.ts"
+      ],
+      "value": "low",
+      "size": "s",
+      "done": "Maks ~20 langganan (409 bila penuh); kirim via Promise.allSettled; tes.",
+      "slice": "fase-2",
+      "notes": "RENDAH cyber-fase2 (server.ts:195, notifier/index.ts:26). Asal: cyber-fase2.",
+      "origin": "perbaikan"
+    },
+    {
+      "id": "sec-low-akses-berkas",
+      "title": "Sempitkan allowedRoots CLI backlog dan tolak symlink ke berkas rahasia pada bukti",
+      "type": "be",
+      "agent": "be",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [
+        "docs/bukti/cyber-fase2/laporan.md#Temuan",
+        "src/backlog/index.ts",
+        "src/evidence/files.ts"
+      ],
+      "value": "low",
+      "size": "s",
+      "done": "allowedRoots hanya ~/.claude dan path plugin tim terdaftar; files.ts menolak realpath bernama rahasia (daftar sama git.ts); tes.",
+      "slice": "fase-2",
+      "notes": "RENDAH cyber-fase2 (backlog/index.ts:51, evidence/files.ts:50). Asal: cyber-fase2.",
+      "origin": "perbaikan"
+    },
+    {
+      "id": "sec-low-vapid-mermaid",
+      "title": "Catat vapid.json di Windows dan naikkan mermaid bila perbaikan tersedia",
+      "type": "be",
+      "agent": "be",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [
+        "docs/bukti/cyber-fase2/laporan.md#Temuan",
+        "src/notifier/webpush.ts",
+        "package.json"
+      ],
+      "value": "low",
+      "size": "s",
+      "done": "Dokumen mencatat 0o600 tak berlaku di Windows dan data/ tidak boleh di-commit/sinkron cloud; mermaid dinaikkan bila ada versi tanpa temuan npm audit; audit dicatat.",
+      "slice": "fase-2",
+      "notes": "RENDAH cyber-fase2 (webpush.ts:31, package.json). CSP unsafe-inline dibiarkan. Asal: cyber-fase2.",
+      "origin": "perbaikan"
+    },
+    {
+      "id": "kh01b-fe-tampil",
+      "title": "Kesehatan kit: tampilkan 5 angka baru (token per milestone, waktu menunggu pemilik total/median, revisi berulang, backlog melar) di layar",
+      "type": "fe",
+      "agent": "fe",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "slice": "fase-2",
+      "notes": "asal: kh01b-metrik-batch (buildMetrics di web/src/app/lib/kitHealth.ts masih value null; pertanyaan dari run tanpa sesi/milestone tidak dihitung)"
+    },
+    {
+      "id": "sec-db-ditolak",
+      "title": "Commit otomatis: berkas *.db kini selalu ditolak; proyek yang sengaja menyimpan .db di git perlu pengecualian, dan sambungan exit(1) di main.ts belum diuji sebagai proses",
+      "type": "be",
+      "agent": "be",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "slice": "fase-2",
+      "notes": "asal: sec-penahan-rahasia-commit dan sec-tailscale-daftar-kosong"
     }
   ],
-  "updatedAt": "2026-11-10T03:37:20.924Z"
+  "updatedAt": "2026-11-18T02:57:54.152Z"
 }

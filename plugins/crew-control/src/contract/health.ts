@@ -3,9 +3,9 @@ import { z } from 'zod';
 // Kesehatan kit (F9, ARCHITECTURE 6.2). null = "belum ada data"; partial = angka dari data belum lengkap.
 const Range = z.object({ from: z.string(), to: z.string() });
 export const HEALTH_METRICS = ['tokensPerItem', 'tokensTotal', 'turns', 'workMs', 'waitMs', 'agents'] as const;
-/** Angka yang menunggu kh01b: drill ada tetapi barisnya kosong. */
-export const HEALTH_PENDING_METRICS = ['tokensPerMilestone', 'revisions', 'backlogGrowth'] as const;
-export const HealthMetricId = z.enum([...HEALTH_METRICS, ...HEALTH_PENDING_METRICS]);
+/** Angka batch (kh01b). revisions/backlogGrowth: value = persen (1 desimal) bila base >= 5, selain itu jumlah item (bukan persen). */
+export const HEALTH_BATCH_METRICS = ['tokensPerMilestone', 'ownerWaitMs', 'ownerWaitMedianMs', 'revisions', 'backlogGrowth'] as const;
+export const HealthMetricId = z.enum([...HEALTH_METRICS, ...HEALTH_BATCH_METRICS]);
 export type HealthMetricId = z.infer<typeof HealthMetricId>;
 const Share = z.object({ agent: z.string(), tokens: z.number(), share: z.number().nullable(), flagged: z.boolean() });
 

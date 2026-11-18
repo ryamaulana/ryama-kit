@@ -1,9 +1,10 @@
-// KitHealth dasar (F9, kh01a): angka dari sessions + agent_activity saja, tanpa batch/milestone/review.
+// KitHealth (F9). Dasar (kh01a): sessions + agent_activity. Batch (kh01b, metricsBatch): milestones, batches, items, messages.
 // Definisi: token = input + output + cacheWrite (countTokens); giliran = baris sesi (satu proses claude);
 // kerja = jumlah durasi sesi selesai; menunggu = jeda antar-sesi berurutan dalam satu run (pemilik/limit/jeda);
 // item selesai = punya aktivitas `done`, tokennya semua aktivitas item itu (termasuk percobaan gagal).
 import { countTokens, type HEALTH_ITEM_SORTS, type HealthDrill, type HealthItemRow, type HealthItems, type HealthMetricId, type KitHealth } from './contract/index.js';
 import type { Store } from './store/index.js';
+import type { MilestoneRow } from './store/types.js';
 import type { HealthActivity, HealthFilter, HealthSession } from './store/queries3.js';
 
 export type { HealthFilter };
@@ -82,9 +83,13 @@ function validRange(f: HealthFilter): [number, number] {
 }
 
 /** Angka dasar Kesehatan kit untuk rentang [from, to) + pembanding periode sama panjang tepat sebelumnya. */
-export function metricsBasic(store: Pick<Store, 'healthRows'>, filter: HealthFilter): BasicMetrics {
+function previousOf(filter: HealthFilter) {
   const [a, b] = validRange(filter);
-  const previousRange = { from: new Date(a - (b - a)).toISOString(), to: new Date(a).toISOString() };
+  return { from: new Date(a - (b - a)).toISOString(), to: new Date(a).toISOString() };
+}
+
+export function metricsBasic(store: Pick<Store, 'healthRows'>, filter: HealthFilter): BasicMetrics {
+  const previousRange = previousOf(filter);
   const cur = store.healthRows(filter), prev = store.healthRows({ ...filter, ...previousRange });
   const c = base(cur.sessions, cur.activities), p = base(prev.sessions, prev.activities);
 
@@ -119,6 +124,113 @@ export function metricsBasic(store: Pick<Store, 'healthRows'>, filter: HealthFil
   };
 }
 
+// ---- Angka batch (kh01b): milestones + batches + items + messages ----
+// Populasi milestone = milestone `accepted` dengan acceptedAt di rentang (angka final, bukan milestone yang masih jalan).
+// Token milestone = token sesi batch-nya (ulang limit ikut), atau token baris batch bila batch tanpa sesi.
+// Menunggu pemilik = pesan question/permission/milestone/decision yang dijawab pemilik (dashboard/desktop), dibuat di rentang.
+// Revisi = item milestone (bukan perbaikan) yang punya item perbaikan (fixOf) atau retry (attempts > 1).
+// Melar = item `ditambah` / item awal milestone; milestone dengan item awal 0 (backlog lama) dilewati dan diberi label sebagian.
+/** partial = angka dari data belum lengkap ("sebagian"). Persen (revisions, backlogGrowth) hanya bila basis >= 5; selain itu jumlah item. */
+export interface BatchMetric extends Metric { partial: boolean }
+export interface MilestoneTokens { milestoneId: string; projectId: string; runId: string | null; name: string; kind: string; tokens: number; added: number; initial: number }
+export interface OwnerQuestion { messageId: string; runId: string; text: string; ms: number }
+export interface RevisedItem { projectId: string; itemKey: string; agent: string; runId: string | null; fixes: number; retries: number }
+export interface BatchMetrics {
+  tokensPerMilestone: BatchMetric; ownerWaitMs: BatchMetric; ownerWaitMedianMs: BatchMetric; revisions: BatchMetric; backlogGrowth: BatchMetric;
+  milestones: MilestoneTokens[]; questions: OwnerQuestion[]; revisedItems: RevisedItem[]; revisionsByAgent: { agent: string; revisions: number }[];
+}
+export type HealthStore = Pick<Store, 'healthRows' | 'listProjects' | 'listMilestones' | 'listBatches' | 'listSessions' | 'listItems' | 'listMessages' | 'runTeamId'>;
+
+const WAIT_FLAG_MS = 30 * 60_000; // UX 6.3: median menunggu kamu > 30 menit
+const REVISION_FLAG_PCT = 20; // UX 6.3: revisi berulang > 20% item
+const GROWTH_FLAG_PCT = 25; // UX 6.3: backlog melar > 25% item awal milestone
+const OWNER_KINDS = new Set(['question', 'permission', 'milestone', 'decision']);
+const within = (t: string | null, a: number, b: number) => { const x = t ? Date.parse(t) : NaN; return x >= a && x < b; };
+const share = (n: number, basis: number) => (basis === 0 ? null : basis >= MIN_BASIS ? Math.round((n / basis) * 1000) / 10 : n);
+const key = (projectId: string, k: string) => `${projectId}\u0000${k}`;
+
+function batchBase(store: HealthStore, f: HealthFilter) {
+  const [a, b] = validRange(f);
+  const { sessions, activities } = store.healthRows(f);
+  const projects = f.projectId ? [f.projectId]
+    : [...new Set([...store.listProjects().map((p) => p.id), ...sessions.map((s) => s.projectId), ...activities.map((x) => x.projectId)])];
+  const teamOk = (runId: string | null) => !f.teamId || (!!runId && store.runTeamId(runId) === f.teamId);
+  const allMs = projects.flatMap((p) => store.listMilestones(p)).filter((m) => teamOk(m.runId));
+  const accepted = allMs.filter((m) => m.status === 'accepted' && within(m.acceptedAt, a, b))
+    .sort((x, y) => Date.parse(x.acceptedAt!) - Date.parse(y.acceptedAt!));
+  const items = projects.flatMap((p) => store.listItems(p));
+
+  let tokenPartial = false;
+  const milestoneOf = (m: MilestoneRow): MilestoneTokens => {
+    const batches = m.runId ? store.listBatches(m.runId).filter((x) => x.milestoneId === m.id) : [];
+    const ses = m.runId ? store.listSessions(m.runId) : [];
+    let tokens = 0;
+    if (!batches.length) tokenPartial = true;
+    for (const bt of batches) {
+      const own = ses.filter((s) => s.batchId === bt.id);
+      const t = own.length ? sum(own.map((s) => countTokens(s.tokens))) : countTokens(bt.tokens);
+      if (!t) tokenPartial = true;
+      tokens += t;
+    }
+    const added = items.filter((i) => i.projectId === m.projectId && i.milestoneId === m.id && i.origin === 'ditambah').length;
+    return { milestoneId: m.id, projectId: m.projectId, runId: m.runId, name: m.name, kind: m.kind, tokens, added, initial: m.initialItemCount };
+  };
+  const milestones = accepted.map(milestoneOf);
+
+  const runOf = new Map(accepted.map((m) => [key(m.projectId, m.id), m.runId]));
+  const fixes = new Map<string, number>();
+  for (const i of items) if (i.fixOf) fixes.set(key(i.projectId, i.fixOf), (fixes.get(key(i.projectId, i.fixOf)) ?? 0) + 1);
+  const pop = items.filter((i) => i.milestoneId && runOf.has(key(i.projectId, i.milestoneId)) && i.origin !== 'perbaikan');
+  const revisedItems: RevisedItem[] = pop.map((i) => ({
+    projectId: i.projectId, itemKey: i.itemKey, agent: i.agent ?? 'tanpa agent', runId: runOf.get(key(i.projectId, i.milestoneId!)) ?? null,
+    fixes: fixes.get(key(i.projectId, i.itemKey)) ?? 0, retries: Math.max(0, i.attempts - 1),
+  })).filter((i) => i.fixes + i.retries > 0);
+
+  const counted = milestones.filter((m) => m.initial > 0), growthBasis = sum(counted.map((m) => m.initial));
+
+  // shortcut: run dipilih dari sesi/aktivitas di rentang + run milestone proyek; run bebas tanpa sesi di rentang terlewat, tambah query pesan per rentang bila perlu.
+  const runIds = new Set([...sessions.map((s) => s.runId), ...activities.map((x) => x.runId), ...allMs.flatMap((m) => (m.runId ? [m.runId] : []))]);
+  const questions: OwnerQuestion[] = [];
+  let pending = false;
+  for (const runId of runIds) for (const m of store.listMessages(runId)) {
+    if (!OWNER_KINDS.has(m.kind) || !within(m.createdAt, a, b)) continue;
+    if (m.state === 'pending') pending = true;
+    else if (m.state === 'answered' && m.answeredAt && m.answer?.from !== 'agent' && m.answer?.from !== 'system')
+      questions.push({ messageId: m.id, runId, text: m.text, ms: ms(m.createdAt, m.answeredAt)! });
+  }
+  const anyWait = questions.length > 0 || sessions.length > 0 || pending;
+
+  return {
+    milestones, questions, revisedItems,
+    tokensPerMilestone: milestones.length ? Math.round(sum(milestones.map((m) => m.tokens)) / milestones.length) : null, tokenPartial,
+    waitTotal: anyWait ? sum(questions.map((q) => q.ms)) : null, waitMedian: median(questions.map((q) => q.ms)), pending,
+    revisions: share(revisedItems.length, pop.length), revBasis: pop.length, revPartial: pop.some((i) => i.status === 'done' && i.attempts === 0),
+    growth: share(sum(counted.map((m) => m.added)), growthBasis), growthBasis, growthPartial: counted.length < milestones.length,
+  };
+}
+
+function batchMetric(value: number | null, previous: number | null, basis: number, prevBasis: number, partial: boolean, over?: number): BatchMetric {
+  // Ambang mutlak UX 6.3: hanya basis periode ini yang harus >= 5.
+  return { ...metric(value, previous, basis, prevBasis), flagged: over !== undefined && basis >= MIN_BASIS && value !== null && value > over, partial };
+}
+
+/** Angka batch Kesehatan kit untuk rentang [from, to) + pembanding periode sebelumnya. RangeError bila rentang tidak sah. */
+export function metricsBatch(store: HealthStore, filter: HealthFilter): BatchMetrics {
+  const c = batchBase(store, filter), p = batchBase(store, { ...filter, ...previousOf(filter) });
+  const q = c.questions.length, pq = p.questions.length;
+  const byAgent = new Map<string, number>();
+  for (const i of c.revisedItems) byAgent.set(i.agent, (byAgent.get(i.agent) ?? 0) + 1);
+  return {
+    tokensPerMilestone: batchMetric(c.tokensPerMilestone, p.tokensPerMilestone, c.milestones.length, p.milestones.length, c.tokenPartial),
+    ownerWaitMs: batchMetric(c.waitTotal, p.waitTotal, q, pq, c.pending),
+    ownerWaitMedianMs: batchMetric(c.waitMedian, p.waitMedian, q, pq, c.pending, WAIT_FLAG_MS),
+    revisions: batchMetric(c.revisions, p.revisions, c.revBasis, p.revBasis, c.revPartial, REVISION_FLAG_PCT),
+    backlogGrowth: batchMetric(c.growth, p.growth, c.growthBasis, p.growthBasis, c.growthPartial, GROWTH_FLAG_PCT),
+    milestones: c.milestones, questions: c.questions, revisedItems: c.revisedItems,
+    revisionsByAgent: [...byAgent].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([agent, revisions]) => ({ agent, revisions })),
+  };
+}
+
 // ---- API (kh02): bentuk respons mengikuti contract/health.ts ----
 const IDS = ['tokensPerItem', 'tokensTotal', 'turns', 'workMs', 'waitMs'] as const;
 type Rows = HealthDrill['rows'];
@@ -133,19 +245,30 @@ function gaps(sessions: HealthSession[]) {
   return out;
 }
 
-export function kitHealth(store: Pick<Store, 'healthRows'>, filter: HealthFilter): KitHealth {
-  const m = metricsBasic(store, filter);
-  const metrics = IDS.map((id) => ({ id, value: m[id].value, base: m[id].basis, previous: m[id].previous, changePct: m[id].changePct, partial: false, flagged: m[id].flagged }));
+const BATCH_IDS = ['tokensPerMilestone', 'ownerWaitMs', 'ownerWaitMedianMs', 'revisions', 'backlogGrowth'] as const;
+const BATCH_ISSUES = {
+  ownerWaitMedianMs: 'Median waktu menunggu kamu lebih dari 30 menit.',
+  revisions: 'Revisi berulang lebih dari 20% item.',
+  backlogGrowth: 'Backlog melar lebih dari 25% dari item awal milestone.',
+} as const;
+
+export function kitHealth(store: HealthStore, filter: HealthFilter): KitHealth {
+  const m = metricsBasic(store, filter), mb = metricsBatch(store, filter);
+  const metrics = [
+    ...IDS.map((id) => ({ id, value: m[id].value, base: m[id].basis, previous: m[id].previous, changePct: m[id].changePct, partial: false, flagged: m[id].flagged })),
+    ...BATCH_IDS.map((id) => ({ id, value: mb[id].value, base: mb[id].basis, previous: mb[id].previous, changePct: mb[id].changePct, partial: mb[id].partial, flagged: mb[id].flagged })),
+  ];
   const issues: KitHealth['issues'] = [];
   if (m.tokensPerItem.flagged) issues.push({ metric: 'tokensPerItem', text: 'Token per item melebihi 1,5x median periode sebelumnya.', link: '/kesehatan?drill=tokensPerItem' });
   for (const a of m.agents) if (a.flagged) issues.push({ metric: 'agents', text: `Agent ${a.agent} memakai lebih dari 40% token.`, link: '/kesehatan?drill=agents' });
+  for (const [id, text] of Object.entries(BATCH_ISSUES) as [keyof typeof BATCH_ISSUES, string][]) if (mb[id].flagged) issues.push({ metric: id, text, link: `/kesehatan?drill=${id}` });
   const waitBy = new Map<string, number>();
   for (const g of gaps(store.healthRows(filter).sessions)) waitBy.set(g.projectId, (waitBy.get(g.projectId) ?? 0) + g.ms);
   return {
     range: m.range, previousRange: m.previousRange, metrics, issues,
-    tokensPerMilestone: [], byAgent: m.agents,
+    tokensPerMilestone: mb.milestones.map((x) => ({ milestoneId: x.milestoneId, kind: x.kind, tokens: x.tokens })), byAgent: m.agents,
     waitByProject: [...waitBy].map(([projectId, waitMs]) => ({ projectId, waitMs })).sort((a, b) => b.waitMs - a.waitMs),
-    revisionsByAgent: [], // shortcut: tabel milestone/item-asal belum ada, isi lewat kh01b
+    revisionsByAgent: mb.revisionsByAgent,
   };
 }
 
@@ -162,8 +285,8 @@ export function healthItems(store: Pick<Store, 'healthRows'>, filter: HealthFilt
   return { items: all.slice((page - 1) * ITEM_PAGE, page * ITEM_PAGE), total: all.length };
 }
 
-/** Baris asal sebuah angka (maks 10). Angka tertunda (kh01b) memberi baris kosong; id tak dikenal ditolak di rute. */
-export function healthDrill(store: Pick<Store, 'healthRows'>, metric: HealthMetricId, filter: HealthFilter): HealthDrill {
+/** Baris asal sebuah angka (maks 10); id tak dikenal ditolak di rute. */
+export function healthDrill(store: HealthStore, metric: HealthMetricId, filter: HealthFilter): HealthDrill {
   validRange(filter);
   const { sessions, activities } = store.healthRows(filter);
   const top = (r: Rows) => ({ rows: r.filter((x) => x.value > 0).sort((a, b) => b.value - a.value || a.label.localeCompare(b.label)).slice(0, TOP) });
@@ -190,6 +313,10 @@ export function healthDrill(store: Pick<Store, 'healthRows'>, metric: HealthMetr
       }
       return top([...by.values()].map((e) => ({ label: e.agent, value: e.tokens, runId: e.runId })));
     }
-    default: return { rows: [] };
+    case 'tokensPerMilestone': return top(batchBase(store, filter).milestones.map((x) => ({ label: x.name, value: x.tokens, runId: x.runId ?? '', milestoneId: x.milestoneId })));
+    case 'backlogGrowth': return top(batchBase(store, filter).milestones.map((x) => ({ label: x.name, value: x.added, runId: x.runId ?? '', milestoneId: x.milestoneId })));
+    case 'revisions': return top(batchBase(store, filter).revisedItems.map((i) => ({ label: `${i.projectId}/${i.itemKey}`, value: i.fixes + i.retries, runId: i.runId ?? '', itemKey: i.itemKey })));
+    case 'ownerWaitMs': case 'ownerWaitMedianMs':
+      return top(batchBase(store, filter).questions.map((x) => ({ label: x.text.slice(0, 120), value: x.ms, runId: x.runId, messageId: x.messageId })));
   }
 }

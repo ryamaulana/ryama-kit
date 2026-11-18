@@ -1,0 +1,16 @@
+flowchart TD
+  F[filter from/to/proyek/tim] --> H[Store.healthRows: sesi + aktivitas di rentang]
+  F --> P[proyek: saringan atau listProjects + proyek di healthRows]
+  P --> MS[listMilestones, saring tim lewat runTeamId]
+  MS --> ACC[milestone accepted, acceptedAt di rentang]
+  ACC --> TOK[token milestone = sesi batch, atau token baris batch]
+  ACC --> IT[listItems: item milestone bukan perbaikan]
+  IT --> REV[revisi % = punya fixOf atau attempts > 1]
+  ACC --> GR[melar % = ditambah / initial_item_count]
+  H --> RUNS[run: sesi + aktivitas + run milestone]
+  MS --> RUNS
+  RUNS --> MSG[listMessages: question/permission/milestone/decision dijawab pemilik]
+  MSG --> W[menunggu: total + median]
+  TOK & REV & GR & W --> B[metricsBatch: basis < 5 tanpa persen, null, sebagian, ambang UX 6.3]
+  B --> K[kitHealth: metrics dasar tetap + 5 angka batch + masalah]
+  B --> D[healthDrill: milestone, item revisi, pertanyaan terlama]

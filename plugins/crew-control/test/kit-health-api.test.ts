@@ -11,7 +11,8 @@ import { HealthDrill, HealthItems, KitHealth, type Run } from '../src/contract/i
 import { FAKE, tmpProject } from './helpers.js';
 
 const tok = (input: number) => ({ input, output: 0, cacheRead: 0, cacheWrite: 0 });
-const T = (d: number) => new Date(Date.now() - d * 86_400_000).toISOString(); // d hari lalu
+const NOW = Date.now(); // satu jam acuan: Date.now() per panggilan membuat selisih 1 ms (tes flaky)
+const T = (d: number) => new Date(NOW - d * 86_400_000).toISOString(); // d hari lalu
 
 async function setup(nItems = 3) {
   const { root } = tmpProject('app');

@@ -11,11 +11,11 @@ interface Props {
   run: Run; messages: (Message | MessageV2)[]; tools: ToolEvent[]; batches: Batch[];
   /** id run terakhir proyek; beda dengan run ini = Baca saja. */
   latestRunId: string | null; projectId: string; limitResetAt: string | null;
-  tab: SideTab; onTabChange: (t: SideTab) => void; waiting: number; detail: ReactNode;
+  tab: SideTab; onTabChange: (t: SideTab) => void; waiting: number; detail: ReactNode; tabs?: boolean;
 }
 
 /** Chat layar proyek: jawab kartu pertanyaan, kotak ketik (draf per run), banner Baca saja. UX 5b. */
-export function ChatContainer({ run, messages, tools, batches, latestRunId, projectId, limitResetAt, tab, onTabChange, waiting, detail }: Props) {
+export function ChatContainer({ run, messages, tools, batches, latestRunId, projectId, limitResetAt, tab, onTabChange, waiting, detail, tabs }: Props) {
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [conflicts, setConflicts] = useState<ReadonlySet<string>>(new Set());
   const [error, setError] = useState<string | null>(null);
@@ -75,7 +75,7 @@ export function ChatContainer({ run, messages, tools, batches, latestRunId, proj
     <>
       {error && <p role="alert">{error}</p>}
       <ChatPanel
-        tab={tab} onTabChange={onTabChange} items={items} waiting={waiting} actions={actions} detail={detail}
+        tab={tab} onTabChange={onTabChange} items={items} waiting={waiting} actions={actions} detail={detail} tabs={tabs}
         noAlways={mode === 'desktop'}
         readOnly={readOnly ? 'Ini run lama, tidak bisa dikirimi pesan.' : undefined}
         composer={{

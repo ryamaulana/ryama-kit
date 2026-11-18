@@ -1,0 +1,9 @@
+{ "item": "hp02-fe-mobile", "entries": [
+  { "kind": "image", "path": "docs/bukti/hp02-fe-mobile/hp-proyek-375.png", "caption": "Layar proyek di 375 px memakai MobileProjectView: kepala dengan Jeda dan Stop, baris Agent, Chat penuh." },
+  { "kind": "image", "path": "docs/bukti/hp02-fe-mobile/hp-stop-375.png", "caption": "Layar proyek 375 px setelah menekan Stop." },
+  { "kind": "image", "path": "docs/bukti/hp02-fe-mobile/hp-daftar-375.png", "caption": "Daftar proyek di 375 px dengan bilah tab bawah." },
+  { "kind": "image", "path": "docs/bukti/hp02-fe-mobile/hp-baru-375.png", "caption": "Run baru di 375 px." },
+  { "kind": "image", "path": "docs/bukti/hp02-fe-mobile/hp-folder-375.png", "caption": "Pilih folder sebagai lembar bawah di 375 px." },
+  { "kind": "image", "path": "docs/bukti/hp02-fe-mobile/hp-proyek-1440.png", "caption": "Layar proyek di 1440 px tetap memakai ProjectView." },
+  { "kind": "tests", "path": "docs/bukti/hp02-fe-mobile/tes.json", "caption": "Tes batas 900 px lulus." }
+]}

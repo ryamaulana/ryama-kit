@@ -78,3 +78,30 @@ test('pesan berawalan minus dan metakarakter shell tidak diinterpretasi', () => 
   assert.ok(!(commitBatch(d, msg) instanceof GitError));
   assert.equal(subject(d), msg);
 });
+
+test('nama rahasia baru ditolak', () => {
+  const d = repo(); w(d, 'ok.txt');
+  const secrets = ['.npmrc', 'x/.pgpass', 'id_ed25519', 'a.p12', 'credentials.json', 'credentials-prod.json', 'service-account-x.json', 'secrets.yml', 'secrets.json', 'a.sqlite', 'data/crew.db'];
+  for (const f of secrets) w(d, f);
+  const r = commitBatch(d, 'x') as GitError;
+  assert.equal(r.kind, 'secrets');
+  assert.deepEqual([...r.files].sort(), [...secrets].sort());
+});
+
+test('isi berpola kunci ditolak, berkas bersih tetap ter-commit', () => {
+  const bad: Record<string, string> = {
+    'aws.txt': 'key=' + 'AKIA' + 'ABCDEFGHIJKLMNOP',
+    'gh.txt': 'ghp_' + 'a'.repeat(36),
+    'pk.txt': '-----BEGIN ' + 'PRIVATE KEY-----',
+    'rsa.txt': '-----BEGIN RSA ' + 'PRIVATE KEY-----',
+    'oa.txt': 'sk-' + 'proj1234567890abcdefghij',
+  };
+  for (const [f, c] of Object.entries(bad)) {
+    const d = repo(); w(d, 'ok.txt', 'halo'); w(d, f, c);
+    const r = commitBatch(d, 'x') as GitError;
+    assert.equal(r.kind, 'secrets', f);
+    assert.deepEqual(r.files, [f]);
+  }
+  const d = repo(); w(d, 'ok.txt', 'task-assignment-description-long-name risk-free'); w(d, 'b.md', 'AKIA pendek');
+  assert.ok(!(commitBatch(d, 'bersih') instanceof GitError));
+});

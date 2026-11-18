@@ -81,5 +81,6 @@ export const Config = z.object({
   maxRuns: z.number().int(),
   permissionMode: z.literal('A3'),
   defaultBatchSize: z.number().int().min(1).max(20),
+  pushPublicKey: z.string().nullable(), // kunci publik VAPID; null bila Web Push mati
   teams: z.array(TeamSummary),
 });

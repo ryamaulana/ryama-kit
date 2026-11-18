@@ -44,9 +44,12 @@ export function useNotify(projects: ProjectSummary[] | undefined) {
     try { localStorage.setItem(SOUND_KEY, on ? 'on' : 'off'); } catch { /* mode privat: hanya sesi ini */ }
     setSoundState(on);
   }, []);
-  const enableNotify = useCallback(() => {
-    if (typeof Notification === 'undefined') return;
-    void Notification.requestPermission().then(() => setNotify(perm()), () => setNotify(perm()));
+  /** Minta izin (hanya saat Aktifkan); hasilnya dipakai pemanggil untuk memasang langganan push. */
+  const enableNotify = useCallback(async (): Promise<NotifyState> => {
+    if (typeof Notification === 'undefined') return 'unsupported';
+    await Notification.requestPermission().catch(() => undefined);
+    setNotify(perm());
+    return perm();
   }, []);
   return { soundOn, setSoundOn, notify, enableNotify };
 }

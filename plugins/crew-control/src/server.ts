@@ -8,7 +8,7 @@ import {
   AgentDetail, AnswerRequest, AnswerRequestV2, ApiError, MessageV2, Config, EmptyBody, FolderListing, Message, MODELS, OwnerMessageRequest, Project, ProjectBoard, ProjectSettingsRequest,
   ProjectsQuery, Run, RunDetail, StartRunResponse, RunList, SettingsRequest, SettingsResponse,
   HealthDrill, HealthItems, HealthItemsQuery, HealthMetricId, HealthQuery, KitHealth,
-  StartRunRequestV2, TERMINAL_STATUSES, Review, FixesRequest, FixesResponse, Milestone, Team, DesktopHookBody, DesktopHookResponse, type ModelId, type Tokens,
+  PushSubscribeRequest, PushUnsubscribeRequest, StartRunRequestV2, TERMINAL_STATUSES, Review, FixesRequest, FixesResponse, Milestone, Team, DesktopHookBody, DesktopHookResponse, type ModelId, type Tokens,
 } from './contract/index.js';
 import { healthDrill, healthItems, kitHealth } from './kit-health.js';
 import { Conductor } from './conductor/index.js';
@@ -23,6 +23,8 @@ import { open as openEvidence, EvidenceFileError } from './evidence/index.js';
 import { browseFolder, createFolder, listProjects, projectId, PathError, resolveProject } from './projects.js';
 import { installNetworkSecurity, isAllowedHost, isAllowedOrigin, isAllowedPeer, isLoopback } from './security.js';
 import type { Store } from './store/index.js';
+import { DEAD } from './notifier/index.js';
+import { isAllowedPushEndpoint } from './notifier/webpush.js';
 
 export interface AppOptions {
   store: Store;
@@ -41,6 +43,8 @@ export interface AppOptions {
   distDir?: string;
   /** Akar transkrip Claude Code untuk token sesi desktop; default ~/.claude/projects. */
   transcriptRoot?: string;
+  /** Kunci publik VAPID untuk klien; kosong = Web Push mati. */
+  pushPublicKey?: string;
 }
 
 /** docs/backlog.json ada dan masih punya item yang belum done. */
@@ -130,7 +134,7 @@ export function createApp(o: AppOptions): FastifyInstance {
   app.get('/api/config', async (_req, reply) =>
     ok(reply, Config, {
       workRoot: o.workRoot, projects: listProjects(o.workRoot), models: MODELS, defaultModel, maxRuns: o.maxRuns, permissionMode: 'A3',
-      defaultBatchSize: o.defaultBatchSize ?? 5, teams: catalog.list(),
+      defaultBatchSize: o.defaultBatchSize ?? 5, teams: catalog.list(), pushPublicKey: o.pushPublicKey ?? null,
     }));
 
   app.get('/api/teams/:id', async (req, reply) => {
@@ -186,6 +190,20 @@ export function createApp(o: AppOptions): FastifyInstance {
     const p = req.params as { id: string; ruleId: string };
     parse(z.object({}).strict(), req.body);
     harness.revokeRule(projectOr404(p.id).id, p.ruleId);
+    return reply.code(204).send();
+  });
+  app.post('/api/push/subscriptions', async (req, reply) => {
+    const b = parse(PushSubscribeRequest, req.body);
+    if (!isAllowedPushEndpoint(b.endpoint)) throw new HarnessError('push_endpoint_rejected', 'Alamat layanan push tidak diizinkan.', 400);
+    const old = o.store.listPushSubs().find((x) => x.endpoint === b.endpoint);
+    o.store.savePushSub({ endpoint: b.endpoint, keys: b.keys, label: b.label ?? '', createdAt: old?.createdAt ?? new Date().toISOString(), lastOkAt: null, failures: 0 });
+    return reply.code(201).send();
+  });
+  // Store tanpa DELETE (tes arsip): berhenti berlangganan = tandai mati (failures >= DEAD), sama seperti 404/410.
+  app.delete('/api/push/subscriptions', async (req, reply) => {
+    const b = parse(PushUnsubscribeRequest, req.body);
+    const sub = o.store.listPushSubs().find((x) => x.endpoint === b.endpoint);
+    if (sub) o.store.savePushSub({ ...sub, failures: DEAD });
     return reply.code(204).send();
   });
   app.put('/api/settings', async (req, reply) => {

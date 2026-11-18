@@ -6,7 +6,10 @@ import { ModelId } from './contract/index.js';
 import { FreeFlow } from './conductor/free-flow.js';
 import { Harness } from './harness/index.js';
 import { createApp } from './server.js';
+import { exposureError } from './security.js';
 import { Store } from './store/index.js';
+import { startNotifier } from './notifier/index.js';
+import { createWebPushSender, loadVapid } from './notifier/webpush.js';
 
 const list = (s?: string) => (s ?? '').split(',').map((x) => x.trim()).filter(Boolean);
 const env = z.object({
@@ -21,10 +24,17 @@ const env = z.object({
   CREW_ALLOWED_HOSTS: z.string().optional(),
   CREW_ALLOWED_ORIGINS: z.string().optional(),
   CREW_TAILSCALE_USERS: z.string().optional(),
+  CREW_VAPID_SUBJECT: z.string().default('mailto:admin@localhost.invalid'),
 }).parse(process.env);
 
 if (env.CREW_HOST === '0.0.0.0' || env.CREW_HOST === '::') {
   console.error('CREW_HOST tidak boleh 0.0.0.0 atau ::. Pakai 127.0.0.1 atau IP Tailscale (100.x.y.z).');
+  process.exit(1);
+}
+
+const exposed = exposureError(env.CREW_HOST, list(env.CREW_TAILSCALE_USERS));
+if (exposed) {
+  console.error(exposed);
   process.exit(1);
 }
 
@@ -36,7 +46,10 @@ const harness = new Harness({
 });
 new FreeFlow({ harness });
 if (!store.getSetting('demo_label')) harness.restoreLimitPaused();
+const vapid = loadVapid(path.resolve(path.dirname(env.CREW_DB), 'vapid.json'));
+const notifier = store.getSetting('demo_label') ? null : startNotifier(store, createWebPushSender(vapid, env.CREW_VAPID_SUBJECT));
 const app = createApp({
+  pushPublicKey: vapid.publicKey,
   store, harness, workRoot: env.CREW_WORK_ROOT, maxRuns: env.CREW_MAX_RUNS, defaultModel: env.CREW_DEFAULT_MODEL,
   distDir: path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'web', 'dist'),
   teamDirs: list(env.CREW_TEAM_DIRS).length ? list(env.CREW_TEAM_DIRS) : [path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')],
@@ -44,6 +57,7 @@ const app = createApp({
 });
 
 const stopAll = async () => {
+  notifier?.stop();
   harness.shutdown();
   await new Promise((r) => setTimeout(r, 500)); // beri waktu status Terputus tertulis
   await app.close().catch(() => {});

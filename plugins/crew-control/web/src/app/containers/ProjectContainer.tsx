@@ -4,6 +4,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { Project } from '../../../../src/contract/projects.js';
 import type { Team } from '../../../../src/contract/teams.js';
 import { PageHead } from '../../ui/screens/AppShell.js';
+import { MobileProjectView } from '../../ui/project/MobileProjectView.js';
+import { useIsMobile } from '../hooks/useIsMobile.js';
 import { ProjectView } from '../../ui/project/ProjectView.js';
 import { api, ApiError } from '../api.js';
 import { useRunStream } from '../hooks/useRunStream.js';
@@ -24,6 +26,7 @@ export function ProjectContainer() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
   const [qs] = useSearchParams();
+  const mobile = useIsMobile();
   const projectQ = useQuery({ queryKey: ['project', id], queryFn: () => api<Project>('GET', `/api/projects/${encodeURIComponent(id)}`), refetchOnWindowFocus: true });
   const project = projectQ.data;
   const { state, status } = useRunStream(project?.latestRunId ?? null);
@@ -100,6 +103,30 @@ export function ProjectContainer() {
       {status === 'reconnecting' && <p role="status">Koneksi terputus, menyambung ulang…</p>}
       {control.isError && <p role="alert">{control.error.message}</p>}
       {resumeRun.isError && <p role="alert">{resumeRun.error.message}</p>}
+      {mobile ? (
+        <MobileProjectView
+        topBar={{
+          name: project.name, path: project.relPath, phase,
+          statusText: topBarStatusText(run, project.limitResetAt),
+          milestone, freeText: milestone ? undefined : command, command, onBack: () => navigate('/'),
+          tokens: stats.tokens, duration: stats.duration, waiting: stats.waiting,
+          noPause: desktop,
+          onPause: can.pause && !desktop ? () => ask('pause') : undefined,
+          onResume: can.resume && !desktop ? () => ask('resume') : undefined,
+          children: <>
+            {desktop && <span className="pl-chip">dari desktop</span>}
+            {run.model && <span>Model {run.model.charAt(0).toUpperCase()}{run.model.slice(1)}</span>}
+            {canContinue(run, run.id === project.latestRunId) && <button type="button" className="btn btn--primary" disabled={resumeRun.isPending} onClick={() => resumeRun.mutate()}>Lanjutkan</button>}
+          </>,
+          stopOpen, onStopRequest: () => setStopOpen(true), onStopCancel: () => setStopOpen(false), onStopConfirm: () => ask('stop'),
+        }}
+          agents={{ agents, teamNote: teamQ.data ? `Tim ${teamQ.data.name}` : undefined }}
+        chat={
+          <ChatContainer run={run} messages={state.messages} tools={state.tools} batches={state.batches} latestRunId={project.latestRunId} projectId={project.id} limitResetAt={project.limitResetAt}
+            tab={tab} onTabChange={setTab} waiting={stats.waiting} detail={detailPane} tabs={false} />
+        }
+        />
+      ) : (
       <ProjectView
         topBar={{
           name: project.name, path: project.relPath, phase,
@@ -125,6 +152,7 @@ export function ProjectContainer() {
             tab={tab} onTabChange={setTab} waiting={stats.waiting} detail={detailPane} />
         }
       />
+      )}
     </>
   );
 }

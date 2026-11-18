@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import type { Config } from '../../../../src/contract/runs.js';
 import type { RunV2 } from '../../../../src/contract/runs.js';
 import type { z } from 'zod';
+import { useIsMobile } from '../hooks/useIsMobile.js';
 import { NewRunView, type NewRunNotice } from '../../ui/screens/NewRunView.js';
 import { PageHead } from '../../ui/screens/AppShell.js';
 import type { FolderItem } from '../../ui/screens/FolderPopover.js';
@@ -35,6 +36,7 @@ export function NewRunContainer() {
   const prefs = useRef(parsePrefs(store.get(PREFS_KEY)));
 
   const [init, setInit] = useState<{ listing: Listing; message?: string } | null>(null);
+  const mobile = useIsMobile();
   const [folder, setFolder] = useState('');
   const [project, setProject] = useState<Listing['project']>(null);
   const [browse, setBrowse] = useState('');
@@ -159,6 +161,7 @@ export function NewRunContainer() {
       folder={{ segments: [rootName, ...rel(folder)], isWorkRoot: folder === root }}
       folderError={folderError}
       folderOpen={open}
+      folderSheet={mobile}
       onFolderOpenChange={(o) => { setOpen(o); if (o) setBrowse(folder); }}
       folderPicker={{
         recent: prefs.current.recent.filter((p) => p.startsWith(root)).map(item),

@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Harness } from '../src/harness/index.js';
 import { createApp, type AppOptions } from '../src/server.js';
-import { createRateLimiter, isAllowedTailscaleUser } from '../src/security.js';
+import { createRateLimiter, exposureError, isAllowedTailscaleUser } from '../src/security.js';
 import { Store } from '../src/store/index.js';
 import type { Run } from '../src/contract/index.js';
 import { FAKE, tmpProject } from './helpers.js';
@@ -109,4 +109,11 @@ test('isAllowedTailscaleUser (M1): Host IP Tailscale dan peer non-loopback tidak
   assert.equal(isAllowedTailscaleUser('laptop.tail1.ts.net', 'owner@example.com', '127.0.0.1', U), true);
   assert.equal(isAllowedTailscaleUser('localhost:4780', undefined, '127.0.0.1', U), true); // laptop sendiri tanpa header
   assert.equal(isAllowedTailscaleUser(ts, undefined, '100.64.0.9', []), true); // daftar kosong = semua tailnet
+});
+
+test('exposureError: loopback lolos, non-loopback tanpa daftar ditolak, dengan daftar lolos', () => {
+  for (const h of ['127.0.0.1', 'localhost', '::1', '[::1]']) assert.equal(exposureError(h, []), null, h);
+  assert.match(exposureError('100.64.0.5', []) ?? '', /CREW_TAILSCALE_USERS kosong/);
+  assert.match(exposureError('192.168.1.5', []) ?? '', /CREW_TAILSCALE_USERS/);
+  assert.equal(exposureError('100.64.0.5', ['a@b.c']), null);
 });

@@ -1,0 +1,11 @@
+flowchart LR
+  R[runs + meta] --> A[Store.runArchive]
+  S[sessions] --> A
+  M[messages] --> A
+  E[events: tool/status/activity/batch/milestone] --> A
+  AC[agent_activity] --> A
+  B[batches] --> A
+  MS[milestones] --> A
+  I[items + evidence] --> A
+  A --> T[token total/per sesi/per agent + durasi]
+  A --> X[metrik: tokensPerItem, ownerWaitMs, itemsAdded, revisions]

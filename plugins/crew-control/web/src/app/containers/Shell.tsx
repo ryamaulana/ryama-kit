@@ -7,6 +7,7 @@ import { AppShell } from '../../ui/screens/AppShell.js';
 import { destForPath, SOON_DESTS } from '../lib/nav.js';
 import { useProjects } from '../hooks/useProjects.js';
 import { useNotify } from '../hooks/useNotify.js';
+import { usePushSubscription } from '../hooks/usePushSubscription.js';
 import { useSettings } from '../hooks/useSettings.js';
 
 /** Kerangka bersama semua rute: rel navigasi + isi. */
@@ -18,7 +19,9 @@ export function Shell() {
   const { soundOn, setSoundOn, notify, enableNotify } = useNotify(board?.projects); // judul tab + bunyi
   const { theme, setTheme } = useSettings(); // menerapkan tema sejak render pertama
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const cfg = useQuery({ queryKey: ['config'], queryFn: () => api<{ workRoot: string; defaultBatchSize: number }>('GET', '/api/config') }).data;
+  const cfg = useQuery({ queryKey: ['config'], queryFn: () => api<{ workRoot: string; defaultBatchSize: number; pushPublicKey?: string | null }>('GET', '/api/config') }).data;
+  const { subscribe } = usePushSubscription(cfg?.pushPublicKey);
+  const onEnableNotify = () => { void enableNotify().then((p) => p === 'granted' && subscribe()); };
   const [batch, setBatch] = useState<number>();
   useEffect(() => { if (cfg) setBatch((b) => b ?? cfg.defaultBatchSize); }, [cfg]);
   const saveBatch = (n: number) => { // optimistis; gagal: kembali ke nilai sebelumnya
@@ -35,7 +38,7 @@ export function Shell() {
           theme={theme}
           onThemeChange={setTheme}
           notify={notify}
-          onEnableNotify={enableNotify}
+          onEnableNotify={onEnableNotify}
           workRoot={cfg?.workRoot}
           batchSize={batch}
           onBatchSizeChange={saveBatch}
