@@ -335,6 +335,14 @@ test('buildTimeline: dua agent berjalan bersamaan tumpang tindih di lajur berbed
   assert.equal(buildTimeline([], now).lanes, 0);
 });
 
+test('buildTimeline: run selesai (sesi desktop dibiarkan terbuka) tidak memakai now; rentang = aktivitas saja', () => {
+  const t = (m: number) => new Date(Date.UTC(2026, 0, 1, 10, m)).toISOString();
+  const later = Date.parse(t(0)) + 3 * 60 * 60 * 1000; // dibuka lagi 3 jam kemudian
+  const r = buildTimeline([{ id: 'a', agent: 'be', round: 1, status: 'done', startedAt: t(0), endedAt: t(3) }], later);
+  assert.equal(r.end - r.start, 3 * 60 * 1000);
+  assert.equal(r.bars[0]!.width, 100);
+});
+
 test('notifyMessage: pemicu memberi pesan bernama proyek; tanpa pemicu atau batch selesai = null', () => {
   const base = snapshot([proj({})]);
   const now = [proj({ pending: 1 })];
