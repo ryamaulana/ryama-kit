@@ -12,17 +12,16 @@
 # Error details
 
 ```
-Error: item be tanpa diagram dari 17
+Error: item be tanpa diagram dari 18
 
 expect(received).toEqual(expected) // deep equality
 
 - Expected  - 1
-+ Received  + 4
++ Received  + 3
 
 - Array []
 + Array [
 +   "f10-kit-run-crew",
-+   "bk02-git-commit",
 + ]
 ```
 
@@ -130,7 +129,7 @@ expect(received).toEqual(expected) // deep equality
   245 |   const be = afterContract().filter((i) => i.agent === 'be');
   246 |   const bad = be.filter((i) => !(buktiOf(i.id)?.entries ?? []).some((e) => e.kind === 'mermaid'));
 > 247 |   expect(bad.map((i) => i.id), `item be tanpa diagram dari ${be.length}`).toEqual([]);
-      |                                                                           ^ Error: item be tanpa diagram dari 17
+      |                                                                           ^ Error: item be tanpa diagram dari 18
   248 | });
   249 | 
   250 | // ---------- F11 HP ----------

@@ -4565,7 +4565,10 @@
       "origin": "perbaikan",
       "fixOf": "bukti-tunggakan-f8",
       "done": "F8-02 rasio bukti >= 0.9 dan F8-03 semua item be punya diagram; bukti.json tercatat.",
-      "model": "sonnet"
+      "model": "sonnet",
+      "attempts": 1,
+      "startedAt": "2026-11-18T03:46:10.471Z",
+      "lastFailure": "F8-03 gagal: item be f10-kit-run-crew tanpa diagram mermaid di docs/bukti/f10-kit-run-crew/bukti.json (F8-02 lulus)"
     },
     {
       "id": "ui-tombol-berhenti-push",
@@ -4605,7 +4608,18 @@
       "value": "mid",
       "size": "m",
       "notes": "asal: qa-ulang-runs-id"
+    },
+    {
+      "id": "f8-diagram-f10-kit-run-crew",
+      "title": "Tambah diagram bukti untuk f10-kit-run-crew (F8-03)",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: qa-ulang-f8-02-03. be tambah .mmd/mermaid ke bukti.json, atau prd kecualikan item dokumen-saja dari F8-03"
     }
   ],
-  "updatedAt": "2026-11-18T03:43:59.196Z"
+  "updatedAt": "2026-11-18T03:47:15.467Z"
 }

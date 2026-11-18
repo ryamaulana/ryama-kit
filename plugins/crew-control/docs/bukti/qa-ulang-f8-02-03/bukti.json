@@ -1,0 +1,3 @@
+{"item":"qa-ulang-f8-02-03","entries":[
+{"kind":"tests","path":"docs/bukti/qa-ulang-f8-02-03/tes.json","caption":"F8-02 lulus (rasio bukti >= 0.9); F8-03 gagal satu item: f10-kit-run-crew (agent be) tanpa diagram mermaid."}
+]}

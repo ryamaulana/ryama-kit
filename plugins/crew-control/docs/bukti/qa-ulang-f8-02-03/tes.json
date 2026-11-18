@@ -1,0 +1,1 @@
+{"passed":1,"failed":1,"command":"cd tests && npx playwright test e2e/fase2.spec.ts -g \"F8-0[23]\" --reporter=line","files":["tests/e2e/fase2.spec.ts"]}
