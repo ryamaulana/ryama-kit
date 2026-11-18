@@ -102,6 +102,7 @@ const HEMAT = [
   '- File besar dibaca per bagian (Grep lalu Read offset/limit). Jangan membaca ulang file, gambar, atau dokumen yang sudah dibaca kecuali isinya berubah.',
   '- Jangan menunggu dengan polling (sleep, until, cek berkala berulang). Perintah lama (build, e2e) dijalankan sekali di depan dengan timeout cukup, atau di latar lalu tunggu notifikasi selesainya (tanpa cek berkala); bila masih melewati batas Bash, perkecil lingkupnya, jangan menunggu berulang.',
   '- Saat menyelidiki atau memperbaiki, jalankan ulang hanya tes/spec yang terkait. Suite penuh hanya untuk bukti akhir yang diminta kriteria.',
+  '- Macet (bukan batas giliran keras): kemajuan = tes baru lulus, galat berubah atau berkurang, atau bagian kriteria selesai. Bila sudah sekitar 15 giliran tanpa kemajuan, tulis 2 baris (yang sudah dicoba, hipotesis berikutnya) lalu coba hipotesis itu. Bila putaran berikutnya juga tanpa kemajuan, BERHENTI dan laporkan `MACET: <dugaan penyebab> | <yang sudah dicoba> | <yang dibutuhkan>`; jangan mencoba pendekatan ketiga. Selama ada kemajuan, lanjut.',
   '- Laporan akhir maks 15 baris: hasil, bukti (perintah yang dijalankan + angka lulus/gagal, atau path), masalah terbuka. Tanpa salinan kode, log panjang, atau ringkasan ulang dokumen.',
 ].join('\n');
 function packet(db, it) {

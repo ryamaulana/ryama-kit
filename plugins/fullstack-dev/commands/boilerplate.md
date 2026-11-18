@@ -1,6 +1,6 @@
 ---
-description: "Boilerplate only (structure, tooling, routing, DB setup) from the project PRD. No design work."
-argument-hint: "[notes]"
+description: "Boilerplate saja (struktur, tooling, routing, setup DB) dari PRD proyek. Tanpa pekerjaan desain."
+argument-hint: "[catatan]"
 ---
 
-Run the equivalent of `/fullstack-dev:build boilerplate $ARGUMENTS`: find the PRD (skill `project-context`), delegate to `architect`, then `fe` and `be` for scaffolding only (folder structure, shared contract module, "Run locally" commands working, empty token import ready for `ui-designer`). No `ui-designer`, no styling. Report the commands to start the project.
+Jalankan setara `/fullstack-dev:build boilerplate $ARGUMENTS`: cari PRD (skill `project-context`), delegasikan ke `architect`, lalu `fe` dan `be` untuk kerangka saja (struktur folder, modul kontrak bersama, perintah "Run locally" berjalan, impor token kosong siap untuk `ui-designer`). Tanpa `ui-designer`, tanpa styling. Laporkan perintah untuk menjalankan proyek.

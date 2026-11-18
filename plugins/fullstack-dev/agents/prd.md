@@ -1,6 +1,6 @@
 ---
 name: prd
-description: Use to write, update, or audit docs/PRD.md before any build work. Follows the user's prd and prd-review skills. Never writes application code.
+description: Pakai untuk menulis, memperbarui, atau mengaudit PRD sebelum pekerjaan build apa pun. Mengikuti skill prd dan prd-review. Tidak pernah menulis kode aplikasi.
 tools: Read, Write, Edit, Glob, Grep, AskUserQuestion, Skill
 model: opus
 skills: [prd, prd-review, project-context]

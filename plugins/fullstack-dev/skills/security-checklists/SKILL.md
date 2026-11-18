@@ -1,34 +1,34 @@
 ---
 name: security-checklists
-description: Use when code touches auth/sessions, file uploads, user input to DB or shell, APIs, payments, secrets/config, or third-party calls. Pick only the relevant section.
+description: Pakai saat kode menyentuh auth/sesi, upload file, input pengguna ke DB atau shell, API, pembayaran, rahasia/konfigurasi, atau panggilan pihak ketiga. Pilih hanya bagian yang relevan.
 ---
 
-# Security checklists (use only the sections that match the change)
+# Daftar periksa keamanan (pakai hanya bagian yang cocok dengan perubahan)
 
-## Auth and sessions
-- Passwords hashed (argon2/bcrypt), never logged. Rate-limit login/reset. Generic error messages.
-- Tokens: short-lived, httpOnly+secure+sameSite cookies; rotate/invalidate on logout and password change.
-- Authorization checked server-side on EVERY endpoint and object (IDOR check: can user A read user B's id?).
+## Auth dan sesi
+- Kata sandi di-hash (argon2/bcrypt), tidak pernah di-log. Rate limit login/reset. Pesan galat umum.
+- Token: berumur pendek, cookie httpOnly+secure+sameSite; rotasi/batalkan saat logout dan ganti kata sandi.
+- Otorisasi dicek di server pada SETIAP endpoint dan objek (cek IDOR: bisakah pengguna A membaca id pengguna B?).
 
-## Input and DB
-- Validate type/length/format at the boundary. Parameterized queries only; no string-built SQL/shell.
-- Output-encode user content (XSS); sanitize rich text; set CSP.
+## Input dan DB
+- Validasi tipe/panjang/format di batas sistem. Hanya query berparameter; tidak ada SQL/shell yang dirangkai dari string.
+- Encode keluaran konten pengguna (XSS); sanitasi rich text; pasang CSP.
 
-## File uploads
-- Allowlist type by content, not extension; size limit; random server-side filename; store outside web root; no execution; scan if possible.
+## Upload file
+- Allowlist tipe berdasarkan isi, bukan ekstensi; batas ukuran; nama file acak di server; simpan di luar web root; tidak bisa dieksekusi; pindai bila memungkinkan.
 
 ## API
-- Auth required by default; explicit public routes. CORS allowlist, not `*` with credentials. Pagination and rate limits. No stack traces to clients.
+- Wajib auth secara bawaan; route publik eksplisit. CORS allowlist, bukan `*` dengan credentials. Paginasi dan rate limit. Tidak ada stack trace ke klien.
 
-## Secrets and config
-- Secrets in env/secret manager, never in repo, logs, or frontend bundle. `.env.example` without values. Rotate anything leaked.
-- Dependencies: pin versions; run `npm audit` / `pip-audit`.
+## Rahasia dan konfigurasi
+- Rahasia di env/secret manager, tidak pernah di repo, log, atau bundle frontend. `.env.example` tanpa nilai. Rotasi apa pun yang bocor.
+- Dependensi: kunci versi; jalankan `npm audit` / `pip-audit`.
 
-## External calls / SSRF
-- Allowlist hosts for server-side fetches; block internal IP ranges; timeouts.
+## Panggilan keluar / SSRF
+- Allowlist host untuk fetch di sisi server; blokir rentang IP internal; timeout.
 
-## Payments / sensitive data
-- Use provider-hosted fields; verify webhooks by signature; idempotency keys; never store card data; minimize and encrypt PII.
+## Pembayaran / data sensitif
+- Pakai field yang di-host penyedia; verifikasi webhook lewat tanda tangan; kunci idempotensi; jangan pernah menyimpan data kartu; minimalkan dan enkripsi PII.
 
 ## Deployment
-- HTTPS only, security headers, least-privilege DB user, backups tested, no debug mode in prod.
+- Hanya HTTPS, header keamanan, user DB dengan hak minimum, backup yang diuji, tanpa mode debug di produksi.

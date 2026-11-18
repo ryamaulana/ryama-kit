@@ -28,7 +28,9 @@ echo "==> 4/4 Marketplace + plugins (scope user = global)"
 claude plugin marketplace add "$KIT_DIR" || echo "   (marketplace sudah terdaftar, lanjut)"
 claude plugin install ui-designer-kit@ryama-kit || echo "   (plugin sudah terpasang, lanjut)"
 claude plugin install fullstack-dev@ryama-kit || echo "   (fullstack-dev sudah terpasang, lanjut)"
-claude plugin install flow-viewer@ryama-kit || echo "   (flow-viewer sudah terpasang, lanjut)"
+claude plugin install crew-control@ryama-kit || echo "   (crew-control sudah terpasang, lanjut)"
+# flow-viewer sudah diarsipkan (_arsip/flow-viewer); lepas bila masih terpasang dari versi lama.
+claude plugin uninstall flow-viewer@ryama-kit 2>/dev/null || true
 claude plugin install solo@ryama-kit || echo "   (solo sudah terpasang, lanjut)"
 
 echo

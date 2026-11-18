@@ -1,6 +1,15 @@
 # Changelog
 
-## Belum dirilis (fullstack-dev, ui-designer-kit, flow-viewer, solo)
+## Belum dirilis (fullstack-dev, ui-designer-kit, crew-control, solo)
+
+### Perapian kit 13 Nov (struktur, instruksi, kecepatan run)
+- **Struktur**: flow-viewer keluar dari marketplace dan diarsipkan di `_arsip/flow-viewer` (bersama `.flow-viewer/` root dan `docs/DESIGN.md` Flow Viewer). `install-global.ps1|sh` memasang `crew-control` dan melepas `flow-viewer` lama. Yang sudah terpasang: `claude plugin uninstall flow-viewer@ryama-kit`.
+- **Bahasa**: semua agent, command, dan skill lokal fullstack-dev ditulis dalam bahasa Indonesia (architect, qa, ui-critic, build, boilerplate, fe-only, prd-check, ui-only, playwright-review, security-checklists, description semua agent). Isi aturan tidak diubah; rujukan ke gerbang desain ikut diselaraskan (architect membaca LOFI.md, ui-only/build mengarah ke lofi + ui-direction).
+- **ux** dipecah seperti ui-designer: 12 -> 9 KB; bagian dashboard, pemasaran, dan mode audit pindah ke skill `ux-ref`, dibaca hanya bila jenis layar itu ada di lingkup.
+- **Kecepatan run** (sisa evaluasi 9 Nov):
+  - Aturan macet di paket setiap item (backlog.js, bagian Hemat token): bukan batas giliran keras; ~15 giliran tanpa kemajuan -> tulis hipotesis, satu putaran lagi tanpa kemajuan -> berhenti dan lapor `MACET:`. `run` mencatatnya sebagai `fail` dan membawa isi MACET ke paket saat `retry`.
+  - `run` langkah 2b: sampai 3 item `usaha=s` dengan agent dan model yang sama, saling lepas, bukan verifikasi/e2e, dikirim dalam satu pemanggilan agent. Agent (yang menerima paket) mengerjakan berurutan dan melaporkan bukti per item.
+- Sengaja belum: solo tidak ikut gerbang desain (keputusan pemilik: hanya fullstack); agent deploy/CI.
 
 ### Dua gerbang desain di FigCraft: lo-fi lalu hi-fi, baru kode (fullstack-dev, ui-designer-kit)
 Dasar: pemilik 11-12 Nov: arah desain disetujui tetapi layar sisanya dirancang di tengah build, jadi fe/be revisi berulang. Isi/alur (yang memengaruhi be dan fe) belum pernah dikunci sebelum kode.

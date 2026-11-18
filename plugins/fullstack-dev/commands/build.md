@@ -1,24 +1,25 @@
 ---
-description: "Build from the project PRD with a scope. Usage: /fullstack-dev:build <scope> [notes]. Scopes: all | boilerplate | ui-only | fe-only | be-only | review"
-argument-hint: "<all|boilerplate|ui-only|fe-only|be-only|review> [notes]"
+description: "Build dari PRD proyek dengan satu lingkup. Usage: /fullstack-dev:build <lingkup> [catatan]. Lingkup: all | boilerplate | ui-only | fe-only | be-only | review"
+argument-hint: "<all|boilerplate|ui-only|fe-only|be-only|review> [catatan]"
 ---
 
-Scope and notes from the user: $ARGUMENTS
+Lingkup dan catatan dari pemilik: $ARGUMENTS
 
-Find the PRD first (skill `project-context`; it may not be at `docs/PRD.md`). If none exists, stop and tell the user to run the `prd` agent. Execute ONLY the scope below by delegating to subagents (pass them the scope and notes, not chat history; they read the docs themselves). Never run steps outside the scope.
+Cari PRD dulu (skill `project-context`; belum tentu di `docs/PRD.md`). Tidak ada: berhenti dan minta pemilik menjalankan agent `prd`. Kerjakan HANYA lingkup di bawah dengan mendelegasikan ke subagent (kirim lingkup dan catatan, bukan riwayat chat; mereka membaca dokumen sendiri). Jangan pernah menjalankan langkah di luar lingkup.
 
-Delegation rule: to `ui-designer`, `ux`, and `ui-critic` send only the owner's words quoted verbatim, doc paths, and the scope. Never write visual decisions (style, colors, fonts, layout, illustrations, section shapes/counts) and never tell them to skip their steps or docs (DESIGN.md, concept, screen plan, audit).
+Aturan delegasi: ke `ui-designer`, `ux`, dan `ui-critic` kirim hanya kata-kata pemilik apa adanya (kutip), path dokumen, dan lingkup. Jangan menulis keputusan visual (gaya, warna, font, tata letak, ilustrasi, bentuk/jumlah bagian) dan jangan menyuruh mereka melewati langkah atau dokumennya (DESIGN.md, konsep, rancangan layar, audit).
 
-Visual work always goes to `ui-designer` (from the ui-designer-kit plugin; if it is not installed, stop and say so). Its own flow (arah/konsep -> rancangan layar -> token -> bangun sekali -> satu audit + satu batch perbaikan; jalur cepat untuk edit kecil setelah DESIGN.md Approved) stays intact. Call `ui-critic` only for new screens or layout/hierarchy changes, not for fast-path edits.
+Pekerjaan visual selalu ke `ui-designer` (dari plugin ui-designer-kit; bila tidak terpasang, berhenti dan sebutkan). Alurnya sendiri (arah/konsep -> rancangan layar -> token -> bangun sekali -> satu audit + satu batch perbaikan; jalur cepat untuk edit kecil setelah DESIGN.md Approved) tidak diubah. Panggil `ui-critic` hanya untuk layar baru atau perubahan tata letak/hierarki, bukan edit jalur cepat.
 
-- `boilerplate`: `architect` (docs/ARCHITECTURE.md + docs/TASKS.md, minimal) -> `fe` and `be` scaffold structure only. No `ui-designer`, no styling. Stop.
-- `ui-only`: needs an approved direction (`docs/DESIGN.md` with Status Approved from `/fullstack-dev:ui-direction`); if missing, stop and tell the user to run `/fullstack-dev:ui-direction` first. Then `ui-designer` builds the remaining screens with that system (tokens, `ui-craft` audit must pass) and static HTML mockups in `docs/mockups/` (no app code). `ui-critic` reviews new screen groups (not fast-path edits) before you stop. Stop and ask the user to approve before anything is built.
-- `fe-only`: needs `docs/ARCHITECTURE.md` (else run `architect` first). `ui-designer` first builds the screens as presentational components in the app (ported from the approved mockups, with a "Kontrak komponen" table), then `fe` wires data, state, and routing into them without changing markup or styles (needs approved `docs/DESIGN.md`, else run the `ui-only` scope first). Then `ui-critic` reviews screenshots of new screens or changed layouts (one fix batch), `ui-designer` applies it in one round, max 2 rounds.
-- `be-only`: needs `docs/ARCHITECTURE.md` (else `architect` first). `be` implements, then `cyber` reviews.
-- `review`: `qa` runs acceptance tests, `cyber` reviews the diff, `ui-critic` reviews screenshots if UI exists. Report only.
-- Design gates (new projects): gate 1 lo-fi `/fullstack-dev:lofi` and gate 2 hi-fi `/fullstack-dev:ui-direction` (both in FigCraft) must be Approved before `fe-only`, `be-only`, or `all` write app code. If `docs/desain/LOFI.md` is missing or Draft on a new project, stop and point to `/fullstack-dev:start`.
-- `all`: ask for design references first if none exist (`docs/referensi/` or user link). `ux` (skip if `docs/UX.md` exists) -> `architect` (also writes `docs/KEPUTUSAN.md`) -> `ui-designer` **Stage A only** (tokens, component sheet, core screens: the screens of the main flow, no fixed count; stop and ask the owner to approve the direction; never produce every screen before approval) -> after approval `ui-designer` Stage B (remaining screens) -> `be` and `fe` -> `ui-designer` visuals -> `ui-critic` per new screen group (one fix batch per round, max 2 rounds) -> `qa` -> `cyber`.
+**Gerbang desain (proyek baru).** Gerbang 1 lo-fi `/fullstack-dev:lofi` dan gerbang 2 hi-fi `/fullstack-dev:ui-direction` (keduanya di FigCraft) harus Approved sebelum `fe-only`, `be-only`, atau `all` menulis kode aplikasi. `docs/desain/LOFI.md` tidak ada atau masih Draft di proyek baru: berhenti dan arahkan ke `/fullstack-dev:start`.
 
-Untuk proyek dengan banyak layar, lebih baik gunakan `/fullstack-dev:backlog` lalu `/fullstack-dev:run` (urutan berdependensi, satu agent per item). Perintah build ini untuk scope tunggal.
+- `boilerplate`: `architect` (docs/ARCHITECTURE.md + docs/TASKS.md, minimal) -> `fe` dan `be` hanya membuat kerangka struktur. Tanpa `ui-designer`, tanpa styling. Berhenti.
+- `ui-only`: butuh `docs/DESIGN.md` berstatus Approved (dari `/fullstack-dev:ui-direction`); bila tidak ada, berhenti dan minta pemilik menjalankan `/fullstack-dev:lofi` lalu `/fullstack-dev:ui-direction`. Lalu `ui-designer` membangun layar tambahan dengan sistem itu (token, audit `ui-craft` wajib lulus). `ui-critic` meninjau kelompok layar baru (bukan edit jalur cepat) sebelum berhenti. Berhenti dan minta persetujuan pemilik sebelum apa pun dibangun di aplikasi.
+- `fe-only`: butuh `docs/ARCHITECTURE.md` (bila tidak ada, jalankan `architect` dulu) dan `docs/DESIGN.md` Approved. `ui-designer` lebih dulu membangun layar sebagai komponen tampilan di aplikasi (dari hi-fi/lo-fi yang disetujui, atau mockup Approved di proyek lama, dengan tabel "Kontrak komponen"), lalu `fe` menyambung data, state, dan routing tanpa mengubah markup atau gaya. Lalu `ui-critic` meninjau screenshot layar baru atau tata letak yang berubah (satu batch perbaikan), `ui-designer` menerapkannya dalam satu putaran, maks 2 putaran.
+- `be-only`: butuh `docs/ARCHITECTURE.md` (bila tidak ada, `architect` dulu). `be` mengerjakan, lalu `cyber` meninjau.
+- `review`: `qa` menjalankan tes penerimaan, `cyber` meninjau diff, `ui-critic` meninjau screenshot bila ada UI. Hanya laporan.
+- `all`: `ux` (lewati bila `docs/UX.md` ada) -> gerbang 1 lo-fi (`/fullstack-dev:lofi`) -> gerbang 2 hi-fi (`/fullstack-dev:ui-direction`, referensi desain ditanyakan dulu) -> `architect` (juga menulis `docs/KEPUTUSAN.md`) -> `be` dan `ui-designer` (layar sisanya di aplikasi, jalur cepat dari lo-fi + pola layar kunci) -> `fe` -> `ui-critic` per kelompok layar baru (satu batch perbaikan per putaran, maks 2 putaran) -> `qa` -> `cyber`.
 
-Finish with: which subagents were actually invoked, what was skipped, open issues, next suggested command.
+Untuk proyek dengan banyak layar, lebih baik gunakan `/fullstack-dev:start` lalu `/fullstack-dev:backlog` dan `/fullstack-dev:run` (urutan berdependensi, satu agent per item). Perintah build ini untuk satu lingkup.
+
+Akhiri dengan: subagent yang benar-benar dipanggil, yang dilewati, masalah terbuka, perintah berikutnya yang disarankan.

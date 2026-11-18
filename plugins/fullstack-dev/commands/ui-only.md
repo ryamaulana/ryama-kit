@@ -1,6 +1,6 @@
 ---
-description: "UI design only from the project PRD: reference gate, docs/DESIGN.md, and HTML mockups for approval. No app code."
-argument-hint: "[reference URLs/screenshots or notes]"
+description: "Desain UI saja dari PRD proyek (setelah gerbang desain): layar tambahan mengikuti DESIGN.md yang Approved, untuk disetujui. Tanpa kode aplikasi."
+argument-hint: "[URL/screenshot referensi atau catatan]"
 ---
 
-If `docs/DESIGN.md` is not Approved, stop and tell the user to run `/fullstack-dev:ui-direction` first. Otherwise run the equivalent of `/fullstack-dev:build ui-only $ARGUMENTS`: find the PRD (skill `project-context`), delegate to `ui-designer` (reference gate -> DESIGN.md -> static mockups in `docs/mockups/`). Stop and ask for approval.
+Bila `docs/DESIGN.md` belum Approved, berhenti dan minta pemilik menjalankan `/fullstack-dev:lofi` lalu `/fullstack-dev:ui-direction` dulu. Selain itu jalankan setara `/fullstack-dev:build ui-only $ARGUMENTS`: cari PRD (skill `project-context`), delegasikan ke `ui-designer` (DESIGN.md -> layar dalam lingkup). Berhenti dan minta persetujuan.

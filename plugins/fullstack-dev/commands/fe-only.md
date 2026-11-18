@@ -1,6 +1,6 @@
 ---
-description: "Frontend only: wiring by fe, visuals by ui-designer, review by ui-critic for new screens or layout changes (max 2 rounds)."
-argument-hint: "[which screens or notes]"
+description: "Frontend saja: penyambungan oleh fe, tampilan oleh ui-designer, tinjauan ui-critic untuk layar baru atau perubahan tata letak (maks 2 putaran)."
+argument-hint: "[layar yang dikerjakan atau catatan]"
 ---
 
-Run the equivalent of `/fullstack-dev:build fe-only $ARGUMENTS`.
+Jalankan setara `/fullstack-dev:build fe-only $ARGUMENTS`.

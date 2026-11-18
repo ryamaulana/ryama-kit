@@ -1,6 +1,6 @@
 ---
 name: backlog
-description: Use to create or update the project backlog (docs/backlog.json) from the PRD, UX and architecture - dependency-ordered items with context packets - or to triage a new idea or bug against the PRD and say what to do next. Does not implement features.
+description: Pakai untuk membuat atau memperbarui backlog proyek (docs/backlog.json) dari PRD, UX, desain yang disetujui, dan arsitektur - item berurutan dengan paket konteks - atau untuk memilah ide/bug baru terhadap PRD dan menyebut langkah berikutnya. Tidak mengerjakan fitur.
 tools: Read, Write, Edit, Glob, Grep, Bash
 model: sonnet
 skills: [project-context, backlog]

@@ -59,7 +59,9 @@ Write-Host "==> 4/4 Marketplace + plugin (scope user = global)" -ForegroundColor
 claude plugin marketplace add $KitDir
 claude plugin install ui-designer-kit@ryama-kit
 claude plugin install fullstack-dev@ryama-kit
-claude plugin install flow-viewer@ryama-kit
+claude plugin install crew-control@ryama-kit
+# flow-viewer sudah diarsipkan (_arsip/flow-viewer); lepas bila masih terpasang dari versi lama.
+claude plugin uninstall flow-viewer@ryama-kit 2>$null
 claude plugin install solo@ryama-kit
 
 # Semua hook plugin ditulis dengan Node; hanya node yang wajib ada.
