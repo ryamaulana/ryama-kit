@@ -34,6 +34,11 @@ Skrip: `node "$HOME/.claude/skills/backlog/backlog.js" <perintah>` dari root pro
    | `fe`, `qa`, `cyber`, `backlog` | sonnet (bawaan); `audit-akhir` = `opus` |
 8. **Layar baru yang besar dipecah dua item** (`ui-designer`, jalur penuh, usaha m/l): `<id>` dengan `notes: "Bagian: bangun"` dan `<id>-audit` dengan `notes: "Bagian: audit"` (needs `<id>`, model sama). Item yang membutuhkan layar itu (`ui-critic`, `fe`) bergantung pada `<id>-audit`. Pemanggilan kedua mulai dengan konteks bersih, jadi audit dan perbaikan tidak dibaca ulang di atas ratusan ribu token pembangunan.
 9. Setelah `import`, jalankan `validate`. Siklus atau `needs` yang tidak ada = perbaiki sebelum lanjut.
+10. **Rem rantai perbaikan** (crew-control 18 Nov: Fase 2 berputar karena tiap uji ulang melahirkan item perbaikan baru, dan item perbaikan itu sendiri menurunkan rasio bukti yang diuji).
+   - Temuan dari item yang sendiri `origin: perbaikan` (generasi kedua: perbaikan atas perbaikan, atau uji ulang yang gagal lagi) TIDAK otomatis menjadi item baru. Buat satu item `checkpoint` untuk pemilik: "Lanjut perbaiki / Parkir ke fase berikutnya / Ubah atau kecualikan kriteria", dengan temuannya satu baris.
+   - Per fase atau milestone, uji ulang (`qa-ulang-*`, `review` ulang) paling banyak SATU kali. Sisa temuan setelahnya: rendah atau sedang non-keamanan -> `add --park` ke fase berikutnya; tinggi, keamanan sedang ke atas, atau alur utama rusak -> `checkpoint` pemilik.
+   - Kriteria yang mengukur kelengkapan proses (rasio bukti, semua item punya diagram, cakupan dokumen) dihitung dari item `origin: asli` saja; item perbaikan, verifikasi (`qa`, `sec`, `review*`), dan dokumen-saja dikecualikan. Bila kriteria PRD menuntut sebaliknya, itu `checkpoint` untuk `prd`, bukan item perbaikan.
+   - Fase/milestone dianggap selesai bila semua item `origin: asli` selesai dan verifikasinya lulus atau sisanya sudah diparkir/diputuskan pemilik.
 
 ## Aturan menjalankan (orkestrator)
 - Ambil `next`, kirim **hanya paket itu** ke agent yang disebut (bukan riwayat chat). Paket ber-`model=` dipanggil dengan parameter `model` itu di tool Agent. Item `PEMILIK=ya`: tanya pemilik lewat AskUserQuestion lalu `decide`.

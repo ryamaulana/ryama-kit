@@ -219,9 +219,11 @@ test('F7-05 Review bisa dibuka dan diselesaikan dari HP (375, tanpa geser horizo
 });
 
 // ---------- F8 kontrak bukti ----------
-const backlogDb = () => JSON.parse(fs.readFileSync(path.join(REPO, 'docs', 'backlog.json'), 'utf8')) as { items: { id: string; status: string; agent?: string; milestone?: string }[] };
+const backlogDb = () => JSON.parse(fs.readFileSync(path.join(REPO, 'docs', 'backlog.json'), 'utf8')) as { items: { id: string; status: string; agent?: string; milestone?: string; origin?: string; type?: string }[] };
 /** Item selesai setelah kontrak bukti berlaku (f11-kit-kontrak-bukti selesai); item sebelumnya tidak terikat. */
 const afterContract = () => { const all = backlogDb().items as (ReturnType<typeof backlogDb>['items'][number] & { finishedAt?: string })[]; const cut = all.find((i) => i.id === 'f11-kit-kontrak-bukti')?.finishedAt ?? ''; return all.filter((i) => i.status === 'done' && (i.finishedAt ?? '') > cut); };
+const NON_ASLI_TYPES = ['qa', 'sec', 'review', 'review-kode', 'audit-akhir', 'keputusan'];
+const asli = (i: { origin?: string; type?: string }) => i.origin !== 'perbaikan' && !NON_ASLI_TYPES.includes(i.type ?? '');
 const buktiOf = (id: string) => { const f = path.join(REPO, 'docs', 'bukti', id, 'bukti.json'); return fs.existsSync(f) ? (JSON.parse(fs.readFileSync(f, 'utf8')) as { entries: { kind: string; path: string }[] }) : null; };
 
 test('F8-01 kontrak tertulis (format, lokasi, jenis per pekerjaan) ada di dokumen kit dan dirujuk definisi tim', async () => {
@@ -234,7 +236,8 @@ test('F8-01 kontrak tertulis (format, lokasi, jenis per pekerjaan) ada di dokume
 });
 
 test('F8-02 satu milestone uji: >= 90% item selesai punya bukti yang berkasnya ada (data nyata proyek ini)', async () => {
-  const done = afterContract().filter((i) => (i.agent ?? '') !== '' && i.agent !== 'orchestrator');
+  // PRD 1.3: hanya item asli; perbaikan, verifikasi, dan keputusan tidak dihitung (mencegah rantai perbaikan).
+  const done = afterContract().filter((i) => (i.agent ?? '') !== '' && i.agent !== 'orchestrator' && asli(i));
   const withEv = done.filter((i) => { const b = buktiOf(i.id); return b && b.entries.length > 0 && b.entries.every((e) => fs.existsSync(path.join(REPO, e.path))); });
   const ratio = withEv.length / done.length;
   test.info().annotations.push({ type: 'rasio', description: `${withEv.length}/${done.length} = ${(ratio * 100).toFixed(1)}%` });
@@ -242,7 +245,8 @@ test('F8-02 satu milestone uji: >= 90% item selesai punya bukti yang berkasnya a
 });
 
 test('F8-03 item backend punya diagram (mermaid) atau struktur yang terbaca', async () => {
-  const be = afterContract().filter((i) => i.agent === 'be');
+  // PRD 1.3: item backend asli yang mengubah kode; item dokumen kit (*-kit-*) dan perbaikan tidak dihitung.
+  const be = afterContract().filter((i) => i.agent === 'be' && asli(i) && !i.id.includes('-kit-'));
   const bad = be.filter((i) => !(buktiOf(i.id)?.entries ?? []).some((e) => e.kind === 'mermaid'));
   expect(bad.map((i) => i.id), `item be tanpa diagram dari ${be.length}`).toEqual([]);
 });

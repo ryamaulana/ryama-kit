@@ -2,13 +2,7 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 105/106 selesai** · berjalan 0 · siap 1 · menunggu 0 · gagal 0
-
-## Siap dikerjakan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| qa-ulang-f8-02-03 | qa | Uji ulang F8-02 (rasio bukti) dan F8-03 (diagram be) | qa (sonnet) | high/s |
+**Progres: 105/105 selesai** · berjalan 0 · siap 0 · menunggu 0 · gagal 0
 
 ## Selesai
 
@@ -216,7 +210,6 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 - ui-tombol-berhenti-push: Tombol berhenti langganan notifikasi di panel Pengaturan - asal: sec-rendah-push-klien; hook unsubscribe() sudah ada, tombol belum
 - be-skema-sse-message-v2: Skema event SSE message masih Message v1 (milestone/decision berisiko gagal validasi) - asal: bug-run-detail-milestone-500; src/contract/messages.ts baris 92
 - sdb-skema-lama-messages-source: DB lokal lama (crew.db, demo.db, real-test.db) tanpa kolom source di tabel messages; tidak ada run backlog nyata untuk diuji - asal: qa-ulang-runs-id
-- f8-diagram-f10-kit-run-crew: Tambah diagram bukti untuk f10-kit-run-crew (F8-03) - asal: qa-ulang-f8-02-03. be tambah .mmd/mermaid ke bukti.json, atau prd kecualikan item dokumen-saja dari F8-03
 
 ## Ditolak
 
@@ -231,4 +224,6 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 - sec-batas-langganan-push: Batasi jumlah langganan push dan kirim notifikasi paralel terbatas (diganti versi diparkir)
 - sec-sempit-akses-berkas: Sempitkan allowedRoots CLI backlog dan tolak symlink ke berkas rahasia pada bukti (diganti versi diparkir)
 - sec-catatan-vapid-mermaid: Catat vapid.json di Windows dan naikkan mermaid bila perbaikan tersedia (diganti versi diparkir)
+- qa-ulang-f8-02-03: Uji ulang F8-02 (rasio bukti) dan F8-03 (diagram be) (Pemilik 18 Nov: Fase 2 ditutup; F8-02/F8-03 dihitung dari item asli (PRD 1.3), uji ulang ke-2 tidak dijalankan (rem rantai perbaikan))
+- f8-diagram-f10-kit-run-crew: Tambah diagram bukti untuk f10-kit-run-crew (F8-03) (Pemilik 18 Nov: Fase 2 ditutup; F8-03 kini tidak menghitung item dokumen kit (PRD 1.3))
 

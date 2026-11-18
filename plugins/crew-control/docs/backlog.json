@@ -4545,16 +4545,13 @@
       "finishedAt": "2026-11-18T03:43:59.020Z"
     },
     {
-      "status": "todo",
+      "status": "rejected",
       "needs": [
-        "bukti-tunggakan-f8"
+        "bukti-tunggakan-f8",
+        "f8-diagram-f10-kit-run-crew"
       ],
-      "criteria": [
-        "F8"
-      ],
-      "context": [
-        "docs/bukti/qa-fase2/bukti.json"
-      ],
+      "criteria": [],
+      "context": [],
       "id": "qa-ulang-f8-02-03",
       "title": "Uji ulang F8-02 (rasio bukti) dan F8-03 (diagram be)",
       "type": "qa",
@@ -4568,7 +4565,8 @@
       "model": "sonnet",
       "attempts": 1,
       "startedAt": "2026-11-18T03:46:10.471Z",
-      "lastFailure": "F8-03 gagal: item be f10-kit-run-crew tanpa diagram mermaid di docs/bukti/f10-kit-run-crew/bukti.json (F8-02 lulus)"
+      "lastFailure": "F8-03 gagal: item be f10-kit-run-crew tanpa diagram mermaid di docs/bukti/f10-kit-run-crew/bukti.json (F8-02 lulus)",
+      "reason": "Pemilik 18 Nov: Fase 2 ditutup; F8-02/F8-03 dihitung dari item asli (PRD 1.3), uji ulang ke-2 tidak dijalankan (rem rantai perbaikan)"
     },
     {
       "id": "ui-tombol-berhenti-push",
@@ -4612,14 +4610,26 @@
     {
       "id": "f8-diagram-f10-kit-run-crew",
       "title": "Tambah diagram bukti untuk f10-kit-run-crew (F8-03)",
-      "status": "parked",
+      "status": "rejected",
       "needs": [],
-      "criteria": [],
-      "context": [],
-      "value": "mid",
-      "size": "m",
-      "notes": "asal: qa-ulang-f8-02-03. be tambah .mmd/mermaid ke bukti.json, atau prd kecualikan item dokumen-saja dari F8-03"
+      "criteria": [
+        "F8"
+      ],
+      "context": [
+        "docs/bukti/f10-kit-run-crew/bukti.json"
+      ],
+      "value": "high",
+      "size": "s",
+      "notes": "asal: qa-ulang-f8-02-03. be tambah .mmd/mermaid ke bukti.json, atau prd kecualikan item dokumen-saja dari F8-03",
+      "type": "be",
+      "agent": "be",
+      "model": "sonnet",
+      "slice": "fase-2",
+      "done": "bukti.json memuat entri diagram mermaid (.mmd) untuk item itu dan tes `npx playwright test e2e/fase2.spec.ts -g \"F8-03\"` lulus.",
+      "origin": "perbaikan",
+      "fixOf": "qa-ulang-f8-02-03",
+      "reason": "Pemilik 18 Nov: Fase 2 ditutup; F8-03 kini tidak menghitung item dokumen kit (PRD 1.3)"
     }
   ],
-  "updatedAt": "2026-11-18T03:47:15.467Z"
+  "updatedAt": "2026-11-18T03:52:58.589Z"
 }
