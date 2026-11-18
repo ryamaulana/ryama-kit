@@ -105,3 +105,37 @@ test('terpadu: backlog.js asli menambah item ber-milestone, snapshot membacanya'
   assert.equal(it.id, 'n1'); assert.equal(it.milestone, 'm1'); assert.equal(it.origin, 'ditambah');
   assert.throws(() => port.apply(dir, real, [{ op: 'add', id: 'n1', title: 'Dobel' }]), /id sudah ada/);
 });
+
+// Tautan: junction di Windows (tanpa hak admin), symlink di POSIX.
+const LINK = process.platform === 'win32' ? 'junction' : 'dir';
+test('allowedRoots mengikuti realpath: tautan masuk root diizinkan, tautan keluar root ditolak', () => {
+  const base = tmp(), root = path.join(base, 'skills'), kit = path.join(base, 'kit'), evil = path.join(base, 'evil');
+  for (const d of [root, kit, evil]) fs.mkdirSync(d);
+  fs.writeFileSync(path.join(kit, 'backlog.js'), ''); fs.writeFileSync(path.join(evil, 'backlog.js'), '');
+  // target di dalam root lewat tautan di dalam root
+  fs.mkdirSync(path.join(root, 'real')); fs.writeFileSync(path.join(root, 'real', 'backlog.js'), '');
+  fs.symlinkSync(path.join(root, 'real'), path.join(root, 'inlink'), LINK);
+  // root itu sendiri berupa tautan ke folder kit
+  const rootLink = path.join(base, 'rootlink'); fs.symlinkSync(kit, rootLink, LINK);
+  fs.symlinkSync(evil, path.join(root, 'outlink'), LINK);
+  const calls: string[][] = [];
+  const mk = (r: string) => createBacklogPort({ home: base, allowedRoots: [r], exec: (_c, a) => { calls.push(a); } });
+  const c = (s: string) => ({ file: 'docs/backlog.json', cli: ['node', s] });
+  const op = [{ op: 'retry', id: 'a' }];
+  const dir = tmp();
+  mk(root).apply(dir, c(path.join(root, 'inlink', 'backlog.js')), op);
+  mk(rootLink).apply(dir, c(path.join(kit, 'backlog.js')), op); // root tautan, skrip di target asli
+  assert.equal(calls.length, 2);
+  assert.throws(() => mk(root).apply(dir, c(path.join(root, 'outlink', 'backlog.js')), op), /di luar folder tepercaya/);
+  assert.throws(() => mk(rootLink).apply(dir, c(path.join(evil, 'backlog.js')), op), /di luar folder tepercaya/);
+  assert.equal(calls.length, 2);
+});
+
+test('flush: antrean yang gagal dicatat ke log, tidak dibuang diam-diam', () => {
+  const dir = tmp(), logs: string[] = [], orig = console.error;
+  const port = createBacklogPort({ home: dir, allowedRoots: [dir], sessionActive: () => true, exec: () => { throw new Error('boom'); } });
+  port.apply(dir, cfg, [{ op: 'retry', id: 'a' }]);
+  console.error = (m: string) => { logs.push(String(m)); };
+  try { assert.throws(() => port.flush(dir, { file: cfg.file, cli: ['node', path.join(dir, 'b.js')] }), /boom/); } finally { console.error = orig; }
+  assert.equal(logs.length, 1); assert.match(logs[0]!, /antrean gagal.*boom.*"retry"/);
+});

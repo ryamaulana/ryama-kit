@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 
 export const ITEM_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
@@ -48,10 +49,21 @@ export interface BacklogPortOptions {
 
 /** p berada DI DALAM root (bukan root itu sendiri, bukan ../, bukan drive/UNC lain). */
 const isInside = (root: string, p: string) => { const r = path.relative(root, p); return !!r && r !== '..' && !r.startsWith('..' + path.sep) && !path.isAbsolute(r); };
+/** Repo kit (leluhur terdekat yang berisi skills/ dan plugins/): skill terpasang di ~/.claude/skills adalah junction ke sini. */
+function kitRoots(): string[] {
+  let d = path.dirname(fileURLToPath(import.meta.url));
+  for (let prev = ''; d !== prev; prev = d, d = path.dirname(d)) {
+    if (fs.existsSync(path.join(d, 'skills')) && fs.existsSync(path.join(d, 'plugins'))) return [path.join(d, 'skills')];
+  }
+  return [];
+}
 export function createBacklogPort(opts: BacklogPortOptions = {}) {
   const home = opts.home ?? os.homedir();
   // Cek leksikal (path.resolve membuang ..), bukan realpath: skill kit dipasang sebagai junction ke repo kit, jadi tautan di folder plugin sah.
-  const roots = (opts.allowedRoots ?? [path.join(home, '.claude', 'skills'), path.join(home, '.claude', 'plugins')]).map((r) => path.resolve(r));
+  // Path asli (realpath) untuk root dan skrip: junction/symlink sah bila targetnya di dalam root, yang keluar root ditolak.
+  // Path yang belum ada dipakai apa adanya (tidak bisa jadi tautan; exec akan gagal sendiri).
+  const real = (p: string) => { try { return fs.realpathSync.native(p); } catch { return path.resolve(p); } };
+  const roots = (opts.allowedRoots ?? [path.join(home, '.claude', 'skills'), path.join(home, '.claude', 'plugins'), ...kitRoots()]).map((r) => real(path.resolve(r)));
   const exec = opts.exec ?? ((cmd, args, cwd) => { execFileSync(cmd, args, { cwd, shell: false, stdio: 'pipe', encoding: 'utf8', windowsHide: true, timeout: 30_000 }); });
   const queues = new Map<string, BacklogOp[]>();
 
@@ -107,7 +119,7 @@ export function createBacklogPort(opts: BacklogPortOptions = {}) {
   function run(projectDir: string, cfg: BacklogConfig, ops: BacklogOp[]): number {
     const [bin, ...rest] = cfg.cli.map((s) => s.replaceAll('{home}', home));
     if (bin !== 'node') throw new BacklogError('cli[0] harus "node".');
-    const script = rest[0] && path.resolve(rest[0]);
+    const script = rest[0] && real(path.resolve(rest[0]));
     if (!script || !roots.some((r) => isInside(r, script))) throw new BacklogError('Skrip backlog di luar folder tepercaya.');
     const file = fileOf(projectDir, cfg);
     let n = 0;
@@ -138,7 +150,11 @@ export function createBacklogPort(opts: BacklogPortOptions = {}) {
       const ops = queues.get(key) ?? [];
       if (!ops.length) return { applied: 0, queued: 0 };
       queues.delete(key);
-      return { applied: run(projectDir, cfg, ops), queued: 0 };
+      try { return { applied: run(projectDir, cfg, ops), queued: 0 }; } catch (e) {
+        // jangan buang diam-diam: catat op yang gagal dijalankan (tidak dicoba ulang)
+        console.error(`[backlog] antrean gagal dijalankan (${ops.length} op dibuang): ${(e as Error).message}; ops=${JSON.stringify(ops).slice(0, 1000)}`);
+        throw e;
+      }
     },
     pending: (projectDir: string) => (queues.get(path.resolve(projectDir)) ?? []).length,
   };

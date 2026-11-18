@@ -2,7 +2,7 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 110/110 selesai** · berjalan 0 · siap 0 · menunggu 0 · gagal 0
+**Progres: 111/111 selesai** · berjalan 0 · siap 0 · menunggu 0 · gagal 0
 
 ## Selesai
 
@@ -118,6 +118,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | bukti-tunggakan-f8 | Lengkapi bukti 7 item selesai dan diagram bk02-git-commit | bukti.json ada untuk 7 item + docs/bukti/bk02-git-commit/alur.mmd; tes git 9/9, web-lib 38/38, kh-web 6/6, arsip 6/6; f10 dikecualikan |
 | prd-f7-03-milestone-otomatis | Pemilik memutuskan: milestone berikutnya mulai otomatis atau diusulkan di Chat? | Keputusan pemilik: Diusulkan di Chat dan menunggu persetujuan pemilik (rekomendasi) |
 | qa-ulang-runs-id | Uji ulang GET /api/runs/:id untuk run backlog | run-detail-api 5 lulus 0 gagal; server nyata GET /api/runs/rb-real 200 (data ditanam via Store), nope 404; docs/bukti/qa-ulang-runs-id/bukti.json |
+| sec-symlink-allowedroots | Pengecekan path backlog tidak mengikuti symlink/junction (skill terpasang adalah junction ke repo kit) | npm test 359 lulus/0 gagal/1 skip; tsc bersih; docs/bukti/sec-symlink-allowedroots/{bukti.json,tes.json,alur.mmd} |
 
 ## Ide / nanti (diparkir, belum dikerjakan)
 
@@ -210,7 +211,6 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 - be-skema-sse-message-v2: Skema event SSE message masih Message v1 (milestone/decision berisiko gagal validasi) - asal: bug-run-detail-milestone-500; src/contract/messages.ts baris 92
 - sdb-skema-lama-messages-source: DB lokal lama (crew.db, demo.db, real-test.db) tanpa kolom source di tabel messages; tidak ada run backlog nyata untuk diuji - asal: qa-ulang-runs-id
 - tes-a3-glob-posix: Tambah tes A3 untuk Glob absolut gaya POSIX (/etc/*) - asal: bug-policy-a3-glob-absolut; tes A3 hanya punya kasus Glob gaya Windows
-- sec-symlink-allowedroots: Pengecekan path backlog tidak mengikuti symlink/junction (skill terpasang adalah junction ke repo kit) - asal: bk01-sambung-dan-ketatkan; risiko kecil; antrean yang gagal dijalankan dibuang, tidak dicoba ulang
 
 ## Ditolak
 

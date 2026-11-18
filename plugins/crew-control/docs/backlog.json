@@ -4675,14 +4675,22 @@
       "title": "Pengecekan path backlog tidak mengikuti symlink/junction (skill terpasang adalah junction ke repo kit)",
       "type": "be",
       "agent": "be",
-      "status": "parked",
+      "status": "done",
       "needs": [],
       "criteria": [],
-      "context": [],
-      "value": "mid",
+      "context": [
+        "docs/ARCHITECTURE.md#Threat model",
+        "docs/bukti/bk01-sambung-dan-ketatkan/bukti.json"
+      ],
+      "value": "urgent",
       "size": "m",
-      "notes": "asal: bk01-sambung-dan-ketatkan; risiko kecil; antrean yang gagal dijalankan dibuang, tidak dicoba ulang"
+      "notes": "asal: bk01-sambung-dan-ketatkan; risiko kecil; antrean yang gagal dijalankan dibuang, tidak dicoba ulang",
+      "done": "Pengecekan allowedRoots memakai path asli (realpath) untuk path yang diminta dan untuk root, sehingga junction/symlink di ~/.claude/skills yang menuju folder kit diizinkan bila targetnya memang di dalam root yang sah, dan symlink/junction yang keluar dari root ditolak; tes baru mencakup junction masuk dan keluar root (Windows) serta symlink (POSIX); antrean perubahan backlog yang gagal dicatat (log), tidak dibuang diam-diam; npm test lulus.",
+      "attempts": 1,
+      "startedAt": "2026-11-18T05:00:13.561Z",
+      "evidence": "npm test 359 lulus/0 gagal/1 skip; tsc bersih; docs/bukti/sec-symlink-allowedroots/{bukti.json,tes.json,alur.mmd}",
+      "finishedAt": "2026-11-18T05:04:02.490Z"
     }
   ],
-  "updatedAt": "2026-11-18T04:26:06.346Z"
+  "updatedAt": "2026-11-18T05:04:02.495Z"
 }

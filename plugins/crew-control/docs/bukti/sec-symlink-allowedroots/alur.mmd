@@ -1,0 +1,10 @@
+flowchart TD
+  A[cli skrip backlog] --> B[path.resolve]
+  B --> C{ada di disk?}
+  C -- ya --> D[realpath: ikuti junction/symlink]
+  C -- tidak --> E[path leksikal]
+  D --> F{di dalam salah satu root asli?}
+  E --> F
+  F -- ya --> G[exec]
+  F -- tidak --> H[tolak: di luar folder tepercaya]
+  G -- gagal saat flush --> I[console.error + lempar ulang]
