@@ -3,7 +3,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { Harness } from '../src/harness/index.js';
@@ -31,11 +30,8 @@ async function setup() {
   const teamDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cc-teams-'));
   fs.cpSync(path.join(import.meta.dirname, 'fixtures/teams/tiruan'), path.join(teamDir, 'tiruan'), { recursive: true });
   const app = createApp({ store, harness, workRoot: root, maxRuns: 1, teamDirs: [teamDir] });
-  const srv = http.createServer(); // port bebas lalu dipakai app
-  await new Promise<void>((r) => srv.listen(0, '127.0.0.1', r));
-  const port = (srv.address() as { port: number }).port;
-  await new Promise((r) => srv.close(r));
-  await app.listen({ port, host: '127.0.0.1' });
+  await app.listen({ port: 0, host: '127.0.0.1' }); // port 0 langsung: probe lalu close memicu EADDRINUSE saat paralel
+  const port = (app.server.address() as { port: number }).port;
   const get = async (url: string) => { const r = await fetch(`http://127.0.0.1:${port}${url}`); return { status: r.status, body: (await r.json()) as any }; };
   return { dir, store, get, port, close: async () => { harness.shutdown(); await app.close(); } };
 }

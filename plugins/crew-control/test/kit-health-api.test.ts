@@ -3,7 +3,6 @@
 // Terlewat: perhitungan angka (kit-health.test.ts) dan angka batch/milestone/review (kh01b).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import http from 'node:http';
 import { Harness } from '../src/harness/index.js';
 import { createApp } from '../src/server.js';
 import { Store } from '../src/store/index.js';
@@ -35,11 +34,8 @@ async function setup(nItems = 3) {
   store.saveRun({ ...({ id: 'Rold' } as Run), project: '/p/P1', projectName: 'P1', prompt: 'p', model: null, origin: 'dashboard', status: 'done', reason: null, lastLog: null, sessionId: null, pending: 0, tokens: null, startedAt: T(60), endedAt: null, durationMs: null } as Run, { projectId: 'P1', teamId: 'fullstack', title: 'Lama' });
   store.saveSession({ id: 'S9', runId: 'Rold', batchId: null, kind: 'turn', startedAt: T(60), endedAt: T(60), end: 'normal', modelUsed: null, tokens: tok(9999) });
   const app = createApp({ store, harness, workRoot: root, maxRuns: 1 });
-  const srv = http.createServer();
-  await new Promise<void>((r) => srv.listen(0, '127.0.0.1', r));
-  const port = (srv.address() as { port: number }).port;
-  await new Promise((r) => srv.close(r));
-  await app.listen({ port, host: '127.0.0.1' });
+  await app.listen({ port: 0, host: '127.0.0.1' }); // port 0 langsung: probe lalu close memicu EADDRINUSE saat paralel
+  const port = (app.server.address() as { port: number }).port;
   const get = async (url: string) => { const r = await fetch(`http://127.0.0.1:${port}${url}`); return { status: r.status, body: (await r.json()) as any }; };
   return { get, close: async () => { harness.shutdown(); await app.close(); } };
 }

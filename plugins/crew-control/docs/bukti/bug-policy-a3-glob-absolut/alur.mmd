@@ -1,0 +1,4 @@
+flowchart TD
+A[Glob pattern] --> B{isAbsolute posix atau win32, atau memuat ..}
+B -- ya --> C[ask: pola di luar folder proyek, rule null]
+B -- tidak --> D[cek path lain lalu allow]

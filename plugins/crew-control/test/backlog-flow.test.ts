@@ -42,12 +42,29 @@ async function setup(o: { batchSize?: number; commit?: (dir: string, message: st
     Object.assign(db.items.find((i: { id: string }) => i.id === id), { status: 'done', evidence: 'Keputusan pemilik: ' + answer });
     fs.writeFileSync(file, JSON.stringify(db));
   };
-  const flow = new BacklogFlow({ store: h.store, harness: h.harness, conductor, port: createBacklogPort({ exec }), config: () => cfg, batchSize: () => o.batchSize ?? 5, commit: o.commit });
+  // sessionActive sama dengan server.ts: tulis saat sesi proyek berjalan diantrekan
+  const port = createBacklogPort({ exec, sessionActive: (d) => !!h.harness.activeRunId(d) });
+  const flow = new BacklogFlow({ store: h.store, harness: h.harness, conductor, port, config: () => cfg, batchSize: () => o.batchSize ?? 5, commit: o.commit });
   const { dir } = tmpProject('app');
   const start = () => flow.start({ projectDir: dir, model: 'sonnet', meta: { teamId: 't', commandId: 'backlog', title: 'Jalankan backlog' } });
   const proposal = (runId: string) => h.messages(runId).find((m) => (m.kind as string) === 'milestone' && m.state === 'pending') as any;
-  return { ...h, conductor, flow, dir, start, proposal, pid: projectId(dir), cli };
+  return { ...h, conductor, flow, port, dir, start, proposal, pid: projectId(dir), cli };
 }
+
+test('antrean tulis: perubahan backlog saat sesi berjalan diantrekan, lalu diterapkan begitu sesi selesai (tidak hilang)', async (t) => {
+  const s = await setup(); t.after(s.close);
+  write(s.dir, TWO); write(s.dir, TWO, 'backlog.next.json'); // sesi Ubah tiruan menyalin backlog.next.json
+  const run = s.start();
+  s.flow.change(run.id, '[ubah-backlog] sesi singkat');
+  assert.ok(s.harness.activeRunId(s.dir), 'sesi berjalan');
+  assert.deepEqual(s.port.apply(s.dir, cfg, [{ op: 'decide', id: 'b', answer: 'Pakai opsi A' }]), { applied: 0, queued: 1 });
+  assert.equal(s.cli.length, 0);
+  await waitFor(() => s.store.getRun(run.id)!.status === 'needs_owner', 8000, 'sesi selesai');
+  assert.deepEqual(s.cli, [['decide', 'b', '--answer', 'Pakai opsi A', '--file', path.resolve(s.dir, 'docs/backlog.json')]]);
+  assert.equal(s.port.pending(s.dir), 0);
+  const b = JSON.parse(fs.readFileSync(path.join(s.dir, 'docs/backlog.json'), 'utf8')).items.find((i: { id: string }) => i.id === 'b');
+  assert.equal(b.status, 'done');
+});
 
 test('start: tanpa backlog atau tanpa item tersisa = 409 no_backlog, tidak ada run', async (t) => {
   const s = await setup(); t.after(s.close);

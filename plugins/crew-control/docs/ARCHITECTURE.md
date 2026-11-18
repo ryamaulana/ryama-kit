@@ -424,7 +424,7 @@ Sumber kontrol: `security-checklists` (Auth and sessions, Input and DB, File upl
 | Rahasia bocor | Token login Claude tidak dibaca/disimpan/diteruskan, tanpa `--bare` (A1); kunci VAPID di `data/vapid.json` (gitignored), tidak pernah dikirim ke klien (hanya kunci publik); `.env.example` tanpa nilai; log tanpa isi env; galat tanpa stack trace |
 | Validasi input | zod `.strict()` di semua batas (ada), panjang dibatasi, badan maks 64 KB, kueri SQL berparameter saja |
 | Penyalahgunaan sumber daya | `CREW_MAX_RUNS` (1..3), 1 run aktif per proyek, 60 permintaan pengubah/menit, paginasi daftar, SSE replay maks 5000 event per sambungan |
-| Definisi tim jahat | Plugin tim dipasang sendiri oleh pemilik (tepercaya), tetapi template hanya boleh memakai placeholder yang dikenal, `cli[0]` harus `node`, dan path skrip harus di bawah folder rumah `.claude` atau folder plugin |
+| Definisi tim jahat | Plugin tim dipasang sendiri oleh pemilik (tepercaya), tetapi template hanya boleh memakai placeholder yang dikenal, `cli[0]` harus `node`, dan path skrip (setelah `path.resolve`, jadi `..` dibuang) harus di DALAM folder plugin `~/.claude/skills` atau `~/.claude/plugins`; folder rumah, sisa `~/.claude`, drive lain, UNC, dan path relatif ditolak. Cek leksikal, bukan realpath: skill kit dipasang sebagai junction ke repo kit |
 | Dependensi disusupi | `package-lock.json` dipakai (`npm ci`), versi dipin, `npm audit` sebelum rilis |
 | Privasi | Semua data lokal di `data/` (gitignored); hapus run menghapus baris dashboard saja; transkrip dibaca hanya dari `~/.claude/projects` |
 

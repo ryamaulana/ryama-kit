@@ -6,7 +6,7 @@ import path from 'node:path';
 import { createBacklogPort, ITEM_ID } from '../src/backlog/index.js';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'bk-'));
-const cfg = { file: 'docs/backlog.json', cli: ['node', '{home}/skills/backlog.js'] };
+const cfg = { file: 'docs/backlog.json', cli: ['node', '{home}/.claude/skills/backlog.js'] };
 const write = (dir: string, db: unknown) => { fs.mkdirSync(path.join(dir, 'docs'), { recursive: true }); fs.writeFileSync(path.join(dir, 'docs/backlog.json'), JSON.stringify(db)); };
 
 test('snapshot: tanpa berkas = null; backlog lama tanpa milestone = satu milestone "Backlog"', () => {
@@ -22,7 +22,8 @@ test('snapshot: milestone eksplisit dipertahankan; berkas rusak dan path keluar 
   const dir = tmp(), port = createBacklogPort({ home: dir });
   write(dir, { milestones: [{ id: 'm1', name: 'UI', kind: 'UI' }], items: [{ id: 'a', title: 'A', status: 'todo', milestone: 'm1' }] });
   assert.equal(port.snapshot(dir, cfg)!.items[0]!.milestone, 'm1');
-  assert.throws(() => port.snapshot(dir, { ...cfg, file: '../x.json' }), /di luar folder/);
+  const outside = ['../x.json', 'docs/../../x.json', path.resolve(dir, '..', 'x.json'), '/etc/x.json', ...(process.platform === 'win32' ? ['C:\\x.json', 'Z:\\x.json', '\\\\srv\\share\\x.json'] : [])];
+  for (const file of outside) assert.throws(() => port.snapshot(dir, { ...cfg, file }), /di luar folder/, file);
   fs.writeFileSync(path.join(dir, 'docs/backlog.json'), '{rusak');
   assert.throws(() => port.snapshot(dir, cfg), /rusak/);
 });
@@ -47,7 +48,7 @@ test('apply: argv tepat, cwd proyek; op tidak sah ditolak sebelum menjalankan ap
     { op: 'set', ids: ['x1'], model: 'opus' },
   ]);
   assert.deepEqual(r, { applied: 2, queued: 0 });
-  const file = path.resolve(dir, 'docs/backlog.json'), script = path.resolve(dir, 'skills/backlog.js');
+  const file = path.resolve(dir, 'docs/backlog.json'), script = path.resolve(dir, '.claude/skills/backlog.js');
   assert.equal(calls[0]!.cmd, 'node'); assert.equal(calls[0]!.cwd, dir);
   assert.deepEqual(calls[0]!.args, [script, 'add', '--id', 'x1', '--title', 'Judul; rm -rf /', '--needs', 'a,b', '--milestone', 'm1', '--origin', 'ditambah', '--fix-of', 'a', '--park', '--file', file]);
   assert.deepEqual(calls[1]!.args, [script, 'set', 'x1', '--model', 'opus', '--file', file]);
@@ -73,6 +74,25 @@ test('apply: saat sesi berjalan diantrekan, flush menjalankan berurutan setelah 
   active = false;
   assert.deepEqual(port.flush(dir, cfg), { applied: 2, queued: 0 });
   assert.deepEqual(calls.map((a) => a[1]), ['retry', 'unpark']); assert.equal(port.pending(dir), 0);
+});
+
+test('apply [SEC]: skrip hanya dari folder plugin (~/.claude/skills, ~/.claude/plugins); rumah, traversal, absolut, bukan folder plugin ditolak', () => {
+  const home = tmp(); const calls: string[] = [];
+  const port = createBacklogPort({ home, exec: (_c, a) => { calls.push(a[0]!); } });
+  const use = (script: string) => port.apply(home, { ...cfg, cli: ['node', script] }, [{ op: 'retry', id: 'a' }]);
+  use('{home}/.claude/skills/backlog/backlog.js');
+  use('{home}/.claude/plugins/cache/kit/skills/backlog/backlog.js');
+  assert.deepEqual(calls, [path.join(home, '.claude', 'skills', 'backlog', 'backlog.js'), path.join(home, '.claude', 'plugins', 'cache', 'kit', 'skills', 'backlog', 'backlog.js')]);
+  const bad = [
+    '{home}/evil.js', '{home}/.claude/evil.js', '{home}/.claude/settings.js', '{home}/.claude/projects/x/evil.js', // folder rumah dan ~/.claude di luar skills/plugins
+    '{home}/.claude/skills/../evil.js', '{home}/.claude/skills/backlog/../../../evil.js', // traversal
+    '{home}/.claude/skills-evil/x.js', '{home}/.claude/pluginsx.js', '{home}/.claude/skills', // awalan mirip, akar itu sendiri
+    '/etc/evil.js', '/tmp/evil.js', 'evil.js', // absolut POSIX, relatif (terhadap cwd server)
+    // Windows: traversal backslash, drive lain, UNC (di POSIX backslash bukan pemisah)
+    ...(process.platform === 'win32' ? ['{home}\\.claude\\plugins\\..\\..\\evil.js', 'C:\\Windows\\evil.js', 'Z:\\evil.js', '\\\\srv\\share\\evil.js'] : []),
+  ];
+  for (const s of bad) assert.throws(() => use(s), /tepercaya/, s);
+  assert.equal(calls.length, 2);
 });
 
 const REAL = path.join(os.homedir(), '.claude/skills/backlog/backlog.js');

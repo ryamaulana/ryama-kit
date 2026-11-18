@@ -7,6 +7,9 @@ import type { z } from 'zod';
 import { useIsMobile } from '../hooks/useIsMobile.js';
 import { NewRunView, type NewRunNotice } from '../../ui/screens/NewRunView.js';
 import { PageHead } from '../../ui/screens/AppShell.js';
+import { Icon } from '../../ui/parts/icons.js';
+import { useProjects } from '../hooks/useProjects.js';
+import { TERMINAL_STATUSES } from '../../../../src/contract/common.js';
 import type { FolderItem } from '../../ui/screens/FolderPopover.js';
 import { api, ApiError } from '../api.js';
 import {
@@ -33,6 +36,8 @@ export function NewRunContainer() {
   const [params] = useSearchParams();
   const cfgQ = useQuery({ queryKey: ['config'], queryFn: () => api<Cfg>('GET', '/api/config') });
   const cfg = cfgQ.data;
+  // Folder dengan run belum berakhir: label "sedang jalan" di Terakhir dipakai.
+  const runningPaths = new Set((useProjects().data?.projects ?? []).filter((x) => x.status && !TERMINAL_STATUSES.includes(x.status)).map((x) => x.path));
   const prefs = useRef(parsePrefs(store.get(PREFS_KEY)));
 
   const [init, setInit] = useState<{ listing: Listing; message?: string } | null>(null);
@@ -105,19 +110,30 @@ export function NewRunContainer() {
 
   if (cfgQ.isError || (!init && notice?.kind === 'failed')) {
     return (
-      <>
+      <div className="nr">
         <PageHead title="Run baru" />
-        <p role="alert">{cfgQ.isError ? (cfgQ.error as Error).message : notice?.message}</p>
-        <button type="button" onClick={() => { setNotice(null); cfgQ.refetch(); }}>Coba lagi</button>
-      </>
+        <div className="nr-col">
+          <p className="nr-line nr-line--bad" role="alert">{Icon.alert()}<span>{cfgQ.isError ? (cfgQ.error as Error).message : notice?.message}</span>
+            <button type="button" className="link-btn" onClick={() => { setNotice(null); cfgQ.refetch(); }}>Coba lagi</button></p>
+        </div>
+      </div>
     );
   }
-  if (!cfg || !init || !team) return <><PageHead title="Run baru" /><p role="status">Memuat…</p></>;
+  if (!cfg || !init || !team) {
+    return (
+      <div className="nr">
+        <PageHead title="Run baru" />
+        <div className="nr-col" role="status" aria-busy="true" aria-label="Memuat Run baru">
+          <div className="nr-card" aria-hidden="true"><div className="nr-box"><span className="skel" /><span className="skel" style={{ width: "60%", marginTop: "var(--sp-8)" }} /></div></div>
+        </div>
+      </div>
+    );
+  }
 
   const root = cfg.workRoot;
-  const rootName = root.split('/').filter(Boolean).pop() ?? root;
-  const rel = (p: string) => p.slice(root.length).split('/').filter(Boolean);
-  const item = (p: string): FolderItem => ({ name: rel(p).pop() ?? rootName, path: p, relPath: rel(p).join(' › ') });
+  const rootName = root.split(/[\\/]/).filter(Boolean).pop() ?? root;
+  const rel = (p: string) => p.slice(root.length).split(/[\\/]/).filter(Boolean);
+  const item = (p: string): FolderItem => ({ name: rel(p).pop() ?? rootName, path: p, relPath: rel(p).join(' › '), running: runningPaths.has(p) });
   const command = team.commands.find((c) => c.id === commandId);
   const bl = browseQ.data;
   const crumbPath = bl?.path ?? browse;

@@ -227,7 +227,7 @@ export function createApp(o: AppOptions): FastifyInstance {
     if (cmd.kind === 'backlog') run = backlog.start({ projectDir, model: body.model ?? defaultModel, meta }); // 409 no_backlog
     else {
       conductor.admit(projectDir, null); // run tertahan tanpa proses (usulan milestone) juga memegang proyek
-      run = harness.startRun({ projectDir, prompt: cmd.template.replaceAll('{prompt}', body.prompt), model: body.model ?? defaultModel, meta });
+      run = harness.startRun({ projectDir, prompt: cmd.template.replaceAll('{prompt}', () => body.prompt), model: body.model ?? defaultModel, meta });
     }
     const old = store.getProject(pid);
     store.saveProject({ id: pid, path: projectDir, name: path.basename(projectDir), teamId: old?.teamId ?? team.id, batchSize: old?.batchSize ?? null,

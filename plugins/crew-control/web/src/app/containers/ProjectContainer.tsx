@@ -75,7 +75,7 @@ export function ProjectContainer() {
     );
   }
   if (!project.latestRunId) {
-    return <><PageHead title={project.name} sub={project.relPath} subMono /><p>Belum ada run di proyek ini.</p><Link to="/baru">Mulai run baru</Link></>;
+    return <><PageHead title={project.name} sub={project.relPath} subMono /><p>Belum ada run di proyek ini.</p><Link to={`/baru?folder=${encodeURIComponent(project.path)}`}>Mulai run baru</Link></>;
   }
   if (!run) {
     return (
@@ -122,7 +122,7 @@ export function ProjectContainer() {
         }}
           agents={{ agents, teamNote: teamQ.data ? `Tim ${teamQ.data.name}` : undefined }}
         chat={
-          <ChatContainer run={run} messages={state.messages} tools={state.tools} batches={state.batches} latestRunId={project.latestRunId} projectId={project.id} limitResetAt={project.limitResetAt}
+          <ChatContainer run={run} messages={state.messages} tools={state.tools} batches={state.batches} latestRunId={project.latestRunId} projectId={project.id} projectPath={project.path} limitResetAt={project.limitResetAt}
             tab={tab} onTabChange={setTab} waiting={stats.waiting} detail={detailPane} tabs={false} />
         }
         />
@@ -148,7 +148,7 @@ export function ProjectContainer() {
           ? <MapPane graph={<FlowMap flow={teamQ.data.flow} rows={agents} selectedId={selected} onSelect={pick} />} activities={state.activities} now={now} selectedId={selected} onSelect={pick} />
           : teamQ.isError ? <p role="alert">Alur tim tidak bisa dimuat. <button type="button" className="btn" onClick={() => teamQ.refetch()}>Coba lagi</button></p> : <p role="status">Memuat alur tim…</p>}
         chat={
-          <ChatContainer run={run} messages={state.messages} tools={state.tools} batches={state.batches} latestRunId={project.latestRunId} projectId={project.id} limitResetAt={project.limitResetAt}
+          <ChatContainer run={run} messages={state.messages} tools={state.tools} batches={state.batches} latestRunId={project.latestRunId} projectId={project.id} projectPath={project.path} limitResetAt={project.limitResetAt}
             tab={tab} onTabChange={setTab} waiting={stats.waiting} detail={detailPane} />
         }
       />

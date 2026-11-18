@@ -48,8 +48,10 @@ test('giliran selesai lalu sepi: sesi ditutup dan run done', async (t) => {
 test('pesan pemilik dalam masa tunggu membatalkan penutupan (giliran baru belum selesai = run tetap jalan)', async (t) => {
   const h = await setup(600); t.after(h.close);
   const { dir } = tmpProject();
+  let resulted = false; const prev = h.harness.onTurn; // tunggu event result sungguhan: pesan agent tampil sebelum result (balapan)
+  h.harness.onTurn = (id, ev) => { prev?.(id, ev); if (ev === 'result') resulted = true; };
   const run = h.ff.start({ projectDir: dir, command: cmd({}), prompt: 'halo' });
-  await waitFor(() => h.find(run.id, (m) => m.text === 'halo dari fake'), 8000, 'giliran selesai');
+  await waitFor(() => resulted, 8000, 'giliran selesai');
   h.harness.sendMessage(run.id, 'masih ada lagi'); // claude tiruan tidak menjawab pesan lanjutan
   await new Promise((r) => setTimeout(r, 1000)); // > graceMs
   assert.equal(h.run(run.id).status, 'running');

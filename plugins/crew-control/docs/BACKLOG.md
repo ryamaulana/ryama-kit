@@ -2,7 +2,7 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 105/105 selesai** · berjalan 0 · siap 0 · menunggu 0 · gagal 0
+**Progres: 110/110 selesai** · berjalan 0 · siap 0 · menunggu 0 · gagal 0
 
 ## Selesai
 
@@ -86,8 +86,11 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | sc01-jaringan | Keamanan jaringan: pengguna Tailscale, CSP, batas laju | npm test 111 lulus/1 gagal (A3 lama); test/security.test.ts 6 tes; tsc bersih |
 | tl02-timeline | Layar proyek: tampilan timeline (batang agent paralel) dan tombol alih grafik/timeline | test/web-lib.test.ts 32 lulus 0 gagal; e2e tl02-timeline + F4-06 2 lulus (laporan agent); tsc web bersih; docs/bukti/tl02-timeline/bukti.json |
 | pasang-usage-harness | Pasang recordSessionUsage di onSessionEnd Harness dan agregasi token per item | npm test 235/235 lulus; test/usage-harness.test.ts ada; tsc --noEmit bersih. Terbuka: baris items hanya diperbarui bila sudah ada di cermin backlog; jalur limit/detached tidak diuji langsung |
+| bug-policy-a3-glob-absolut | Tes kebijakan A3 gagal: glob absolut mengembalikan allow, harusnya ask | npm test 350 lulus/0 gagal/1 dilewati; policy.ts sudah menolak glob absolut (tanpa perubahan kode); docs/bukti/bug-policy-a3-glob-absolut/bukti.json |
+| bug-run-baru-polish | Run baru: daftar terakhir dipakai tanpa label sedang jalan; layar memuat/galat polos; tautan Run baru dari Layar proyek belum dipasang | npm test 357 lulus/0 gagal; tsc bersih; e2e bug-run-baru-polish 2 lulus; screenshot 1440+375 di docs/bukti/bug-run-baru-polish/ |
 | sec-m1-tailscale-host | Daftar pengguna Tailscale dicek untuk semua Host non-loopback (temuan M1) | npm test 214 lulus 0 gagal (8 asersi baru isAllowedTailscaleUser); typecheck bersih; catatan M1 di README bagian 4 |
 | sec-m2-izin-otomatis | Catat risiko izin otomatis A3 di README (temuan M2, terima risiko laptop sendiri) | README.md baris 57 bagian Risiko izin otomatis A3; npm test 214 lulus 0 gagal; kode policy.ts tidak diubah |
+| sec-low-fase1 | Perbaikan low cyber: L1 batas laju serve, L3 host .ts.net, L4 replaceAll, L5 ignore agent-log | npm test 355 lulus/0 gagal; test/security-low.test.ts 5 tes; docs/bukti/sec-low-fase1/bukti.json; agent-log.txt dilepas dari git (git rm --cached, perlu commit) |
 | lp13-perbaikan-kritik | Perbaiki layar proyek sesuai kritik: status, peta berrel, bar atas, tampilan HP, target sentuh | docs/bukti/lp13-perbaikan/{proyek,detail}/audit-375/1440.png+audit.json: tinggi 0 di 4 kombinasi; typecheck bersih; npm test 218/219 lulus (1 gagal: POST /api/runs symlink EPERM Windows, sudah ada sebelumnya) |
 | fx-run-projectid | Perbaikan: setelah mulai run, layar pindah ke proyek yang benar (bukan /proyek/undefined) | StartRunResponse di src/contract/runs.ts + server.ts; typecheck bersih; e2e F2-01 & F2-05 lulus (2/2); server.test 17/18 (1 gagal = symlink EPERM, item fx-tes-symlink-win) |
 | fx-tes-symlink-win | Perbaikan: tes server POST /api/runs portabel di Windows (symlink EPERM) | test/server.test.ts:281 pakai junction; npm test ulang: 220 lulus, 0 gagal (satu putaran sempat 2 gagal flaky, sesuai item fx-selidiki-flaky-laju); kode produksi tidak berubah |
@@ -100,11 +103,13 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | kh01a-metrik-dasar | Kesehatan kit (dasar): token per item dan per agent, giliran, waktu kerja vs menunggu, item dan perintah terlama | npm test 240/240 lulus; test/kit-health.test.ts 5/5; src/kit-health.ts ada; tsc bersih. Terbuka: waktu menunggu izin dalam sesi terhitung kerja (kh01b); bentuk respons belum di kontrak bersama (kh02) |
 | kh01b-metrik-batch | Kesehatan kit (lanjutan): token per milestone, waktu menunggu pemilik, revisi berulang, backlog melar | npm test 339 lulus/0 gagal/1 skip; kit-health-batch + kit-health-api 8/8 lulus (dicek ulang); docs/bukti/kh01b-metrik-batch/bukti.json; metricsBatch di src/kit-health.ts |
 | kh03-konfirmasi-merah-ambang | Konfirmasi pemilik: merah (Gagal) juga dipakai untuk angka lewat ambang di Kesehatan kit | Pemilik setuju 2026-11-09: merah (Gagal) boleh menandai angka lewat ambang di layar Kesehatan kit. |
+| tes-tidak-stabil-suite | Suite npm test kadang 1-2 tes gagal lalu hijau lagi: cari tes yang tidak stabil (termasuk GET /api/kit-health saat paralel) | npm test 3x berturut-turut 357 lulus/0 gagal; 2 penyebab di tes (race port, race timing free-flow); docs/bukti/tes-tidak-stabil-suite/bukti.json |
 | kh-critic-kesehatan | Kritik layar Kesehatan kit yang sudah tersambung data (kh03/kh04) | Laporan kritik: verdict FIX, nilai hierarki 3 kontras 4 fokus 2 kesatuan 4 token 5 HP 2; screenshot terang/gelap 1440 dan 375 + audit.json di scratchpad sesi (terang/, gelap/); 7 temuan, blocker F9 AC3 (0 dtk). |
 | bug-layar-proyek-status-agent | Perbaikan: layar proyek salah menampilkan 'Dihentikan' untuk run selesai, dan bar Agent salah hitung 'selesai' | web-lib.test.ts 31/31 lulus (tes baru done->Selesai, rounds be4+fe1=5); tsc web bersih. Cek browser belum: API minta sesi masuk. |
 | qa-bug-layar-proyek-status | Kunci bug: status run done dan hitungan agent selesai di layar proyek | tests/e2e/qa-bug-status.spec.ts 2/2 lulus; mutasi hitungan selesai terbukti gagal; F2-BUG-01 (label Dihentikan) belum dimutasi; docs/bukti/qa-bug-layar-proyek-status/bukti.json |
 | kh-fix-kesehatan-1 | Perbaiki layar Kesehatan kit sesuai kritik (putaran 1 dari 2) | Temuan 1-5 dan 7 selesai, 6 sebagian (basis dari jumlah per agent). kit-health-web.test 6/6; audit ui-craft terang 0 tinggi/0 sedang; screenshot docs/screenshots/kesehatan{,-gelap}/audit-{1440,375}.png ada. Terbuka: selisih tokensTotal vs jumlah per agent. |
 | rv04-perbaikan-kritik-1 | Perbaiki layar Review milestone sesuai kritik putaran 1: ringkasan satu baris, judul, penanda stasiun, kartu tes gagal, teks, bukti HP | 6 butir ditutup; docs/bukti/rv04-ui-review/bukti.json + screenshot 1440/375/375x812 terang-gelap; ui-craft 0 tinggi; typecheck lulus |
+| bk01-sambung-dan-ketatkan | Sambungkan port backlog ke server/Conductor dan ketatkan allowedRoots ke folder plugin | npm test 357 lulus/0 gagal; tsc bersih; allowedRoots hanya ~/.claude/skills/plugins; BacklogFlow jalankan antrean setelah sesi; docs/bukti/bk01-sambung-dan-ketatkan/bukti.json |
 | sec-tailscale-daftar-kosong | Tolak atau beri peringatan keras bila akses jaringan terbuka tanpa daftar pengguna Tailscale | start ditolak bila host non-loopback + CREW_TAILSCALE_USERS kosong (exposureError di src/security.ts); test/security.test.ts + git.test.ts 17/17 lulus dicek ulang; npm test 347/348 0 gagal; docs/bukti/sec-tailscale-daftar-kosong/bukti.json |
 | sec-penahan-rahasia-commit | Perkuat penahan rahasia pada commit otomatis (nama dan isi berkas) | isSecretName diperluas + pindai isi (AKIA, ghp_, PRIVATE KEY, sk-) tolak sebelum git add; test/git.test.ts lulus; docs/bukti/sec-penahan-rahasia-commit/bukti.json |
 | sec-tinjau-push-klien | Tinjauan keamanan sisi klien Web Push (service worker, berlangganan, manifest) | PASS: 0 critical/high/medium, 4 rendah + 1 info; laporan docs/bukti/cyber-fase2/laporan-klien.md |
@@ -130,7 +135,6 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 - arsitektur-7a-spike: Perbarui ARCHITECTURE 7A dan T1 sesuai hasil spike (nama alat Agent, selesai lewat task_*, tutup sesi setelah tugas latar kosong) - asal: f12-spike-asumsi; harus selesai sebelum item Harness
 - hapus-web-lama-catatan: Saat hapus web lama: ganti nama web/app.html jadi index.html, base Vite ke '/', prefix static dan index di src/server.ts - asal: f04-vite-boilerplate (penyimpangan disengaja: dilayani di /app/)
 - kontrak-sisa-fase1: Skema kontrak tersisa: Config baru, RunDetail/AgentDetail/Batch/Milestone, event SSE activity/batch/milestone; ganti nama skema V2 ke nama final - asal: f03-skema-kontrak
-- bug-a3-glob-absolut: Perbaiki tes kebijakan A3: Glob absolut harus ask, kini allow - asal: f06/f17 (gagal sebelum perubahan)
 - keputusan-rute-kesehatan: Samakan rute Kesehatan kit: /kesehatan vs /kesehatan-kit; hapus alias - asal: f17
 - tes-http-run-read-only: Uji lapisan HTTP untuk galat run_read_only - asal: f14
 - isi-last-command-id: Isi lastCommandId di daftar folder setelah commandId disimpan di tabel runs - asal: rb02
@@ -139,8 +143,6 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 - rb05-lembar-folder-hp: Lembar bawah pilih folder untuk HP - asal: rb05
 - rb05-ui-critic: ui-critic untuk Run baru dan Daftar proyek (agent rb05 menyebut tidak perlu; pemilik putuskan) - asal: rb05
 - seed-07-sandbox-asli: Hubungkan impor run asli 07_Sandbox (transcriptRoot) ke npm run seed bila ada - asal: lp04
-- bug-policy-a3-glob-absolut: Tes kebijakan A3 gagal: glob absolut mengembalikan allow, harusnya ask - asal: rb04-api-mulai-run; test/policy.test.ts A3, kemungkinan path gaya Windows di Linux; berkaitan keamanan izin
-- bug-run-baru-polish: Run baru: daftar terakhir dipakai tanpa label sedang jalan; layar memuat/galat polos; tautan Run baru dari Layar proyek belum dipasang - asal: rb06-fe-run-baru
 - lp02-sisa-tindak-lanjut: Tindak lanjut lp02: FreeFlow tunggu background_tasks kosong; tipe AgentActivity web pakai kontrak; endpoint batas 200 langkah - asal: lp02-aktivitas-agent
 - hp05-tindak-lanjut-plugin: Tulis ulang langkah pasang plugin di README setelah plugin crew-control bisa dipasang (F10) - asal: hp05-dokumen-jalankan; plugin.json dan marketplace belum ada
 - hp05-tindak-lanjut-vapid: Tambah CREW_VAPID_SUBJECT di .env.example dan src/main.ts bersama fitur push - asal: hp05-dokumen-jalankan; ada di ARCHITECTURE/README tapi belum di kode
@@ -157,7 +159,6 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 - chat-teks-agent-markdown: Chat: teks agent markdown dengan tombol Salin, pesan sistem batch/limit/bad/rule - asal: ch04-fe-chat; terbuka di laporan agent
 - preview-url-docs: Betulkan URL pratinjau komponen di KOMPONEN.md dan DESIGN.md (web/preview.html) - asal: hapus-web-lama
 - ch05-screenshot: Screenshot kartu izin dan tampilan Gagal/Terputus/Jeda limit di browser (T4 2 langkah, T4b 4 langkah) - asal: ch05-fe-izin; juga alwaysRule belum diisi (kontrak Message tanpa pola), alasan panjang di TopBar terpotong 80 karakter
-- sec-low-fase1: Perbaikan low cyber: L1 batas laju serve, L3 host .ts.net, L4 replaceAll, L5 ignore agent-log - asal: cyber-fase1 L1-L5
 - park-peta-drag: Peta: geser dengan drag (sekarang hanya gulir) - asal: lp13-perbaikan-kritik
 - park-langkah-alat: Garis Langkah alat per agent Jalan (maks 1 baris) - asal: lp13-perbaikan-kritik
 - park-bersih-xyflow: Hapus @xyflow/react dan mapView.ts yang tak terpakai - asal: lp13-perbaikan-kritik
@@ -168,7 +169,6 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 - fx-fe-pengaturan-daftar-proyek: Tombol Pengaturan di Daftar proyek (onOpenSettings) belum tersambung - asal: fx-fe-pengaturan
 - pasang-usage-harness-terbuka: Usage harness: buat baris items baru bila belum ada di cermin backlog; uji jalur limit/detached - asal: pasang-usage-harness
 - kh01a-terbuka: Kesehatan kit: waktu menunggu izin di dalam sesi terhitung waktu kerja; respons belum di modul kontrak - asal: kh01a-metrik-dasar (kh01b/kh02)
-- tes-tidak-stabil-suite: Suite npm test kadang 1-2 tes gagal lalu hijau lagi: cari tes yang tidak stabil - asal: kh02-api-kesehatan
 - kh02-terbuka: API Kesehatan: drill waitMs belum memakai pertanyaan terlama (messageId); partial selalu false - asal: kh02-api-kesehatan (kh01b)
 - kh04-gaya-drill: Kesehatan kit: tata daftar asal (drill) yang masih markup polos - asal: kh04-fe-kesehatan
 - kh04-tautan-pesan: Kesehatan kit: halaman proyek membaca ?pesan= dan ?item= lalu menggulir ke sana - asal: kh04-fe-kesehatan
@@ -182,7 +182,6 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 - skrip-next-skip-checkpoint: next --skip-checkpoint di backlog.js agar mode crew tidak bergantung instruksi - asal: f10-kit-run-crew
 - rv04-uji-klik-review: Uji klik layar Review (Lightbox, catatan, Setujui) dan cek gelap/375 dengan mata - asal: rv04-ui-review; belum diuji klik; verdict gelap 2 temuan token-warna perlu dipastikan false positive
 - seed-tulis-bukti-json: Seed menulis bukti.json agar baris bukti seed tidak 403; uji symlink di OS yang mengizinkan - asal: rv02-bukti-sajikan
-- bk01-sambung-dan-ketatkan: Sambungkan port backlog ke server/Conductor dan ketatkan allowedRoots ke folder plugin - asal: bk01-port-backlog; [SEC] allowedRoots bawaan mencakup seluruh folder rumah
 - rv05-gaya-rv-md: Gaya .rv-md untuk daftar dan tabel markdown di kartu bukti - asal: rv05-fe-render-bukti
 - rv05-aset-mockup-relatif: Arahkan aset relatif mockup HTML ke /api/evidence/:id/asset - asal: rv05-fe-render-bukti
 - rv-container-review: Container yang memanggil loadBody dan mengisi ReviewView - asal: rv05-fe-render-bukti; belum ada container pemakai ReviewView
@@ -210,10 +209,13 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 - ui-tombol-berhenti-push: Tombol berhenti langganan notifikasi di panel Pengaturan - asal: sec-rendah-push-klien; hook unsubscribe() sudah ada, tombol belum
 - be-skema-sse-message-v2: Skema event SSE message masih Message v1 (milestone/decision berisiko gagal validasi) - asal: bug-run-detail-milestone-500; src/contract/messages.ts baris 92
 - sdb-skema-lama-messages-source: DB lokal lama (crew.db, demo.db, real-test.db) tanpa kolom source di tabel messages; tidak ada run backlog nyata untuk diuji - asal: qa-ulang-runs-id
+- tes-a3-glob-posix: Tambah tes A3 untuk Glob absolut gaya POSIX (/etc/*) - asal: bug-policy-a3-glob-absolut; tes A3 hanya punya kasus Glob gaya Windows
+- sec-symlink-allowedroots: Pengecekan path backlog tidak mengikuti symlink/junction (skill terpasang adalah junction ke repo kit) - asal: bk01-sambung-dan-ketatkan; risiko kecil; antrean yang gagal dijalankan dibuang, tidak dicoba ulang
 
 ## Ditolak
 
 - tl01-timeline: Layar proyek: tampilan timeline (batang agent paralel) dan tombol alih grafik/timeline (Salah status saat impor (harus diparkir); diganti tl02-timeline)
+- bug-a3-glob-absolut: Perbaiki tes kebijakan A3: Glob absolut harus ask, kini allow (Duplikat bug-policy-a3-glob-absolut)
 - nt01-tombol-bunyi: Tombol bunyi mati/hidup di Pengaturan atau NavRail, tersambung ke useNotify (Diganti fx-ui-pengaturan dan fx-fe-pengaturan)
 - park-tes-symlink-win: Tes server POST /api/runs gagal di Windows (symlink EPERM) (Diganti fx-tes-symlink-win)
 - fx-selidiki-e2e-f5-03b: Selidiki e2e F5-03b yang gagal sekali di putaran penuh (duplikat fx-selidiki-flaky-laju (F5-03b))

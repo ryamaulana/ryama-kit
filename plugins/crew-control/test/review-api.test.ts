@@ -5,7 +5,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import http from 'node:http';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { Harness } from '../src/harness/index.js';
@@ -48,11 +47,8 @@ async function setup() {
   const harness = new Harness({ store, hookBaseUrl: 'http://127.0.0.1:1', bin: process.execPath, binArgs: [FAKE], maxRuns: 2 });
   new FreeFlow({ harness, graceMs: 150 }); // menutup sesi yang diam, seperti main.ts
   const app = createApp({ store, harness, workRoot: root, maxRuns: 2 });
-  const srv = http.createServer();
-  await new Promise<void>((r) => srv.listen(0, '127.0.0.1', r));
-  const port = (srv.address() as { port: number }).port;
-  await new Promise((r) => srv.close(r));
-  await app.listen({ port, host: '127.0.0.1' });
+  await app.listen({ port: 0, host: '127.0.0.1' }); // port 0 langsung: probe lalu close memicu EADDRINUSE saat paralel
+  const port = (app.server.address() as { port: number }).port;
   const call = async (method: string, url: string, body?: unknown) => {
     const r = await fetch(`http://127.0.0.1:${port}${url}`, { method, headers: { 'content-type': 'application/json' }, body: method === 'GET' ? undefined : JSON.stringify(body ?? {}) });
     return { status: r.status, j: (await r.json()) as any };

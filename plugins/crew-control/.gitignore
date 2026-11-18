@@ -2,3 +2,4 @@ node_modules/
 data/
 .env
 web/dist/
+.claude/agent-log.txt

@@ -1,0 +1,10 @@
+flowchart TD
+  R[Permintaan masuk] --> U{Peer loopback dan ada Tailscale-User-Login?}
+  U -- ya --> K1[kunci = ts:login]
+  U -- tidak --> K2[kunci = alamat peer]
+  K1 --> M{POST/PUT/DELETE di luar /hook?}
+  K2 --> M
+  M -- ya, jatah habis --> X1[429 rate_limited]
+  M --> S{GET /api/runs/:id/events?}
+  S -- sudah 10 terbuka --> X2[429 too_many_streams]
+  S -- ok --> OK[lanjut ke rute]

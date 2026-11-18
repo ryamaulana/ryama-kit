@@ -2603,13 +2603,14 @@
       "title": "Perbaiki tes kebijakan A3: Glob absolut harus ask, kini allow",
       "type": "be",
       "agent": "be",
-      "status": "parked",
+      "status": "rejected",
       "needs": [],
       "criteria": [],
       "context": [],
       "value": "mid",
       "size": "m",
-      "notes": "asal: f06/f17 (gagal sebelum perubahan)"
+      "notes": "asal: f06/f17 (gagal sebelum perubahan)",
+      "reason": "Duplikat bug-policy-a3-glob-absolut"
     },
     {
       "id": "keputusan-rute-kesehatan",
@@ -2738,26 +2739,36 @@
       "title": "Tes kebijakan A3 gagal: glob absolut mengembalikan allow, harusnya ask",
       "type": "be",
       "agent": "be",
-      "status": "parked",
+      "status": "done",
       "needs": [],
       "criteria": [],
       "context": [],
-      "value": "mid",
+      "value": "high",
       "size": "m",
-      "notes": "asal: rb04-api-mulai-run; test/policy.test.ts A3, kemungkinan path gaya Windows di Linux; berkaitan keamanan izin"
+      "notes": "asal: rb04-api-mulai-run; berkaitan keamanan izin; menggantikan bug-a3-glob-absolut",
+      "done": "Glob dengan path absolut (gaya Windows dan POSIX) menghasilkan ask; test/policy.test.ts A3 hijau; npm test hijau.",
+      "attempts": 1,
+      "startedAt": "2026-11-18T03:59:52.878Z",
+      "evidence": "npm test 350 lulus/0 gagal/1 dilewati; policy.ts sudah menolak glob absolut (tanpa perubahan kode); docs/bukti/bug-policy-a3-glob-absolut/bukti.json",
+      "finishedAt": "2026-11-18T04:01:05.542Z"
     },
     {
       "id": "bug-run-baru-polish",
       "title": "Run baru: daftar terakhir dipakai tanpa label sedang jalan; layar memuat/galat polos; tautan Run baru dari Layar proyek belum dipasang",
       "type": "fe",
       "agent": "fe",
-      "status": "parked",
+      "status": "done",
       "needs": [],
       "criteria": [],
       "context": [],
       "value": "mid",
       "size": "m",
-      "notes": "asal: rb06-fe-run-baru"
+      "notes": "asal: rb06-fe-run-baru",
+      "done": "Label sedang jalan tampil di daftar terakhir dipakai; state memuat dan galat bergaya; tautan Run baru dari Layar proyek berfungsi; screenshot desktop dan 375; tes hijau.",
+      "attempts": 1,
+      "startedAt": "2026-11-18T04:10:59.119Z",
+      "evidence": "npm test 357 lulus/0 gagal; tsc bersih; e2e bug-run-baru-polish 2 lulus; screenshot 1440+375 di docs/bukti/bug-run-baru-polish/",
+      "finishedAt": "2026-11-18T04:17:29.138Z"
     },
     {
       "id": "lp02-sisa-tindak-lanjut",
@@ -3016,13 +3027,18 @@
       "title": "Perbaikan low cyber: L1 batas laju serve, L3 host .ts.net, L4 replaceAll, L5 ignore agent-log",
       "type": "be",
       "agent": "be",
-      "status": "parked",
+      "status": "done",
       "needs": [],
       "criteria": [],
       "context": [],
-      "value": "mid",
+      "value": "high",
       "size": "m",
-      "notes": "asal: cyber-fase1 L1-L5"
+      "notes": "asal: cyber-fase1 L1-L5",
+      "done": "L1, L3, L4, L5 dari cyber-fase1 diperbaiki, masing-masing dengan tes; npm test hijau.",
+      "attempts": 1,
+      "startedAt": "2026-11-18T04:01:05.911Z",
+      "evidence": "npm test 355 lulus/0 gagal; test/security-low.test.ts 5 tes; docs/bukti/sec-low-fase1/bukti.json; agent-log.txt dilepas dari git (git rm --cached, perlu commit)",
+      "finishedAt": "2026-11-18T04:03:00.617Z"
     },
     {
       "id": "nt01-tombol-bunyi",
@@ -3531,16 +3547,21 @@
     },
     {
       "id": "tes-tidak-stabil-suite",
-      "title": "Suite npm test kadang 1-2 tes gagal lalu hijau lagi: cari tes yang tidak stabil",
+      "title": "Suite npm test kadang 1-2 tes gagal lalu hijau lagi: cari tes yang tidak stabil (termasuk GET /api/kit-health saat paralel)",
       "type": "be",
       "agent": "be",
-      "status": "parked",
+      "status": "done",
       "needs": [],
       "criteria": [],
       "context": [],
       "value": "mid",
       "size": "m",
-      "notes": "asal: kh02-api-kesehatan"
+      "notes": "asal: kh02-api-kesehatan; mencakup flaky-kit-health-api",
+      "done": "Penyebab tes tidak stabil ditemukan dan diperbaiki; npm test dijalankan 3 kali berturut-turut hijau.",
+      "attempts": 1,
+      "startedAt": "2026-11-18T04:17:29.356Z",
+      "evidence": "npm test 3x berturut-turut 357 lulus/0 gagal; 2 penyebab di tes (race port, race timing free-flow); docs/bukti/tes-tidak-stabil-suite/bukti.json",
+      "finishedAt": "2026-11-18T04:26:06.341Z"
     },
     {
       "id": "kh02-terbuka",
@@ -3867,13 +3888,19 @@
       "title": "Sambungkan port backlog ke server/Conductor dan ketatkan allowedRoots ke folder plugin",
       "type": "be",
       "agent": "be",
-      "status": "parked",
+      "status": "done",
       "needs": [],
       "criteria": [],
       "context": [],
-      "value": "mid",
+      "value": "high",
       "size": "m",
-      "notes": "asal: bk01-port-backlog; [SEC] allowedRoots bawaan mencakup seluruh folder rumah"
+      "notes": "asal: bk01-port-backlog; [SEC] jalur 2 (disetujui pemilik)",
+      "model": "opus",
+      "done": "allowedRoots hanya folder plugin (bukan seluruh folder rumah); port backlog tersambung ke server/Conductor; tes penolakan path di luar folder; npm test hijau.",
+      "attempts": 1,
+      "startedAt": "2026-11-18T04:03:00.812Z",
+      "evidence": "npm test 357 lulus/0 gagal; tsc bersih; allowedRoots hanya ~/.claude/skills|plugins; BacklogFlow jalankan antrean setelah sesi; docs/bukti/bk01-sambung-dan-ketatkan/bukti.json",
+      "finishedAt": "2026-11-18T04:10:58.716Z"
     },
     {
       "id": "rv05-gaya-rv-md",
@@ -4629,7 +4656,33 @@
       "origin": "perbaikan",
       "fixOf": "qa-ulang-f8-02-03",
       "reason": "Pemilik 18 Nov: Fase 2 ditutup; F8-03 kini tidak menghitung item dokumen kit (PRD 1.3)"
+    },
+    {
+      "id": "tes-a3-glob-posix",
+      "title": "Tambah tes A3 untuk Glob absolut gaya POSIX (/etc/*)",
+      "type": "be",
+      "agent": "be",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: bug-policy-a3-glob-absolut; tes A3 hanya punya kasus Glob gaya Windows"
+    },
+    {
+      "id": "sec-symlink-allowedroots",
+      "title": "Pengecekan path backlog tidak mengikuti symlink/junction (skill terpasang adalah junction ke repo kit)",
+      "type": "be",
+      "agent": "be",
+      "status": "parked",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "notes": "asal: bk01-sambung-dan-ketatkan; risiko kecil; antrean yang gagal dijalankan dibuang, tidak dicoba ulang"
     }
   ],
-  "updatedAt": "2026-11-18T03:52:58.589Z"
+  "updatedAt": "2026-11-18T04:26:06.346Z"
 }

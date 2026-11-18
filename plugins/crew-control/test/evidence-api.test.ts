@@ -4,7 +4,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import http from 'node:http';
 import path from 'node:path';
 import { Harness } from '../src/harness/index.js';
 import { createApp } from '../src/server.js';
@@ -46,11 +45,8 @@ async function setup() {
   store.saveEvidence({ id: 'evx', projectId: pid, itemKey: 'it1', kind: 'image', path: 'docs/bukti/it1/rahasia.txt', caption: 'Tak terdaftar.', size: 1, present: true, checkedAt: '2026-01-01T00:00:00.000Z' });
   const harness = new Harness({ store, hookBaseUrl: 'http://127.0.0.1:1', bin: process.execPath, binArgs: [FAKE], maxRuns: 1 });
   const app = createApp({ store, harness, workRoot: root, maxRuns: 1 });
-  const srv = http.createServer();
-  await new Promise<void>((r) => srv.listen(0, '127.0.0.1', r));
-  const port = (srv.address() as { port: number }).port;
-  await new Promise((r) => srv.close(r));
-  await app.listen({ port, host: '127.0.0.1' });
+  await app.listen({ port: 0, host: '127.0.0.1' }); // port 0 langsung: probe lalu close memicu EADDRINUSE saat paralel
+  const port = (app.server.address() as { port: number }).port;
   const get = async (url: string) => { const r = await fetch(`http://127.0.0.1:${port}${url}`); const t = Buffer.from(await r.arrayBuffer()); return { status: r.status, h: r.headers, t }; };
   return { get, link, close: async () => { harness.shutdown(); await app.close(); } };
 }

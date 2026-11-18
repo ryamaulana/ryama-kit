@@ -1,0 +1,4 @@
+{ "item": "bk01-sambung-dan-ketatkan", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/bk01-sambung-dan-ketatkan/alur.mmd", "caption": "Alur port backlog dari server dan BacklogFlow, antrean yang di-flush saat sesi berakhir, dan cek skrip yang hanya menerima folder plugin." },
+  { "kind": "tests", "path": "docs/bukti/bk01-sambung-dan-ketatkan/tes.json", "caption": "Suite penuh lulus, termasuk tes penolakan path di luar folder plugin dan tes antrean tulis yang tidak hilang." }
+]}

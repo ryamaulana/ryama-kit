@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useMutation } from '@tanstack/react-query';
 import type { Batch, Message, MessageV2, ToolEvent } from '../../../../src/contract/messages.js';
 import type { Run } from '../../../../src/contract/runs.js';
@@ -10,12 +10,13 @@ import { EDIT_MILESTONE_PREFIX, answerFailure, decisionAnswer, milestoneAnswer, 
 interface Props {
   run: Run; messages: (Message | MessageV2)[]; tools: ToolEvent[]; batches: Batch[];
   /** id run terakhir proyek; beda dengan run ini = Baca saja. */
-  latestRunId: string | null; projectId: string; limitResetAt: string | null;
+  latestRunId: string | null; projectId: string; projectPath: string; limitResetAt: string | null;
   tab: SideTab; onTabChange: (t: SideTab) => void; waiting: number; detail: ReactNode; tabs?: boolean;
 }
 
 /** Chat layar proyek: jawab kartu pertanyaan, kotak ketik (draf per run), banner Baca saja. UX 5b. */
-export function ChatContainer({ run, messages, tools, batches, latestRunId, projectId, limitResetAt, tab, onTabChange, waiting, detail, tabs }: Props) {
+export function ChatContainer({ run, messages, tools, batches, latestRunId, projectId, projectPath, limitResetAt, tab, onTabChange, waiting, detail, tabs }: Props) {
+  const navigate = useNavigate();
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [conflicts, setConflicts] = useState<ReadonlySet<string>>(new Set());
   const [error, setError] = useState<string | null>(null);
@@ -82,6 +83,7 @@ export function ChatContainer({ run, messages, tools, batches, latestRunId, proj
           mode, value: draft, sending: send.isPending,
           onChange: (v) => setDrafts((d) => ({ ...d, [run.id]: v })),
           onSend: () => send.mutate(draft.trim()),
+          onNewRun: () => navigate(`/baru?folder=${encodeURIComponent(projectPath)}`),
         }}
       />
       {readOnly && <Link to={`/proyek/${projectId}`}>Buka run terakhir</Link>}

@@ -1,0 +1,3 @@
+{"item":"tes-tidak-stabil-suite","entries":[
+{"kind":"mermaid","path":"docs/bukti/tes-tidak-stabil-suite/alur.mmd","caption":"Dua penyebab tes tidak stabil dan perbaikannya."},
+{"kind":"tests","path":"docs/bukti/tes-tidak-stabil-suite/tes.json","caption":"npm test tiga kali berturut-turut hijau, 357 lulus."}]}

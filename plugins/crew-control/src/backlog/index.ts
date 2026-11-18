@@ -40,17 +40,18 @@ export interface BacklogPortOptions {
   /** true bila ada sesi berjalan di proyek ini: tulis diantrekan. */
   sessionActive?: (projectDir: string) => boolean;
   home?: string;
-  /** Skrip CLI harus berada di bawah salah satu akar ini (default: ~/.claude). */
+  /** Skrip CLI harus berada di bawah salah satu akar ini (default: folder plugin ~/.claude/skills dan ~/.claude/plugins). */
   allowedRoots?: string[];
   /** Pengganti execFileSync (tes). */
   exec?: (cmd: string, args: string[], cwd: string) => void;
 }
 
-const isInside = (root: string, p: string) => { const r = path.relative(root, p); return !r.startsWith('..') && !path.isAbsolute(r); };
-
+/** p berada DI DALAM root (bukan root itu sendiri, bukan ../, bukan drive/UNC lain). */
+const isInside = (root: string, p: string) => { const r = path.relative(root, p); return !!r && r !== '..' && !r.startsWith('..' + path.sep) && !path.isAbsolute(r); };
 export function createBacklogPort(opts: BacklogPortOptions = {}) {
   const home = opts.home ?? os.homedir();
-  const roots = (opts.allowedRoots ?? [path.join(home, '.claude'), home]).map((r) => path.resolve(r));
+  // Cek leksikal (path.resolve membuang ..), bukan realpath: skill kit dipasang sebagai junction ke repo kit, jadi tautan di folder plugin sah.
+  const roots = (opts.allowedRoots ?? [path.join(home, '.claude', 'skills'), path.join(home, '.claude', 'plugins')]).map((r) => path.resolve(r));
   const exec = opts.exec ?? ((cmd, args, cwd) => { execFileSync(cmd, args, { cwd, shell: false, stdio: 'pipe', encoding: 'utf8', windowsHide: true, timeout: 30_000 }); });
   const queues = new Map<string, BacklogOp[]>();
 

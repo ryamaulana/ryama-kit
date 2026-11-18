@@ -45,6 +45,22 @@ export class BacklogFlow {
     o.harness.onSessionDone = (run) => prev?.(run) || this.afterEdit(run) || this.afterBatch(run);
     const prevLimit = o.harness.limitRestart;
     o.harness.limitRestart = (run) => prevLimit?.(run) ?? this.repeatBatch(run);
+    // 'end' = proses sesi sudah keluar (semua jenis akhir): tulis yang diantrekan selama sesi diterapkan sebelum onSessionDone membaca snapshot
+    const prevTurn = o.harness.onTurn;
+    o.harness.onTurn = (runId, ev) => { prevTurn?.(runId, ev); if (ev === 'end') this.flushQueued(runId); };
+  }
+
+  /** Antrean tulis port (selama sesi berjalan) dijalankan; galat dicatat di Chat agar tidak hilang diam-diam. */
+  private flushQueued(runId: string) {
+    const run = this.o.store.getRun(runId);
+    if (!run || !this.o.port.pending(run.project)) return;
+    try {
+      const r = this.o.port.flush(run.project, this.cfg(runId));
+      this.system(runId, `${r.applied} perubahan backlog yang tertunda diterapkan.`);
+    } catch (e) {
+      console.error(e);
+      this.system(runId, `Perubahan backlog yang tertunda gagal diterapkan: ${(e as Error).message}`);
+    }
   }
 
   /** projectDir sudah divalidasi (resolveProject). 409 no_backlog bila tanpa backlog atau tanpa item tersisa. */

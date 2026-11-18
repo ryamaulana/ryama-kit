@@ -33,9 +33,11 @@ export function isAllowedHost(hostHeader: string | undefined, extra: string[] = 
   if (!hostHeader) return false;
   const h = hostnameOf(hostHeader);
   if (h === 'localhost' || h === '127.0.0.1' || h === '::1') return true;
-  if (h.endsWith('.ts.net')) return true;
+  const ex = extra.map((e) => e.toLowerCase());
+  // L3: bila CREW_ALLOWED_HOSTS memuat nama .ts.net tepat, wildcard *.ts.net mati dan hanya nama itu yang diterima.
+  if (h.endsWith('.ts.net') && !ex.some((e) => e.endsWith('.ts.net'))) return true;
   if (net.isIP(h) && isAllowedPeer(h)) return true;
-  return extra.map((e) => e.toLowerCase()).includes(h);
+  return ex.includes(h);
 }
 
 /** Origin harus sama dengan Host permintaan, atau ada di daftar yang dipercaya (mis. proxy dev Vite). */
@@ -81,17 +83,29 @@ export function createRateLimiter(max = 60, windowMs = 60_000, now: () => number
   };
 }
 
+const MAX_STREAMS = 10;
+
 /** Dipasang setelah lapisan peer/Host/Origin di server.ts. Hook claude (/hook/, loopback + token) tidak dibatasi laju. */
 export function installNetworkSecurity(app: FastifyInstance, o: { tailscaleUsers?: string[] } = {}) {
   const allow = createRateLimiter();
+  const streams = new Map<string, number>(); // SSE terbuka per klien (L1)
   const deny = (reply: FastifyReply, status: number, code: string, message: string) => reply.code(status).send({ error: { code, message } });
   app.addHook('onRequest', async (req, reply) => {
     const login = req.headers['tailscale-user-login'];
     if (!isAllowedTailscaleUser(req.headers.host, Array.isArray(login) ? login[0] : login, req.socket.remoteAddress, o.tailscaleUsers ?? [])) {
       return deny(reply, 403, 'forbidden_user', 'Pengguna Tailscale tidak diizinkan.');
     }
-    if (req.method !== 'GET' && req.method !== 'HEAD' && !req.url.startsWith('/hook/') && !allow(stripV4Mapped(req.socket.remoteAddress ?? ''))) {
+    // L1: lewat tailscale serve semua peer = loopback, jadi kunci per Tailscale-User-Login (hanya dipercaya dari loopback).
+    const peer = stripV4Mapped(req.socket.remoteAddress ?? '');
+    const who = isLoopback(peer) && typeof login === 'string' && login.trim() ? `ts:${login.trim().toLowerCase()}` : peer;
+    if (req.method !== 'GET' && req.method !== 'HEAD' && !req.url.startsWith('/hook/') && !allow(who)) {
       return deny(reply, 429, 'rate_limited', 'Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.');
+    }
+    if (req.method === 'GET' && /^\/api\/runs\/[^/?]+\/events(\?|$)/.test(req.url)) {
+      const n = streams.get(who) ?? 0;
+      if (n >= MAX_STREAMS) return deny(reply, 429, 'too_many_streams', 'Terlalu banyak sambungan langsung terbuka. Tutup sebagian lalu coba lagi.');
+      streams.set(who, n + 1);
+      req.raw.on('close', () => { const m = (streams.get(who) ?? 1) - 1; if (m > 0) streams.set(who, m); else streams.delete(who); });
     }
   });
   app.addHook('onSend', async (_req, reply, payload) => {

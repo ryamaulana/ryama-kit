@@ -1,0 +1,1 @@
+{ "passed": 2, "failed": 0, "command": "npx playwright test -c playwright.config.ts bug-run-baru-polish (di folder tests)", "files": ["tests/e2e/bug-run-baru-polish.spec.ts"] }
