@@ -48,8 +48,11 @@ export function summarize(store: Store, workRoot: string, p: ReturnType<typeof k
 
 export function detail(store: Store, workRoot: string, defaultBatchSize: number, p: ReturnType<typeof known>[number]): Project {
   const readyMilestoneId = store.listMilestones(p.id).find((m) => m.status === 'ready_review')?.id ?? null;
+  const sum = summarize(store, workRoot, p);
+  // Proyek lama dari sesi desktop belum menyimpan tim: pakai tim run terakhirnya (desktop.ts menyimpan tim default di run).
+  const teamId = p.teamId ?? (sum.latestRunId ? store.runTeamId(sum.latestRunId) : null);
   return {
-    ...summarize(store, workRoot, p), batchSize: effectiveBatchSize(store, defaultBatchSize, p), teamId: p.teamId,
+    ...sum, batchSize: effectiveBatchSize(store, defaultBatchSize, p), teamId,
     rules: store.listRules(p.id).map((r) => ({ id: r.id, tool: r.tool, pattern: r.pattern ?? '', createdAt: r.createdAt })), readyMilestoneId,
   };
 }

@@ -166,7 +166,8 @@ export class DesktopSessions {
     store.saveRun(run, { projectId: pid, teamId, title: 'Sesi desktop', origin: 'desktop' });
     if (isInside(root, dir, true)) { // di luar folder kerja: tampil dengan path asli lewat run saja, tanpa entri proyek
       const old = store.getProject(pid);
-      store.saveProject({ id: pid, path: dir, name, teamId: old?.teamId ?? null, batchSize: old?.batchSize ?? null, lastCommandId: old?.lastCommandId ?? null, lastActivityAt: run.startedAt });
+      // Proyek yang lahir dari sesi desktop ikut tim run-nya (tim default), supaya layar proyek bisa memuat agent tim.
+      store.saveProject({ id: pid, path: dir, name, teamId: old?.teamId ?? teamId, batchSize: old?.batchSize ?? null, lastCommandId: old?.lastCommandId ?? null, lastActivityAt: run.startedAt });
     }
     if (!store.getSession(b.session_id)) {
       store.saveSession({ id: b.session_id, runId: run.id, batchId: null, kind: 'desktop', startedAt: run.startedAt, endedAt: null, end: null, modelUsed: null, tokens: { ...ZERO } });
