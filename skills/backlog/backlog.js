@@ -4,7 +4,7 @@
 // Perintah: init | import <file|-> | add | list | ready | next | start <id> | done <id> --evidence "..."
 //           fail <id> --reason "..." | decide <id> --answer "..." | reject <id> --reason "..." | unpark <id> | retry <id>
 //           set <id[,id2]> --model opus|sonnet|haiku [--size s|m|l] | validate | md | status
-//           waves [--milestone <id>] [--json] | packet <id[,id2]> | melar [--milestone <id>] | config
+//           waves [--milestone <id>] [--json] | packet <id[,id2]> | melar [--milestone <id>] | laporan [--milestone a,b] | config
 //           worktree buat <id> | worktree gabung <id> | worktree hapus <id> | worktree daftar | fase [--json]
 // Konfigurasi proyek opsional: docs/kit.json (lihat skill backlog, bagian "kit.json").
 const fs = require('fs'), path = require('path');
@@ -94,6 +94,9 @@ const sorter = (db) => {
 };
 const readyList = (db, ms) => db.items.filter((i) => isReady(db, i) && (!ms || i.milestone === ms)).sort(sorter(db));
 const msFlag = () => (typeof flags.milestone === 'string' ? flags.milestone : undefined);
+// --milestone boleh berisi beberapa fase dipisah koma (mis. backend,ui: dua fase yang berjalan bersamaan).
+const msList = () => { const m = msFlag(); return m ? m.split(',').map((x) => x.trim()).filter(Boolean) : null; };
+const inMs = (i, L) => !L || L.includes(i.milestone);
 
 function render(db) {
   const c = (s) => db.items.filter((i) => i.status === s);
@@ -127,7 +130,7 @@ const HEMAT = [
   '- Self-check sebelum melapor: pastikan setiap file yang kamu klaim dibuat/diubah memang ada (ls), dan jalankan perintah "Verifikasi otomatis" paket sekali lagi. Tulis `Self-check: LULUS` atau `Self-check: GAGAL (<apa>)`. Jangan melapor selesai bila GAGAL.',
   '- Konteks hampir penuh atau harus berhenti sebelum selesai: jangan memaksa. Akhiri dengan blok `CHECKPOINT: selesai=<bagian yang sudah> | sedang=<yang sedang dikerjakan> | berikut=<langkah berikutnya> | bukti=<file/tes>`; orkestrator memulai agent segar dari situ.',
   '- Gagal: akhiri dengan `GAGAL: <penyebab> | opsi: <1-3 opsi pemulihan>` supaya orkestrator bisa memilih (ulang, agent lain, atau tanya pemilik).',
-  '- Temuan di luar item ini (bug kecil, ide, rapikan nanti) jangan dikerjakan dan jangan jadi item: tulis satu baris di docs/TEMUAN.md (tanggal | item | temuan | berat: rendah/sedang/tinggi).',
+  '- Temuan di luar item ini (bug kecil, ide, rapikan nanti) jangan dikerjakan dan jangan jadi item: tulis di laporanmu satu baris per temuan dengan awalan `TEMUAN: <temuan> | berat: rendah/sedang/tinggi`. Orkestrator yang menulisnya ke docs/TEMUAN.md (agent paralel tidak menulis berkas bersama).',
   '- Ubah hanya file dalam daftar "File" paket ini (agent lain mungkin sedang mengerjakan file lain secara paralel). Perlu file lain: sebut di laporan, jangan diubah.',
   '- Laporan akhir maks 15 baris: hasil, bukti (perintah yang dijalankan + angka lulus/gagal, atau path), masalah terbuka. Tanpa salinan kode, log panjang, atau ringkasan ulang dokumen.',
 ].join('\n');
@@ -286,9 +289,9 @@ switch (cmd) {
     // Gelombang (pola GSD): item yang semua needs-nya selesai atau ada di gelombang lebih awal masuk gelombang berikutnya.
     // Dalam satu gelombang, item paralel hanya bila daftar File-nya tidak tumpang tindih, maks paralel.maks_agent sekaligus.
     // Item verifikasi, keputusan pemilik, dan item tanpa daftar File berjalan sendiri (kelompok tunggal).
-    const db = load(), cfg = kitConfig(), ms = msFlag(), m = byId(db);
+    const db = load(), cfg = kitConfig(), ms = msFlag(), msL = msList(), m = byId(db);
     const maks = cfg.paralel && cfg.paralel.aktif === false ? 1 : Math.max(1, Number((cfg.paralel || {}).maks_agent) || 3);
-    const open = db.items.filter((i) => ['todo', 'running', 'failed'].includes(i.status) && (!ms || i.milestone === ms));
+    const open = db.items.filter((i) => ['todo', 'running', 'failed'].includes(i.status) && inMs(i, msL));
     const lvl = {}; const openIds = new Set(open.map((i) => i.id));
     const level = (it, seen = new Set()) => {
       if (lvl[it.id]) return lvl[it.id]; if (seen.has(it.id)) return 1; seen.add(it.id);
@@ -299,15 +302,19 @@ switch (cmd) {
     const blocked = (i) => (i.needs || []).some((n) => m[n] && !openIds.has(n) && m[n].status !== 'done');
     const norm = (f) => String(f).replace(/\\/g, '/').replace(/\/+$/, '') + '/';
     const overlap = (a, b) => (a.files || []).some((x) => (b.files || []).some((y) => norm(x).startsWith(norm(y)) || norm(y).startsWith(norm(x))));
-    const solo = (i) => VERIFY.has(i.type) || i.checkpoint || !(i.files && i.files.length) || /e2e|playwright/i.test(`${i.done || ''} ${(i.context || []).join(' ')}`);
+    // Verifikasi baca-saja (review kode, keamanan, kritik UI, audit) tidak mengubah kode dan tidak memakai port: boleh satu gelombang bersama.
+    // qa/e2e tetap sendiri (server, port, database tes).
+    const readOnly = (i) => !i.checkpoint && (['review', 'review-kode', 'sec', 'audit-akhir'].includes(i.type) || ['ui-critic', 'cyber'].includes(i.agent)) && !/e2e|playwright/i.test(`${i.done || ''}`);
+    const solo = (i) => (VERIFY.has(i.type) && !readOnly(i)) || i.checkpoint || !(i.files && i.files.length) || /e2e|playwright/i.test(`${i.done || ''} ${(i.context || []).join(' ')}`);
     const waves = [];
     const levels = [...new Set(Object.values(lvl))].sort((a, b) => a - b);
     for (const L of levels) {
       const items = open.filter((i) => lvl[i.id] === L).sort(sorter(db));
       const groups = [];
       for (const it of items) {
+        if (readOnly(it)) { const g = groups.find((gr) => gr.length < maks && readOnly(gr[0])); if (g) g.push(it); else groups.push([it]); continue; }
         if (solo(it)) { groups.push([it]); continue; }
-        const g = groups.find((gr) => gr.length < maks && !solo(gr[0]) && gr.every((x) => !overlap(x, it)));
+        const g = groups.find((gr) => gr.length < maks && !solo(gr[0]) && !readOnly(gr[0]) && gr.every((x) => !overlap(x, it)));
         if (g) g.push(it); else groups.push([it]);
       }
       groups.forEach((g) => waves.push({ level: L, items: g.map((i) => ({ id: i.id, agent: i.agent, model: effModel(i, cfg), files: i.files || [], blocked: blocked(i) })) }));
@@ -315,15 +322,15 @@ switch (cmd) {
     if (flags.json) { console.log(JSON.stringify({ maks_agent: maks, waves }, null, 2)); break; }
     if (!waves.length) { console.log('(tidak ada item terbuka' + (ms ? ' di milestone ' + ms : '') + ')'); break; }
     waves.forEach((w, k) => console.log(`Gelombang ${k + 1} (tingkat ${w.level}${w.items.length > 1 ? ', paralel ' + w.items.length : ''}): ${w.items.map((x) => x.id + (x.blocked ? ' [tertahan]' : '')).join(', ')}`));
-    const noFiles = open.filter((i) => !VERIFY.has(i.type) && !i.checkpoint && !(i.files && i.files.length));
+    const noFiles = open.filter((i) => !VERIFY.has(i.type) && !readOnly(i) && !i.checkpoint && !(i.files && i.files.length));
     if (noFiles.length) console.log(`catatan: ${noFiles.length} item tanpa daftar File berjalan sendiri (isi files agar bisa paralel): ${noFiles.map((i) => i.id).join(', ')}`);
     break;
   }
   case 'melar': {
     // Rem melar C: item tambahan (ditambah/perbaikan, tidak termasuk ditolak/diparkir) dibanding item asli per milestone.
-    const db = load(), cfg = kitConfig(), batas = Number((cfg.rem_melar || {}).batas_tambahan_persen) || 20, ms = msFlag();
+    const db = load(), cfg = kitConfig(), batas = Number((cfg.rem_melar || {}).batas_tambahan_persen) || 20, msL = msList();
     const live = (i) => i.status !== 'rejected' && i.status !== 'parked';
-    const groups = ms ? [ms] : [...new Set(db.items.filter(live).map((i) => i.milestone || '(tanpa milestone)'))];
+    const groups = msL ? msL : [...new Set(db.items.filter(live).map((i) => i.milestone || '(tanpa milestone)'))];
     let over = false;
     for (const g of groups) {
       const xs = db.items.filter((i) => live(i) && (i.milestone || '(tanpa milestone)') === g);
@@ -383,10 +390,52 @@ switch (cmd) {
     const db = load(); const ms = db.milestones || [];
     const rows = ms.map((m) => { const xs = db.items.filter((i) => i.milestone === m.id && i.status !== 'rejected' && i.status !== 'parked'); const open = xs.filter((i) => i.status !== 'done');
       return { id: m.id, name: m.name, kind: m.kind, total: xs.length, terbuka: open.length, gagal: open.filter((i) => i.status === 'failed').length }; });
-    const next = rows.find((r) => r.terbuka > 0);
-    if (flags.json) { console.log(JSON.stringify({ fase: rows, berikutnya: next ? next.id : null }, null, 2)); break; }
+    // Backend dan UI (fase berurutan dalam rencana) berjalan bersamaan: fase berikutnya = rangkaian fase terbuka berjenis Backend/UI yang bersebelahan.
+    const firstOpen = rows.findIndex((r) => r.terbuka > 0);
+    let nextIds = firstOpen < 0 ? [] : [rows[firstOpen].id];
+    const BU = /^(backend|ui)$/i;
+    if (firstOpen >= 0 && BU.test(rows[firstOpen].kind || '')) for (let k = firstOpen + 1; k < rows.length && BU.test(rows[k].kind || '') && rows[k].kind.toLowerCase() !== rows[firstOpen].kind.toLowerCase(); k++) { if (rows[k].terbuka > 0) nextIds.push(rows[k].id); }
+    const next = firstOpen >= 0 ? rows[firstOpen] : null;
+    if (flags.json) { console.log(JSON.stringify({ fase: rows, berikutnya: nextIds.length ? nextIds.join(',') : null }, null, 2)); break; }
     rows.forEach((r) => console.log(`${r.id}\t${r.kind}\t${r.total - r.terbuka}/${r.total} selesai${r.gagal ? ', gagal ' + r.gagal : ''}`));
-    console.log(next ? `berikutnya: ${next.id}` : 'semua fase selesai'); break;
+    console.log(next ? `berikutnya: ${nextIds.join(',')}${nextIds.length > 1 ? ' (bersamaan: --milestone ' + nextIds.join(',') + ')' : ''}` : 'semua fase selesai'); break;
+  }
+  case 'laporan': {
+    // Metrik run dengan format STATE.md GSD (Velocity + By Phase: Plans | Total | Avg/Plan), ditambah kolom yang GSD tidak catat
+    // (paralel efektif, tambahan, ulang) supaya angka ryama-kit bisa dibandingkan langsung dengan proyek GSD.
+    const db = load(), ms = db.milestones || [], msL = msList();
+    const T = (s) => (s ? Date.parse(s) : NaN);
+    const its = db.items.filter((i) => inMs(i, msL) && i.status === 'done' && !isNaN(T(i.startedAt)) && !isNaN(T(i.finishedAt)));
+    const union = (xs) => { const iv = xs.map((i) => [T(i.startedAt), T(i.finishedAt)]).sort((a, b) => a[0] - b[0]); let tot = 0, s = null, e = null;
+      for (const [a, b] of iv) { if (s === null || a > e) { if (s !== null) tot += e - s; s = a; e = b; } else e = Math.max(e, b); } if (s !== null) tot += e - s; return tot; };
+    const sum = (xs) => xs.reduce((n, i) => n + (T(i.finishedAt) - T(i.startedAt)), 0);
+    const maxPar = (xs) => { const ev = []; xs.forEach((i) => { ev.push([T(i.startedAt), 1]); ev.push([T(i.finishedAt), -1]); }); ev.sort((a, b) => a[0] - b[0] || a[1] - b[1]); let c = 0, m = 0; ev.forEach(([, d]) => { c += d; m = Math.max(m, c); }); return m; };
+    const mnt = (ms_) => Math.round(ms_ / 60000);
+    const jam = (ms_) => (ms_ / 3600000).toFixed(1) + ' jam';
+    const span = (xs) => (xs.length ? Math.max(...xs.map((i) => T(i.finishedAt))) - Math.min(...xs.map((i) => T(i.startedAt))) : 0);
+    const rows = (ms.length ? ms : [{ id: undefined, name: '(tanpa milestone)' }]).filter((m) => !msL || msL.includes(m.id)).map((m) => {
+      const all = db.items.filter((i) => (m.id ? i.milestone === m.id : !i.milestone) && i.status !== 'rejected');
+      const xs = its.filter((i) => (m.id ? i.milestone === m.id : !i.milestone));
+      const add = all.filter((i) => i.origin && i.origin !== 'asli' && !(/perbaikan/i.test(m.kind || m.name || '') && i.origin === 'perbaikan')).length;
+      return { fase: m.id || '-', jenis: m.kind || '-', item: xs.length, total: union(xs), rata: xs.length ? sum(xs) / xs.length : 0, rentang: span(xs), par: union(xs) ? sum(xs) / union(xs) : 0, maks: maxPar(xs), tambahan: add, ulang: all.filter((i) => (i.attempts || 1) > 1).length, parkir: all.filter((i) => i.status === 'parked').length };
+    }).filter((r) => r.item || r.tambahan || r.parkir);
+    const tot = union(its), agen = sum(its), allLive = db.items.filter((i) => inMs(i, msL) && i.status !== 'rejected');
+    const out = [];
+    out.push('## Performance Metrics (format STATE.md GSD)', '', '**Velocity:**',
+      `- Total item selesai (GSD: plans completed): ${its.length}`,
+      `- Rata-rata durasi per item (GSD: average duration): ${its.length ? mnt(agen / its.length) : '-'} menit`,
+      `- Total waktu eksekusi (GSD: total execution time, jam aktif): ${jam(tot)}`,
+      `- Rentang mulai-selesai build: ${jam(span(its))}`,
+      `- Jumlah waktu agent: ${jam(agen)}; paralel efektif ${tot ? (agen / tot).toFixed(2) : '-'}x, maks ${maxPar(its)} bersamaan`, '',
+      '**By Phase:**', '', '| Fase | Jenis | Item | Total | Rata/item | Rentang | Paralel | Maks | Tambahan | Ulang | Parkir |', '|---|---|---|---|---|---|---|---|---|---|---|');
+    rows.forEach((r) => out.push(`| ${r.fase} | ${r.jenis} | ${r.item} | ${mnt(r.total)} mnt | ${mnt(r.rata)} mnt | ${mnt(r.rentang)} mnt | ${r.par ? r.par.toFixed(2) + 'x' : '-'} | ${r.maks} | ${r.tambahan} | ${r.ulang} | ${r.parkir} |`));
+    const originOk = allLive.filter((i) => i.origin).length, beFe = allLive.filter((i) => ['be', 'fe'].includes(i.agent));
+    out.push('', '**Mutu rencana (tidak ada padanan di STATE.md GSD; GSD memeriksanya di plan-checker):**',
+      `- origin terisi: ${originOk}/${allLive.length}; be/fe dengan verify: ${beFe.filter((i) => i.verify).length}/${beFe.length}; item dengan files: ${allLive.filter((i) => (i.files || []).length).length}/${allLive.length}`,
+      `- item diulang: ${allLive.filter((i) => (i.attempts || 1) > 1).length}; gagal terbuka: ${allLive.filter((i) => i.status === 'failed').length}; diparkir: ${allLive.filter((i) => i.status === 'parked').length}; ditolak: ${db.items.filter((i) => inMs(i, msL) && i.status === 'rejected').length}`,
+      `- rantai perbaikan terdalam: ${(() => { const b = byId(db); const d = (i, n = 1) => { const p = b[i.fixOf]; return p && p.fixOf ? d(p, n + 1) : n; }; return Math.max(0, ...allLive.filter((i) => i.fixOf).map((i) => d(i))); })()}`,
+      '', `_Dihitung dari docs/backlog.json (startedAt/finishedAt), ${new Date().toISOString().slice(0, 10)}. Token tidak tercatat di backlog: ambil dari crew-control per proyek._`);
+    console.log(out.join('\n')); break;
   }
   case 'config': { console.log(JSON.stringify(kitConfig(), null, 2)); break; }
   case 'validate': { const db = load(); const p = problems(db); if (p.length) { console.log('TIDAK VALID:\n- ' + p.join('\n- ')); process.exit(1); } console.log(`valid: ${db.items.length} item`);
@@ -408,5 +457,5 @@ switch (cmd) {
     break; }
   case 'md': { const db = load(); save(db); console.log('diperbarui: ' + MD); break; }
   case 'status': { const db = load(); const n = (s) => db.items.filter((i) => i.status === s).length; console.log(JSON.stringify({ total: db.items.length, done: n('done'), running: n('running'), ready: readyList(db).length, failed: n('failed'), todo: n('todo') })); break; }
-  default: console.log('Perintah: init | import <file|-> | add | list | ready | next | start <id> | done <id> --evidence | fail <id> --reason | decide <id> --answer | reject <id> | retry <id> | set <id> --model | waves | packet | fase | melar | config | worktree | validate | md | status'); process.exit(cmd ? 1 : 0);
+  default: console.log('Perintah: init | import <file|-> | add | list | ready | next | start <id> | done <id> --evidence | fail <id> --reason | decide <id> --answer | reject <id> | retry <id> | set <id> --model | waves | packet | fase | melar | laporan | config | worktree | validate | md | status'); process.exit(cmd ? 1 : 0);
 }

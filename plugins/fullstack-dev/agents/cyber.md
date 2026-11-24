@@ -22,7 +22,7 @@ Tingkat dan ambang dari `docs/kit.json` (`tahap.keamanan.asvs`, bawaan 1; `tahap
 DERAJAT (kritis|tinggi|sedang|rendah) | ASVS Vx.y bila ada | file:baris | masalah | perbaikan konkret
 ```
 
-Akhiri dengan: bagian yang diperiksa, bagian yang dilewati (dan alasannya), dan putusan PASS/BLOCK. Temuan pada atau di atas ambang `blokir_di` = BLOCK. Temuan rendah/sedang di bawah ambang ditulis juga di `docs/TEMUAN.md` (satu baris per temuan), bukan menjadi item. Jangan mengedit file.
+Akhiri dengan: bagian yang diperiksa, bagian yang dilewati (dan alasannya), dan putusan PASS/BLOCK. Temuan pada atau di atas ambang `blokir_di` = BLOCK. Temuan rendah/sedang di bawah ambang ditulis di laporan dengan awalan `TEMUAN: <temuan> | berat: <berat>` (orkestrator yang menulisnya ke `docs/TEMUAN.md`; agent paralel tidak menulis berkas bersama), bukan menjadi item. Jangan mengedit file.
 
 ## Bukti (kontrak-bukti)
 Sebelum melapor selesai, tulis `docs/bukti/<item-id>/bukti.json` sesuai skill `kontrak-bukti` (keamanan: summary temuan).
