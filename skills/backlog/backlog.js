@@ -203,7 +203,7 @@ function packet(db, it) {
     it.notes ? `Catatan: ${it.notes}` : null,
     it.lastFailure ? `Kegagalan sebelumnya: ${it.lastFailure}` : null,
     it.checkpoint ? null : HEMAT,
-    it.checkpoint ? `Tanyakan ke pemilik (AskUserQuestion): ${it.checkpoint}\nSetelah dijawab: node backlog.js decide ${it.id} --answer "<jawaban>"` : `Mulai: node backlog.js start ${it.id}\nSelesai: node backlog.js done ${it.id} --evidence "<path screenshot/hasil tes/angka audit>"\nGagal: node backlog.js fail ${it.id} --reason "<sebab>"`,
+    it.checkpoint ? `Tanyakan ke pemilik (AskUserQuestion): ${it.checkpoint}\nSetelah dijawab: node backlog.js decide ${it.id} --answer "<jawaban>"` : `Status item dicatat ORKESTRATOR (start/done/fail). Agent: jangan menjalankan backlog.js dan jangan mengubah docs/backlog.json, docs/BACKLOG.md, docs/SERAH-TERIMA.md (beberapa agent paralel menulis bersamaan = berkas rusak). Akhiri laporan dengan bukti; orkestrator yang menandai selesai.`,
     others.length ? `Siap juga (orkestrator yang mengatur paralel lewat: node backlog.js waves): ${others.join(', ')}` : null
   ].filter(Boolean).join('\n');
 }

@@ -28,4 +28,4 @@ Ikuti skill `project-context` (cari PRD dulu) dan skill `backlog` (aturan, bentu
 
 Perbarui `docs/PROJECT.md` (tahap, jumlah selesai/total). Jangan mengubah PRD. Jangan mengedit `backlog.json` atau `BACKLOG.md` dengan tangan.
 
-Laporan akhir (Indonesia, ringkas): progres (selesai/total), batch berikutnya, item yang menunggu keputusan pemilik, dan satu langkah berikutnya.
+Laporan akhir (Indonesia, ringkas): progres (selesai/total), fase dan gelombang berikutnya, item yang menunggu keputusan pemilik, dan satu langkah berikutnya.

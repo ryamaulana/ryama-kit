@@ -28,4 +28,4 @@ Keluaran (maks 25 baris):
 - Ringkas: jumlah item per fase, jumlah gelombang per fase, paralel maksimum, perkiraan pemanggilan agent.
 - Daftar temuan: `BLOCK|FLAG | id item | masalah | perbaikan konkret`.
 - Putusan: **PASS** (tanpa BLOCK), **FIX** (ada BLOCK; kirim ke agent backlog), atau **TANYA** (BLOCK yang butuh keputusan bisnis pemilik, mis. kriteria PRD ambigu).
-Putaran: maksimal 2. Putaran kedua masih ada BLOCK = putusan TANYA dengan sisa temuan untuk pemilik.
+Putaran: maksimal 3 (pola revision gate GSD). Jumlah BLOCK tidak turun dari putaran sebelumnya = langsung TANYA (macet), jangan menunggu putaran ke-3. Putaran ke-3 masih ada BLOCK = TANYA dengan sisa temuan untuk pemilik.

@@ -40,3 +40,25 @@ Status 24 Nov: A-H sudah dipasang (CHANGELOG). Belum diuji di proyek nyata.
 - https://data.jsdelivr.com/v1/packages/npm/@opengsd/gsd-core@1.23.0?structure=flat (daftar berkas dan ukuran)
 - https://cdn.jsdelivr.net/npm/@opengsd/gsd-core@1.23.0/agents/gsd-executor.md, gsd-planner.md, gsd-plan-checker.md, gsd-verifier.md
 - https://cdn.jsdelivr.net/npm/@opengsd/gsd-core@1.23.0/gsd-core/references/context-budget.md
+
+## 5. Putaran audit kedua (24 Nov): orkestrator execute-phase, gates, anti-pattern, dan konsistensi kit sendiri
+Sumber tambahan: `gsd-core/workflows/execute-phase.md` (93,5 KB), `references/gates.md`, `references/universal-anti-patterns.md`.
+
+**Bug di ryama-kit yang ditemukan dan diperbaiki**
+- **Paket item menyuruh agent menjalankan `backlog.js start/done/fail` sendiri**, padahal run sekarang paralel: beberapa agent menulis `docs/backlog.json` bersamaan = berkas rusak/hilang status. GSD: orkestrator satu-satunya penulis STATE.md/ROADMAP.md. Diperbaiki: paket menyatakan status dicatat orkestrator; agent dilarang menyentuh backlog.json, BACKLOG.md, SERAH-TERIMA.md.
+- **Commit orkestrator memakai `git add -A`** (GSD melarang: bisa ikut meng-commit berkas yang tidak dimaksud, termasuk rahasia). Diperbaiki: staging spesifik (files item + berkas status), berkas lain disebut di laporan.
+- Teks lama: `build.md` masih ui-critic per kelompok layar; laporan agent backlog masih "batch". Diselaraskan.
+
+**Celah orkestrator yang ditutup (dari execute-phase GSD)**
+- Gerbang setelah gabung: typecheck + unit seluruh proyek sekali per gelombang; gagal = gelombang berikutnya tidak jalan; timeout = belum lulus.
+- Gagal karena batas pemakaian/rate limit dibedakan dari gagal item (tunggu reset, bukan ulang/fail).
+- `human_needed` dari qa tidak pernah memajukan fase, juga di mode otomatis.
+- Pemeriksa rencana: maks 3 putaran (revision gate GSD) dengan deteksi macet (BLOCK tidak turun = eskalasi lebih awal).
+- Berkas `.git/index.lock`: tidak dihapus otomatis, disebut ke pemilik.
+
+**Yang sudah setara dengan execute-phase**: gelombang dari dependensi + file bersama dipaksa berurutan, item tertahan bila dependensi gagal, cek item `running` sisa sesi (safe-resume), agent segar untuk lanjutan checkpoint, spot-check klaim (verify + self-check + ls), worktree dibuat berurutan (bukan paralel, mencegah kunci `.git/config.lock`).
+
+**Belum diambil (tidak perlu sekarang)**: branch per fase dari origin, delegasi ke AI lain, ekstraksi pelajaran, penutupan todo otomatis, manifest per gelombang untuk merge (kita memakai satu branch `wt/<id>` per item dan menghapusnya setelah gabung).
+
+**Soal ukuran prompt**: GSD 45-49 KB per agent karena menangani 14 runtime, kasus tepi dari ribuan pengguna, mode MVP/TDD/eval/iOS, dan contoh. Ukuran bukan mutu; yang menentukan adalah apakah aturan pentingnya ada. Setelah dua putaran audit, aturan inti eksekusi GSD sudah ada di ryama-kit dalam bentuk ringkas. Yang tetap lebih dalam di GSD: verifier (overrides, mode verifikasi ulang, probe), debugger (taksonomi bug, SBFL), code-reviewer (24 KB), dan rincian TDD. Itu dinilai setelah uji nyata menunjukkan kebutuhannya.
+
