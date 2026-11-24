@@ -5,7 +5,7 @@
 //           fail <id> --reason "..." | decide <id> --answer "..." | reject <id> --reason "..." | unpark <id> | retry <id>
 //           set <id[,id2]> --model opus|sonnet|haiku [--size s|m|l] | validate | md | status
 //           waves [--milestone <id>] [--json] | packet <id[,id2]> | melar [--milestone <id>] | config
-//           worktree buat <id> | worktree gabung <id> | worktree hapus <id> | worktree daftar
+//           worktree buat <id> | worktree gabung <id> | worktree hapus <id> | worktree daftar | fase [--json]
 // Konfigurasi proyek opsional: docs/kit.json (lihat skill backlog, bagian "kit.json").
 const fs = require('fs'), path = require('path');
 const argv = process.argv.slice(2);
@@ -31,7 +31,7 @@ const readText = (src) => {
   return b.toString('utf8').replace(/^\uFEFF/, '');
 };
 // Konfigurasi proyek (docs/kit.json di samping backlog.json); nilai yang tidak diisi memakai bawaan.
-const KIT_DEFAULT = { mode: 'interaktif', profil_model: 'seimbang', paralel: { aktif: true, maks_agent: 3, worktree: true }, rem_melar: { batas_tambahan_persen: 20 } };
+const KIT_DEFAULT = { mode: 'interaktif', profil_model: 'seimbang', profil_model_override: {}, paralel: { aktif: true, maks_agent: 3, worktree: true }, rem_melar: { batas_tambahan_persen: 20 } };
 function kitConfig() {
   const f = path.join(path.dirname(FILE), 'kit.json'); let u = {};
   if (fs.existsSync(f)) { try { u = JSON.parse(readText(f)); } catch (e) { die('kit.json rusak: ' + e.message); } }
@@ -127,6 +127,21 @@ const HEMAT = [
   '- Ubah hanya file dalam daftar "File" paket ini (agent lain mungkin sedang mengerjakan file lain secara paralel). Perlu file lain: sebut di laporan, jangan diubah.',
   '- Laporan akhir maks 15 baris: hasil, bukti (perintah yang dijalankan + angka lulus/gagal, atau path), masalah terbuka. Tanpa salinan kode, log panjang, atau ringkasan ulang dokumen.',
 ].join('\n');
+// ---- Profil model (pola model_profile GSD): field `model` item selalu menang; tanpa itu, profil di kit.json menentukan. ----
+// seimbang = model bawaan agent (frontmatter). hemat = pekerja ke sonnet, penilai (ui-critic, architect, audit-akhir) tetap opus.
+// mutu = pekerja inti (be, fe, ui-designer, qa) ke opus. `profil_model_override` di kit.json: { "<agent>": "opus|sonnet|haiku" }.
+const PROFIL = {
+  seimbang: {},
+  hemat: { 'ui-designer': 'sonnet', be: 'sonnet', fe: 'sonnet', qa: 'sonnet', cyber: 'sonnet', backlog: 'sonnet', 'pemeriksa-backlog': 'sonnet' },
+  mutu: { 'ui-designer': 'opus', be: 'opus', fe: 'opus', qa: 'opus' },
+};
+function effModel(it, cfg) {
+  if (it.model) return it.model;
+  if (it.type === 'audit-akhir') return 'opus';
+  const ov = (cfg.profil_model_override || {})[it.agent]; if (ov) return ov;
+  return (PROFIL[cfg.profil_model] || {})[it.agent] || null;
+}
+
 // ---- Worktree: folder kerja terpisah per item paralel (pola GSD), di <repo>/.wt/<id> pada branch wt/<id>. ----
 const { execFileSync } = require('child_process');
 const git = (args, cwd) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
@@ -166,11 +181,12 @@ function wtRemove(root, id) {
 }
 
 function packet(db, it) {
+  const model = effModel(it, kitConfig());
   const ctx = (it.context || []).join('; ') || '(tidak ada; baca PRD bagian kriteria terkait)';
   const others = readyList(db).filter((x) => x.id !== it.id).map((x) => x.id);
   return [
-    `ITEM ${it.id} [${it.type || '-'}] agent=${it.agent || '-'}${it.model ? ' model=' + it.model : ''} nilai=${it.value || 'mid'} usaha=${it.size || 'm'}${it.checkpoint ? ' PEMILIK=ya' : ''}`,
-    it.model && !it.checkpoint ? `Orkestrator: panggil agent ini dengan model=${it.model} (parameter model di tool Agent).` : null,
+    `ITEM ${it.id} [${it.type || '-'}] agent=${it.agent || '-'}${model ? ' model=' + model : ''} nilai=${it.value || 'mid'} usaha=${it.size || 'm'}${it.milestone ? ' fase=' + it.milestone : ''}${it.checkpoint ? ' PEMILIK=ya' : ''}`,
+    model && !it.checkpoint ? `Orkestrator: panggil agent ini dengan model=${model} (parameter model di tool Agent${it.model ? '' : '; dari profil_model kit.json'}).` : null,
     `Judul: ${it.title}`,
     it.screen ? `Layar: ${it.screen}` : null,
     it.slice ? `Irisan: ${it.slice}` : null,
@@ -286,7 +302,7 @@ switch (cmd) {
         const g = groups.find((gr) => gr.length < maks && !solo(gr[0]) && gr.every((x) => !overlap(x, it)));
         if (g) g.push(it); else groups.push([it]);
       }
-      groups.forEach((g) => waves.push({ level: L, items: g.map((i) => ({ id: i.id, agent: i.agent, model: i.model || null, files: i.files || [], blocked: blocked(i) })) }));
+      groups.forEach((g) => waves.push({ level: L, items: g.map((i) => ({ id: i.id, agent: i.agent, model: effModel(i, cfg), files: i.files || [], blocked: blocked(i) })) }));
     }
     if (flags.json) { console.log(JSON.stringify({ maks_agent: maks, waves }, null, 2)); break; }
     if (!waves.length) { console.log('(tidak ada item terbuka' + (ms ? ' di milestone ' + ms : '') + ')'); break; }
@@ -350,6 +366,16 @@ switch (cmd) {
     if (sub === 'hapus') { wtRemove(root, id); console.log('dihapus: ' + id); break; }
     die('worktree buat|gabung|hapus <id> | worktree daftar');
   }
+  case 'fase': {
+    // Urutan fase (milestone) dan status tiap fase; dipakai `run --semua` untuk pindah ke fase berikutnya.
+    const db = load(); const ms = db.milestones || [];
+    const rows = ms.map((m) => { const xs = db.items.filter((i) => i.milestone === m.id && i.status !== 'rejected' && i.status !== 'parked'); const open = xs.filter((i) => i.status !== 'done');
+      return { id: m.id, name: m.name, kind: m.kind, total: xs.length, terbuka: open.length, gagal: open.filter((i) => i.status === 'failed').length }; });
+    const next = rows.find((r) => r.terbuka > 0);
+    if (flags.json) { console.log(JSON.stringify({ fase: rows, berikutnya: next ? next.id : null }, null, 2)); break; }
+    rows.forEach((r) => console.log(`${r.id}\t${r.kind}\t${r.total - r.terbuka}/${r.total} selesai${r.gagal ? ', gagal ' + r.gagal : ''}`));
+    console.log(next ? `berikutnya: ${next.id}` : 'semua fase selesai'); break;
+  }
   case 'config': { console.log(JSON.stringify(kitConfig(), null, 2)); break; }
   case 'validate': { const db = load(); const p = problems(db); if (p.length) { console.log('TIDAK VALID:\n- ' + p.join('\n- ')); process.exit(1); } console.log(`valid: ${db.items.length} item`);
     const big = db.items.filter((i) => i.status === 'todo' && i.size === 'l' && ['be', 'fe', 'qa'].includes(i.agent) && !/pecah|tidak bisa dipecah|indivisible/i.test(i.notes || ''));
@@ -357,5 +383,5 @@ switch (cmd) {
     break; }
   case 'md': { const db = load(); save(db); console.log('diperbarui: ' + MD); break; }
   case 'status': { const db = load(); const n = (s) => db.items.filter((i) => i.status === s).length; console.log(JSON.stringify({ total: db.items.length, done: n('done'), running: n('running'), ready: readyList(db).length, failed: n('failed'), todo: n('todo') })); break; }
-  default: console.log('Perintah: init | import <file|-> | add | list | ready | next | start <id> | done <id> --evidence | fail <id> --reason | decide <id> --answer | reject <id> | retry <id> | set <id> --model | waves | packet | melar | config | worktree | validate | md | status'); process.exit(cmd ? 1 : 0);
+  default: console.log('Perintah: init | import <file|-> | add | list | ready | next | start <id> | done <id> --evidence | fail <id> --reason | decide <id> --answer | reject <id> | retry <id> | set <id> --model | waves | packet | fase | melar | config | worktree | validate | md | status'); process.exit(cmd ? 1 : 0);
 }

@@ -1,10 +1,10 @@
 ---
-description: "Jalankan backlog per fase dengan gelombang paralel (pola GSD): item yang tidak saling bergantung dan tidak berbagi file dikerjakan bersamaan, berhenti di keputusan pemilik, alarm melar, atau akhir fase. Usage: /fullstack-dev:run [jumlah item maks] [--crew] [--milestone <id>]"
-argument-hint: "[jumlah item maks, kosong = sampai fase selesai] [--crew] [--milestone <id>]"
+description: "Jalankan backlog per fase dengan gelombang paralel (pola GSD): item yang tidak saling bergantung dan tidak berbagi file dikerjakan bersamaan, berhenti di keputusan pemilik, alarm melar, atau akhir fase. Usage: /fullstack-dev:run [jumlah item maks] [--semua] [--crew] [--milestone <id>]"
+argument-hint: "[jumlah item maks, kosong = sampai fase selesai] [--semua] [--crew] [--milestone <id>]"
 model: sonnet
 ---
 
-Argumen: $ARGUMENTS. Angka = batas jumlah item yang dikerjakan run ini (kosong = sampai milestone/fase berjalan selesai; `1` = hanya satu item). `--milestone <id>` = batasi ke fase itu (tanpa flag: fase pertama yang masih punya item terbuka, urut `milestones` di backlog).
+Argumen: $ARGUMENTS. Angka = batas jumlah item yang dikerjakan run ini (kosong = sampai milestone/fase berjalan selesai; `1` = hanya satu item). `--milestone <id>` = batasi ke fase itu (tanpa flag: fase pertama yang masih punya item terbuka, `$B fase`). `--semua` = jalan otomatis lintas fase (pola `/gsd-autonomous`): selesai satu fase langsung lanjut ke fase berikutnya sampai semua fase selesai atau ada alasan berhenti. Tidak dipakai bersama `--crew` (dashboard yang memilih milestone).
 
 **Mode `--crew`** (dipakai dashboard Crew Control): (a) item `PEMILIK=ya`/`checkpoint` tidak ditanyakan dan tidak di-`decide`, karena dashboard yang menanyakannya; bila hanya checkpoint yang tersisa di gelombang, berhenti dan lapor "menunggu keputusan di dashboard"; (b) tanpa commit dan tanpa AskUserQuestion commit (dashboard yang commit); (c) tanpa saran `/clear`; (d) alarm melar = berhenti dan lapor "menunggu keputusan melar di dashboard"; (e) laporan akhir tetap ditulis. Angka pada argumen tetap batas jumlah item.
 
@@ -43,6 +43,7 @@ Ulangi sampai fase selesai, batas jumlah item tercapai, atau ada alasan berhenti
 ## 3. Akhir fase
 - Fase build (Fondasi/Backend/UI/Frontend) selesai: jalankan sekali build + typecheck + unit test seluruh proyek (output dipotong) sebagai bukti fase. Gagal = serahkan ke agent `backlog` sebagai item fase Perbaikan, jangan diperbaiki di tempat.
 - Fase Pengujian selesai: minta agent `backlog` menyusun fase Perbaikan dari temuan (satu item per isu, paralel; rem rantai perbaikan dan TEMUAN.md berlaku).
+- **`--semua`**: setelah langkah di atas, `$B fase` untuk fase berikutnya, tulis ringkasan fase yang selesai (satu baris) di `docs/SERAH-TERIMA.md` bagian "Riwayat fase", lalu ulangi dari langkah 0.3 untuk fase itu, tanpa menunggu pemilik. Mode `interaktif` di kit.json: berhenti sekali sebelum fase **Pengujian** dan sebelum fase **Perbaikan** untuk satu AskUserQuestion "Lanjut ke fase X?" (Lanjut (rekomendasi) / Berhenti dulu), karena di sana pemilik biasanya mau melihat hasil dulu; mode `otomatis`: tanpa berhenti. Konteksmu sendiri mendekati ~150K di antara fase: tulis SERAH-TERIMA lengkap lalu berhenti dengan pesan "ketik `/clear`, lalu `/fullstack-dev:run --semua`" (sesi baru melanjutkan dari berkas itu; konteks segar lebih murah daripada meneruskan sesi yang penuh). Berhenti juga bila fase Perbaikan selesai dan uji ulang masih gagal (rem rantai perbaikan: keputusan pemilik).
 - Laporan pemilik (Indonesia, maks 15 baris): fase dan gelombang yang dijalankan (berapa item paralel), item selesai dengan bukti satu baris per item, yang gagal/menunggu keputusan, angka melar, temuan baru di TEMUAN.md, progres selesai/total, dan langkah berikutnya (fase berikutnya: `/fullstack-dev:run --milestone <fase berikutnya>`). Bukan `--crew` dan commit per gelombang tidak dijalankan: satu AskUserQuestion "Commit hasil fase ke git lokal (tanpa push)?" dengan opsi "Commit (rekomendasi)" / "Jangan dulu".
 
 Jangan menambah fitur di luar PRD. Proyek lama yang backlog-nya masih irisan vertikal tanpa milestone fase tetap bisa dijalankan dengan perintah ini: gelombang dihitung dari `needs` dan `files` yang ada.
