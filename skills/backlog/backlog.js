@@ -156,6 +156,8 @@ const git = (args, cwd) => execFileSync('git', args, { cwd, encoding: 'utf8', st
 const nearestDir = (d) => { let x = d; while (!fs.existsSync(x) && path.dirname(x) !== x) x = path.dirname(x); return x; };
 const repoRoot = () => { try { return git(['rev-parse', '--show-toplevel'], nearestDir(path.dirname(FILE))); } catch { die('bukan repo git (worktree butuh git): ' + nearestDir(path.dirname(FILE))); } };
 const wtPath = (root, id) => path.join(root, '.wt', id);
+// Proyek bisa berada di subfolder repo (mis. plugins/crew-control di repo ryama-kit): folder kerja agent = worktree + subfolder itu.
+const projRel = (root) => { const p = path.relative(root, path.dirname(path.dirname(path.resolve(FILE)))); return p && !p.startsWith('..') ? p : ''; };
 const LINKS = '.wt-links.json';
 // node_modules dan .env* tidak ikut git: tautkan node_modules (junction di Windows, tanpa hak admin) dan salin .env* dari folder utama.
 function scanIgnored(root) {
@@ -204,7 +206,7 @@ function packet(db, it) {
     (() => { const d = PETA[it.agent]; if (!d) return null; try { const root = git(['rev-parse', '--show-toplevel'], nearestDir(path.dirname(FILE))); const ada = d.filter((n) => fs.existsSync(path.join(root, 'docs', 'peta-kode', n + '.md'))); return ada.length ? `Peta kode (buka bagian yang relevan saja, untuk lokasi file dan pola): ${ada.map((n) => 'docs/peta-kode/' + n + '.md').join(', ')}` : null; } catch { return null; } })(),
     it.files && it.files.length ? `File (hanya ini yang boleh diubah): ${it.files.join(', ')}` : null,
     it.verify ? `Verifikasi otomatis (harus lulus sebelum selesai; jalankan di folder kerja): ${it.verify}` : null,
-    (() => { try { const wt = wtPath(git(['rev-parse', '--show-toplevel'], nearestDir(path.dirname(FILE))), it.id); return fs.existsSync(wt) ? `Folder kerja (worktree, wajib): ${wt}. SEMUA baca, tulis, dan perintah (tes, typecheck, build) di folder ini dengan path absolut; jangan menyentuh folder utama proyek. Jangan commit dan jangan menjalankan backlog.js di sini (orkestrator yang mencatat status dan menggabungkan). Jangan npm install paket baru (node_modules tertaut ke folder utama): butuh paket baru = sebut di laporan.` : null; } catch { return null; } })(),
+    (() => { try { const wt = wtPath(git(['rev-parse', '--show-toplevel'], nearestDir(path.dirname(FILE))), it.id); const rel = projRel(git(['rev-parse', '--show-toplevel'], nearestDir(path.dirname(FILE)))); return fs.existsSync(wt) ? `Folder kerja (worktree, wajib): ${rel ? path.join(wt, rel) : wt}${rel ? ' (proyek ada di subfolder repo; path di File relatif ke folder ini)' : ''}. SEMUA baca, tulis, dan perintah (tes, typecheck, build) di folder ini dengan path absolut; jangan menyentuh folder utama proyek. Jangan commit dan jangan menjalankan backlog.js di sini (orkestrator yang mencatat status dan menggabungkan). Jangan npm install paket baru (node_modules tertaut ke folder utama): butuh paket baru = sebut di laporan.` : null; } catch { return null; } })(),
     `Selesai bila: ${it.done || '(lihat kriteria PRD di atas)'}`,
     it.notes ? `Catatan: ${it.notes}` : null,
     it.lastFailure ? `Kegagalan sebelumnya: ${it.lastFailure}` : null,
@@ -355,7 +357,7 @@ switch (cmd) {
       const wt = wtPath(root, id);
       if (fs.existsSync(wt)) { console.log(wt); break; }
       // Basis = HEAD: perubahan yang belum di-commit di folder utama tidak terlihat oleh agent. Orkestrator commit per gelombang sebelum membuat worktree.
-      const dirty = git(['status', '--porcelain'], root).split('\n').filter((l) => l && !/\s\.wt\//.test(l) && !/\.wt\/$/.test(l));
+      const rel0 = projRel(root); const dirty = git(['status', '--porcelain', '--', rel0 || '.'], root).split('\n').filter((l) => l && !/\s\.wt\//.test(l) && !/\.wt\/$/.test(l));
       if (dirty.length && !flags.paksa) die(`folder utama punya ${dirty.length} perubahan belum di-commit; commit dulu (gelombang sebelumnya) agar agent melihatnya, atau --paksa`);
       // .wt/ diabaikan lewat .git/info/exclude (lokal, tidak mengubah .gitignore proyek sehingga folder utama tetap bersih).
       let ex = git(['rev-parse', '--git-path', 'info/exclude'], root); if (!path.isAbsolute(ex)) ex = path.join(root, ex);
