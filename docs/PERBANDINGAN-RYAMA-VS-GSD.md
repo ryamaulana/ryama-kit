@@ -14,7 +14,7 @@ Putusan: **Setara** · **GSD** (GSD lebih baik) · **ryama** (ryama-kit lebih ba
 | Orkestrator ramping | Orkestrator ~10-15% konteks, sesi utama 30-40% (terukur menurut dokumentasi) | Aturan tertulis "hanya baca status/bukti"; belum diukur | GSD (terbukti) |
 | Jalan tanpa berhenti | Per fase, plus `/gsd-autonomous` menjalankan semua fase tersisa | `run --semua` lintas fase (interaktif: berhenti sebelum Pengujian dan Perbaikan); konteks penuh -> SERAH-TERIMA + sesi baru | Setara (sejak 24 Nov) |
 | Konteks penuh | Checkpoint (selesai, sekarang, berikut, bukti) -> agent segar | Blok `CHECKPOINT:` -> agent segar, maks 2 kali | Setara |
-| Galat agent | Galat terstruktur + opsi pemulihan | `GAGAL: penyebab | opsi`, `MACET:`, 2x gagal berhenti | Setara |
+| Galat agent | Galat terstruktur + opsi pemulihan; aturan penyimpangan 1-4, batas 3 perbaikan, penjaga 5 panggilan baca | `GAGAL: penyebab | opsi`, `MACET:`, 2x gagal berhenti | Setara di aturan inti setelah A-H (24 Nov); GSD lebih rinci |
 | Commit | Agent tidak commit; orkestrator commit atomic per plan | Agent tidak commit; merge per item + commit per gelombang (bukan `--crew`) | Setara |
 | Serah-terima sesi | `/gsd-pause-work`, `/gsd-resume-work` | `docs/SERAH-TERIMA.md` otomatis saat berhenti | Setara |
 | Tugas kecil | `/gsd-quick`, `/gsd-quick-batch --jobs` | `/fullstack-dev:quick --paralel` | Setara |
@@ -25,7 +25,7 @@ Putusan: **Setara** · **GSD** (GSD lebih baik) · **ryama** (ryama-kit lebih ba
 |---|---|---|---|
 | Riset sebelum rencana | 4 researcher paralel (stack, fitur, arsitektur, jebakan) | Tidak ada (architect langsung) | GSD |
 | Kunci keputusan per fase | `/gsd-discuss-phase` (locked/discretion/deferred), `/gsd-spec-phase` | PRD + UX + gerbang lo-fi/hi-fi + KEPUTUSAN.md (di depan, bukan per fase) | Setara (gaya berbeda) |
-| Pemeriksa rencana | Planner <-> plan checker sampai lulus; `/gsd-plan-review-convergence` maks 3 putaran | `pemeriksa-backlog` BLOCK/FLAG/PASS, maks 2 putaran | Setara |
+| Pemeriksa rencana | Planner <-> plan checker, 12+ dimensi dengan ambang angka | `pemeriksa-backlog` 9 butir tanpa ambang keras | Setara di aturan inti setelah A-H (24 Nov); GSD lebih rinci |
 | Ukuran pekerjaan | `granularity` coarse/standard/fine (2-10 fase) | Aturan "item per modul, muat satu konteks" | GSD (bisa diatur) |
 | Rem melar backlog | Tidak terdokumentasi khusus (`/gsd-capture` untuk catatan/todo, `/gsd-phase` ubah fase) | `origin` wajib, alarm melar 20%, TEMUAN.md, verifikasi dikunci, rem rantai perbaikan | ryama |
 | Profil model | `model_profile` quality/balanced/budget/adaptive + `model_overrides` per agent, diterapkan sistem | `profil_model` hemat/seimbang/mutu + `profil_model_override`, diterapkan skrip di paket item | Setara (sejak 24 Nov; GSD punya `adaptive`) |
@@ -45,7 +45,7 @@ Putusan: **Setara** · **GSD** (GSD lebih baik) · **ryama** (ryama-kit lebih ba
 
 | Aspek | GSD Core | ryama-kit sekarang | Putusan |
 |---|---|---|---|
-| Verifier | Goal-backward + deteksi stub | qa: goal-backward + deteksi stub + e2e per kriteria | Setara |
+| Verifier | Goal-backward, 3 tingkat artefak, aliran data, key links, human_needed | qa: goal-backward + grep stub + e2e per kriteria | Setara di aturan inti setelah A-H (24 Nov); GSD lebih rinci |
 | UAT | `/gsd-verify-work` walkthrough dengan pengguna + diagnosis otomatis | Laporan pemilik (tabel kriteria + bukti), cek manual | GSD |
 | Debug | Debugger paralel satu per isu; `/gsd-debug` sesi persisten | Fase Perbaikan satu item per isu paralel + `diagnosing-bugs`; tanpa sesi persisten | Setara (GSD sedikit unggul) |
 | Review kode | `/gsd-code-review` (+ `--fix`) | `review-kode` (cyber + ponytail-review), tanpa auto-fix | Setara |
@@ -62,10 +62,15 @@ Putusan: **Setara** · **GSD** (GSD lebih baik) · **ryama** (ryama-kit lebih ba
 | Runtime | Claude Code + 13 runtime lain | Claude Code saja | GSD (tidak relevan untuk pemilik) |
 | Kematangan | Komunitas besar, dipakai banyak orang | Alur baru, belum satu run nyata | GSD |
 
-## 6. Ringkasan
-- **Setara** di inti eksekusi: gelombang paralel, worktree, checkpoint, commit oleh orkestrator, pemeriksa rencana, quick, verifier, keamanan.
-- **ryama unggul** di mutu UI (gerbang visual + skill per jenis), pengendalian melar backlog, bukti, dan dashboard.
-- **GSD unggul** di: (1) sudah terbukti dipakai, (2) jalan otomatis lintas fase, (3) riset paralel sebelum rencana, (4) profil model dan saklar yang diterapkan sistem, (5) pemetaan codebase lama, (6) ship/milestone, (7) UAT bersama pengguna, (8) biaya desain lebih rendah.
+## 6. Ringkasan (diperbarui 24 Nov setelah `run --semua` dan profil model)
+Skor dari 33 aspek: **Setara 17 · GSD unggul 10 · ryama unggul 6** setelah A-H dipasang (sebelumnya dikoreksi ke Setara 14 · GSD 13 setelah membaca prompt GSD, lihat `docs/AUDIT-PROMPT-GSD.md`). Tiga "Setara" hasil A-H masih di tingkat aturan; GSD lebih rinci dan sudah teruji.
+- **Setara**: seluruh inti eksekusi (gelombang, batas agent, worktree, checkpoint, galat, commit, serah-terima, quick, jalan lintas fase), pemeriksa rencana, mode, profil model, verifier, debug, review kode, keamanan, kunci keputusan.
+- **ryama unggul (6)**: kontrak desain visual, skill per jenis layar, audit UI, rem melar backlog, bukti, dashboard crew-control.
+- **GSD unggul (10)**, dikelompokkan:
+  - *Bisa ditutup kecil*: saklar tahap lebih lengkap, `granularity`, UAT terpandu bersama pemilik, riset jebakan paralel.
+  - *Butuh fitur baru*: pemetaan codebase lama, ship/rilis (bersama agent deploy/CI).
+  - *Hanya bisa ditutup dengan pemakaian*: orkestrator ramping yang terukur, kematangan.
+  - *Pilihan sadar, tidak ditutup*: biaya waktu desain (harga mutu UI), banyak runtime (pemilik hanya memakai Claude Code).
 
 ## 7. Usulan menutup celah (urut dampak)
 1. **Uji nyata dulu** di `07_Sandbox/uji-harness/ryama` (PRD dipangkas) dan bandingkan dengan data crew-control lama. Tanpa ini semua putusan di atas hanya di atas kertas.

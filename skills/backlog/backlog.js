@@ -121,6 +121,10 @@ const HEMAT = [
   '- Jangan menunggu dengan polling (sleep, until, cek berkala berulang). Perintah lama (build, e2e) dijalankan sekali di depan dengan timeout cukup, atau di latar lalu tunggu notifikasi selesainya (tanpa cek berkala); bila masih melewati batas Bash, perkecil lingkupnya, jangan menunggu berulang.',
   '- Saat menyelidiki atau memperbaiki, jalankan ulang hanya tes/spec yang terkait. Suite penuh hanya untuk bukti akhir yang diminta kriteria.',
   '- Macet (bukan batas giliran keras): kemajuan = tes baru lulus, galat berubah atau berkurang, atau bagian kriteria selesai. Bila sudah sekitar 15 giliran tanpa kemajuan, tulis 2 baris (yang sudah dicoba, hipotesis berikutnya) lalu coba hipotesis itu. Bila putaran berikutnya juga tanpa kemajuan, BERHENTI dan laporkan `MACET: <dugaan penyebab> | <yang sudah dicoba> | <yang dibutuhkan>`; jangan mencoba pendekatan ketiga. Selama ada kemajuan, lanjut.',
+  '- Penyimpangan (pola GSD): (1) bug/galat logika yang muncul di item ini -> perbaiki sendiri; (2) hal kritis yang hilang di lingkup item (validasi, penanganan galat, cek izin) -> tambahkan; (3) penghalang (import salah, env hilang, konfigurasi build) -> perbaiki, KECUALI pemasangan paket: gagal pasang = jangan ganti dengan paket bernama mirip, laporkan GAGAL; (4) keputusan arsitektur (tabel baru, ganti library, ubah auth, ubah kontrak API) -> berhenti, laporkan `PERLU-KEPUTUSAN: <pilihan>`. Ragu antara 1-3 dan 4 = anggap 4. Masalah yang bukan disebabkan item ini: catat di TEMUAN.md, jangan diperbaiki.',
+  '- Batas perbaikan: paling banyak 3 percobaan untuk masalah yang sama; setelah itu berhenti mencoba, catat, dan laporkan.',
+  '- Penjaga macet: 5 panggilan baca/cari berturut-turut tanpa menulis kode atau menjalankan perintah = tulis sekarang, atau laporkan MACET. Analisis tanpa tindakan adalah tanda macet.',
+  '- Self-check sebelum melapor: pastikan setiap file yang kamu klaim dibuat/diubah memang ada (ls), dan jalankan perintah "Verifikasi otomatis" paket sekali lagi. Tulis `Self-check: LULUS` atau `Self-check: GAGAL (<apa>)`. Jangan melapor selesai bila GAGAL.',
   '- Konteks hampir penuh atau harus berhenti sebelum selesai: jangan memaksa. Akhiri dengan blok `CHECKPOINT: selesai=<bagian yang sudah> | sedang=<yang sedang dikerjakan> | berikut=<langkah berikutnya> | bukti=<file/tes>`; orkestrator memulai agent segar dari situ.',
   '- Gagal: akhiri dengan `GAGAL: <penyebab> | opsi: <1-3 opsi pemulihan>` supaya orkestrator bisa memilih (ulang, agent lain, atau tanya pemilik).',
   '- Temuan di luar item ini (bug kecil, ide, rapikan nanti) jangan dikerjakan dan jangan jadi item: tulis satu baris di docs/TEMUAN.md (tanggal | item | temuan | berat: rendah/sedang/tinggi).',
@@ -193,6 +197,7 @@ function packet(db, it) {
     `Kriteria PRD: ${(it.criteria || []).join(', ') || '-'}`,
     `Konteks (baca HANYA ini): ${ctx}`,
     it.files && it.files.length ? `File (hanya ini yang boleh diubah): ${it.files.join(', ')}` : null,
+    it.verify ? `Verifikasi otomatis (harus lulus sebelum selesai; jalankan di folder kerja): ${it.verify}` : null,
     (() => { try { const wt = wtPath(git(['rev-parse', '--show-toplevel'], nearestDir(path.dirname(FILE))), it.id); return fs.existsSync(wt) ? `Folder kerja (worktree, wajib): ${wt}. SEMUA baca, tulis, dan perintah (tes, typecheck, build) di folder ini dengan path absolut; jangan menyentuh folder utama proyek. Jangan commit dan jangan menjalankan backlog.js di sini (orkestrator yang mencatat status dan menggabungkan). Jangan npm install paket baru (node_modules tertaut ke folder utama): butuh paket baru = sebut di laporan.` : null; } catch { return null; } })(),
     `Selesai bila: ${it.done || '(lihat kriteria PRD di atas)'}`,
     it.notes ? `Catatan: ${it.notes}` : null,
@@ -234,13 +239,13 @@ switch (cmd) {
     save(db); console.log(`import: ${added} baru, ${updated} diperbarui, ${kept} dipertahankan (sudah berjalan/selesai)`); break;
   }
   case 'add': {
-    const db = load(); if (!flags.id || !flags.title) die('add --id <id> --title "<judul>" [--type --agent --needs a,b --criteria AC1 --context path --files src/a,src/b --value --size --done --checkpoint --slice --model --park --milestone <id> --origin asli|perbaikan|ditambah --fix-of <id> --disetujui-pemilik]');
+    const db = load(); if (!flags.id || !flags.title) die('add --id <id> --title "<judul>" [--type --agent --needs a,b --criteria AC1 --context path --files src/a,src/b --verify "<perintah < 60 dtk>" --value --size --done --checkpoint --slice --model --park --milestone <id> --origin asli|perbaikan|ditambah --fix-of <id> --disetujui-pemilik]');
     if (db.items.some((x) => x.id === flags.id)) die('id sudah ada: ' + flags.id);
     const origin = typeof flags.origin === 'string' ? flags.origin : db.items.length ? 'ditambah' : 'asli';
     if (origin === 'perbaikan' && typeof flags['fix-of'] !== 'string') die('origin perbaikan wajib --fix-of <id item asal> (rem rantai perbaikan)');
     if (db.items.length && VERIFY.has(flags.type) && origin !== 'asli' && !flags['disetujui-pemilik'] && !flags.park)
       die(`item verifikasi (${flags.type}) baru di tengah jalan butuh persetujuan pemilik: tambah --disetujui-pemilik setelah pemilik setuju, atau --park (rem melar D)`);
-    db.items.push({ id: flags.id, title: flags.title, type: flags.type, agent: flags.agent, status: flags.park ? 'parked' : 'todo', needs: list(flags.needs), criteria: list(flags.criteria), context: list(flags.context), value: flags.value || 'mid', size: flags.size || 'm', done: flags.done, screen: flags.screen, slice: flags.slice, model: typeof flags.model === 'string' ? flags.model : undefined, checkpoint: flags.checkpoint, notes: flags.notes, milestone: msFlag(), origin, files: list(flags.files).length ? list(flags.files) : undefined, fixOf: typeof flags['fix-of'] === 'string' ? flags['fix-of'] : undefined });
+    db.items.push({ id: flags.id, title: flags.title, type: flags.type, agent: flags.agent, status: flags.park ? 'parked' : 'todo', needs: list(flags.needs), criteria: list(flags.criteria), context: list(flags.context), value: flags.value || 'mid', size: flags.size || 'm', done: flags.done, screen: flags.screen, slice: flags.slice, model: typeof flags.model === 'string' ? flags.model : undefined, checkpoint: flags.checkpoint, notes: flags.notes, milestone: msFlag(), origin, files: list(flags.files).length ? list(flags.files) : undefined, fixOf: typeof flags['fix-of'] === 'string' ? flags['fix-of'] : undefined, verify: typeof flags.verify === 'string' ? flags.verify : undefined });
     save(db); console.log('ditambah: ' + flags.id); break;
   }
   case 'list': { const db = load(); const rd = new Set(readyList(db).map((i) => i.id)); for (const i of db.items) { if (flags.status && i.status !== flags.status) continue; console.log(`${i.id}\t${i.status}${rd.has(i.id) ? '*siap' : ''}\t${i.type || '-'}\t${i.title}\tneeds:${(i.needs || []).join(',') || '-'}`); } break; }
@@ -380,6 +385,19 @@ switch (cmd) {
   case 'validate': { const db = load(); const p = problems(db); if (p.length) { console.log('TIDAK VALID:\n- ' + p.join('\n- ')); process.exit(1); } console.log(`valid: ${db.items.length} item`);
     const big = db.items.filter((i) => i.status === 'todo' && i.size === 'l' && ['be', 'fe', 'qa'].includes(i.agent) && !/pecah|tidak bisa dipecah|indivisible/i.test(i.notes || ''));
     if (big.length) console.log(`peringatan: ${big.length} item l (be/fe/qa) belum dipecah per seam: ${big.map((i) => i.id).join(', ')} (aturan 3 skill backlog; atau tulis alasan di notes)`);
+    // Ambang ukuran (pola plan-checker GSD): target <= 8 entri files, peringatan > 10, blokir >= 15.
+    const todo = db.items.filter((i) => i.status === 'todo');
+    const fl = todo.filter((i) => (i.files || []).length > 10);
+    if (fl.length) console.log(`peringatan: item dengan banyak file (>10 peringatan, >=15 pecah): ${fl.map((i) => `${i.id}(${i.files.length})`).join(', ')}`);
+    const nov = todo.filter((i) => ['be', 'fe'].includes(i.agent) && !i.verify && !i.checkpoint);
+    if (nov.length) console.log(`peringatan: ${nov.length} item be/fe tanpa verify (perintah otomatis < 60 dtk): ${nov.map((i) => i.id).join(', ')}`);
+    // Bahasa pengurangan lingkup (pola GSD scope-reduction): selalu dicek pemeriksa-backlog.
+    const RED = /\b(v1|mvp dulu|sementara|for now|placeholder|stub|dummy|hardcode[d]?|nanti saja|menyusul|static for now)\b/i;
+    const red = todo.filter((i) => RED.test(`${i.title} ${i.done || ''} ${i.notes || ''}`));
+    if (red.length) console.log(`peringatan: bahasa pengurangan lingkup di ${red.map((i) => i.id).join(', ')} (cek terhadap PRD; tanpa alasan = BLOCK di pemeriksa-backlog)`);
+    const ms = db.milestones || [];
+    if (ms.some((m) => m.kind === 'Fondasi') && !db.items.some((i) => i.type === 'tracer' || /tracer/i.test(i.id)))
+      console.log('peringatan: fase Fondasi tanpa item tracer (jalur tipis ujung ke ujung, aturan 2 skill backlog)');
     break; }
   case 'md': { const db = load(); save(db); console.log('diperbarui: ' + MD); break; }
   case 'status': { const db = load(); const n = (s) => db.items.filter((i) => i.status === s).length; console.log(JSON.stringify({ total: db.items.length, done: n('done'), running: n('running'), ready: readyList(db).length, failed: n('failed'), todo: n('todo') })); break; }
