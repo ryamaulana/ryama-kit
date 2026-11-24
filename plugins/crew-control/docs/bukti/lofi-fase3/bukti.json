@@ -1,0 +1,7 @@
+{ "item": "lofi-fase3", "entries": [
+  { "kind": "image", "path": "docs/bukti/lofi-fase3/riwayat-1440.png", "caption": "Lo-fi Riwayat 1440 dengan dua run dicentang untuk Banding" },
+  { "kind": "image", "path": "docs/bukti/lofi-fase3/riwayat-375.png", "caption": "Lo-fi Riwayat 375 sebagai daftar kartu dengan bilah Banding" },
+  { "kind": "image", "path": "docs/bukti/lofi-fase3/riwayat-run-1440.png", "caption": "Lo-fi run lama baca saja dengan riwayat batch dan bukti" },
+  { "kind": "image", "path": "docs/bukti/lofi-fase3/riwayat-banding-1440.png", "caption": "Lo-fi Banding dua run dengan selisih per metrik" },
+  { "kind": "image", "path": "docs/bukti/lofi-fase3/proyek-desktop-1440.png", "caption": "Lo-fi sesi dari desktop: hanya Setujui, Tolak, dan Stop" }
+]}

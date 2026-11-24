@@ -2119,7 +2119,7 @@
       "title": "Crew Control sebagai plugin dengan hook sesi desktop",
       "type": "be",
       "agent": "be",
-      "status": "parked",
+      "status": "todo",
       "needs": [
         "f03-skema-kontrak"
       ],
@@ -2134,14 +2134,22 @@
       "size": "s",
       "done": ".claude-plugin/plugin.json dan hooks/hooks.json (hook HTTP ke 127.0.0.1:4780/hook/desktop dengan header X-Crew-Hook: 1 untuk SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, PermissionRequest, SubagentStart, SubagentStop, Stop, SessionEnd); berkas valid JSON; server mati tidak memblokir Claude Code (timeout pendek).",
       "slice": "fase-3",
-      "notes": "[Fase 3]"
+      "notes": "[Fase 3] Berkas awal sudah ada di repo (hooks/hooks.json, .claude-plugin/plugin.json, test/desktop.test.ts): item ini memeriksa kelengkapan 9 hook dan menutup celah, bukan menulis ulang.",
+      "origin": "asli",
+      "files": [
+        ".claude-plugin/plugin.json",
+        "hooks/hooks.json",
+        "hooks/start-server.cjs",
+        "test/desktop.test.ts"
+      ],
+      "verify": "node --import tsx --test test/desktop.test.ts"
     },
     {
       "id": "dd02-sesi-desktop",
       "title": "Sesi desktop tampil sebagai run berlabel dari desktop",
       "type": "be",
       "agent": "be",
-      "status": "parked",
+      "status": "todo",
       "needs": [
         "dd01-plugin-hook",
         "lp01-transkrip",
@@ -2161,14 +2169,22 @@
       "done": "/hook/desktop (loopback + X-Crew-Hook; forbidden_peer/forbidden_hook): sesi milik Harness dijawab {} tanpa dicatat (tidak dobel, per isOwnSession); selain itu run origin desktop per session_id, judul dari UserPromptSubmit, proyek dari cwd; token dan model dari transkrip tervalidasi; tidak dihitung kapasitas; tes payload per jenis hook.",
       "slice": "fase-3",
       "model": "opus",
-      "notes": "[Fase 3]"
+      "notes": "[Fase 3] src/desktop.ts dan rute /hook/desktop sudah ada dari irisan tipis; lengkapi dan buktikan lewat tes, jangan tulis ulang.",
+      "origin": "asli",
+      "files": [
+        "src/desktop.ts",
+        "src/contract/hooks.ts",
+        "src/transcripts.ts",
+        "test/desktop.test.ts"
+      ],
+      "verify": "node --import tsx --test test/desktop.test.ts"
     },
     {
       "id": "dd03-izin-desktop",
       "title": "Jawab izin sesi desktop dari dashboard dan Stop",
       "type": "be",
       "agent": "be",
-      "status": "parked",
+      "status": "todo",
       "needs": [
         "dd02-sesi-desktop",
         "ch01-pesan-jawab"
@@ -2186,38 +2202,60 @@
       "done": "PermissionRequest (termasuk AskUserQuestion) ditahan sampai dijawab dashboard (allow/deny+pesan atau updatedInput.answers); koneksi ditutup lebih dulu = dijawab di desktop (answeredFrom desktop, terjawab < 2 dtk); Stop menolak permintaan tertahan dan respons berikutnya {continue:false, stopReason}; tes tiap jalur.",
       "slice": "fase-3",
       "model": "opus",
-      "notes": "[Fase 3] Menahan koneksi hook: konkurensi."
+      "notes": "[Fase 3] Menahan koneksi hook: konkurensi.",
+      "origin": "asli",
+      "files": [
+        "src/desktop.ts",
+        "src/contract/hooks.ts",
+        "src/server.ts",
+        "test/desktop.test.ts"
+      ],
+      "verify": "node --import tsx --test test/desktop.test.ts"
     },
     {
       "id": "dd04-fe-desktop",
-      "title": "Tampilan sesi desktop: label dan hanya Stop",
+      "title": "Tampilan sesi desktop tersambung: label dan hanya Stop",
       "type": "fe",
       "agent": "fe",
-      "status": "parked",
+      "status": "todo",
       "needs": [
         "dd03-izin-desktop",
+        "ui-varian-proyek",
         "lp12a-fe-proyek-data",
-        "ch04-fe-chat"
+        "ch04-fe-chat",
+        "ux-sinkron-lofi3"
       ],
       "criteria": [
         "F10"
       ],
       "context": [
+        "docs/desain/LOFI.md#Tabel layar",
+        "docs/desain/ekspor/lofi/proyek-desktop-1440.png",
         "docs/UX.md#6.2 Layar proyek (bagian dashboard)",
-        "docs/UX.md#6.1 Daftar proyek (`/`)"
+        "docs/UX.md#6.1 Daftar proyek (`/`)",
+        "docs/KOMPONEN.md"
       ],
       "value": "mid",
-      "size": "s",
-      "done": "Label \"dari desktop\" di bar atas dan Daftar proyek; hanya tombol Stop (tanpa Jeda dan tanpa kotak ketik, desktop_no_prompt tertangani); izin dan pertanyaan dijawab dari Chat; tes lib.",
+      "size": "m",
+      "done": "Run origin desktop memakai varian proyek-desktop: label 'dari desktop' di bar atas dan Daftar proyek; hanya tombol Stop (tanpa Jeda, tanpa kotak ketik, desktop_no_prompt tertangani); izin dan pertanyaan dijawab dari Chat tanpa 'Selalu setujui'; pertanyaan yang dijawab di desktop jadi 'Dijawab dari desktop' dalam 2 dtk; tanpa milestone/batch/timeline; tes lib; typecheck bersih.",
       "slice": "fase-3",
-      "notes": "[Fase 3]"
+      "notes": "[Fase 3]",
+      "origin": "asli",
+      "files": [
+        "web/src/app/containers/ProjectContainer.tsx",
+        "web/src/app/containers/ChatContainer.tsx",
+        "web/src/app/lib/projectScreen.ts",
+        "web/src/app/lib/projectList.ts",
+        "test/web-lib.test.ts"
+      ],
+      "verify": "node --import tsx --test test/web-lib.test.ts"
     },
     {
       "id": "rw01-api-riwayat",
-      "title": "API Riwayat: daftar run, banding, hapus",
+      "title": "API Riwayat: daftar run berfilter, banding, hapus",
       "type": "be",
       "agent": "be",
-      "status": "parked",
+      "status": "todo",
       "needs": [
         "lp03-api-detail-run"
       ],
@@ -2226,20 +2264,31 @@
       ],
       "context": [
         "docs/ARCHITECTURE.md#6.2 Endpoint",
-        "docs/ARCHITECTURE.md#7. Alur kunci"
+        "docs/ARCHITECTURE.md#7. Alur kunci",
+        "docs/desain/LOFI.md#Tabel layar"
       ],
-      "value": "low",
+      "value": "mid",
       "size": "m",
-      "done": "GET /api/runs (saring proyek/status/tim/q/origin, kursor, terbaru dulu, model per baris), GET /api/compare (RunStats, comparable + reason bila tim/perintah beda), DELETE /api/runs/:id (run_active ditolak; data dashboard saja); status run selesai tidak pernah running; tes; npm test hijau.",
+      "done": "GET /api/runs menerima saring proyek/status/tim/q/origin dengan kursor, terbaru dulu, model, milestone n/N, token, durasi per baris (GET /api/runs sekarang hanya menerima ?project=); GET /api/compare?a=&b= (RunStats 4 jenis token, durasi, item selesai, token per item, menunggu pemilik, batch; comparable=false + reason bila tim atau perintah beda; 404 bila run tidak ada; a=b atau salah satu kosong ditolak); DELETE /api/runs/:id (204; run_active ditolak; hanya data dashboard, commit dan bukti tidak disentuh); run selesai tidak pernah berstatus running; tes lulus.",
       "slice": "fase-3",
-      "notes": "[Fase 3] Fase 2: ditunda pemilik 2026-11-05 (F12 Riwayat)."
+      "notes": "[Fase 3] Contoh data lo-fi: token total = masuk + keluar + cache tulis (UX U2).",
+      "origin": "asli",
+      "files": [
+        "src/server.ts",
+        "src/compare.ts",
+        "src/store/index.ts",
+        "src/store/queries3.ts",
+        "src/contract/runs.ts",
+        "test/history-api.test.ts"
+      ],
+      "verify": "node --import tsx --test test/history-api.test.ts"
     },
     {
       "id": "rw02-ui-riwayat",
-      "title": "Layar Riwayat dan Banding (bangun dan audit dalam satu item)",
+      "title": "Layar Riwayat dan Banding: bangun",
       "type": "ui",
       "agent": "ui-designer",
-      "status": "parked",
+      "status": "todo",
       "needs": [
         "f16-ui-kerangka"
       ],
@@ -2247,46 +2296,77 @@
         "F12"
       ],
       "context": [
+        "docs/desain/LOFI.md#Tabel layar",
+        "docs/desain/LOFI.md#Mobile 375 (disusun ulang",
+        "bukan diperkecil)",
+        "docs/desain/ekspor/lofi/riwayat-1440.png",
+        "docs/desain/ekspor/lofi/riwayat-375.png",
+        "docs/desain/ekspor/lofi/riwayat-banding-1440.png",
+        "docs/desain/ekspor/lofi/riwayat-banding-375.png",
+        "docs/bukti/rb05-ui-run-baru/terang/baru-akar/audit-1440.png",
         "docs/UX.md#3. Penggolongan layar",
-        "docs/UX.md#5. Pola per tugas",
-        "docs/UX.md#2. Tugas dan langkah (layar tugas)",
+        "docs/UX.md#9. State per layar",
         "docs/DESIGN.md#Wujud arah per jenis layar",
         "docs/DESIGN.md#Komponen inti",
         "docs/ARCHITECTURE.md#3. Struktur folder (Penempatan komponen)"
       ],
-      "value": "low",
+      "value": "mid",
       "size": "l",
-      "done": "HistoryView (tabel dengan model, status, milestone, token, durasi; saringan; centang 2 baris + Banding; menu baris + konfirmasi Hapus), CompareView dengan peringatan \"tidak setara\"; semua state UX 9; data contoh; screenshot terang/gelap 1440 dan 375; kontrak komponen. | Audit ui-craft --lang id (dan teks ux-writing-id) tanpa temuan blocker/major; bukti.json diperbarui dengan screenshot sesudah perbaikan.",
+      "done": "HistoryView (tabel 1440 dan kartu 375; kolom judul, proyek, status teks, model, milestone n/N, token, durasi, tanggal; saringan proyek/status/q; centang 2 baris lalu bilah 'N run dipilih' + Banding yang muncul hanya setelah ada centangan; menu baris Buka dan Hapus dari riwayat; state memuat, kosong, tanpa-hasil, galat, modal hapus + toast) dan CompareView (kartu A/B, tabel metrik A, B, selisih; peringatan 'Tidak setara: tim atau perintah berbeda.'; galat 'Pilih tepat 2 run.' + Ke Riwayat); mengikuti 16 ekspor lo-fi; data contoh; screenshot terang/gelap 1440 dan 375; kontrak komponen di KOMPONEN.md; Riwayat tidak lagi bertanda Segera hadir di pratinjau. Tanpa fitur di luar LOFI.md.",
       "screen": "Riwayat dan Banding",
       "slice": "fase-3",
       "model": "opus",
-      "notes": "[Fase 3] Gabungan rw02 dan audit."
+      "notes": "Bagian: bangun. Dipecah dari item gabungan (aturan 8 skill backlog). Layar tugas (tabel sah, UX bagian 3).",
+      "origin": "asli",
+      "files": [
+        "web/src/ui/screens/HistoryView.tsx",
+        "web/src/ui/screens/HistoryView.css",
+        "web/src/ui/screens/CompareView.tsx",
+        "web/src/ui/screens/CompareView.css",
+        "web/src/ui/preview/historyDemo.tsx",
+        "web/src/ui/preview/main.tsx",
+        "web/src/ui/screens/NavRail.tsx",
+        "docs/KOMPONEN.md"
+      ]
     },
     {
       "id": "rw03-fe-riwayat",
-      "title": "Riwayat tersambung: cari, buka run lama baca saja, banding, hapus",
+      "title": "Riwayat tersambung: cari, saring, hapus, buka run",
       "type": "fe",
       "agent": "fe",
-      "status": "parked",
+      "status": "todo",
       "needs": [
-        "rw02-ui-riwayat",
+        "rw02-ui-riwayat-audit",
         "rw01-api-riwayat",
-        "ch04-fe-chat",
-        "f17-fe-kerangka"
+        "fe-hapus-rute-kesehatan-kit",
+        "f17-fe-kerangka",
+        "ux-sinkron-lofi3"
       ],
       "criteria": [
         "F12"
       ],
       "context": [
-        "docs/UX.md#4. Peta layar dan navigasi",
-        "docs/UX.md#2. Tugas dan langkah (layar tugas)",
+        "docs/desain/LOFI.md#Tabel layar",
+        "docs/UX.md#T7 Riwayat dan banding",
+        "docs/UX.md#9. State per layar",
         "docs/KOMPONEN.md"
       ],
-      "value": "low",
+      "value": "mid",
       "size": "m",
-      "done": "/riwayat, /riwayat/:runId (tata letak layar proyek tanpa kendali; run terakhir proyek berstatus Selesai bisa dilanjut), /riwayat/banding?a=&b=; T7 = 4 langkah; saringan di URL; tes lib.",
+      "done": "/riwayat tersambung ke GET /api/runs: saringan proyek/status/q di URL, kursor, memuat/kosong/tanpa-hasil/galat, hapus lewat modal + toast 5 dtk; klik baris membuka /riwayat/:runId, kecuali run terakhir proyek berstatus Selesai yang membuka Layar proyek (bisa dilanjut); centang 2 baris memunculkan Banding yang membuka /riwayat/banding?a=&b=; Riwayat tidak lagi bertanda Segera hadir di rel navigasi dan tab bawah; run selesai tidak pernah berlabel Jalan; T7 = 4 langkah; tes lib.",
       "slice": "fase-3",
-      "notes": "[Fase 3] Fase 2: ditunda pemilik 2026-11-05 (F12 Riwayat)."
+      "notes": "[Fase 3] Memegang routes.tsx dan api.ts untuk /riwayat; rw03b dan rw03c berikutnya di rute yang sama.",
+      "origin": "asli",
+      "files": [
+        "web/src/app/routes.tsx",
+        "web/src/app/containers/Shell.tsx",
+        "web/src/app/containers/HistoryContainer.tsx",
+        "web/src/app/lib/history.ts",
+        "web/src/app/api.ts",
+        "web/src/ui/screens/NavRail.tsx",
+        "test/history-web.test.ts"
+      ],
+      "verify": "node --import tsx --test test/history-web.test.ts"
     },
     {
       "id": "kh02-api-kesehatan",
@@ -2377,14 +2457,16 @@
     },
     {
       "id": "qa-fase3",
-      "title": "Uji Fase 3 sekali: sesi desktop, Riwayat, Kesehatan kit, tim sebagai data",
+      "title": "Uji Fase 3 sekali: sesi desktop, Riwayat, tim sebagai data (Kesehatan kit sudah dibangun di Fase 2)",
       "type": "qa",
       "agent": "qa",
-      "status": "parked",
+      "status": "todo",
       "needs": [
         "dd04-fe-desktop",
         "rw03-fe-riwayat",
-        "kh04-fe-kesehatan"
+        "rw03b-fe-run-lama",
+        "rw03c-fe-banding",
+        "tm01-jaminan-tim-data"
       ],
       "criteria": [
         "F1",
@@ -2393,19 +2475,25 @@
         "F12"
       ],
       "context": [
-        "docs/PRD.md#5.0 Pembagian fase (keputusan pemilik 2026-11-05)"
+        "docs/PRD.md#5.0 Pembagian fase (keputusan pemilik 2026-11-05)",
+        "docs/PRD.md#F1. Tim sebagai data",
+        "docs/PRD.md#F10. Sesi dari aplikasi desktop",
+        "docs/PRD.md#F12. Riwayat",
+        "docs/desain/LOFI.md#Tabel layar"
       ],
       "value": "high",
       "size": "m",
-      "done": "Satu laporan uji untuk semua AC Fase 3 dengan bukti.",
+      "done": "Satu laporan uji untuk semua AC Fase 3 (F1, F9 regresi, F10, F12) dengan bukti, termasuk goal-backward, deteksi kode kosong, tampilan 1440 dan 375.",
       "slice": "fase-3",
-      "notes": "[Fase 3] Pengganti dd05, rw05, kh06."
+      "notes": "[Fase 3] Pengganti dd05, rw05, kh06. Uji tangan desktop oleh pemilik ada di dd07. Alasan l tidak berlaku (m).",
+      "model": "sonnet",
+      "origin": "asli"
     },
     {
       "id": "dd07-uji-tangan-desktop",
       "title": "Uji tangan 2 menit sesi desktop, lalu putuskan mematikan Flow Viewer",
       "type": "keputusan",
-      "status": "parked",
+      "status": "todo",
       "needs": [
         "qa-fase3",
         "dd04-fe-desktop"
@@ -2413,44 +2501,53 @@
       "criteria": [
         "F10"
       ],
-      "context": [],
+      "context": [
+        "docs/PRD.md#F10. Sesi dari aplikasi desktop"
+      ],
       "value": "mid",
       "size": "s",
       "done": "Pemilik mengonfirmasi lulus atau mencatat kegagalan. | Pemilik mengonfirmasi hook Flow Viewer dinonaktifkan.",
       "slice": "fase-3",
-      "notes": "[Fase 3] Keputusan pemilik 2026-11-04: ya, dilakukan setelah fitur dibangun. Digabung dari: dd06-matikan-flow-viewer."
+      "notes": "[Fase 3] Keputusan pemilik 2026-11-04: ya, dilakukan setelah fitur dibangun.",
+      "origin": "asli",
+      "checkpoint": "Coba sendiri 2 menit: buka sesi Claude Code di aplikasi desktop, minta satu aksi yang butuh izin, tekan Setujui di dashboard. Lulus atau gagal? Bila lulus, matikan hook Flow Viewer?"
     },
     {
       "id": "cyber-fase3",
       "title": "Tinjauan keamanan dan kode Fase 3 sekali: hook sesi desktop dan transkrip, API Riwayat dan Kesehatan",
       "type": "sec",
       "agent": "cyber",
-      "status": "parked",
+      "status": "todo",
       "needs": [
         "dd03-izin-desktop",
         "rw01-api-riwayat",
-        "kh02-api-kesehatan"
+        "kh02-api-kesehatan",
+        "rw03c-fe-banding"
       ],
       "criteria": [],
       "context": [
         "docs/PRD.md#5.0 Pembagian fase (keputusan pemilik 2026-11-05)",
-        "docs/ARCHITECTURE.md#[SEC]"
+        "docs/ARCHITECTURE.md#9. Permukaan keamanan [SEC]",
+        "docs/ARCHITECTURE.md#10. Threat model"
       ],
       "value": "high",
       "size": "m",
-      "done": "Laporan temuan per keparahan.",
+      "done": "Laporan temuan per keparahan (ASVS 1, blokir tinggi) dan tinjauan kode seluruh diff Fase 3; hook desktop palsu, DELETE run, compare dengan id asing diperiksa.",
       "slice": "fase-3",
-      "notes": "[Fase 3] Pengganti sc06-push."
+      "notes": "[Fase 3] Pengganti sc06-push.",
+      "model": "sonnet",
+      "origin": "asli"
     },
     {
       "id": "audit-akhir",
       "title": "Audit akhir keamanan dan kualitas kode",
       "type": "audit-akhir",
       "agent": "cyber",
-      "status": "parked",
+      "status": "todo",
       "needs": [
         "qa-fase3",
-        "cyber-fase3"
+        "cyber-fase3",
+        "ui-critic-fase3"
       ],
       "criteria": [],
       "context": [
@@ -2458,12 +2555,13 @@
         "docs/ARCHITECTURE.md#9. Permukaan keamanan [SEC]",
         "docs/ARCHITECTURE.md#10. Threat model"
       ],
-      "value": "mid",
+      "value": "low",
       "size": "l",
       "done": "Laporan audit ponytail-audit seluruh repo, npm audit tanpa high/critical, komentar shortcut: ditinjau, temuan medium+ jadi item; ringkasan di docs/bukti/audit-akhir/.",
       "slice": "fase-3",
       "model": "opus",
-      "notes": "[Fase 3] Fase 1 dan 2 memakai satu cyber per fase; audit akhir hanya di ujung Fase 3."
+      "notes": "[Fase 3] Opsional di ujung, bila pemilik ingin rilis. l diizinkan: audit seluruh repo satu kali oleh opus, tidak dipecah per seam karena membaca seluruh repo.",
+      "origin": "asli"
     },
     {
       "status": "done",
@@ -2614,16 +2712,30 @@
     },
     {
       "id": "keputusan-rute-kesehatan",
-      "title": "Samakan rute Kesehatan kit: /kesehatan vs /kesehatan-kit; hapus alias",
+      "title": "Hapus rute kembar /kesehatan-kit (usulan 1 lo-fi, disetujui pemilik)",
       "type": "fe",
       "agent": "fe",
-      "status": "parked",
+      "status": "rejected",
       "needs": [],
-      "criteria": [],
-      "context": [],
+      "criteria": [
+        "F9"
+      ],
+      "context": [
+        "docs/desain/LOFI.md#Usulan ubah UX (pemilik memutuskan)",
+        "docs/UX.md#4. Peta layar dan navigasi"
+      ],
       "value": "mid",
-      "size": "m",
-      "notes": "asal: f17"
+      "size": "s",
+      "notes": "[Fase 3] Keputusan pemilik 2026-11-24 (LOFI.md usulan 1). Mendahului rw03-fe-riwayat karena sama-sama mengubah routes.tsx.",
+      "origin": "asli",
+      "slice": "fase-3",
+      "files": [
+        "web/src/app/routes.tsx",
+        "test/web.test.ts"
+      ],
+      "verify": "npx tsc --noEmit -p web && node --import tsx --test test/web.test.ts",
+      "done": "Rute /kesehatan-kit dihapus dari routes.tsx; /kesehatan tetap satu-satunya rute Kesehatan kit; tidak ada tautan di kode yang menunjuk /kesehatan-kit; typecheck web dan tes web lulus.",
+      "reason": "id diganti fe-hapus-rute-kesehatan-kit"
     },
     {
       "id": "tes-http-run-read-only",
@@ -4690,7 +4802,280 @@
       "startedAt": "2026-11-18T05:00:13.561Z",
       "evidence": "npm test 359 lulus/0 gagal/1 skip; tsc bersih; docs/bukti/sec-symlink-allowedroots/{bukti.json,tes.json,alur.mmd}",
       "finishedAt": "2026-11-18T05:04:02.490Z"
+    },
+    {
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F12",
+        "F10"
+      ],
+      "context": [
+        "docs/desain/LOFI.md#Usulan ubah UX (pemilik memutuskan)",
+        "docs/UX.md#T7 Riwayat dan banding",
+        "docs/UX.md#4. Peta layar dan navigasi"
+      ],
+      "id": "ux-sinkron-lofi3",
+      "title": "Sinkronkan UX.md dengan lima usulan lo-fi Fase 3 yang disetujui pemilik",
+      "type": "ui",
+      "agent": "ux",
+      "value": "mid",
+      "size": "s",
+      "model": "sonnet",
+      "origin": "asli",
+      "slice": "fase-3",
+      "files": [
+        "docs/UX.md"
+      ],
+      "done": "UX.md memuat: rute /kesehatan-kit tidak ada; bilah pilihan Riwayat tampil setelah ada centangan; T7 punya baris run terakhir proyek berstatus Selesai membuka Layar proyek; tab Peta akhir / Riwayat batch / Bukti di run lama; sesi desktop memakai Layar proyek tanpa milestone/batch/timeline. Tanpa mengubah PRD.",
+      "notes": "[Fase 3] Hanya mencatat keputusan yang sudah disetujui pemilik (LOFI.md Approved 2026-11-24)."
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "rb01-katalog-tim",
+        "f07-kit-team-json"
+      ],
+      "criteria": [
+        "F1"
+      ],
+      "context": [
+        "docs/PRD.md#F1. Tim sebagai data",
+        "docs/ARCHITECTURE.md#2. Modul dan seam"
+      ],
+      "id": "tm01-jaminan-tim-data",
+      "title": "Jaminan tim sebagai data: tim kedua, tim rusak, agent di luar tim",
+      "type": "be",
+      "agent": "be",
+      "value": "mid",
+      "size": "m",
+      "model": "sonnet",
+      "origin": "asli",
+      "slice": "fase-3",
+      "files": [
+        "src/teams/catalog.ts",
+        "test/tim-data.test.ts",
+        "test/fixtures/teams"
+      ],
+      "verify": "node --import tsx --test test/tim-data.test.ts test/teams.test.ts",
+      "done": "Tes baru membuktikan tiga AC dan dua edge case F1: tidak ada nama agent/flow/perintah tim Fullstack yang tertulis di src/ dan web/src (pemindaian kode); tim kedua berisi satu agent tiruan terlihat di /api/config dan perintahnya diambil dari definisi tim; agent baru di plugin muncul tanpa ubah kode; definisi tim rusak -> tim tidak bisa dipilih, pesan menyebut berkas dan bagian, tim lain tetap jalan; agent dipanggil di luar definisi tim -> inTeam=false di detail agent. Celah yang ditemukan diperbaiki di catalog.ts.",
+      "notes": "[Fase 3] Sebagian sudah dicakup test/teams.test.ts; item ini menambah pemindaian nama tim di kode dan kasus di luar tim."
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "rw02-ui-riwayat"
+      ],
+      "criteria": [
+        "F12"
+      ],
+      "context": [
+        "docs/desain/LOFI.md#Tabel layar",
+        "docs/desain/ekspor/lofi/riwayat-1440.png",
+        "docs/desain/ekspor/lofi/riwayat-banding-1440.png",
+        "docs/UX.md#9. State per layar",
+        "docs/DESIGN.md#Komponen inti"
+      ],
+      "id": "rw02-ui-riwayat-audit",
+      "title": "Layar Riwayat dan Banding: audit dan perbaikan",
+      "type": "ui",
+      "agent": "ui-designer",
+      "value": "mid",
+      "size": "m",
+      "model": "opus",
+      "screen": "Riwayat dan Banding",
+      "origin": "asli",
+      "slice": "fase-3",
+      "files": [
+        "web/src/ui/screens/HistoryView.tsx",
+        "web/src/ui/screens/HistoryView.css",
+        "web/src/ui/screens/CompareView.tsx",
+        "web/src/ui/screens/CompareView.css",
+        "web/src/ui/preview/historyDemo.tsx",
+        "web/src/ui/preview/main.tsx",
+        "docs/KOMPONEN.md"
+      ],
+      "done": "Audit ui-craft --lang id (dan teks ux-writing-id) tanpa temuan blocker/major; bukti.json diperbarui dengan screenshot sesudah perbaikan terang/gelap 1440 dan 375.",
+      "notes": "Bagian: audit."
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "f16-ui-kerangka"
+      ],
+      "criteria": [
+        "F12",
+        "F10"
+      ],
+      "context": [
+        "docs/desain/LOFI.md#Tabel layar",
+        "docs/desain/LOFI.md#Mobile 375 (disusun ulang",
+        "bukan diperkecil)",
+        "docs/desain/ekspor/lofi/riwayat-run-1440.png",
+        "docs/desain/ekspor/lofi/riwayat-run-375.png",
+        "docs/desain/ekspor/lofi/riwayat-run-1440-tidak-ditemukan.png",
+        "docs/desain/ekspor/lofi/proyek-desktop-1440.png",
+        "docs/desain/ekspor/lofi/proyek-desktop-375.png",
+        "docs/bukti/lp05-ui-kerangka-proyek/terang/audit-1440.png",
+        "docs/UX.md#6.2 Layar proyek (bagian dashboard)",
+        "docs/DESIGN.md#Dial per jenis area",
+        "docs/DESIGN.md#Komponen inti",
+        "docs/UX.md#3. Penggolongan layar"
+      ],
+      "id": "ui-varian-proyek",
+      "title": "Varian Layar proyek: run lama baca saja dan sesi dari desktop",
+      "type": "ui",
+      "agent": "ui-designer",
+      "value": "high",
+      "size": "m",
+      "model": "sonnet",
+      "screen": "Layar proyek (varian riwayat-run dan proyek-desktop)",
+      "origin": "asli",
+      "slice": "fase-3",
+      "files": [
+        "web/src/ui/project/ProjectView.tsx",
+        "web/src/ui/project/ProjectView.css",
+        "web/src/ui/project/MobileProjectView.tsx",
+        "web/src/ui/project/MobileProjectView.css",
+        "web/src/ui/project/TopBar.tsx",
+        "web/src/ui/chat/Composer.tsx",
+        "web/src/ui/preview/projectDemo.tsx"
+      ],
+      "done": "Dua varian di atas kerangka Layar proyek yang sudah lolos kritikus, dipilih lewat prop (tanpa layar baru dari nol): (1) run lama: tanpa Jeda/Stop/kotak ketik/tombol jawab, banner Baca saja dengan tombol 'Buka run terakhir proyek', tab Peta akhir / Riwayat batch (awal) / Bukti, 375: satu kolom, 'Agent: n selesai' bisa dibuka, grafik tidak tampil, state tidak-ditemukan; (2) sesi desktop: label 'dari desktop', hanya Stop, kartu izin tanpa 'Selalu setujui', Setujui/Tolak, pesan 'Dijawab dari desktop', teks 'Sesi dari aplikasi desktop tidak bisa dikirimi pesan dari sini.', tanpa milestone/batch/timeline, 375 Chat penuh layar dengan baris 'Agent: 2 jalan · 1 butuh kamu'; dicapai lewat ?layar=proyek&keadaan=... di pratinjau; screenshot terang/gelap 1440 dan 375; audit ui-craft --lang id tanpa blocker/major.",
+      "notes": "Gabungan bangun + audit; layar yang mengikuti kerangka lolos kritikus (aturan 7, sonnet). Tidak menyentuh preview/main.tsx supaya bisa paralel dengan rw02-ui-riwayat."
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "rw03-fe-riwayat",
+        "ui-varian-proyek",
+        "rw01-api-riwayat"
+      ],
+      "criteria": [
+        "F12",
+        "F5"
+      ],
+      "context": [
+        "docs/desain/LOFI.md#Tabel layar",
+        "docs/desain/ekspor/lofi/riwayat-run-1440.png",
+        "docs/UX.md#T7 Riwayat dan banding",
+        "docs/KOMPONEN.md"
+      ],
+      "id": "rw03b-fe-run-lama",
+      "title": "Buka run lama baca saja: Chat, riwayat batch, bukti",
+      "type": "fe",
+      "agent": "fe",
+      "value": "mid",
+      "size": "m",
+      "origin": "asli",
+      "slice": "fase-3",
+      "files": [
+        "web/src/app/routes.tsx",
+        "web/src/app/api.ts",
+        "web/src/app/containers/ArchiveRunContainer.tsx",
+        "web/src/app/lib/archiveRun.ts",
+        "test/archive-run-web.test.ts"
+      ],
+      "verify": "node --import tsx --test test/archive-run-web.test.ts",
+      "done": "/riwayat/:runId memuat GET /api/runs/:id dan memakai varian run lama: Chat baca saja tanpa kotak ketik dan tombol jawab, banner Baca saja dengan tautan 'Buka run terakhir proyek' (bila bukan run terakhir), tab Peta akhir / Riwayat batch / Bukti, klik baris batch membuka rincian, galeri bukti, 404 -> state tidak-ditemukan; tes lib.",
+      "notes": "[Fase 3]"
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "rw03-fe-riwayat",
+        "rw01-api-riwayat",
+        "rw02-ui-riwayat-audit"
+      ],
+      "criteria": [
+        "F12"
+      ],
+      "context": [
+        "docs/desain/LOFI.md#Tabel layar",
+        "docs/desain/ekspor/lofi/riwayat-banding-1440.png",
+        "docs/desain/ekspor/lofi/riwayat-banding-1440-tidak-setara.png",
+        "docs/KOMPONEN.md"
+      ],
+      "id": "rw03c-fe-banding",
+      "title": "Banding dua run tersambung",
+      "type": "fe",
+      "agent": "fe",
+      "value": "mid",
+      "size": "s",
+      "origin": "asli",
+      "slice": "fase-3",
+      "files": [
+        "web/src/app/routes.tsx",
+        "web/src/app/api.ts",
+        "web/src/app/containers/CompareContainer.tsx",
+        "web/src/app/lib/compare.ts",
+        "test/compare-web.test.ts"
+      ],
+      "verify": "node --import tsx --test test/compare-web.test.ts",
+      "done": "/riwayat/banding?a=&b= memuat GET /api/compare; selisih B - A benar; peringatan 'Tidak setara: tim atau perintah berbeda.' bila comparable=false; jumlah run bukan 2 -> galat 'Pilih tepat 2 run.' + Ke Riwayat; tes lib.",
+      "notes": "[Fase 3]"
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "rw03c-fe-banding",
+        "rw03b-fe-run-lama",
+        "dd04-fe-desktop"
+      ],
+      "criteria": [
+        "F10",
+        "F12"
+      ],
+      "context": [
+        "docs/desain/LOFI.md#Tabel layar",
+        "docs/desain/ekspor/lofi/riwayat-1440.png",
+        "docs/desain/ekspor/lofi/riwayat-run-1440.png",
+        "docs/desain/ekspor/lofi/riwayat-banding-1440.png",
+        "docs/desain/ekspor/lofi/proyek-desktop-1440.png",
+        "docs/bukti/rb05-ui-run-baru/terang/baru-akar/audit-1440.png",
+        "docs/bukti/lp05-ui-kerangka-proyek/terang/audit-1440.png",
+        "docs/DESIGN.md#Wujud arah per jenis layar",
+        "docs/DESIGN.md#Dial per jenis area",
+        "docs/UX.md#3. Penggolongan layar",
+        "docs/DESIGN.md#Komponen inti"
+      ],
+      "id": "ui-critic-fase3",
+      "title": "Kritik tampilan Fase 3: Riwayat, Banding, run lama, sesi desktop dibanding lo-fi dan hi-fi",
+      "type": "review",
+      "agent": "ui-critic",
+      "value": "high",
+      "size": "m",
+      "origin": "asli",
+      "slice": "fase-3",
+      "done": "Laporan kritik semua layar Fase 3 vs lo-fi (field, aksi, state) dan hi-fi kunci sejenis; temuan tinggi jadi item Perbaikan.",
+      "notes": "[Fase 3] Satu kritikus untuk semua layar baru (aturan 4). Item verifikasi baru: perlu konfirmasi pemilik."
+    },
+    {
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F9"
+      ],
+      "context": [
+        "docs/desain/LOFI.md#Usulan ubah UX (pemilik memutuskan)",
+        "docs/UX.md#4. Peta layar dan navigasi"
+      ],
+      "id": "fe-hapus-rute-kesehatan-kit",
+      "title": "Hapus rute kembar /kesehatan-kit (usulan 1 lo-fi, disetujui pemilik)",
+      "type": "fe",
+      "agent": "fe",
+      "value": "mid",
+      "size": "s",
+      "origin": "asli",
+      "slice": "fase-3",
+      "files": [
+        "web/src/app/routes.tsx",
+        "test/web.test.ts"
+      ],
+      "verify": "npx tsc --noEmit -p web && node --import tsx --test test/web.test.ts",
+      "done": "Rute /kesehatan-kit dihapus dari routes.tsx; /kesehatan tetap satu-satunya rute Kesehatan kit; tidak ada tautan di kode yang menunjuk /kesehatan-kit; typecheck web dan tes web lulus.",
+      "notes": "[Fase 3] Keputusan pemilik 2026-11-24 (LOFI.md usulan 1). Mendahului rw03-fe-riwayat karena sama-sama mengubah routes.tsx."
     }
   ],
-  "updatedAt": "2026-11-18T05:04:02.495Z"
+  "updatedAt": "2026-11-24T16:57:59.121Z"
 }

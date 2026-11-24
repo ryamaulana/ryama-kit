@@ -2,7 +2,36 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 111/111 selesai** · berjalan 0 · siap 0 · menunggu 0 · gagal 0
+**Progres: 111/130 selesai** · berjalan 0 · siap 7 · menunggu 12 · gagal 0
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
+| ui-varian-proyek | ui | Varian Layar proyek: run lama baca saja dan sesi dari desktop | ui-designer (sonnet) | high/m |
+| dd01-plugin-hook | be | Crew Control sebagai plugin dengan hook sesi desktop | be | mid/s |
+| rw01-api-riwayat | be | API Riwayat: daftar run berfilter, banding, hapus | be | mid/m |
+| rw02-ui-riwayat | ui | Layar Riwayat dan Banding: bangun | ui-designer (opus) | mid/l |
+| ux-sinkron-lofi3 | ui | Sinkronkan UX.md dengan lima usulan lo-fi Fase 3 yang disetujui pemilik | ux (sonnet) | mid/s |
+| tm01-jaminan-tim-data | be | Jaminan tim sebagai data: tim kedua, tim rusak, agent di luar tim | be (sonnet) | mid/m |
+| fe-hapus-rute-kesehatan-kit | fe | Hapus rute kembar /kesehatan-kit (usulan 1 lo-fi, disetujui pemilik) | fe | mid/s |
+
+## Menunggu dependensi
+
+| ID | Judul | Menunggu |
+|---|---|---|
+| dd02-sesi-desktop | Sesi desktop tampil sebagai run berlabel dari desktop | dd01-plugin-hook |
+| dd03-izin-desktop | Jawab izin sesi desktop dari dashboard dan Stop | dd02-sesi-desktop |
+| dd04-fe-desktop | Tampilan sesi desktop tersambung: label dan hanya Stop | dd03-izin-desktop, ui-varian-proyek, ux-sinkron-lofi3 |
+| rw03-fe-riwayat | Riwayat tersambung: cari, saring, hapus, buka run | rw02-ui-riwayat-audit, rw01-api-riwayat, fe-hapus-rute-kesehatan-kit, ux-sinkron-lofi3 |
+| qa-fase3 | Uji Fase 3 sekali: sesi desktop, Riwayat, tim sebagai data (Kesehatan kit sudah dibangun di Fase 2) | dd04-fe-desktop, rw03-fe-riwayat, rw03b-fe-run-lama, rw03c-fe-banding, tm01-jaminan-tim-data |
+| dd07-uji-tangan-desktop | Uji tangan 2 menit sesi desktop, lalu putuskan mematikan Flow Viewer | qa-fase3, dd04-fe-desktop |
+| cyber-fase3 | Tinjauan keamanan dan kode Fase 3 sekali: hook sesi desktop dan transkrip, API Riwayat dan Kesehatan | dd03-izin-desktop, rw01-api-riwayat, rw03c-fe-banding |
+| audit-akhir | Audit akhir keamanan dan kualitas kode | qa-fase3, cyber-fase3, ui-critic-fase3 |
+| rw02-ui-riwayat-audit | Layar Riwayat dan Banding: audit dan perbaikan | rw02-ui-riwayat |
+| rw03b-fe-run-lama | Buka run lama baca saja: Chat, riwayat batch, bukti | rw03-fe-riwayat, ui-varian-proyek, rw01-api-riwayat |
+| rw03c-fe-banding | Banding dua run tersambung | rw03-fe-riwayat, rw01-api-riwayat, rw02-ui-riwayat-audit |
+| ui-critic-fase3 | Kritik tampilan Fase 3: Riwayat, Banding, run lama, sesi desktop dibanding lo-fi dan hi-fi | rw03c-fe-banding, rw03b-fe-run-lama, dd04-fe-desktop |
 
 ## Selesai
 
@@ -122,21 +151,9 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 
 ## Ide / nanti (diparkir, belum dikerjakan)
 
-- dd01-plugin-hook: Crew Control sebagai plugin dengan hook sesi desktop - [Fase 3]
-- dd02-sesi-desktop: Sesi desktop tampil sebagai run berlabel dari desktop - [Fase 3]
-- dd03-izin-desktop: Jawab izin sesi desktop dari dashboard dan Stop - [Fase 3] Menahan koneksi hook: konkurensi.
-- dd04-fe-desktop: Tampilan sesi desktop: label dan hanya Stop - [Fase 3]
-- rw01-api-riwayat: API Riwayat: daftar run, banding, hapus - [Fase 3] Fase 2: ditunda pemilik 2026-11-05 (F12 Riwayat).
-- rw02-ui-riwayat: Layar Riwayat dan Banding (bangun dan audit dalam satu item) - [Fase 3] Gabungan rw02 dan audit.
-- rw03-fe-riwayat: Riwayat tersambung: cari, buka run lama baca saja, banding, hapus - [Fase 3] Fase 2: ditunda pemilik 2026-11-05 (F12 Riwayat).
-- qa-fase3: Uji Fase 3 sekali: sesi desktop, Riwayat, Kesehatan kit, tim sebagai data - [Fase 3] Pengganti dd05, rw05, kh06.
-- dd07-uji-tangan-desktop: Uji tangan 2 menit sesi desktop, lalu putuskan mematikan Flow Viewer - [Fase 3] Keputusan pemilik 2026-11-04: ya, dilakukan setelah fitur dibangun. Digabung dari: dd06-matikan-flow-viewer.
-- cyber-fase3: Tinjauan keamanan dan kode Fase 3 sekali: hook sesi desktop dan transkrip, API Riwayat dan Kesehatan - [Fase 3] Pengganti sc06-push.
-- audit-akhir: Audit akhir keamanan dan kualitas kode - [Fase 3] Fase 1 dan 2 memakai satu cyber per fase; audit akhir hanya di ujung Fase 3.
 - arsitektur-7a-spike: Perbarui ARCHITECTURE 7A dan T1 sesuai hasil spike (nama alat Agent, selesai lewat task_*, tutup sesi setelah tugas latar kosong) - asal: f12-spike-asumsi; harus selesai sebelum item Harness
 - hapus-web-lama-catatan: Saat hapus web lama: ganti nama web/app.html jadi index.html, base Vite ke '/', prefix static dan index di src/server.ts - asal: f04-vite-boilerplate (penyimpangan disengaja: dilayani di /app/)
 - kontrak-sisa-fase1: Skema kontrak tersisa: Config baru, RunDetail/AgentDetail/Batch/Milestone, event SSE activity/batch/milestone; ganti nama skema V2 ke nama final - asal: f03-skema-kontrak
-- keputusan-rute-kesehatan: Samakan rute Kesehatan kit: /kesehatan vs /kesehatan-kit; hapus alias - asal: f17
 - tes-http-run-read-only: Uji lapisan HTTP untuk galat run_read_only - asal: f14
 - isi-last-command-id: Isi lastCommandId di daftar folder setelah commandId disimpan di tabel runs - asal: rb02
 - sc01-celah-sse: Celah event pada SSE bila >5000 event tertunda; panduan tailscale serve tetap 127.0.0.1 - asal: sc01 (cek pengguna hanya untuk Host *.ts.net)
@@ -216,6 +233,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 
 - tl01-timeline: Layar proyek: tampilan timeline (batang agent paralel) dan tombol alih grafik/timeline (Salah status saat impor (harus diparkir); diganti tl02-timeline)
 - bug-a3-glob-absolut: Perbaiki tes kebijakan A3: Glob absolut harus ask, kini allow (Duplikat bug-policy-a3-glob-absolut)
+- keputusan-rute-kesehatan: Hapus rute kembar /kesehatan-kit (usulan 1 lo-fi, disetujui pemilik) (id diganti fe-hapus-rute-kesehatan-kit)
 - nt01-tombol-bunyi: Tombol bunyi mati/hidup di Pengaturan atau NavRail, tersambung ke useNotify (Diganti fx-ui-pengaturan dan fx-fe-pengaturan)
 - park-tes-symlink-win: Tes server POST /api/runs gagal di Windows (symlink EPERM) (Diganti fx-tes-symlink-win)
 - fx-selidiki-e2e-f5-03b: Selidiki e2e F5-03b yang gagal sekali di putaran penuh (duplikat fx-selidiki-flaky-laju (F5-03b))
