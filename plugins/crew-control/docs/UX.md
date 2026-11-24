@@ -54,6 +54,7 @@ Koreksi atas PRD: tabel Layar di PRD belum punya kolom Jenis, jadi penggolongan 
 /riwayat/banding?a=&b= Banding dua run
 /kesehatan             Kesehatan kit          (?proyek= &tim= &dari= &sampai=)
 ```
+Rute `/kesehatan-kit` tidak ada (stub dihapus dari routes.tsx); satu-satunya rute Kesehatan kit adalah `/kesehatan`.
 - **Laptop: rel navigasi kiri yang sempit, selalu tampil.** Isinya: Run baru (aksi utama), Proyek (lencana jumlah "butuh kamu" dari semua proyek), Riwayat, Kesehatan kit, Pengaturan. Alasannya, Layar proyek sudah memakai tiga kolom, jadi navigasi global harus sempit. Navigasi utama di desktop tidak disembunyikan di balik hamburger (ref 05).
 - **HP: bilah tab bawah dengan 3 tujuan:** Proyek (lencana), Run baru, Riwayat. Kesehatan kit tidak ada di HP karena PRD F11 tidak memasukkannya dan PRD melarang grafik lengkap di HP. Pengaturan dibuka dari ikon di kepala Daftar proyek.
 - **Di mana saya:** judul tiap layar = nama entitasnya. Layar proyek berjudul nama folder, dengan path relatif dari folder kerja di bawahnya ("clients › toconnect"). Path relatif membedakan dua folder yang bernama sama. Review berjudul "Review · <nama milestone>", dan run lama berjudul dari prompt atau perintahnya. Jalan kembali: tautan nama proyek di Review dan di run lama.
@@ -311,14 +312,17 @@ Hasil: Layar proyek, status Jalan.
 **T7 Riwayat dan banding.**
 1. Riwayat.
 2. Centang run A.
-3. Centang run B.
+3. Centang run B. Bilah pilihan ("N run dipilih" + Banding) baru tampil setelah ada centangan; tanpa centangan kepala tabel bersih.
 4. Banding.
 
 Hasil: angka berdampingan (token 4 jenis, durasi, item, token per item, menunggu kamu, jumlah batch) dan selisih.
 - Beda tim atau perintah -> peringatan di atas: "Tidak setara: tim atau perintah berbeda."
 - Centang lebih dari 2 -> Banding menjelaskan "Pilih tepat 2 run."
 
-Buka run lama: Riwayat -> klik baris -> run baca saja, berisi Chat, galeri bukti, dan riwayat batch.
+Buka run lama: Riwayat -> klik baris -> run baca saja. Kolom tengah memakai tab Peta akhir / Riwayat batch / Bukti, dengan Riwayat batch sebagai tab awal (itu yang tidak ada di Layar proyek biasa); Peta akhir adalah gambar akhir, bukan kereta bergerak. Chat tetap tersedia, baca saja.
+- Pengecualian: baris run TERAKHIR sebuah proyek yang berstatus Selesai membuka Layar proyek (bisa dilanjut), bukan run lama baca saja (PRD F12 pengecualian, F5).
+
+**Sesi desktop (PRD F10).** Dibuka sebagai Layar proyek yang sama, tanpa milestone, batch, atau timeline (hanya satu sesi utama). Kendali yang ada: izin, jawab, dan Stop.
 
 **T8 Stop.**
 1. Stop.
