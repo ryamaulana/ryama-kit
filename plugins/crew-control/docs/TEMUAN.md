@@ -18,3 +18,4 @@
 2026-11-25 | rw03-fe-riwayat | kepala Riwayat '0 dari 0 run' saat saringan tanpa hasil (tak ada endpoint total); hapus run gagal (409) tanpa pesan; modal hapus/toast/centang-Banding belum diuji di browser | rendah
 2026-11-25 | rw03b-fe-run-lama | klik baris Riwayat batch belum ada: BatchHistory (ui/project/ProjectView.tsx) tanpa onSelect; rincian batch hanya lewat baris 'Batch N selesai' di Chat; perlu item ui-designer + fe | sedang
 2026-11-25 | rw03b-fe-run-lama | tab Bukti hanya teruji di keadaan kosong (seed tanpa bukti); progres milestone n/N tak tampil (RunDetail.milestone tanpa hitungan); Peta akhir dari activity, bukan tim penuh (run tanpa teamId) | rendah
+2026-11-25 | rw03c-fe-banding | kartu A/B mencari run lewat paging GET /api/runs (tak ada saringan id); boros bila riwayat besar; alternatif tambah metadata ke RunStats | rendah

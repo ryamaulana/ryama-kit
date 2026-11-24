@@ -8,6 +8,7 @@ import { ProjectContainer } from './containers/ProjectContainer.js';
 import { ReviewContainer } from './containers/ReviewContainer.js';
 import { HistoryContainer } from './containers/HistoryContainer.js';
 import { ArchiveRunContainer } from './containers/ArchiveRunContainer.js';
+import { CompareContainer } from './containers/CompareContainer.js';
 
 const Stub = ({ title, sub }: { title: string; sub?: string }) => <PageHead title={title} sub={sub} />;
 const Soon = ({ title }: { title: string }) => <Stub title={title} sub="Segera hadir (fase 2)" />;
@@ -22,7 +23,7 @@ export const routes = [
       { path: '/proyek/:id', element: <ProjectContainer /> },
       { path: '/proyek/:id/review', element: <ReviewContainer /> },
       { path: '/riwayat', element: <HistoryContainer /> },
-      { path: '/riwayat/banding', element: <Soon title="Banding dua run" /> },
+      { path: '/riwayat/banding', element: <CompareContainer /> },
       { path: '/riwayat/:runId', element: <ArchiveRunContainer /> },
       { path: '/kesehatan', element: <KitHealthContainer /> },
       { path: '*', element: <Stub title="Halaman tidak ditemukan" /> },
