@@ -7,3 +7,7 @@
 2026-11-25 | dd02-sesi-desktop | Harness.isOwnSession hanya mengenali proses hidup; hook pertama sesi dashboard setelah proses selesai (restart server) tercatat sebagai run desktop | rendah
 2026-11-25 | rw02-ui-riwayat | app/containers/Shell.tsx masih meneruskan SOON_DESTS (mungkin memuat riwayat); fe kosongkan saat menyambung /riwayat (rw03-fe-riwayat) | sedang
 2026-11-25 | rw02-ui-riwayat | DESIGN.md perlu rancangan layar Riwayat+Banding (baris tabel 40 bukan 36) dan pelanggaran sengaja 'titik-fokus'; TabBar.tsx bawaan soon masih riwayat; ui-critic perlu menilai | rendah
+2026-11-25 | dd03-izin-desktop | Stop dari dashboard tak berpengaruh bila run desktop sudah done (stop() keluar dini untuk status terminal) | rendah
+2026-11-25 | tm01-jaminan-tim-data | src/conductor/backlog-flow.ts baris 22 dan 24 masih hardcode '/fullstack-dev:backlog|run'; tim kedua tak memakai templatenya; kriteria 'tanpa hardcode' belum bersih (2 pengecualian di tes) | sedang
+2026-11-25 | tm01-jaminan-tim-data | pemindaian hardcode mengecualikan seed.ts dan web/src/ui/preview/* | rendah
+2026-11-25 | rw02-ui-riwayat-audit | Banding dibatasi 1056px, Riwayat selebar layar, lo-fi lebar penuh; audit ui-craft tak membaca token gelap | rendah

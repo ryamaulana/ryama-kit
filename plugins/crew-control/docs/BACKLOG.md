@@ -2,34 +2,26 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 117/130 selesai** · berjalan 3 · siap 1 · menunggu 9 · gagal 0
-
-## Berjalan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| dd03-izin-desktop | be | Jawab izin sesi desktop dari dashboard dan Stop | be (opus) | mid/m |
-| tm01-jaminan-tim-data | be | Jaminan tim sebagai data: tim kedua, tim rusak, agent di luar tim | be (sonnet) | mid/m |
-| rw02-ui-riwayat-audit | ui | Layar Riwayat dan Banding: audit dan perbaikan | ui-designer (opus) | mid/m |
+**Progres: 120/130 selesai** · berjalan 0 · siap 2 · menunggu 8 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
+| dd04-fe-desktop | fe | Tampilan sesi desktop tersambung: label dan hanya Stop | fe | mid/m |
 | fe-hapus-rute-kesehatan-kit | fe | Hapus rute kembar /kesehatan-kit (usulan 1 lo-fi, disetujui pemilik) | fe | mid/s |
 
 ## Menunggu dependensi
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| dd04-fe-desktop | Tampilan sesi desktop tersambung: label dan hanya Stop | dd03-izin-desktop |
-| rw03-fe-riwayat | Riwayat tersambung: cari, saring, hapus, buka run | rw02-ui-riwayat-audit, fe-hapus-rute-kesehatan-kit |
-| qa-fase3 | Uji Fase 3 sekali: sesi desktop, Riwayat, tim sebagai data (Kesehatan kit sudah dibangun di Fase 2) | dd04-fe-desktop, rw03-fe-riwayat, rw03b-fe-run-lama, rw03c-fe-banding, tm01-jaminan-tim-data |
+| rw03-fe-riwayat | Riwayat tersambung: cari, saring, hapus, buka run | fe-hapus-rute-kesehatan-kit |
+| qa-fase3 | Uji Fase 3 sekali: sesi desktop, Riwayat, tim sebagai data (Kesehatan kit sudah dibangun di Fase 2) | dd04-fe-desktop, rw03-fe-riwayat, rw03b-fe-run-lama, rw03c-fe-banding |
 | dd07-uji-tangan-desktop | Uji tangan 2 menit sesi desktop, lalu putuskan mematikan Flow Viewer | qa-fase3, dd04-fe-desktop |
-| cyber-fase3 | Tinjauan keamanan dan kode Fase 3 sekali: hook sesi desktop dan transkrip, API Riwayat dan Kesehatan | dd03-izin-desktop, rw03c-fe-banding |
+| cyber-fase3 | Tinjauan keamanan dan kode Fase 3 sekali: hook sesi desktop dan transkrip, API Riwayat dan Kesehatan | rw03c-fe-banding |
 | audit-akhir | Audit akhir keamanan dan kualitas kode | qa-fase3, cyber-fase3, ui-critic-fase3 |
 | rw03b-fe-run-lama | Buka run lama baca saja: Chat, riwayat batch, bukti | rw03-fe-riwayat |
-| rw03c-fe-banding | Banding dua run tersambung | rw03-fe-riwayat, rw02-ui-riwayat-audit |
+| rw03c-fe-banding | Banding dua run tersambung | rw03-fe-riwayat |
 | ui-critic-fase3 | Kritik tampilan Fase 3: Riwayat, Banding, run lama, sesi desktop dibanding lo-fi dan hi-fi | rw03c-fe-banding, rw03b-fe-run-lama, dd04-fe-desktop |
 
 ## Selesai
@@ -109,6 +101,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | cyber-fase2 | Tinjauan keamanan dan kode Fase 2 sekali: commit otomatis, CLI backlog, penyajian bukti, Web Push, jaringan (Tailscale, CSP, batas laju) | PASS: 0 kritis/tinggi, 2 medium (Tailscale users kosong = semua peer; penahan rahasia commit hanya cek nama), 7 rendah; docs/bukti/cyber-fase2/laporan.md + bukti.json; sisi klien Web Push belum ditinjau |
 | dd01-plugin-hook | Crew Control sebagai plugin dengan hook sesi desktop | node --import tsx --test test/desktop.test.ts: 11 lulus; 9 hook valid |
 | dd02-sesi-desktop | Sesi desktop tampil sebagai run berlabel dari desktop | test/desktop.test.ts 14 lulus, tsc bersih; docs/bukti/dd02-sesi-desktop/bukti.json |
+| dd03-izin-desktop | Jawab izin sesi desktop dari dashboard dan Stop | test/desktop.test.ts 15 lulus; docs/bukti/dd03-izin-desktop/bukti.json |
 | rw01-api-riwayat | API Riwayat: daftar run berfilter, banding, hapus | test/history-api.test.ts 6 lulus, tsc bersih; bukti docs/bukti/rw01-api-riwayat/bukti.json |
 | rw02-ui-riwayat | Layar Riwayat dan Banding: bangun | tsc web bersih, npm test 369 lulus, audit ui-craft 12 keadaan lulus; docs/bukti/rw02-ui-riwayat/bukti.json |
 | kh02-api-kesehatan | API Kesehatan kit: saringan, tabel item, telusur angka | npm test 244/244 pada 2 dari 3 jalan saya (1 jalan 1 gagal, tak stabil); test/kit-health-api.test.ts 4 tes; src/contract/health.ts ada. Terbuka: milestone/revisi/backlog melar kosong (kh01b); drill waitMs tanpa messageId; partial selalu false |
@@ -152,6 +145,8 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | qa-ulang-runs-id | Uji ulang GET /api/runs/:id untuk run backlog | run-detail-api 5 lulus 0 gagal; server nyata GET /api/runs/rb-real 200 (data ditanam via Store), nope 404; docs/bukti/qa-ulang-runs-id/bukti.json |
 | sec-symlink-allowedroots | Pengecekan path backlog tidak mengikuti symlink/junction (skill terpasang adalah junction ke repo kit) | npm test 359 lulus/0 gagal/1 skip; tsc bersih; docs/bukti/sec-symlink-allowedroots/{bukti.json,tes.json,alur.mmd} |
 | ux-sinkron-lofi3 | Sinkronkan UX.md dengan lima usulan lo-fi Fase 3 yang disetujui pemilik | grep 5 frasa di docs/UX.md baris 57,315,322-325 |
+| tm01-jaminan-tim-data | Jaminan tim sebagai data: tim kedua, tim rusak, agent di luar tim | test/tim-data.test.ts+teams.test.ts 10 lulus; 2 pengecualian backlog-flow.ts tercatat; docs/bukti/tm01-jaminan-tim-data/bukti.json |
+| rw02-ui-riwayat-audit | Layar Riwayat dan Banding: audit dan perbaikan | typecheck+build lulus, audit ui-craft 0 tinggi; docs/bukti/rw02-ui-riwayat-audit/bukti.json |
 | ui-varian-proyek | Varian Layar proyek: run lama baca saja dan sesi dari desktop | tsc server+web bersih, npm test 366 lulus, bukti docs/bukti/ui-varian-proyek/bukti.json (screenshot 1440/375 terang+gelap) |
 
 ## Ide / nanti (diparkir, belum dikerjakan)
