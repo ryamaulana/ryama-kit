@@ -1,0 +1,19 @@
+{ "item": "rw02-ui-riwayat", "entries": [
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat/terang/riwayat/audit-1440.png", "caption": "Riwayat 1440 terang: saringan, 2 run dicentang dengan bilah 2 run dipilih + Banding, tabel 10 kolom dengan status teks + simbol." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat/terang/riwayat/audit-375.png", "caption": "Riwayat 375 terang: tabel menjadi daftar kartu, bilah pilihan menempel di atas tab bawah, Riwayat aktif di tab tanpa tanda segera." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat/gelap/riwayat/audit-1440.png", "caption": "Riwayat 1440 gelap." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat/gelap/riwayat/audit-375.png", "caption": "Riwayat 375 gelap." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat/terang/riwayat-awal/audit-1440.png", "caption": "Riwayat tanpa centangan: bilah pilihan dan Banding tidak tampil." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat/terang/riwayat-memuat/audit-1440.png", "caption": "Riwayat memuat: kerangka baris." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat/terang/riwayat-kosong/audit-1440.png", "caption": "Riwayat kosong: Belum ada run + Run baru." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat/terang/riwayat-tanpa-hasil/audit-1440.png", "caption": "Saringan tanpa hasil: Tidak ada run yang cocok + Hapus saringan." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat/terang/riwayat-galat/audit-1440.png", "caption": "Riwayat galat: satu baris + Coba lagi." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat/terang/riwayat-hapus/audit-1440.png", "caption": "Dialog Hapus dari riwayat? dengan Batal dan Hapus dari riwayat." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat/gelap/riwayat-hapus/audit-375.png", "caption": "Dialog hapus 375 gelap." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat/terang/banding/audit-1440.png", "caption": "Banding 1440 terang: kartu A/B di atas kolom A/B, tabel metrik A, B, selisih, Token total ditonjolkan." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat/terang/banding/audit-375.png", "caption": "Banding 375 terang: kartu A/B berdampingan, tiap metrik satu baris A, B, Selisih." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat/gelap/banding/audit-1440.png", "caption": "Banding 1440 gelap." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat/gelap/banding/audit-375.png", "caption": "Banding 375 gelap." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat/terang/banding-tidak-setara/audit-1440.png", "caption": "Banding tidak setara: baris peringatan dan perintah yang berbeda digarisbawahi." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat/terang/banding-galat/audit-1440.png", "caption": "Banding dengan 3 run terpilih: Pilih tepat 2 run + Ke Riwayat." }
+]}

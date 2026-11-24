@@ -1,0 +1,128 @@
+[
+  {
+    "viewport": {
+      "w": 375,
+      "h": 812
+    },
+    "counts": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        13,
+        14,
+        18
+      ],
+      "keluargaHuruf": [
+        "Overpass"
+      ],
+      "nilaiSpasi": 6,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [
+        4,
+        8
+      ],
+      "bayangan": 0,
+      "warnaTeks": 4,
+      "tombolSolidDiLayarPertama": 1,
+      "elemenTerkuat": [
+        "h1 \"Banding dua run\"",
+        "h2.cv-card__title \"Lanjut backlog, batch 3\"",
+        "h2.cv-card__title \"Lanjut backlog, fase 1 sampa\""
+      ],
+      "tepiKiriTerbanyak": [
+        "32px(20)",
+        "130px(10)",
+        "230px(10)",
+        "30px(5)",
+        "204px(5)",
+        "16px(4)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 7,
+      "jumlahSvg": 9,
+      "warnaAksen": 1,
+      "grupKartuSeragam": 0,
+      "jumlahKartuSeragam": 0,
+      "kandidatFokus": [
+        "h1 \"Banding dua run\"",
+        "h2.cv-card__title \"Lanjut backlog, batch 3\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 0,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": []
+  },
+  {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "counts": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        13,
+        14,
+        18
+      ],
+      "keluargaHuruf": [
+        "Overpass"
+      ],
+      "nilaiSpasi": 6,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [
+        4,
+        8
+      ],
+      "bayangan": 0,
+      "warnaTeks": 4,
+      "tombolSolidDiLayarPertama": 1,
+      "elemenTerkuat": [
+        "h1 \"Banding dua run\"",
+        "h2.cv-card__title \"Lanjut backlog, batch 3\"",
+        "h2.cv-card__title \"Lanjut backlog, fase 1 sampa\""
+      ],
+      "tepiKiriTerbanyak": [
+        "80px(16)",
+        "856px(12)",
+        "392px(11)",
+        "624px(11)",
+        "418px(5)",
+        "650px(5)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 7,
+      "jumlahSvg": 9,
+      "warnaAksen": 1,
+      "grupKartuSeragam": 0,
+      "jumlahKartuSeragam": 0,
+      "kandidatFokus": [
+        "h1 \"Banding dua run\"",
+        "h2.cv-card__title \"Lanjut backlog, batch 3\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 0,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": []
+  }
+]
