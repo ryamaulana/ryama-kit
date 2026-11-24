@@ -184,6 +184,8 @@ function wtRemove(root, id) {
   try { git(['branch', '-D', 'wt/' + id], root); } catch { /* branch tidak ada */ }
 }
 
+// Dokumen peta kode (agent pemeta-kode) per agent, pola gsd plan-phase memuat dokumen codebase per jenis pekerjaan.
+const PETA = { be: ['ARSITEKTUR', 'KONVENSI', 'INTEGRASI'], fe: ['STRUKTUR', 'KONVENSI'], 'ui-designer': ['STRUKTUR', 'KONVENSI'], qa: ['PENGUJIAN', 'KONVENSI'], cyber: ['MASALAH', 'INTEGRASI'], architect: ['ARSITEKTUR', 'STRUKTUR', 'MASALAH'] };
 function packet(db, it) {
   const model = effModel(it, kitConfig());
   const ctx = (it.context || []).join('; ') || '(tidak ada; baca PRD bagian kriteria terkait)';
@@ -196,6 +198,7 @@ function packet(db, it) {
     it.slice ? `Irisan: ${it.slice}` : null,
     `Kriteria PRD: ${(it.criteria || []).join(', ') || '-'}`,
     `Konteks (baca HANYA ini): ${ctx}`,
+    (() => { const d = PETA[it.agent]; if (!d) return null; try { const root = git(['rev-parse', '--show-toplevel'], nearestDir(path.dirname(FILE))); const ada = d.filter((n) => fs.existsSync(path.join(root, 'docs', 'peta-kode', n + '.md'))); return ada.length ? `Peta kode (buka bagian yang relevan saja, untuk lokasi file dan pola): ${ada.map((n) => 'docs/peta-kode/' + n + '.md').join(', ')}` : null; } catch { return null; } })(),
     it.files && it.files.length ? `File (hanya ini yang boleh diubah): ${it.files.join(', ')}` : null,
     it.verify ? `Verifikasi otomatis (harus lulus sebelum selesai; jalankan di folder kerja): ${it.verify}` : null,
     (() => { try { const wt = wtPath(git(['rev-parse', '--show-toplevel'], nearestDir(path.dirname(FILE))), it.id); return fs.existsSync(wt) ? `Folder kerja (worktree, wajib): ${wt}. SEMUA baca, tulis, dan perintah (tes, typecheck, build) di folder ini dengan path absolut; jangan menyentuh folder utama proyek. Jangan commit dan jangan menjalankan backlog.js di sini (orkestrator yang mencatat status dan menggabungkan). Jangan npm install paket baru (node_modules tertaut ke folder utama): butuh paket baru = sebut di laporan.` : null; } catch { return null; } })(),

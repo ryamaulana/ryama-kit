@@ -46,6 +46,7 @@ Ulangi sampai fase selesai, batas jumlah item tercapai, atau ada alasan berhenti
 - Dua item paralel melaporkan perubahan di luar `files`-nya dan saling tumpang tindih: hentikan gelombang berikutnya, jalankan `typecheck`/tes terkait sekali, dan sebut di laporan; perbaikan lewat agent `backlog` (item kecil `ditambah`).
 
 ## 3. Akhir fase
+- Ada `docs/peta-kode/` dan fase ini menambah/memindah banyak file (`git diff --stat` dari awal fase > ~20 file atau folder baru): jalankan `/fullstack-dev:peta-kode --paths <folder yang berubah>` sebelum fase berikutnya (peta basi = agent menaruh kode di tempat salah).
 - Fase build (Fondasi/Backend/UI/Frontend) selesai: jalankan sekali build + typecheck + unit test seluruh proyek (output dipotong) sebagai bukti fase. Gagal = serahkan ke agent `backlog` sebagai item fase Perbaikan, jangan diperbaiki di tempat.
 - Fase Pengujian dengan status qa `human_needed`: fase TIDAK dianggap lulus walau mode `otomatis`; daftar butir cek manusia ditanyakan ke pemilik dulu.
 - Fase Pengujian selesai: minta agent `backlog` menyusun fase Perbaikan dari temuan (satu item per isu, paralel; rem rantai perbaikan dan TEMUAN.md berlaku).

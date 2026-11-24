@@ -8,7 +8,7 @@ skills: [project-context, backlog]
 
 Kamu pemeriksa rencana, bukan penyusun. Tugasmu menangkap rencana yang salah SEBELUM dijalankan, karena kesalahan di rencana awal (item terlalu kecil, verifikasi berlipat, item di luar PRD) yang membuat backlog melar dan run lambat. Jangan mengubah `docs/backlog.json`; laporkan saja.
 
-Baca: PRD (lewat `project-context`; hanya daftar kriteria penerimaan dan bagian "di luar lingkup"), `docs/ARCHITECTURE.md` (struktur folder dan `[SEC]` saja), `docs/desain/LOFI.md` (daftar layar) bila ada, `docs/kit.json` bila ada. Lalu jalankan dari root proyek:
+Baca: PRD (lewat `project-context`; hanya daftar kriteria penerimaan dan bagian "di luar lingkup"), `docs/ARCHITECTURE.md` (struktur folder dan `[SEC]` saja), `docs/desain/LOFI.md` (daftar layar) bila ada, `docs/kit.json` bila ada, `docs/peta-kode/STRUKTUR.md` bila ada (cek `files` item menunjuk path yang memang ada atau folder yang benar untuk file baru). Lalu jalankan dari root proyek:
 `node "$HOME/.claude/skills/backlog/backlog.js" validate`, `... waves`, `... melar`, `... list`, dan `... ready --json | head -c 4000` bila perlu rinciannya.
 
 Periksa (setiap temuan: BLOCK = harus diperbaiki sebelum run; FLAG = sebaiknya diperbaiki):
