@@ -2192,7 +2192,7 @@
       "title": "Jawab izin sesi desktop dari dashboard dan Stop",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "running",
       "needs": [
         "dd02-sesi-desktop",
         "ch01-pesan-jawab"
@@ -2218,7 +2218,9 @@
         "src/server.ts",
         "test/desktop.test.ts"
       ],
-      "verify": "node --import tsx --test test/desktop.test.ts"
+      "verify": "node --import tsx --test test/desktop.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-24T17:20:10.166Z"
     },
     {
       "id": "dd04-fe-desktop",
@@ -4851,7 +4853,7 @@
       "finishedAt": "2026-11-24T17:20:04.319Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "rb01-katalog-tim",
         "f07-kit-team-json"
@@ -4879,10 +4881,12 @@
       ],
       "verify": "node --import tsx --test test/tim-data.test.ts test/teams.test.ts",
       "done": "Tes baru membuktikan tiga AC dan dua edge case F1: tidak ada nama agent/flow/perintah tim Fullstack yang tertulis di src/ dan web/src (pemindaian kode); tim kedua berisi satu agent tiruan terlihat di /api/config dan perintahnya diambil dari definisi tim; agent baru di plugin muncul tanpa ubah kode; definisi tim rusak -> tim tidak bisa dipilih, pesan menyebut berkas dan bagian, tim lain tetap jalan; agent dipanggil di luar definisi tim -> inTeam=false di detail agent. Celah yang ditemukan diperbaiki di catalog.ts.",
-      "notes": "[Fase 3] Sebagian sudah dicakup test/teams.test.ts; item ini menambah pemindaian nama tim di kode dan kasus di luar tim."
+      "notes": "[Fase 3] Sebagian sudah dicakup test/teams.test.ts; item ini menambah pemindaian nama tim di kode dan kasus di luar tim.",
+      "attempts": 1,
+      "startedAt": "2026-11-24T17:20:10.287Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "rw02-ui-riwayat"
       ],
@@ -4916,7 +4920,9 @@
         "docs/KOMPONEN.md"
       ],
       "done": "Audit ui-craft --lang id (dan teks ux-writing-id) tanpa temuan blocker/major; bukti.json diperbarui dengan screenshot sesudah perbaikan terang/gelap 1440 dan 375.",
-      "notes": "Bagian: audit."
+      "notes": "Bagian: audit.",
+      "attempts": 1,
+      "startedAt": "2026-11-24T17:20:10.430Z"
     },
     {
       "status": "done",
@@ -5101,5 +5107,5 @@
       "notes": "[Fase 3] Keputusan pemilik 2026-11-24 (LOFI.md usulan 1). Mendahului rw03-fe-riwayat karena sama-sama mengubah routes.tsx."
     }
   ],
-  "updatedAt": "2026-11-24T17:20:04.324Z"
+  "updatedAt": "2026-11-24T17:20:10.434Z"
 }

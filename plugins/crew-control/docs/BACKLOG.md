@@ -2,15 +2,20 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 117/130 selesai** · berjalan 0 · siap 4 · menunggu 9 · gagal 0
+**Progres: 117/130 selesai** · berjalan 3 · siap 1 · menunggu 9 · gagal 0
 
-## Siap dikerjakan
+## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | dd03-izin-desktop | be | Jawab izin sesi desktop dari dashboard dan Stop | be (opus) | mid/m |
 | tm01-jaminan-tim-data | be | Jaminan tim sebagai data: tim kedua, tim rusak, agent di luar tim | be (sonnet) | mid/m |
 | rw02-ui-riwayat-audit | ui | Layar Riwayat dan Banding: audit dan perbaikan | ui-designer (opus) | mid/m |
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
 | fe-hapus-rute-kesehatan-kit | fe | Hapus rute kembar /kesehatan-kit (usulan 1 lo-fi, disetujui pemilik) | fe | mid/s |
 
 ## Menunggu dependensi
