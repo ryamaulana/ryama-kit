@@ -23,7 +23,6 @@ export const routes = [
       { path: '/riwayat/banding', element: <Soon title="Banding dua run" /> },
       { path: '/riwayat/:runId', element: <Soon title="Run lama" /> },
       { path: '/kesehatan', element: <KitHealthContainer /> },
-      { path: '/kesehatan-kit', element: <Soon title="Kesehatan kit" /> },
       { path: '*', element: <Stub title="Halaman tidak ditemukan" /> },
     ],
   },
