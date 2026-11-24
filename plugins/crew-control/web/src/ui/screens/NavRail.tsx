@@ -10,7 +10,7 @@ export interface NavRailProps {
   needsYou?: number;
   /** href tiap tujuan (bawaan dari UX.md bagian 4). */
   hrefs?: Partial<Record<NavDest, string>>;
-  /** Tujuan yang belum ada di fase ini: tampil dengan tanda "segera", tidak bisa dibuka. */
+  /** Tujuan yang belum ada di fase ini: tampil dengan tanda "segera", tidak bisa dibuka. Bawaan: tidak ada (Riwayat dan Kesehatan kit sudah punya layar). */
   soon?: NavDest[];
   /** Panel Pengaturan sedang terbuka. */
   settingsOpen?: boolean;
@@ -20,7 +20,7 @@ export interface NavRailProps {
 }
 
 const DEFAULT_HREFS: Record<NavDest, string> = { baru: '/baru', proyek: '/', riwayat: '/riwayat', kesehatan: '/kesehatan' };
-const DEFAULT_SOON: NavDest[] = ['riwayat', 'kesehatan'];
+const DEFAULT_SOON: NavDest[] = [];
 
 const svg = (children: ReactNode, strokeWidth = 1.75) => (
   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

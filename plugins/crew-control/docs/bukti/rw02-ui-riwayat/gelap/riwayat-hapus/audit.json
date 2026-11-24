@@ -1,0 +1,142 @@
+[
+  {
+    "viewport": {
+      "w": 375,
+      "h": 812
+    },
+    "counts": {
+      "high": 0,
+      "medium": 1,
+      "low": 0
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        13,
+        14,
+        16,
+        18
+      ],
+      "keluargaHuruf": [
+        "Overpass"
+      ],
+      "nilaiSpasi": 10,
+      "spasiDiLuarSkalaPersen": 3,
+      "radius": [
+        4,
+        8
+      ],
+      "bayangan": 1,
+      "warnaTeks": 5,
+      "tombolSolidDiLayarPertama": 5,
+      "elemenTerkuat": [
+        "h1.page-head__title \"Riwayat\"",
+        "h2#hv-dlg-t \"Hapus dari riwayat?\"",
+        "b \"2\""
+      ],
+      "tepiKiriTerbanyak": [
+        "76px(26)",
+        "150px(10)",
+        "222px(7)",
+        "42px(6)",
+        "122px(6)",
+        "214px(6)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 3,
+      "jumlahSvg": 24,
+      "warnaAksen": 2,
+      "grupKartuSeragam": 0,
+      "jumlahKartuSeragam": 0,
+      "kandidatFokus": [
+        "h1.page-head__title \"Riwayat\"",
+        "h2#hv-dlg-t \"Hapus dari riwayat?\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 4,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "titik-fokus",
+        "detail": "5 tombol/tautan berlatar solid di layar pertama; terlalu banyak yang berebut perhatian (biasanya 1-2 aksi utama)"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "counts": {
+      "high": 0,
+      "medium": 1,
+      "low": 0
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        13,
+        14,
+        16,
+        18
+      ],
+      "keluargaHuruf": [
+        "Overpass"
+      ],
+      "nilaiSpasi": 9,
+      "spasiDiLuarSkalaPersen": 2,
+      "radius": [
+        4,
+        8
+      ],
+      "bayangan": 1,
+      "warnaTeks": 5,
+      "tombolSolidDiLayarPertama": 5,
+      "elemenTerkuat": [
+        "h1.page-head__title \"Riwayat\"",
+        "h2#hv-dlg-t \"Hapus dari riwayat?\"",
+        "b \"2\""
+      ],
+      "tepiKiriTerbanyak": [
+        "862px(7)",
+        "1086px(7)",
+        "1174px(7)",
+        "1286px(7)",
+        "108px(6)",
+        "140px(6)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 3,
+      "jumlahSvg": 24,
+      "warnaAksen": 2,
+      "grupKartuSeragam": 0,
+      "jumlahKartuSeragam": 0,
+      "kandidatFokus": [
+        "h1.page-head__title \"Riwayat\"",
+        "h2#hv-dlg-t \"Hapus dari riwayat?\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 0,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "titik-fokus",
+        "detail": "5 tombol/tautan berlatar solid di layar pertama; terlalu banyak yang berebut perhatian (biasanya 1-2 aksi utama)"
+      }
+    ]
+  }
+]

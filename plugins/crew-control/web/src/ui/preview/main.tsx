@@ -1,5 +1,5 @@
 // Pratinjau komponen ui/ dengan data contoh (bukan API).
-// ?layar=kerangka|daftar|baru|proyek|hp-proyek  &tema=gelap  &lembar=1 (Run baru: folder sebagai lembar bawah)  &pengaturan=1  &keadaan=…  (lihat KEADAAN di bawah)
+// ?layar=kerangka|daftar|baru|proyek|hp-proyek|kesehatan|review|riwayat|banding  &tema=gelap  &lembar=1 (Run baru: folder sebagai lembar bawah)  &pengaturan=1  &keadaan=…  (lihat KEADAAN di bawah)
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../styles/index.css';
@@ -11,6 +11,7 @@ import { ProjectDemo, MobileProjectDemo } from './projectDemo.js';
 import { ChatDemo } from './chatDemo.js';
 import { HealthDemo } from './healthDemo.js';
 import { ReviewDemo } from './reviewDemo.js';
+import { HistoryDemo } from './historyDemo.js';
 import * as fx from './fixtures.js';
 import './preview.css';
 
@@ -145,12 +146,12 @@ function Preview() {
     setTheme(t);
     if (t === 'system') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
   };
-  const current = layar === 'baru' ? 'baru' : layar === 'kesehatan' ? 'kesehatan' : 'proyek';
+  const current = layar === 'baru' ? 'baru' : layar === 'kesehatan' ? 'kesehatan' : layar === 'riwayat' || layar === 'banding' ? 'riwayat' : 'proyek';
   if (layar === 'chat') return <div className="pv-chatonly"><ChatDemo mode={keadaan === 'jeda' ? 'paused' : keadaan === 'selesai' ? 'done' : keadaan === 'desktop' ? 'desktop' : keadaan === 'henti' ? 'stopped' : 'run'} /></div>;
   return (
-    <AppShell nav={{ current, needsYou: layar === 'daftar' && keadaan ? 0 : 1, settingsOpen: settings, onNavigate: noNav, soon: ['riwayat'], onOpenSettings: () => setSettings((s) => !s) }}
+    <AppShell nav={{ current, needsYou: layar === 'daftar' && keadaan ? 0 : 1, settingsOpen: settings, onNavigate: noNav, soon: [], onOpenSettings: () => setSettings((s) => !s) }}
       panel={<SettingsPanel open={settings} notify={notify} onEnableNotify={() => setNotify('granted')} workRoot={fx.WORK_ROOT} batchSize={batch} onBatchSizeChange={setBatch} sound={sound} onSoundChange={setSound} theme={theme} onThemeChange={pickTheme} onClose={() => setSettings(false)} />}>
-      {layar === 'daftar' ? <Daftar onOpenSettings={() => setSettings(true)} /> : layar === 'hp-proyek' ? <MobileProjectDemo keadaan={keadaan} /> : layar === 'baru' ? <Baru /> : layar === 'proyek' ? <ProjectDemo keadaan={keadaan} /> : layar === 'kesehatan' ? <HealthDemo keadaan={keadaan} /> : layar === 'review' ? <ReviewDemo /> : <Kerangka />}
+      {layar === 'daftar' ? <Daftar onOpenSettings={() => setSettings(true)} /> : layar === 'hp-proyek' ? <MobileProjectDemo keadaan={keadaan} /> : layar === 'baru' ? <Baru /> : layar === 'proyek' ? <ProjectDemo keadaan={keadaan} /> : layar === 'kesehatan' ? <HealthDemo keadaan={keadaan} /> : layar === 'review' ? <ReviewDemo /> : layar === 'riwayat' || layar === 'banding' ? <HistoryDemo layar={layar} keadaan={keadaan} /> : <Kerangka />}
       {/* layar=pengaturan: Kerangka + panel terbuka; keadaan=bunyi-mati */}
     </AppShell>
   );
