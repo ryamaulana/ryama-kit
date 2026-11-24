@@ -11,3 +11,6 @@
 2026-11-25 | tm01-jaminan-tim-data | src/conductor/backlog-flow.ts baris 22 dan 24 masih hardcode '/fullstack-dev:backlog|run'; tim kedua tak memakai templatenya; kriteria 'tanpa hardcode' belum bersih (2 pengecualian di tes) | sedang
 2026-11-25 | tm01-jaminan-tim-data | pemindaian hardcode mengecualikan seed.ts dan web/src/ui/preview/* | rendah
 2026-11-25 | rw02-ui-riwayat-audit | Banding dibatasi 1056px, Riwayat selebar layar, lo-fi lebar penuh; audit ui-craft tak membaca token gelap | rendah
+2026-11-25 | dd04-fe-desktop | di 375px kartu izin dan catatan kotak ketik sesi desktop terpotong di tepi kanan (komponen ui/, perlu ui-designer; mungkin tertangkap ui-critic-fase3) | sedang
+2026-11-25 | dd04-fe-desktop | izin tanpa atribusi agent dikaitkan ke subagent berjalan (heuristik agentStates), baris Explore tampil 'Butuh kamu' | rendah
+2026-11-25 | dd04-fe-desktop | agent mengirim hook palsu (session s1, prompt 'Periksa struktur folder') ke server Crew Control asli :4780; run palsu 0ca7e5f0 status done tersisa di DB asli; pemilik putuskan hapus (DELETE /api/runs/:id) | rendah
