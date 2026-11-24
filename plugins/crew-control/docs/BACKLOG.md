@@ -2,15 +2,20 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 111/130 selesai** · berjalan 0 · siap 7 · menunggu 12 · gagal 0
+**Progres: 111/130 selesai** · berjalan 3 · siap 4 · menunggu 12 · gagal 0
+
+## Berjalan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
+| dd01-plugin-hook | be | Crew Control sebagai plugin dengan hook sesi desktop | be | mid/s |
+| rw01-api-riwayat | be | API Riwayat: daftar run berfilter, banding, hapus | be | mid/m |
+| ui-varian-proyek | ui | Varian Layar proyek: run lama baca saja dan sesi dari desktop | ui-designer (sonnet) | high/m |
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| ui-varian-proyek | ui | Varian Layar proyek: run lama baca saja dan sesi dari desktop | ui-designer (sonnet) | high/m |
-| dd01-plugin-hook | be | Crew Control sebagai plugin dengan hook sesi desktop | be | mid/s |
-| rw01-api-riwayat | be | API Riwayat: daftar run berfilter, banding, hapus | be | mid/m |
 | rw02-ui-riwayat | ui | Layar Riwayat dan Banding: bangun | ui-designer (opus) | mid/l |
 | ux-sinkron-lofi3 | ui | Sinkronkan UX.md dengan lima usulan lo-fi Fase 3 yang disetujui pemilik | ux (sonnet) | mid/s |
 | tm01-jaminan-tim-data | be | Jaminan tim sebagai data: tim kedua, tim rusak, agent di luar tim | be (sonnet) | mid/m |
