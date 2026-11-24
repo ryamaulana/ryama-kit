@@ -1,4 +1,4 @@
-// SQL entitas Fase 1 bagian 2 (bukti, aktivitas agent, aturan izin, push, notifikasi, pengaturan). Placeholder saja; tanpa DELETE.
+// SQL entitas Fase 1 bagian 2 (bukti, aktivitas agent, aturan izin, push, notifikasi, pengaturan). Placeholder saja; satu-satunya DELETE: deleteRun (F12, hapus riwayat).
 import type { DatabaseSync } from 'node:sqlite';
 import type { Tokens } from '../contract/index.js';
 import type { ActivityRow, EvidenceRow, NotificationRow, PushSubRow, RuleRow } from './types.js';
@@ -85,7 +85,36 @@ export function selectHealth(db: DatabaseSync, f: HealthFilter): { sessions: Hea
   return { sessions, activities };
 }
 
-export const selectEvidenceById = (db: DatabaseSync, id: string) => {
+// Riwayat (F12). Run yang tersimpan `running` tetapi sudah punya endedAt dihitung `done` (tidak pernah tampil berjalan).
+export interface RunSearch { projectId?: string; projectPath?: string; status?: string; team?: string; origin?: string; q?: string; after?: { startedAt: string; id: string }; limit: number }
+const EFF_STATUS = "CASE WHEN status = 'running' AND json_extract(json, '$.endedAt') IS NOT NULL THEN 'done' ELSE status END";
+export function searchRuns(db: DatabaseSync, f: RunSearch): { id: string; startedAt: string }[] {
+  const w: string[] = [], a: (string | number)[] = [];
+  if (f.projectPath !== undefined) { w.push('(project = ? OR project_id = ?)'); a.push(f.projectPath, f.projectId ?? f.projectPath); }
+  if (f.status) { w.push(`${EFF_STATUS} = ?`); a.push(f.status); }
+  if (f.team) { w.push('team_id = ?'); a.push(f.team); }
+  if (f.origin) { w.push('origin = ?'); a.push(f.origin); }
+  if (f.q) { // teks pencarian dibaca harfiah: % _ \ di-escape
+    const like = `%${f.q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+    w.push("(title LIKE ? ESCAPE '\\' OR json_extract(json, '$.prompt') LIKE ? ESCAPE '\\' OR json_extract(json, '$.projectName') LIKE ? ESCAPE '\\')"); a.push(like, like, like);
+  }
+  if (f.after) { w.push('(julianday(started_at) < julianday(?) OR (julianday(started_at) = julianday(?) AND id < ?))'); a.push(f.after.startedAt, f.after.startedAt, f.after.id); }
+  const rows = db.prepare(`SELECT id, started_at FROM runs ${w.length ? `WHERE ${w.join(' AND ')}` : ''} ORDER BY julianday(started_at) DESC, id DESC LIMIT ?`).all(...a, f.limit) as Row[];
+  return rows.map((r) => ({ id: r.id, startedAt: r.started_at }));
+}
+
+/** Hapus satu run beserta pesan, event, sesi, batch, aktivitas, notifikasi. Milestone/item/bukti proyek tetap (hanya tautan run dilepas). */
+export function deleteRun(db: DatabaseSync, id: string): void {
+  db.exec('BEGIN');
+  try {
+    for (const t of ['events', 'messages', 'sessions', 'batches', 'agent_activity', 'notifications']) db.prepare(`DELETE FROM ${t} WHERE run_id = ?`).run(id);
+    db.prepare('UPDATE milestones SET run_id = NULL WHERE run_id = ?').run(id);
+    db.prepare('DELETE FROM runs WHERE id = ?').run(id);
+    db.exec('COMMIT');
+  } catch (e) { db.exec('ROLLBACK'); throw e; }
+}
+
+export const selectEvidenceById =(db: DatabaseSync, id: string) => {
   const r = db.prepare('SELECT * FROM evidence WHERE id = ?').get(id) as Row | undefined;
   return r ? toEvidence(r) : undefined;
 };

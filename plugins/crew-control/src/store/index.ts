@@ -107,6 +107,11 @@ export class Store {
   /** Baris sesi + aktivitas agent dalam rentang [from, to) untuk KitHealth. */
   healthRows(f: q3.HealthFilter) { return q3.selectHealth(this.db, f); }
 
+  /** Id run terbaru dulu menurut saringan riwayat (F12). */
+  searchRuns(f: q3.RunSearch) { return q3.searchRuns(this.db, f); }
+  /** Hapus run dan data dashboard turunannya (F12). Pemanggil menolak run yang masih aktif. */
+  deleteRun(id: string): void { q3.deleteRun(this.db, id); }
+
   /** Satu run lengkap untuk riwayat (F12) dan bahan metrik (F9). Hanya baca; undefined bila run tidak ada. */
   runArchive(runId: string): RunArchive | undefined {
     const run = this.getRun(runId);
