@@ -65,7 +65,9 @@
 .hv-path { color: var(--text-2); }
 .hv-path__last { color: var(--text); }
 .hv-path__gt { margin: 0 var(--sp-4); color: var(--text-3); }
-.hv-status { display: inline-flex; align-items: center; gap: var(--sp-8); font-weight: var(--fw-semibold); }
+/* simbol di kotak 16 tetap supaya teks status rata kiri di semua baris (kotak Dihentikan lebih kecil dari bulatan) */
+.hv-status { display: inline-grid; grid-template-columns: var(--sp-16) auto; align-items: center; gap: var(--sp-8); vertical-align: middle; font-weight: var(--fw-semibold); }
+.hv-status > .mark { justify-self: center; }
 .hv-status--failed, .hv-status--disconnected { color: var(--bad); }
 .hv-status--running { color: var(--run); }
 .hv-status--waiting { color: var(--ask); }

@@ -1,0 +1,10 @@
+{ "item": "rw02-ui-riwayat-audit", "entries": [
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat-audit/terang/riwayat/audit-1440.png", "caption": "Riwayat 1440 terang sesudah audit: teks status rata di semua baris, 2 run dipilih + Banding." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat-audit/terang/riwayat/audit-375.png", "caption": "Riwayat 375 terang: daftar kartu, bilah pilihan di atas tab bawah." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat-audit/gelap/riwayat/audit-1440.png", "caption": "Riwayat 1440 gelap, audit 0 nilai di luar token gelap." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat-audit/gelap/riwayat/audit-375.png", "caption": "Riwayat 375 gelap." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat-audit/terang/banding/audit-1440.png", "caption": "Banding 1440 terang: kartu A/B di atas kolom, Token total ditonjolkan, audit 0 temuan." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat-audit/terang/banding/audit-375.png", "caption": "Banding 375 terang: tim dan perintah pindah baris utuh di kartu A/B." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat-audit/gelap/banding/audit-1440.png", "caption": "Banding 1440 gelap." },
+  { "kind": "image", "path": "docs/bukti/rw02-ui-riwayat-audit/gelap/banding/audit-375.png", "caption": "Banding 375 gelap." }
+]}

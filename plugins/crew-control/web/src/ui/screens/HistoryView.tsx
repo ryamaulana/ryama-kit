@@ -120,12 +120,12 @@ function RowMenu({ run, onOpen, onDelete }: { run: HistoryRun; onOpen: HistoryVi
 
   return (
     <div className="hv-menu" ref={root}>
-      <button ref={btn} id={`hv-menu-${run.id}`} type="button" className="icon-btn hv-menu__btn" aria-haspopup="menu" aria-expanded={open}
+      <button ref={btn} id={`hv-menu-${run.id}`} type="button" className="icon-btn hv-menu__btn" aria-haspopup="menu" aria-expanded={open} aria-controls={open ? `hv-menu-list-${run.id}` : undefined}
         aria-label={`Menu run: ${run.title}`} title="Buka atau hapus" onClick={() => setOpen((o) => !o)}>
         {dots}
       </button>
       {open && (
-        <ul ref={list} className="hv-menu__list" role="menu" aria-label={run.title} onKeyDown={onKey}>
+        <ul ref={list} id={`hv-menu-list-${run.id}`} className="hv-menu__list" role="menu" aria-label={run.title} onKeyDown={onKey}>
           <li role="none"><a role="menuitem" href={run.href} onClick={(e) => { setOpen(false); onOpen(run, e); }}>Buka</a></li>
           <li role="none"><button role="menuitem" type="button" className="hv-menu__bad" onClick={() => { setOpen(false); onDelete(); }}>Hapus dari riwayat</button></li>
         </ul>
@@ -177,12 +177,14 @@ export function HistoryView(p: HistoryViewProps) {
   const sub = p.status !== 'ready' ? undefined
     : isFiltered ? `${p.runs.length} dari ${total} run` : `${total} run, terbaru di atas`;
   const showTable = p.status === 'ready' && p.runs.length > 0;
+  /** Belum ada run: Run baru hanya di tengah (satu aksi), tidak juga di kepala. */
+  const firstRun = p.status === 'empty' || (p.status === 'ready' && p.runs.length === 0 && !isFiltered);
 
   return (
     <div className={`hv${n > 0 ? ' hv--picking' : ''}`}>
       <PageHead title="Riwayat"
         sub={sub && <>{sub}{p.sampleLabel && <span className="hv-sample">{p.sampleLabel}</span>}</>}
-        actions={<a className="btn hv-new" href={p.newRunHref ?? '/baru'} onClick={p.onNewRun}>Run baru</a>} />
+        actions={firstRun ? undefined : <a className="btn hv-new" href={p.newRunHref ?? '/baru'} onClick={p.onNewRun}>Run baru</a>} />
 
       <div className="hv-body" aria-busy={p.status === 'loading'}>
         <div className="hv-filters" role="group" aria-label="Saringan">
@@ -212,7 +214,7 @@ export function HistoryView(p: HistoryViewProps) {
 
         {(p.status === 'empty' || (p.status === 'ready' && p.runs.length === 0)) && (
           <div className="hv-empty">
-            {p.status === 'empty' || !isFiltered ? (
+            {firstRun ? (
               <><p>Belum ada run.</p><a className="btn btn--primary" href={p.newRunHref ?? '/baru'} onClick={p.onNewRun}>Run baru</a></>
             ) : (
               <><p>Tidak ada run yang cocok.</p><button type="button" className="btn" onClick={p.onClearFilters}>Hapus saringan</button></>
@@ -258,7 +260,7 @@ export function HistoryView(p: HistoryViewProps) {
                       <td className="hv-c-title"><a href={r.href} title={r.title} onClick={(e) => p.onOpen(r, e)}>{r.title}</a></td>
                       <td className="hv-c-proj"><ProjectPath segments={r.project} /></td>
                       <td className="hv-c-st"><RunStatus status={r.status} /></td>
-                      <td className="hv-c-mo">{r.model}</td>
+                      <td className="hv-c-mo" translate="no">{r.model}</td>
                       <td className="hv-c-ms">{r.milestone
                         ? <>{r.milestone.name}<span className="sep" aria-hidden="true" /><span className="vh">, </span>{r.milestone.done}/{r.milestone.total}</>
                         : <span className="hv-dim"><span aria-hidden="true">–</span><span className="vh">tanpa milestone</span></span>}</td>
