@@ -14,3 +14,5 @@
 2026-11-25 | dd04-fe-desktop | di 375px kartu izin dan catatan kotak ketik sesi desktop terpotong di tepi kanan (komponen ui/, perlu ui-designer; mungkin tertangkap ui-critic-fase3) | sedang
 2026-11-25 | dd04-fe-desktop | izin tanpa atribusi agent dikaitkan ke subagent berjalan (heuristik agentStates), baris Explore tampil 'Butuh kamu' | rendah
 2026-11-25 | dd04-fe-desktop | agent mengirim hook palsu (session s1, prompt 'Periksa struktur folder') ke server Crew Control asli :4780; run palsu 0ca7e5f0 status done tersisa di DB asli; pemilik putuskan hapus (DELETE /api/runs/:id) | rendah
+2026-11-25 | rw03-fe-riwayat | nav.ts masih punya SOON_DESTS=['riwayat'] dan isSoon (dites di web-lib.test.ts:124), tak dipakai Shell; hapus di item lain | rendah
+2026-11-25 | rw03-fe-riwayat | kepala Riwayat '0 dari 0 run' saat saringan tanpa hasil (tak ada endpoint total); hapus run gagal (409) tanpa pesan; modal hapus/toast/centang-Banding belum diuji di browser | rendah

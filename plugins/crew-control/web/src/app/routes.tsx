@@ -6,6 +6,7 @@ import { ProjectListContainer } from './containers/ProjectListContainer.js';
 import { KitHealthContainer } from './containers/KitHealthContainer.js';
 import { ProjectContainer } from './containers/ProjectContainer.js';
 import { ReviewContainer } from './containers/ReviewContainer.js';
+import { HistoryContainer } from './containers/HistoryContainer.js';
 
 const Stub = ({ title, sub }: { title: string; sub?: string }) => <PageHead title={title} sub={sub} />;
 const Soon = ({ title }: { title: string }) => <Stub title={title} sub="Segera hadir (fase 2)" />;
@@ -19,7 +20,7 @@ export const routes = [
       { path: '/baru', element: <NewRunContainer /> },
       { path: '/proyek/:id', element: <ProjectContainer /> },
       { path: '/proyek/:id/review', element: <ReviewContainer /> },
-      { path: '/riwayat', element: <Soon title="Riwayat" /> },
+      { path: '/riwayat', element: <HistoryContainer /> },
       { path: '/riwayat/banding', element: <Soon title="Banding dua run" /> },
       { path: '/riwayat/:runId', element: <Soon title="Run lama" /> },
       { path: '/kesehatan', element: <KitHealthContainer /> },

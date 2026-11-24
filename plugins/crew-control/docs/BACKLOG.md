@@ -2,24 +2,23 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 122/130 selesai** · berjalan 1 · siap 0 · menunggu 7 · gagal 0
+**Progres: 123/130 selesai** · berjalan 0 · siap 2 · menunggu 5 · gagal 0
 
-## Berjalan
+## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| rw03-fe-riwayat | fe | Riwayat tersambung: cari, saring, hapus, buka run | fe | mid/m |
+| rw03b-fe-run-lama | fe | Buka run lama baca saja: Chat, riwayat batch, bukti | fe | mid/m |
+| rw03c-fe-banding | fe | Banding dua run tersambung | fe | mid/s |
 
 ## Menunggu dependensi
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| qa-fase3 | Uji Fase 3 sekali: sesi desktop, Riwayat, tim sebagai data (Kesehatan kit sudah dibangun di Fase 2) | rw03-fe-riwayat, rw03b-fe-run-lama, rw03c-fe-banding |
+| qa-fase3 | Uji Fase 3 sekali: sesi desktop, Riwayat, tim sebagai data (Kesehatan kit sudah dibangun di Fase 2) | rw03b-fe-run-lama, rw03c-fe-banding |
 | dd07-uji-tangan-desktop | Uji tangan 2 menit sesi desktop, lalu putuskan mematikan Flow Viewer | qa-fase3 |
 | cyber-fase3 | Tinjauan keamanan dan kode Fase 3 sekali: hook sesi desktop dan transkrip, API Riwayat dan Kesehatan | rw03c-fe-banding |
 | audit-akhir | Audit akhir keamanan dan kualitas kode | qa-fase3, cyber-fase3, ui-critic-fase3 |
-| rw03b-fe-run-lama | Buka run lama baca saja: Chat, riwayat batch, bukti | rw03-fe-riwayat |
-| rw03c-fe-banding | Banding dua run tersambung | rw03-fe-riwayat |
 | ui-critic-fase3 | Kritik tampilan Fase 3: Riwayat, Banding, run lama, sesi desktop dibanding lo-fi dan hi-fi | rw03c-fe-banding, rw03b-fe-run-lama |
 
 ## Selesai
@@ -103,6 +102,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | dd04-fe-desktop | Tampilan sesi desktop tersambung: label dan hanya Stop | web-lib.test 40 lulus, tsc web bersih, npm test 375 lulus; docs/bukti/dd04-fe-desktop/bukti.json |
 | rw01-api-riwayat | API Riwayat: daftar run berfilter, banding, hapus | test/history-api.test.ts 6 lulus, tsc bersih; bukti docs/bukti/rw01-api-riwayat/bukti.json |
 | rw02-ui-riwayat | Layar Riwayat dan Banding: bangun | tsc web bersih, npm test 369 lulus, audit ui-craft 12 keadaan lulus; docs/bukti/rw02-ui-riwayat/bukti.json |
+| rw03-fe-riwayat | Riwayat tersambung: cari, saring, hapus, buka run | history-web.test 6 lulus, npm test lulus, tsc bersih; docs/bukti/rw03-fe-riwayat/bukti.json |
 | kh02-api-kesehatan | API Kesehatan kit: saringan, tabel item, telusur angka | npm test 244/244 pada 2 dari 3 jalan saya (1 jalan 1 gagal, tak stabil); test/kit-health-api.test.ts 4 tes; src/contract/health.ts ada. Terbuka: milestone/revisi/backlog melar kosong (kh01b); drill waitMs tanpa messageId; partial selalu false |
 | kh03-ui-kesehatan | Layar Kesehatan kit (bangun dan audit dalam satu item) | screenshot docs/bukti/kh03-ui-kesehatan/{terang,gelap}/kesehatan/audit-1440.png + bukti.json ada; typecheck bersih; audit ui-craft --lang id 8 halaman 0 high 0 medium. Terbuka: --bad dipakai juga untuk lewat-ambang (konfirmasi pemilik), NavRail Kesehatan masih segera (kh04) |
 | kh04-fe-kesehatan | Kesehatan kit tersambung: saringan URL dan telusur | npm test 250/250 pada 3 jalan ulang (1 jalan awal 1 gagal, tak stabil, sudah diparkir); KitHealthContainer.tsx + kitHealth.ts + test/kit-health-web.test.ts ada; typecheck dan build bersih (kata agent). Belum dicek di browser |

@@ -2358,7 +2358,7 @@
       "title": "Riwayat tersambung: cari, saring, hapus, buka run",
       "type": "fe",
       "agent": "fe",
-      "status": "running",
+      "status": "done",
       "needs": [
         "rw02-ui-riwayat-audit",
         "rw01-api-riwayat",
@@ -2392,7 +2392,9 @@
       ],
       "verify": "node --import tsx --test test/history-web.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-24T17:31:17.086Z"
+      "startedAt": "2026-11-24T17:31:17.086Z",
+      "evidence": "history-web.test 6 lulus, npm test lulus, tsc bersih; docs/bukti/rw03-fe-riwayat/bukti.json",
+      "finishedAt": "2026-11-24T17:35:41.718Z"
     },
     {
       "id": "kh02-api-kesehatan",
@@ -5123,5 +5125,5 @@
       "finishedAt": "2026-11-24T17:31:12.712Z"
     }
   ],
-  "updatedAt": "2026-11-24T17:31:17.089Z"
+  "updatedAt": "2026-11-24T17:35:41.721Z"
 }

@@ -1,0 +1,6 @@
+{ "item": "rw03-fe-riwayat", "entries": [
+  { "kind": "image", "path": "docs/bukti/rw03-fe-riwayat/riwayat-1440.png", "caption": "Riwayat tersambung ke GET /api/runs di 1440 px: saringan, tabel, status teks, tanpa tanda Segera hadir di rel." },
+  { "kind": "image", "path": "docs/bukti/rw03-fe-riwayat/riwayat-375.png", "caption": "Riwayat di lebar HP (jendela headless Chrome dipotong minimum ~500 px): daftar kartu dan tab bawah." },
+  { "kind": "image", "path": "docs/bukti/rw03-fe-riwayat/riwayat-1440-tanpa-hasil.png", "caption": "Saringan q=zzzz di URL menghasilkan keadaan tanpa hasil." },
+  { "kind": "tests", "path": "docs/bukti/rw03-fe-riwayat/tes.json", "caption": "Tes lib riwayat lulus 6 dari 6." }
+]}

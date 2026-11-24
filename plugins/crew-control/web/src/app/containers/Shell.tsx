@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api } from '../api.js';
 import { Outlet, useLocation, useNavigate } from 'react-router';
 import { AppShell } from '../../ui/screens/AppShell.js';
-import { destForPath, SOON_DESTS } from '../lib/nav.js';
+import { destForPath } from '../lib/nav.js';
 import { useProjects } from '../hooks/useProjects.js';
 import { useNotify } from '../hooks/useNotify.js';
 import { usePushSubscription } from '../hooks/usePushSubscription.js';
@@ -47,7 +47,7 @@ export function Shell() {
       }
       nav={{
         current: destForPath(pathname),
-        soon: SOON_DESTS,
+        soon: [], // Riwayat dan Kesehatan kit sudah punya layar; bawaan TabBar masih menandainya "segera"
         needsYou,
         settingsOpen,
         onOpenSettings: () => setSettingsOpen((o) => !o),
