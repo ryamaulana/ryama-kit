@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { RunStatus, ModelId } from './common.js';
+import { RunStatus, ModelId, Tokens } from './common.js';
 import { TeamSummary } from './teams.js';
 
 export const Run = z.object({
@@ -61,6 +61,16 @@ export const RunListQuery = z.object({
   cursor: z.string().max(200).optional(), limit: z.coerce.number().int().min(1).max(100).optional(),
 }).strict();
 export const RunListV2 = z.object({ runs: z.array(RunV2), nextCursor: z.string().nullable() }).strict();
+
+// Banding dua run (F12). Token = 4 jenis; tokensPerItem = total (input+output+cacheWrite) / itemsDone, null bila belum ada item selesai.
+export const CompareQuery = z.object({ a: z.string().min(1).max(100), b: z.string().min(1).max(100) }).strict();
+export const RunStats = z.object({
+  runId: z.string(), title: z.string(), tokens: Tokens, durationMs: z.number().nullable(), itemsDone: z.number().int(),
+  tokensPerItem: z.number().nullable(), ownerWaitMs: z.number(), batches: z.number().int(),
+}).strict();
+export type RunStats = z.infer<typeof RunStats>;
+export const RunComparison = z.object({ a: RunStats, b: RunStats, comparable: z.boolean(), reason: z.string().nullable() }).strict();
+export type RunComparison = z.infer<typeof RunComparison>;
 
 export const RunList = z.object({ runs: z.array(Run) });
 export const FolderListing = z.object({

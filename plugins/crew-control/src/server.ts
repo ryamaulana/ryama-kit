@@ -6,7 +6,7 @@ import Fastify, { type FastifyInstance, type FastifyReply } from 'fastify';
 import { z, type ZodType } from 'zod';
 import {
   AgentDetail, AnswerRequest, AnswerRequestV2, ApiError, MessageV2, Config, EmptyBody, FolderListing, Message, MODELS, OwnerMessageRequest, Project, ProjectBoard, ProjectSettingsRequest,
-  ProjectsQuery, Run, RunDetail, StartRunResponse, RunList, SettingsRequest, SettingsResponse,
+  ProjectsQuery, Run, RunDetail, StartRunResponse, RunListQuery, RunListV2, CompareQuery, RunComparison, SettingsRequest, SettingsResponse,
   HealthDrill, HealthItems, HealthItemsQuery, HealthMetricId, HealthQuery, KitHealth,
   PushSubscribeRequest, PushUnsubscribeRequest, StartRunRequestV2, TERMINAL_STATUSES, Review, FixesRequest, FixesResponse, Milestone, Team, DesktopHookBody, DesktopHookResponse, type ModelId, type Tokens,
 } from './contract/index.js';
@@ -16,6 +16,7 @@ import { BacklogFlow } from './conductor/backlog-flow.js';
 import { createBacklogPort } from './backlog/index.js';
 import { DesktopSessions } from './desktop.js';
 import { buildReview, itemInfo } from './review.js';
+import { compareRuns, runRow } from './compare.js';
 import { buildBoard, detail, effectiveBatchSize, findProject } from './board.js';
 import { createCatalog } from './teams/catalog.js';
 import { HarnessError, type Harness } from './harness/index.js';
@@ -253,16 +254,48 @@ export function createApp(o: AppOptions): FastifyInstance {
     return ok(reply, HealthDrill, healthDrill(store, m.data, healthFilter(parse(HealthQuery, req.query))));
   });
 
-  app.get('/api/runs', async (req, reply) => {
-    const { project } = parse(z.object({ project: z.string().max(500).optional() }), req.query);
-    return ok(reply, RunList, { runs: store.listRuns(project ? resolveProject(o.workRoot, project) : undefined) });
-  });
-
   const runOr404 = (id: string) => {
     const run = store.getRun(id);
     if (!run) throw new HarnessError('not_found', 'Run tidak ditemukan.', 404);
     return run;
   };
+
+  // Riwayat (F12): kursor = "<startedAt>~<id>" dari baris terakhir halaman sebelumnya.
+  app.get('/api/runs', async (req, reply) => {
+    const q = parse(RunListQuery, req.query);
+    const limit = q.limit ?? 50;
+    let after: { startedAt: string; id: string } | undefined;
+    if (q.cursor) {
+      const i = q.cursor.lastIndexOf('~');
+      if (i < 1 || i === q.cursor.length - 1 || Number.isNaN(Date.parse(q.cursor.slice(0, i)))) throw new HarnessError('invalid_request', 'Kursor tidak sah.', 400);
+      after = { startedAt: q.cursor.slice(0, i), id: q.cursor.slice(i + 1) };
+    }
+    const known = q.project ? findProject(store, q.project) : undefined;
+    const projectPath = q.project ? known?.path ?? resolveProject(o.workRoot, q.project) : undefined;
+    const hits = store.searchRuns({ projectPath, projectId: projectPath && (known?.id ?? projectId(projectPath)), status: q.status, team: q.team, origin: q.origin, q: q.q, after, limit: limit + 1 });
+    const page = hits.slice(0, limit);
+    const miles = new Map<string, ReturnType<typeof store.listMilestones>>();
+    const runs = page.map((h) => runRow(store, store.getRun(h.id)!, defBatch, miles));
+    const last = page[limit - 1];
+    return ok(reply, RunListV2, { runs, nextCursor: hits.length > limit && last ? `${last.startedAt}~${last.id}` : null });
+  });
+
+  app.get('/api/compare', async (req, reply) => {
+    const { a, b } = parse(CompareQuery, req.query);
+    if (a === b) throw new HarnessError('invalid_request', 'Pilih dua run yang berbeda.', 400);
+    const c = compareRuns(store, a, b);
+    if (!c) throw new HarnessError('not_found', 'Run tidak ditemukan.', 404);
+    return ok(reply, RunComparison, c);
+  });
+
+  // Hanya data dashboard; folder proyek, commit, dan berkas bukti tidak disentuh.
+  app.delete('/api/runs/:id', async (req, reply) => {
+    parse(EmptyBody, req.body);
+    const run = runOr404((req.params as { id: string }).id);
+    if (!TERMINAL_STATUSES.includes(run.status)) throw new HarnessError('run_active', 'Run masih berjalan. Hentikan dulu sebelum menghapus.', 409);
+    store.deleteRun(run.id);
+    return reply.code(204).send();
+  });
 
   app.get('/api/runs/:id', async (req, reply) => {
     const run = runOr404((req.params as { id: string }).id);
