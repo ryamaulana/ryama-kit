@@ -261,6 +261,48 @@ test('Stop: yang tertahan ditolak, run Dihentikan, hook berikutnya continue:fals
   assert.deepEqual((await s.hook({ session_id: sid, hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: {} })).body, {});
 });
 
+test('konkurensi: beberapa koneksi tertahan sekaligus, masing-masing dijawab sendiri; Stop menolak semua yang tersisa', async (t) => {
+  const s = await setup(); t.after(s.close);
+  const sid = s.uid(), other = s.uid();
+  await s.hook({ session_id: sid, hook_event_name: 'UserPromptSubmit', prompt: 'paralel' });
+  const run = s.runOf(sid);
+  const ac = new AbortController();
+  const q = { questions: [{ question: 'Pakai port berapa?', options: [{ label: '3000' }, { label: '8080' }] }] };
+  const hq = s.hook({ session_id: sid, hook_event_name: 'PermissionRequest', tool_name: 'AskUserQuestion', tool_input: q });
+  const hA = s.hook(askBash(sid), ac.signal).catch(() => null);
+  const hB = s.hook({ ...askBash(sid), tool_input: { command: 'rm -rf dist' } });
+  const hC = s.hook({ ...askBash(sid), tool_input: { command: 'npm publish' } });
+  const hOther = s.hook(askBash(other)); // sesi lain tidak ikut terhenti
+  const pend = () => s.messages(run.id).filter((m) => m.state === 'pending');
+  await waitFor(() => pend().length === 4 || undefined, 3000, '4 tertahan');
+  assert.deepEqual([s.runOf(sid).status, s.runOf(sid).pending], ['needs_owner', 4]);
+  const byCmd = (c: string) => pend().find((m) => m.tool?.summary === c)!;
+  const qm = pend().find((m) => m.kind === 'question')!;
+  const a = byCmd('git push origin main'), c = byCmd('npm publish');
+
+  await s.json('POST', `/api/runs/${run.id}/messages/${qm.id}/answer`, { kind: 'question', answers: { 'Pakai port berapa?': '8080' } });
+  assert.deepEqual(decisionOf((await hq).body).updatedInput.answers, { 'Pakai port berapa?': '8080' });
+  assert.deepEqual([s.runOf(sid).status, s.runOf(sid).pending], ['needs_owner', 3]);
+
+  ac.abort(); await hA;
+  await waitFor(() => s.store.getMessage(a.id)?.state === 'answered' || undefined, 2000, 'A dijawab di desktop');
+  assert.equal(s.store.getMessage(a.id)?.answer?.from, 'desktop');
+  assert.equal(s.runOf(sid).pending, 2);
+
+  await s.json('POST', `/api/runs/${run.id}/messages/${c.id}/answer`, { kind: 'permission', decision: 'deny', reason: 'jangan rilis' });
+  assert.deepEqual(decisionOf((await hC).body), { behavior: 'deny', message: 'Ditolak pemilik: jangan rilis' });
+  assert.equal(s.runOf(sid).pending, 1);
+
+  assert.equal((await s.json('POST', `/api/runs/${run.id}/stop`, {})).body.status, 'stopped');
+  assert.equal(decisionOf((await hB).body).behavior, 'deny');
+  assert.equal(pend().length, 0);
+  assert.deepEqual((await s.hook({ session_id: sid, hook_event_name: 'PostToolUse', tool_name: 'Bash' })).body, { continue: false, stopReason: 'Dihentikan dari Crew Control' });
+  // sesi lain masih menunggu dan bisa dijawab
+  const om = await waitFor(() => s.messages(s.runOf(other).id).find((m) => m.state === 'pending'), 3000, 'izin sesi lain');
+  await s.json('POST', `/api/runs/${s.runOf(other).id}/messages/${om.id}/answer`, { kind: 'permission', decision: 'allow' });
+  assert.deepEqual(decisionOf((await hOther).body), { behavior: 'allow' });
+});
+
 test('sesi desktop tidak bisa dikirimi pesan; SessionEnd melepas izin yang masih tertahan', async (t) => {
   const s = await setup(); t.after(s.close);
   const sid = s.uid();

@@ -1,0 +1,4 @@
+{ "item": "dd03-izin-desktop", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/dd03-izin-desktop/alur.mmd", "caption": "Alur izin sesi desktop: ditahan, dijawab dashboard, dijawab di desktop, atau Stop." },
+  { "kind": "tests", "path": "docs/bukti/dd03-izin-desktop/tes.json", "caption": "Tes hook desktop termasuk konkurensi beberapa izin tertahan lulus 15 dari 15." }
+]}
