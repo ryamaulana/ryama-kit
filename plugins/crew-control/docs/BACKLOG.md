@@ -2,15 +2,20 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 114/130 selesai** · berjalan 0 · siap 5 · menunggu 11 · gagal 0
+**Progres: 114/130 selesai** · berjalan 3 · siap 2 · menunggu 11 · gagal 0
 
-## Siap dikerjakan
+## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | dd02-sesi-desktop | be | Sesi desktop tampil sebagai run berlabel dari desktop | be (opus) | mid/m |
 | rw02-ui-riwayat | ui | Layar Riwayat dan Banding: bangun | ui-designer (opus) | mid/l |
 | ux-sinkron-lofi3 | ui | Sinkronkan UX.md dengan lima usulan lo-fi Fase 3 yang disetujui pemilik | ux (sonnet) | mid/s |
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
 | tm01-jaminan-tim-data | be | Jaminan tim sebagai data: tim kedua, tim rusak, agent di luar tim | be (sonnet) | mid/m |
 | fe-hapus-rute-kesehatan-kit | fe | Hapus rute kembar /kesehatan-kit (usulan 1 lo-fi, disetujui pemilik) | fe | mid/s |
 

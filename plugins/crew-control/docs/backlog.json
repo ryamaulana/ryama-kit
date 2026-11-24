@@ -2153,7 +2153,7 @@
       "title": "Sesi desktop tampil sebagai run berlabel dari desktop",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "running",
       "needs": [
         "dd01-plugin-hook",
         "lp01-transkrip",
@@ -2181,7 +2181,9 @@
         "src/transcripts.ts",
         "test/desktop.test.ts"
       ],
-      "verify": "node --import tsx --test test/desktop.test.ts"
+      "verify": "node --import tsx --test test/desktop.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-24T17:08:26.044Z"
     },
     {
       "id": "dd03-izin-desktop",
@@ -2296,7 +2298,7 @@
       "title": "Layar Riwayat dan Banding: bangun",
       "type": "ui",
       "agent": "ui-designer",
-      "status": "todo",
+      "status": "running",
       "needs": [
         "f16-ui-kerangka"
       ],
@@ -2335,7 +2337,9 @@
         "web/src/ui/preview/main.tsx",
         "web/src/ui/screens/NavRail.tsx",
         "docs/KOMPONEN.md"
-      ]
+      ],
+      "attempts": 1,
+      "startedAt": "2026-11-24T17:08:26.162Z"
     },
     {
       "id": "rw03-fe-riwayat",
@@ -4812,7 +4816,7 @@
       "finishedAt": "2026-11-18T05:04:02.490Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F12",
@@ -4836,7 +4840,9 @@
         "docs/UX.md"
       ],
       "done": "UX.md memuat: rute /kesehatan-kit tidak ada; bilah pilihan Riwayat tampil setelah ada centangan; T7 punya baris run terakhir proyek berstatus Selesai membuka Layar proyek; tab Peta akhir / Riwayat batch / Bukti di run lama; sesi desktop memakai Layar proyek tanpa milestone/batch/timeline. Tanpa mengubah PRD.",
-      "notes": "[Fase 3] Hanya mencatat keputusan yang sudah disetujui pemilik (LOFI.md Approved 2026-11-24)."
+      "notes": "[Fase 3] Hanya mencatat keputusan yang sudah disetujui pemilik (LOFI.md Approved 2026-11-24).",
+      "attempts": 1,
+      "startedAt": "2026-11-24T17:08:26.297Z"
     },
     {
       "status": "todo",
@@ -5089,5 +5095,5 @@
       "notes": "[Fase 3] Keputusan pemilik 2026-11-24 (LOFI.md usulan 1). Mendahului rw03-fe-riwayat karena sama-sama mengubah routes.tsx."
     }
   ],
-  "updatedAt": "2026-11-24T17:08:18.848Z"
+  "updatedAt": "2026-11-24T17:08:26.300Z"
 }
