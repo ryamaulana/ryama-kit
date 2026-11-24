@@ -10,7 +10,7 @@ import { ProjectView } from '../../ui/project/ProjectView.js';
 import { api, ApiError } from '../api.js';
 import { useRunStream } from '../hooks/useRunStream.js';
 import { agentStates } from '../lib/agentStates.js';
-import { agentRows, phaseOf, topBarStats } from '../lib/projectScreen.js';
+import { agentRows, isDesktopRun, phaseOf, sessionTeam, SESSION_NOTE, topBarStats } from '../lib/projectScreen.js';
 import { canContinue, topBarStatusText } from '../lib/answers.js';
 import { allowedActions } from '../lib/runState.js';
 import { toDetailData } from '../lib/agentDetail.js';
@@ -31,8 +31,9 @@ export function ProjectContainer() {
   const project = projectQ.data;
   const { state, status } = useRunStream(project?.latestRunId ?? null);
   const run = state.run;
+  const desktop = isDesktopRun(run as { origin?: string } | null);
   const teamId = (run as { teamId?: string | null } | null)?.teamId ?? project?.teamId ?? null;
-  const teamQ = useQuery({ queryKey: ['team', teamId], queryFn: () => api<Team>('GET', `/api/teams/${teamId}`), enabled: !!teamId });
+  const teamQ = useQuery({ queryKey: ['team', teamId], queryFn: () => api<Team>('GET', `/api/teams/${teamId}`), enabled: !!teamId && !desktop });
 
   const [now, setNow] = useState(() => Date.now());
   const [stopOpen, setStopOpen] = useState(false);
@@ -59,9 +60,9 @@ export function ProjectContainer() {
   const resumeRun = useMutation({ mutationFn: () => api('POST', `/api/runs/${run!.id}/continue`, {}) });
 
   const agents = useMemo(() => {
-    const team = teamQ.data ?? ({ agents: [], orchestrator: { id: '', label: '' }, flow: { nodes: [], edges: [] } } as unknown as Team);
+    const team = desktop ? (sessionTeam(state.activities) as unknown as Team) : teamQ.data ?? ({ agents: [], orchestrator: { id: '', label: '' }, flow: { nodes: [], edges: [] } } as unknown as Team);
     return agentRows(agentStates(team, state.activities, state.messages, run), state.activities);
-  }, [teamQ.data, state.activities, state.messages, run]);
+  }, [teamQ.data, desktop, state.activities, state.messages, run]);
 
   if (!project && projectQ.isPending) return <><PageHead title="Proyek" /><p role="status">Memuat proyek…</p></>;
   if (!project) {
@@ -90,13 +91,12 @@ export function ProjectContainer() {
     : detailQ.isError ? <div role="alert"><p>{detailQ.error.message}</p><button type="button" className="btn" onClick={() => detailQ.refetch()}>Coba lagi</button></div>
     : <p role="status">Memuat detail agent…</p>;
   const phase = phaseOf(run);
-  const stats = topBarStats(run, now);
+  const stats = topBarStats(run, now, desktop);
   // Run lama tanpa milestone sendiri: pakai milestone aktif proyek selama run belum berakhir (deret item + batch tetap tampil).
   const pm = project.milestone;
-  const milestone = stats.milestone ?? (pm && phase !== 'stopped' ? { name: pm.name, done: pm.done, total: pm.total, batch: pm.batch ?? undefined } : undefined);
+  const milestone = desktop ? undefined : stats.milestone ?? (pm && phase !== 'stopped' ? { name: pm.name, done: pm.done, total: pm.total, batch: pm.batch ?? undefined } : undefined);
   const command = (run as { title?: string }).title ?? run.prompt;
   const can = allowedActions(run.status, run.sessionId);
-  const desktop = (run as { origin?: string }).origin === 'desktop';
   const ask = (a: 'pause' | 'resume' | 'stop') => control.mutate(a);
   return (
     <>
@@ -104,47 +104,47 @@ export function ProjectContainer() {
       {control.isError && <p role="alert">{control.error.message}</p>}
       {resumeRun.isError && <p role="alert">{resumeRun.error.message}</p>}
       {mobile ? (
-        <MobileProjectView
+        <MobileProjectView variant={desktop ? 'desktop' : 'live'}
         topBar={{
           name: project.name, path: project.relPath, phase,
           statusText: topBarStatusText(run, project.limitResetAt),
-          milestone, freeText: milestone ? undefined : command, command, onBack: () => navigate('/'),
+          milestone, freeText: milestone || desktop ? undefined : command, command, onBack: () => navigate('/'),
           tokens: stats.tokens, duration: stats.duration, waiting: stats.waiting,
-          noPause: desktop,
+          noPause: desktop, fromDesktop: desktop,
           onPause: can.pause && !desktop ? () => ask('pause') : undefined,
           onResume: can.resume && !desktop ? () => ask('resume') : undefined,
           children: <>
-            {desktop && <span className="pl-chip">dari desktop</span>}
             {run.model && <span>Model {run.model.charAt(0).toUpperCase()}{run.model.slice(1)}</span>}
             {canContinue(run, run.id === project.latestRunId) && <button type="button" className="btn btn--primary" disabled={resumeRun.isPending} onClick={() => resumeRun.mutate()}>Lanjutkan</button>}
           </>,
           stopOpen, onStopRequest: () => setStopOpen(true), onStopCancel: () => setStopOpen(false), onStopConfirm: () => ask('stop'),
         }}
-          agents={{ agents, teamNote: teamQ.data ? `Tim ${teamQ.data.name}` : undefined }}
+          agents={{ agents, teamNote: desktop ? SESSION_NOTE : teamQ.data ? `Tim ${teamQ.data.name}` : undefined }}
         chat={
           <ChatContainer run={run} messages={state.messages} tools={state.tools} batches={state.batches} latestRunId={project.latestRunId} projectId={project.id} projectPath={project.path} limitResetAt={project.limitResetAt}
             tab={tab} onTabChange={setTab} waiting={stats.waiting} detail={detailPane} tabs={false} />
         }
         />
       ) : (
-      <ProjectView
+      <ProjectView variant={desktop ? 'desktop' : 'live'}
         topBar={{
           name: project.name, path: project.relPath, phase,
           statusText: topBarStatusText(run, project.limitResetAt),
-          milestone, freeText: milestone ? undefined : command, command, onBack: () => navigate('/'),
+          milestone, freeText: milestone || desktop ? undefined : command, command, onBack: () => navigate('/'),
           tokens: stats.tokens, duration: stats.duration, waiting: stats.waiting,
-          noPause: desktop,
+          noPause: desktop, fromDesktop: desktop,
           onPause: can.pause && !desktop ? () => ask('pause') : undefined,
           onResume: can.resume && !desktop ? () => ask('resume') : undefined,
           children: <>
-            {desktop && <span className="pl-chip">dari desktop</span>}
             {run.model && <span>Model {run.model.charAt(0).toUpperCase()}{run.model.slice(1)}</span>}
             {canContinue(run, run.id === project.latestRunId) && <button type="button" className="btn btn--primary" disabled={resumeRun.isPending} onClick={() => resumeRun.mutate()}>Lanjutkan</button>}
           </>,
           stopOpen, onStopRequest: () => setStopOpen(true), onStopCancel: () => setStopOpen(false), onStopConfirm: () => ask('stop'),
         }}
-        agents={{ agents, selectedId: selected, onSelect: pick, teamNote: teamQ.data ? `Tim ${teamQ.data.name}` : undefined }}
-        map={teamQ.data
+        agents={{ agents, selectedId: selected, onSelect: pick, teamNote: desktop ? SESSION_NOTE : teamQ.data ? `Tim ${teamQ.data.name}` : undefined }}
+        mapTitle={desktop ? 'Agent sesi' : undefined} mapCaption={desktop ? 'Tanpa milestone, batch, dan timeline untuk sesi desktop.' : undefined}
+        map={desktop ? <FlowMap flow={sessionTeam(state.activities).flow} rows={agents} selectedId={selected} onSelect={pick} />
+          : teamQ.data
           ? <MapPane graph={<FlowMap flow={teamQ.data.flow} rows={agents} selectedId={selected} onSelect={pick} />} activities={state.activities} now={now} selectedId={selected} onSelect={pick} />
           : teamQ.isError ? <p role="alert">Alur tim tidak bisa dimuat. <button type="button" className="btn" onClick={() => teamQ.refetch()}>Coba lagi</button></p> : <p role="status">Memuat alur tim…</p>}
         chat={

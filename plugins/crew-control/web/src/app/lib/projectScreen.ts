@@ -14,8 +14,20 @@ export function phaseOf(run: Pick<Run, 'status' | 'pending'>): Phase {
   return run.pending > 0 || run.status === 'needs_owner' ? 'ask' : 'run';
 }
 
+export const isDesktopRun = (run: { origin?: string } | null | undefined): boolean => run?.origin === 'desktop';
+export const SESSION_NOTE = 'Sesi desktop: satu sesi utama, tanpa milestone dan tim.';
+
+/** Tim sintetis sesi desktop (F10): sesi utama (id orkestrator) + subagent yang tercatat, tanpa tim sungguhan. Bentuk struktural seperti Team. */
+export function sessionTeam(activities: { agent: string }[]) {
+  const subs = [...new Set(activities.map((a) => a.agent))].filter((a) => a !== 'orkestrator');
+  return {
+    agents: [], orchestrator: { id: 'orkestrator', label: 'sesi utama' },
+    flow: { nodes: ['orkestrator', ...subs], edges: subs.map((a) => ['orkestrator', a] as [string, string]) },
+  };
+}
+
 /** Angka bar atas. Token = input + output + cache tulis (UX 11); durasi berjalan dihitung dari startedAt bila run belum berakhir. */
-export function topBarStats(run: RunLike, now: number) {
+export function topBarStats(run: RunLike, now: number, desktop = false) {
   const total = run.tokens ? countTokens(run.tokens) : 0;
   const ms = run.durationMs ?? Math.max(0, now - Date.parse(run.startedAt));
   return {
@@ -23,7 +35,7 @@ export function topBarStats(run: RunLike, now: number) {
     tokensTitle: run.tokens ? `${formatNumber(total)} token` : undefined,
     duration: formatDuration(ms),
     waiting: run.pending,
-    milestone: run.milestone
+    milestone: run.milestone && !desktop
       ? { name: run.milestone.name, done: run.milestone.done, total: run.milestone.total, batch: run.batchNo ? `batch ${run.batchNo}` : undefined }
       : undefined,
   };

@@ -184,7 +184,7 @@ test('applyEvent: langkah alat mulai + hasil digabung per toolUseId, waktu mulai
 });
 
 import { topBarStatusText } from '../web/src/app/lib/answers.js';
-import { phaseOf, topBarStats, agentRows, backoffMs } from '../web/src/app/lib/projectScreen.js';
+import { phaseOf, topBarStats, agentRows, backoffMs, sessionTeam, isDesktopRun } from '../web/src/app/lib/projectScreen.js';
 
 test('phaseOf: terminal = stopped, jeda = paused, ada pending = ask', () => {
   assert.equal(phaseOf(any({ status: 'done', pending: 0 })), 'stopped');
@@ -390,4 +390,16 @@ test('applyEvent: event batch diganti per id, milestone disimpan', () => {
   s = applyEvent(s, { type: 'batch', data: any({ id: 'b1', endedAt: 'x' }) });
   s = applyEvent(s, { type: 'milestone', data: any({ id: 'ms', status: 'running' }) });
   assert.equal(s.batches.length, 1); assert.equal(s.batches[0].endedAt, 'x'); assert.equal(s.milestone?.status, 'running');
+});
+
+test('sesi desktop (F10): tanpa milestone, tim sintetis = sesi utama + subagent, origin dikenali', () => {
+  const run = { status: 'running', pending: 0, tokens: null, durationMs: 1000, startedAt: '2026-01-01T00:00:00Z', milestone: { name: 'M', done: 1, total: 2 }, batchNo: 1 } as any;
+  assert.equal(topBarStats(run, 0, true).milestone, undefined);
+  assert.equal(topBarStats(run, 0).milestone?.name, 'M');
+  const t = sessionTeam([{ agent: 'Explore' }, { agent: 'orkestrator' }, { agent: 'Explore' }]);
+  assert.deepEqual(t.flow, { nodes: ['orkestrator', 'Explore'], edges: [['orkestrator', 'Explore']] });
+  const rows = agentStates(t as any, [{ id: 'a', agent: 'Explore', inTeam: false, round: 1, status: 'running', startedAt: 'x' }], [], { status: 'running' });
+  assert.deepEqual(rows.map((r) => [r.id, r.name]), [['Explore', 'Explore'], ['orkestrator', 'sesi utama']]);
+  assert.equal(isDesktopRun({ origin: 'desktop' }), true);
+  assert.equal(isDesktopRun({ origin: 'dashboard' }), false);
 });
