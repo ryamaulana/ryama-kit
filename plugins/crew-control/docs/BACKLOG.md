@@ -2,13 +2,7 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 123/130 selesai** · berjalan 1 · siap 1 · menunggu 5 · gagal 0
-
-## Berjalan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| rw03b-fe-run-lama | fe | Buka run lama baca saja: Chat, riwayat batch, bukti | fe | mid/m |
+**Progres: 124/130 selesai** · berjalan 0 · siap 1 · menunggu 5 · gagal 0
 
 ## Siap dikerjakan
 
@@ -20,11 +14,11 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| qa-fase3 | Uji Fase 3 sekali: sesi desktop, Riwayat, tim sebagai data (Kesehatan kit sudah dibangun di Fase 2) | rw03b-fe-run-lama, rw03c-fe-banding |
+| qa-fase3 | Uji Fase 3 sekali: sesi desktop, Riwayat, tim sebagai data (Kesehatan kit sudah dibangun di Fase 2) | rw03c-fe-banding |
 | dd07-uji-tangan-desktop | Uji tangan 2 menit sesi desktop, lalu putuskan mematikan Flow Viewer | qa-fase3 |
 | cyber-fase3 | Tinjauan keamanan dan kode Fase 3 sekali: hook sesi desktop dan transkrip, API Riwayat dan Kesehatan | rw03c-fe-banding |
 | audit-akhir | Audit akhir keamanan dan kualitas kode | qa-fase3, cyber-fase3, ui-critic-fase3 |
-| ui-critic-fase3 | Kritik tampilan Fase 3: Riwayat, Banding, run lama, sesi desktop dibanding lo-fi dan hi-fi | rw03c-fe-banding, rw03b-fe-run-lama |
+| ui-critic-fase3 | Kritik tampilan Fase 3: Riwayat, Banding, run lama, sesi desktop dibanding lo-fi dan hi-fi | rw03c-fe-banding |
 
 ## Selesai
 
@@ -152,6 +146,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | tm01-jaminan-tim-data | Jaminan tim sebagai data: tim kedua, tim rusak, agent di luar tim | test/tim-data.test.ts+teams.test.ts 10 lulus; 2 pengecualian backlog-flow.ts tercatat; docs/bukti/tm01-jaminan-tim-data/bukti.json |
 | rw02-ui-riwayat-audit | Layar Riwayat dan Banding: audit dan perbaikan | typecheck+build lulus, audit ui-craft 0 tinggi; docs/bukti/rw02-ui-riwayat-audit/bukti.json |
 | ui-varian-proyek | Varian Layar proyek: run lama baca saja dan sesi dari desktop | tsc server+web bersih, npm test 366 lulus, bukti docs/bukti/ui-varian-proyek/bukti.json (screenshot 1440/375 terang+gelap) |
+| rw03b-fe-run-lama | Buka run lama baca saja: Chat, riwayat batch, bukti | archive-run-web.test 7 lulus, npm test lulus, tsc+vite build bersih; docs/bukti/rw03b-fe-run-lama/bukti.json |
 | fe-hapus-rute-kesehatan-kit | Hapus rute kembar /kesehatan-kit (usulan 1 lo-fi, disetujui pemilik) | tsc web bersih, web.test 1 lulus, grep kesehatan-kit kosong |
 
 ## Ide / nanti (diparkir, belum dikerjakan)

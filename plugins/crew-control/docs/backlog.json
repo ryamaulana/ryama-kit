@@ -4989,7 +4989,7 @@
       "finishedAt": "2026-11-24T17:08:18.844Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "rw03-fe-riwayat",
         "ui-varian-proyek",
@@ -5024,7 +5024,9 @@
       "done": "/riwayat/:runId memuat GET /api/runs/:id dan memakai varian run lama: Chat baca saja tanpa kotak ketik dan tombol jawab, banner Baca saja dengan tautan 'Buka run terakhir proyek' (bila bukan run terakhir), tab Peta akhir / Riwayat batch / Bukti, klik baris batch membuka rincian, galeri bukti, 404 -> state tidak-ditemukan; tes lib.",
       "notes": "[Fase 3]",
       "attempts": 1,
-      "startedAt": "2026-11-24T17:35:42.185Z"
+      "startedAt": "2026-11-24T17:35:42.185Z",
+      "evidence": "archive-run-web.test 7 lulus, npm test lulus, tsc+vite build bersih; docs/bukti/rw03b-fe-run-lama/bukti.json",
+      "finishedAt": "2026-11-24T17:40:55.167Z"
     },
     {
       "status": "todo",
@@ -5127,5 +5129,5 @@
       "finishedAt": "2026-11-24T17:31:12.712Z"
     }
   ],
-  "updatedAt": "2026-11-24T17:35:42.188Z"
+  "updatedAt": "2026-11-24T17:40:55.171Z"
 }

@@ -16,3 +16,5 @@
 2026-11-25 | dd04-fe-desktop | agent mengirim hook palsu (session s1, prompt 'Periksa struktur folder') ke server Crew Control asli :4780; run palsu 0ca7e5f0 status done tersisa di DB asli; pemilik putuskan hapus (DELETE /api/runs/:id) | rendah
 2026-11-25 | rw03-fe-riwayat | nav.ts masih punya SOON_DESTS=['riwayat'] dan isSoon (dites di web-lib.test.ts:124), tak dipakai Shell; hapus di item lain | rendah
 2026-11-25 | rw03-fe-riwayat | kepala Riwayat '0 dari 0 run' saat saringan tanpa hasil (tak ada endpoint total); hapus run gagal (409) tanpa pesan; modal hapus/toast/centang-Banding belum diuji di browser | rendah
+2026-11-25 | rw03b-fe-run-lama | klik baris Riwayat batch belum ada: BatchHistory (ui/project/ProjectView.tsx) tanpa onSelect; rincian batch hanya lewat baris 'Batch N selesai' di Chat; perlu item ui-designer + fe | sedang
+2026-11-25 | rw03b-fe-run-lama | tab Bukti hanya teruji di keadaan kosong (seed tanpa bukti); progres milestone n/N tak tampil (RunDetail.milestone tanpa hitungan); Peta akhir dari activity, bukan tim penuh (run tanpa teamId) | rendah

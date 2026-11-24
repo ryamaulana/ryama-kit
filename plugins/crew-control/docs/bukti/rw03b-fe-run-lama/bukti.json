@@ -1,0 +1,7 @@
+{ "item": "rw03b-fe-run-lama", "entries": [
+  { "kind": "image", "path": "docs/bukti/rw03b-fe-run-lama/run-1440.png", "caption": "Run lama baca saja di 1440 px: banner Baca saja dengan tautan run terakhir, tab Riwayat batch, Chat tanpa kotak ketik." },
+  { "kind": "image", "path": "docs/bukti/rw03b-fe-run-lama/run-375.png", "caption": "Run lama di 375 px: banner, baris agent, tab Chat/Batch/Bukti, kartu menunggu dibekukan." },
+  { "kind": "image", "path": "docs/bukti/rw03b-fe-run-lama/run-1440-bukti.png", "caption": "Tab Bukti di 1440 px pada run tanpa bukti." },
+  { "kind": "image", "path": "docs/bukti/rw03b-fe-run-lama/tidak-ditemukan-1440.png", "caption": "Run tidak ditemukan (404) di 1440 px dengan tombol Ke Riwayat." },
+  { "kind": "tests", "path": "docs/bukti/rw03b-fe-run-lama/tes.json", "caption": "Tes lib run lama lulus 7 dari 7." }
+]}
