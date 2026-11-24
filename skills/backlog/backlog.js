@@ -327,7 +327,11 @@ switch (cmd) {
     let over = false;
     for (const g of groups) {
       const xs = db.items.filter((i) => live(i) && (i.milestone || '(tanpa milestone)') === g);
-      const asli = xs.filter((i) => !i.origin || i.origin === 'asli').length, tambah = xs.length - asli;
+      // Fase Perbaikan memang berisi item perbaikan temuan Pengujian: perbaikan tingkat pertama dihitung asli fase itu;
+      // yang melar hanya rantai perbaikan (perbaikan dari item perbaikan) dan item ditambah.
+      const fasePerbaikan = /perbaikan/i.test(g), byId = new Map(db.items.map((i) => [i.id, i]));
+      const isAsli = (i) => !i.origin || i.origin === 'asli' || (fasePerbaikan && i.origin === 'perbaikan' && (byId.get(i.fixOf) || {}).origin !== 'perbaikan');
+      const asli = xs.filter(isAsli).length, tambah = xs.length - asli;
       const pct = asli ? Math.round((tambah / asli) * 100) : tambah ? 100 : 0, lewat = pct > batas;
       if (lewat && xs.some((i) => i.status !== 'done')) over = true;
       console.log(`${g}: asli ${asli}, tambahan ${tambah} (${pct}%) batas ${batas}%${lewat ? ' -> MELAR' : ''}`);
