@@ -1,0 +1,4 @@
+{ "item": "dd04-fe-desktop", "entries": [
+  { "kind": "image", "path": "docs/bukti/dd04-fe-desktop/proyek-desktop-1440.png", "caption": "Sesi desktop nyata di 1440 px: label dari desktop, hanya Stop, izin tanpa Selalu setujui, tanpa milestone dan timeline." },
+  { "kind": "image", "path": "docs/bukti/dd04-fe-desktop/proyek-desktop-375.png", "caption": "Sesi desktop di 375 px: label dari desktop, kartu izin, dan catatan kotak ketik." }
+]}

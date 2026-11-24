@@ -5,6 +5,7 @@ import type { Batch, Message, MessageV2, ToolEvent } from '../../../../src/contr
 import type { Run } from '../../../../src/contract/runs.js';
 import { ChatPanel, type ChatActions, type SideTab } from '../../ui/chat/ChatPanel.js';
 import { api, ApiError } from '../api.js';
+import { isDesktopRun } from '../lib/projectScreen.js';
 import { EDIT_MILESTONE_PREFIX, answerFailure, decisionAnswer, milestoneAnswer, sendFailureText, canContinue, composerMode, panelItems, permissionAnswer, questionAnswer, runNotice } from '../lib/answers.js';
 
 interface Props {
@@ -54,12 +55,13 @@ export function ChatContainer({ run, messages, tools, batches, latestRunId, proj
     onError: (e: ApiError) => setError(sendFailureText(e)),
   });
 
+  const isDesktop = isDesktopRun(run);
   const actions: ChatActions = {
     approveMilestone: (id) => answer.mutate({ id, body: milestoneAnswer() }),
     // Ubah = isi kotak ketik; pesan pemilik dikirim lewat Kirim (server mengubah usulan).
     editMilestone: () => setDrafts((d) => ({ ...d, [run.id]: EDIT_MILESTONE_PREFIX })),
     answerDecision: (id, a) => answer.mutate({ id, body: decisionAnswer(a) }),
-    allow: (id) => decide(id, 'allow'), deny: (id, r) => decide(id, 'deny', r), always: (id) => decide(id, 'always'),
+    allow: (id) => decide(id, 'allow'), deny: (id, r) => decide(id, 'deny', r), always: (id) => { if (!isDesktop) decide(id, 'always'); }, // sesi desktop: server menolak aturan
     answerQuestion: (id, byIndex) => { const m = byId.current.get(id); if (m) answer.mutate({ id, body: questionAnswer(m, byIndex) }); },
   };
   const notice = runNotice(run, limitResetAt);
@@ -70,7 +72,7 @@ export function ChatContainer({ run, messages, tools, batches, latestRunId, proj
     if (continueRun && canContinue(run, !readOnly)) return { ...rest, action: { label: 'Lanjutkan', onClick: () => resume.mutate() } };
     return rest;
   });
-  const mode = composerMode(run.status, run.sessionId, (run as { origin?: string }).origin);
+  const mode = composerMode(run.status, run.sessionId, isDesktop ? 'desktop' : undefined);
 
   return (
     <>
