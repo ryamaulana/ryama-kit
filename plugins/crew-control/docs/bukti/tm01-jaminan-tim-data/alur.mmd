@@ -1,0 +1,6 @@
+flowchart LR
+  D[CREW_TEAM_DIRS] --> C[createCatalog.list/get]
+  C -->|team.json valid| T[Tim valid: agents dari agents/*.md, perintah dari definisi]
+  C -->|json/skema/agent .md rusak| R[Tim valid=false + error file+section; tim lain tetap]
+  T --> A["/api/runs/:id/agents/:agent"]
+  A -->|agent tidak di definisi| N[inTeam=false, definition=null]
