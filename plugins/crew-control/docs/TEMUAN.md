@@ -4,3 +4,6 @@
 2026-11-25 | ui-varian-proyek | strip HP sesi desktop berurut '1 butuh kamu · 2 jalan' (kriteria: '2 jalan · 1 butuh kamu'); 'Agent:' hanya untuk pembaca layar (AgentStrip.tsx di luar files) | rendah
 2026-11-25 | ui-varian-proyek | preview/main.tsx menyorot rail 'Proyek' untuk keadaan=riwayat-run, harusnya 'Riwayat' (rw02-ui-riwayat) | rendah
 2026-11-25 | ui-varian-proyek | audit --tokens: temuan sedang tema gelap pada a.skip kemungkinan positif palsu; fokus/Esc popover Stop sesi desktop belum dicek; kritikus belum menilai | rendah
+2026-11-25 | dd02-sesi-desktop | Harness.isOwnSession hanya mengenali proses hidup; hook pertama sesi dashboard setelah proses selesai (restart server) tercatat sebagai run desktop | rendah
+2026-11-25 | rw02-ui-riwayat | app/containers/Shell.tsx masih meneruskan SOON_DESTS (mungkin memuat riwayat); fe kosongkan saat menyambung /riwayat (rw03-fe-riwayat) | sedang
+2026-11-25 | rw02-ui-riwayat | DESIGN.md perlu rancangan layar Riwayat+Banding (baris tabel 40 bukan 36) dan pelanggaran sengaja 'titik-fokus'; TabBar.tsx bawaan soon masih riwayat; ui-critic perlu menilai | rendah
