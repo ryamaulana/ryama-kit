@@ -2,13 +2,18 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 123/130 selesai** · berjalan 0 · siap 2 · menunggu 5 · gagal 0
+**Progres: 123/130 selesai** · berjalan 1 · siap 1 · menunggu 5 · gagal 0
+
+## Berjalan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
+| rw03b-fe-run-lama | fe | Buka run lama baca saja: Chat, riwayat batch, bukti | fe | mid/m |
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| rw03b-fe-run-lama | fe | Buka run lama baca saja: Chat, riwayat batch, bukti | fe | mid/m |
 | rw03c-fe-banding | fe | Banding dua run tersambung | fe | mid/s |
 
 ## Menunggu dependensi
