@@ -2229,7 +2229,7 @@
       "title": "Tampilan sesi desktop tersambung: label dan hanya Stop",
       "type": "fe",
       "agent": "fe",
-      "status": "todo",
+      "status": "running",
       "needs": [
         "dd03-izin-desktop",
         "ui-varian-proyek",
@@ -2260,7 +2260,9 @@
         "web/src/app/lib/projectList.ts",
         "test/web-lib.test.ts"
       ],
-      "verify": "node --import tsx --test test/web-lib.test.ts"
+      "verify": "node --import tsx --test test/web-lib.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-24T17:25:23.746Z"
     },
     {
       "id": "rw01-api-riwayat",
@@ -5087,7 +5089,7 @@
       "notes": "[Fase 3] Satu kritikus untuk semua layar baru (aturan 4). Item verifikasi baru: perlu konfirmasi pemilik."
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F9"
@@ -5110,8 +5112,10 @@
       ],
       "verify": "npx tsc --noEmit -p web && node --import tsx --test test/web.test.ts",
       "done": "Rute /kesehatan-kit dihapus dari routes.tsx; /kesehatan tetap satu-satunya rute Kesehatan kit; tidak ada tautan di kode yang menunjuk /kesehatan-kit; typecheck web dan tes web lulus.",
-      "notes": "[Fase 3] Keputusan pemilik 2026-11-24 (LOFI.md usulan 1). Mendahului rw03-fe-riwayat karena sama-sama mengubah routes.tsx."
+      "notes": "[Fase 3] Keputusan pemilik 2026-11-24 (LOFI.md usulan 1). Mendahului rw03-fe-riwayat karena sama-sama mengubah routes.tsx.",
+      "attempts": 1,
+      "startedAt": "2026-11-24T17:25:23.865Z"
     }
   ],
-  "updatedAt": "2026-11-24T17:25:18.571Z"
+  "updatedAt": "2026-11-24T17:25:23.868Z"
 }

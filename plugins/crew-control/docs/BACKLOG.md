@@ -2,9 +2,9 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 120/130 selesai** · berjalan 0 · siap 2 · menunggu 8 · gagal 0
+**Progres: 120/130 selesai** · berjalan 2 · siap 0 · menunggu 8 · gagal 0
 
-## Siap dikerjakan
+## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
