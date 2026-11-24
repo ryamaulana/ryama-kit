@@ -63,6 +63,8 @@
   .cv-cards__lbl { display: none; }
   .cv-card { margin: 0; padding: var(--sp-12); align-self: stretch; align-content: start; }
   .cv-card__title, .cv-card__meta { white-space: normal; overflow-wrap: anywhere; }
+  /* nama tim dan perintah pindah baris utuh, tidak terbelah di tengah */
+  .cv-unit { display: inline-block; max-width: 100%; }
   .cv-table, .cv-table tbody { display: block; }
   .cv-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .cv-table tr {

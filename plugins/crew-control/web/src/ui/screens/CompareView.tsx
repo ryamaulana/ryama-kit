@@ -49,8 +49,10 @@ const back = (
 const Dash = () => <span className="cv-dim"><span aria-hidden="true">–</span><span className="vh">tidak ada</span></span>;
 
 function RunCard({ side, run, differs }: { side: 'A' | 'B'; run: CompareRun; differs: ('team' | 'command')[] }) {
-  const mark = (k: 'team' | 'command', text: string) => differs.includes(k)
-    ? <span className="cv-diff">{text}<span className="vh"> (berbeda)</span></span> : text;
+  const mark = (k: 'team' | 'command', text: string) => (
+    <span className="cv-unit" translate={k === 'command' ? 'no' : undefined}>{differs.includes(k)
+      ? <span className="cv-diff">{text}<span className="vh"> (berbeda)</span></span> : text}</span>
+  );
   return (
     <section className="cv-card" aria-label={`Run ${side}`}>
       <p className="cv-card__side">Run {side}</p>
@@ -59,7 +61,7 @@ function RunCard({ side, run, differs }: { side: 'A' | 'B'; run: CompareRun; dif
         {run.project.map((s, i) => <span key={i}>{i > 0 && <span className="cv-gt" aria-hidden="true">›</span>}{i > 0 && <span className="vh">/</span>}{s}</span>)}
       </p>
       <p className="cv-card__meta">Tim {mark('team', run.team)}<span className="sep" aria-hidden="true" /><span className="vh">, perintah </span>{mark('command', run.command)}</p>
-      <p className="cv-card__meta">{run.model}<span className="sep" aria-hidden="true" /><span className="vh">, </span><span title={run.dateFull}>{run.date}</span></p>
+      <p className="cv-card__meta"><span translate="no">{run.model}</span><span className="sep" aria-hidden="true" /><span className="vh">, </span><span title={run.dateFull}>{run.date}</span></p>
     </section>
   );
 }
