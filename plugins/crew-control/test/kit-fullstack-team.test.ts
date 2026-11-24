@@ -21,7 +21,7 @@ test('semua id flow ada sebagai agents/*.md di agentDirs', () => {
 
 test('tiga perintah, milestoneKinds, dan rujukan kontrak bukti', () => {
   assert.deepEqual(manifest.commands.map((c: { id: string }) => c.id), ['ide', 'backlog', 'bebas']);
-  assert.deepEqual(manifest.milestoneKinds, ['Fondasi', 'UI', 'Backend', 'Keamanan', 'Akhir']);
+  assert.deepEqual(manifest.milestoneKinds, ['Fondasi', 'Backend', 'UI', 'Frontend', 'Pengujian', 'Perbaikan']);
   assert.ok(existsSync(join(kit, manifest.evidence.contract)));
   assert.equal(manifest.evidence.dir, 'docs/bukti');
 });

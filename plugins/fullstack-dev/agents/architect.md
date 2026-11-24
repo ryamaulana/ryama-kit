@@ -19,7 +19,7 @@ Tulis `docs/ARCHITECTURE.md`:
 - Kontrak API per endpoint: method, path, request, response, kode galat, auth.
 - Alur utama (auth, alur pengguna utama) sebagai urutan bernomor singkat.
 - Permukaan yang menyangkut keamanan (auth, upload, pembayaran, panggilan keluar) ditandai `[SEC]` supaya `cyber` meninjaunya.
-- **Kontrak bersama**: sebut satu modul yang memegang skema request/response (stack TypeScript: skema zod per endpoint, tipe diturunkan darinya; stack lain: `openapi.yaml`). `be` memvalidasi dengannya, `fe` mengimpor tipenya. Kontrak tertulis di atas dan skema harus sama; di kode, skema yang menang.
+- **Kontrak bersama**: sebut satu modul yang memegang skema request/response (stack TypeScript: skema zod per endpoint, tipe diturunkan darinya; stack lain: `openapi.yaml`). `be` memvalidasi dengannya, `fe` mengimpor tipenya. Kontrak tertulis di atas dan skema harus sama; di kode, skema yang menang. `be` dan `fe` WAJIB mengimpor tipe/skema dari modul ini (tanpa salinan tipe tangan), dan `typecheck` proyek mencakup keduanya, supaya beda kontrak ketahuan saat build (fase Backend/Frontend jalan terpisah dan paralel, e2e baru di fase Pengujian).
 - **Letak komponen**: folder komponen tampilan layar (milik `ui-designer`) dan folder container, hook, dan route (milik `fe`).
 - **Run locally**: alat dan versi yang dibutuhkan, nama env var (tanpa nilai), perintah setup DB + migrate + seed, perintah dev server dan port-nya, perintah tes. `be` dan `fe` menjaga semuanya tetap jalan; `qa` memakainya.
 - **Deploy**: host tujuan dari `docs/KEPUTUSAN.md` dan langkahnya dalam 3-5 baris. Tanpa otomasi deploy kecuali PRD memintanya.
