@@ -273,6 +273,23 @@ test('DK02-5 basis data v1 lama tetap terbaca utuh setelah migrasi, tanpa baris 
   again.close();
 });
 
+
+// Pengecualian sempit: hanya fungsi deleteRun di queries3.ts, hanya untuk tabel data run (F12). Di luar itu DELETE tetap terlarang.
+const RUN_TABLES = ['events', 'messages', 'sessions', 'batches', 'agent_activity', 'notifications'];
+function stripDeleteRun(file: string, text: string): string {
+  if (file !== 'queries3.ts') return text;
+  const m = text.match(/export function deleteRun\([\s\S]*?\r?\n}\r?\n/);
+  if (!m) return text;
+  const body = m[0];
+  const lists = [...body.matchAll(/for \(const t of \[([^\]]*)\]/g)];
+  assert.equal(lists.length, 1, 'deleteRun: satu daftar tabel');
+  assert.deepEqual(lists[0][1].split(',').map((x) => x.trim().replace(/'/g, '')), RUN_TABLES, 'deleteRun: tabel yang dihapus');
+  const targets = [...body.matchAll(/DELETE\s+FROM\s+(\S+)/gi)].map((x) => x[1]);
+  assert.deepEqual(targets.sort(), ['$' + '{t}', 'runs'].sort(), 'deleteRun: hanya tabel data run');
+  assert.doesNotMatch(body, /DROP\s+TABLE|prune/i);
+  return text.replace(body, '');
+}
+
 test('DK02-6 tidak ada jalur kode yang menghapus atau memangkas runs/messages/events', () => {
   const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src');
   const files: string[] = [];
@@ -282,7 +299,7 @@ test('DK02-6 tidak ada jalur kode yang menghapus atau memangkas runs/messages/ev
   const sql = /\bDELETE\s+FROM\b|\bDROP\s+(TABLE|INDEX|VIEW|COLUMN|TRIGGER)\b|\bTRUNCATE\b|\bVACUUM\b|\bALTER\s+TABLE\s+\w+\s+(DROP|RENAME)\b|\bINSERT\s+OR\s+REPLACE\b|\bREPLACE\s+INTO\b/i;
   for (const f of files) {
     const rel = path.relative(root, f).replace(/\\/g, '/');
-    fs.readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+    stripDeleteRun(path.basename(f), fs.readFileSync(f, 'utf8')).split('\n').forEach((line, i) => {
       if (sql.test(line)) bad.push(`${rel}:${i + 1}: ${line.trim()}`);
       // berkas DB tidak dihapus/diubah nama oleh kode aplikasi; satu-satunya pengecualian: seed.ts membuat ulang berkas DEMO
       if (/\b(rmSync|unlinkSync|unlink|rmdirSync|renameSync)\b/.test(line) && rel !== 'seed.ts') bad.push(`${rel}:${i + 1}: ${line.trim()}`);

@@ -96,9 +96,26 @@ test('tanpa pemangkasan: 300 run tersimpan semua; listRuns hanya membatasi bacaa
   s.close();
 });
 
-test('kode store tidak berisi DELETE/prune', () => {
+
+// Pengecualian sempit: hanya fungsi deleteRun di queries3.ts, hanya untuk tabel data run (F12). Di luar itu DELETE tetap terlarang.
+const RUN_TABLES = ['events', 'messages', 'sessions', 'batches', 'agent_activity', 'notifications'];
+function stripDeleteRun(file: string, text: string): string {
+  if (file !== 'queries3.ts') return text;
+  const m = text.match(/export function deleteRun\([\s\S]*?\r?\n}\r?\n/);
+  if (!m) return text;
+  const body = m[0];
+  const lists = [...body.matchAll(/for \(const t of \[([^\]]*)\]/g)];
+  assert.equal(lists.length, 1, 'deleteRun: satu daftar tabel');
+  assert.deepEqual(lists[0][1].split(',').map((x) => x.trim().replace(/'/g, '')), RUN_TABLES, 'deleteRun: tabel yang dihapus');
+  const targets = [...body.matchAll(/DELETE\s+FROM\s+(\S+)/gi)].map((x) => x[1]);
+  assert.deepEqual(targets.sort(), ['$' + '{t}', 'runs'].sort(), 'deleteRun: hanya tabel data run');
+  assert.doesNotMatch(body, /DROP\s+TABLE|prune/i);
+  return text.replace(body, '');
+}
+
+test('kode store tidak berisi DELETE/prune (kecuali deleteRun)', () => {
   const dir = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), '..', 'src', 'store');
-  for (const f of fs.readdirSync(dir)) assert.doesNotMatch(fs.readFileSync(path.join(dir, f), 'utf8'), /DELETE\s+FROM|DROP\s+TABLE|prune/i, f);
+  for (const f of fs.readdirSync(dir)) assert.doesNotMatch(stripDeleteRun(f, fs.readFileSync(path.join(dir, f), 'utf8')), /DELETE\s+FROM|DROP\s+TABLE|prune/i, f);
 });
 
 // Seam: Store bagian 2 (antarmuka publik). Menangkap: migrasi v2->v3 tanpa kehilangan pesan, simpan/baca tiap entitas, subscribeAll, payload event utuh, dedupe notifikasi. Terlewat: kinerja, kueri Kesehatan kit.

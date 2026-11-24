@@ -2119,7 +2119,7 @@
       "title": "Crew Control sebagai plugin dengan hook sesi desktop",
       "type": "be",
       "agent": "be",
-      "status": "running",
+      "status": "done",
       "needs": [
         "f03-skema-kontrak"
       ],
@@ -2144,7 +2144,9 @@
       ],
       "verify": "node --import tsx --test test/desktop.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-24T16:59:48.898Z"
+      "startedAt": "2026-11-24T16:59:48.898Z",
+      "evidence": "node --import tsx --test test/desktop.test.ts: 11 lulus; 9 hook valid",
+      "finishedAt": "2026-11-24T17:04:06.717Z"
     },
     {
       "id": "dd02-sesi-desktop",
@@ -2257,7 +2259,7 @@
       "title": "API Riwayat: daftar run berfilter, banding, hapus",
       "type": "be",
       "agent": "be",
-      "status": "running",
+      "status": "done",
       "needs": [
         "lp03-api-detail-run"
       ],
@@ -2285,7 +2287,9 @@
       ],
       "verify": "node --import tsx --test test/history-api.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-24T16:59:49.253Z"
+      "startedAt": "2026-11-24T16:59:49.253Z",
+      "evidence": "test/history-api.test.ts 6 lulus, tsc bersih; bukti docs/bukti/rw01-api-riwayat/bukti.json",
+      "finishedAt": "2026-11-24T17:04:06.845Z"
     },
     {
       "id": "rw02-ui-riwayat",
@@ -4903,7 +4907,7 @@
       "notes": "Bagian: audit."
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "f16-ui-kerangka"
       ],
@@ -4948,7 +4952,9 @@
       "done": "Dua varian di atas kerangka Layar proyek yang sudah lolos kritikus, dipilih lewat prop (tanpa layar baru dari nol): (1) run lama: tanpa Jeda/Stop/kotak ketik/tombol jawab, banner Baca saja dengan tombol 'Buka run terakhir proyek', tab Peta akhir / Riwayat batch (awal) / Bukti, 375: satu kolom, 'Agent: n selesai' bisa dibuka, grafik tidak tampil, state tidak-ditemukan; (2) sesi desktop: label 'dari desktop', hanya Stop, kartu izin tanpa 'Selalu setujui', Setujui/Tolak, pesan 'Dijawab dari desktop', teks 'Sesi dari aplikasi desktop tidak bisa dikirimi pesan dari sini.', tanpa milestone/batch/timeline, 375 Chat penuh layar dengan baris 'Agent: 2 jalan · 1 butuh kamu'; dicapai lewat ?layar=proyek&keadaan=... di pratinjau; screenshot terang/gelap 1440 dan 375; audit ui-craft --lang id tanpa blocker/major.",
       "notes": "Gabungan bangun + audit; layar yang mengikuti kerangka lolos kritikus (aturan 7, sonnet). Tidak menyentuh preview/main.tsx supaya bisa paralel dengan rw02-ui-riwayat.",
       "attempts": 1,
-      "startedAt": "2026-11-24T16:59:48.521Z"
+      "startedAt": "2026-11-24T16:59:48.521Z",
+      "evidence": "tsc server+web bersih, npm test 366 lulus, bukti docs/bukti/ui-varian-proyek/bukti.json (screenshot 1440/375 terang+gelap)",
+      "finishedAt": "2026-11-24T17:08:18.844Z"
     },
     {
       "status": "todo",
@@ -5083,5 +5089,5 @@
       "notes": "[Fase 3] Keputusan pemilik 2026-11-24 (LOFI.md usulan 1). Mendahului rw03-fe-riwayat karena sama-sama mengubah routes.tsx."
     }
   ],
-  "updatedAt": "2026-11-24T16:59:49.257Z"
+  "updatedAt": "2026-11-24T17:08:18.848Z"
 }
