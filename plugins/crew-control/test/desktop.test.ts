@@ -274,3 +274,97 @@ test('sesi desktop tidak bisa dikirimi pesan; SessionEnd melepas izin yang masih
   assert.equal(s.runOf(sid).status, 'done');
   assert.ok(s.messages(run.id).every((m) => m.state !== 'pending'));
 });
+
+// Payload per jenis hook, bentuk seperti yang dikirim Claude Code (bidang umum + bidang khusus kejadian + bidang yang tidak dipakai).
+// Nilai harapan dari kriteria F10 / ARCHITECTURE 7.G, bukan dari kode.
+test('payload per jenis hook: 9 kejadian, jawaban sesuai kontrak, efek per kejadian', async (t) => {
+  const s = await setup(); t.after(s.close);
+  const sid = s.uid();
+  const transcript = path.join(s.tdir, `${sid}.jsonl`);
+  fs.writeFileSync(transcript, JSON.stringify({ type: 'assistant', timestamp: '2026-11-01T10:00:00Z', message: { id: 'm1', model: 'claude-sonnet-4-6', usage: { input_tokens: 7, output_tokens: 3, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 }, content: [] } }) + '\n');
+  const common = { session_id: sid, transcript_path: transcript, permission_mode: 'default' };
+  const prompt = 'Tambahkan validasi email di formulir pendaftaran\nlalu jalankan tes unit untuk modul auth dan perbaiki yang gagal';
+  const send = async (ev: string, extra: Record<string, unknown> = {}) => {
+    const r = await s.hook({ ...common, hook_event_name: ev, ...extra });
+    assert.equal(r.status, 200, `${ev}: ${JSON.stringify(r.body)}`);
+    return DesktopHookResponse.parse(r.body); // jawaban selalu sah menurut kontrak
+  };
+  const run = () => s.runOf(sid);
+  const tools = () => s.store.eventsAfter(run().id, 0).filter((e) => e.type === 'tool').map((e) => e.data as any);
+
+  assert.deepEqual(await send('SessionStart', { source: 'startup', model: 'claude-sonnet-4-6' }), {});
+  assert.deepEqual([run().origin, run().status, run().model, s.store.runMeta(run().id)?.title], ['desktop', 'running', 'claude-sonnet-4-6', 'Sesi desktop']);
+  assert.equal(s.store.getSession(sid)?.kind, 'desktop');
+
+  assert.deepEqual(await send('UserPromptSubmit', { prompt }), {});
+  assert.equal(run().prompt, prompt);
+  assert.equal(s.store.runMeta(run().id)?.title, prompt.slice(0, 80));
+  assert.equal(s.store.runMeta(run().id)?.title?.length, 80);
+
+  assert.deepEqual(await send('PreToolUse', { tool_name: 'Read', tool_use_id: 'toolu_01', tool_input: { file_path: `${s.dir}/src/form.ts` } }), {});
+  assert.deepEqual(await send('PostToolUse', { tool_name: 'Read', tool_use_id: 'toolu_01', tool_input: { file_path: `${s.dir}/src/form.ts` }, tool_response: { type: 'text', file: { content: 'x' } } }), {});
+  assert.deepEqual(tools().map((x) => [x.name, x.status, x.toolUseId]), [['Read', 'running', 'toolu_01'], ['Read', 'done', 'toolu_01']]);
+  assert.match(tools()[1].result, /content/);
+
+  const held = send('PermissionRequest', { tool_name: 'Bash', tool_input: { command: 'npm test', description: 'Jalankan tes' }, permission_suggestions: [{ type: 'addRules' }] });
+  const msg = await waitFor(() => s.messages(run().id).find((m) => m.kind === 'permission' && m.state === 'pending'), 3000, 'izin');
+  assert.equal(run().status, 'needs_owner');
+  await s.json('POST', `/api/runs/${run().id}/messages/${msg.id}/answer`, { kind: 'permission', decision: 'allow' });
+  assert.deepEqual(await held, { hookSpecificOutput: { hookEventName: 'PermissionRequest', decision: { behavior: 'allow' } } });
+  assert.equal(run().status, 'running');
+
+  assert.deepEqual(await send('SubagentStart', { agent_id: 'f00d', agent_type: 'Explore' }), {});
+  assert.deepEqual(s.store.listActivities(run().id).map((a) => [a.agent, a.status]), [['Explore', 'running']]);
+  assert.deepEqual(await send('SubagentStop', { agent_id: 'f00d', agent_type: 'Explore', agent_transcript_path: transcript, stop_hook_active: false }), {});
+  assert.deepEqual(s.store.listActivities(run().id).map((a) => [a.agent, a.status]), [['Explore', 'done']]);
+
+  assert.deepEqual(await send('Stop', { stop_hook_active: false, last_assistant_message: 'Validasi email ditambahkan, tes lulus.' }), {});
+  assert.equal(run().status, 'done');
+  assert.deepEqual(run().tokens, { input: 7, output: 3, cacheRead: 0, cacheWrite: 0 });
+  assert.equal(run().model, 'claude-sonnet-4-6', 'model dari SessionStart tidak ditimpa transkrip');
+  assert.ok(s.messages(run().id).some((m) => m.kind === 'agent' && m.text === 'Validasi email ditambahkan, tes lulus.'));
+
+  assert.deepEqual(await send('UserPromptSubmit', { prompt: 'Sekarang rapikan pesan galatnya' }), {});
+  assert.equal(s.store.runMeta(run().id)?.title, prompt.slice(0, 80), 'judul tetap dari prompt pertama');
+  assert.deepEqual(await send('SessionEnd', { reason: 'prompt_input_exit' }), {});
+  assert.deepEqual([run().status, s.store.getSession(sid)?.end, typeof s.store.getSession(sid)?.endedAt], ['done', 'normal', 'string']);
+  assert.equal(s.store.listRuns().length, 1, 'satu run untuk seluruh sesi');
+});
+
+test('payload di luar batas ditolak 400 tanpa dicatat; transkrip dicari dari session_id bila path tidak dikirim', async (t) => {
+  const s = await setup(); t.after(s.close);
+  for (const bad of [
+    { session_id: 'b1', hook_event_name: 'PreToolUse', tool_name: 'x'.repeat(201) },
+    { session_id: 'b2', hook_event_name: 'SessionStart', model: 'm'.repeat(201) },
+    { session_id: 'b3', hook_event_name: 'UserPromptSubmit', cwd: 'C:/' + 'd'.repeat(1000) },
+    { session_id: 'b4', hook_event_name: 'x'.repeat(51) },
+    { session_id: 'b'.repeat(101), hook_event_name: 'Stop' },
+  ]) {
+    const r = await s.hook(bad);
+    assert.equal(r.status, 400, JSON.stringify(bad).slice(0, 80));
+    assert.ok(r.body.error?.code);
+  }
+  assert.equal(s.store.listRuns().length, 0);
+  const sid = s.uid();
+  fs.writeFileSync(path.join(s.tdir, `${sid}.jsonl`), JSON.stringify({ type: 'assistant', timestamp: '2026-11-01T10:00:00Z', message: { id: 'm1', model: 'claude-opus-4-7', usage: { input_tokens: 2, output_tokens: 4, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 }, content: [] } }) + '\n');
+  await s.hook({ session_id: sid, hook_event_name: 'UserPromptSubmit', prompt: 'x' });
+  await s.hook({ session_id: sid, hook_event_name: 'Stop' });
+  assert.deepEqual([s.runOf(sid).tokens, s.runOf(sid).model], [{ input: 2, output: 4, cacheRead: 0, cacheWrite: 0 }, 'opus-4-7']);
+});
+
+test('sesi Harness: 9 kejadian dijawab {}, hook terlambat setelah prosesnya berhenti tetap diabaikan', async (t) => {
+  const s = await setup(); t.after(s.close);
+  const own = s.harness.startRun({ projectDir: s.dir, prompt: '[tanya]' });
+  const sid = own.sessionId!;
+  for (const ev of DESKTOP_HOOK_EVENTS) {
+    const r = await s.hook({ session_id: sid, hook_event_name: ev, prompt: 'x', tool_name: 'Bash', tool_input: { command: 'ls' }, agent_id: 'a1', agent_type: 'be', last_assistant_message: 'x' });
+    assert.deepEqual([r.status, r.body], [200, {}], ev);
+  }
+  s.harness.stop(own.id);
+  await waitFor(() => !s.harness.isOwnSession(sid), 5000, 'proses Harness berhenti');
+  for (const ev of ['SubagentStop', 'Stop', 'SessionEnd']) {
+    assert.deepEqual((await s.hook({ session_id: sid, hook_event_name: ev })).body, {}, `${ev} terlambat`);
+  }
+  assert.equal(s.store.listRuns().filter((r) => r.origin === 'desktop').length, 0);
+  assert.equal(s.store.listActivities(own.id).length, 0);
+});
