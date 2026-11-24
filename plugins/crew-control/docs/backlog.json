@@ -5029,7 +5029,7 @@
       "finishedAt": "2026-11-24T17:40:55.167Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "rw03-fe-riwayat",
         "rw01-api-riwayat",
@@ -5061,7 +5061,9 @@
       ],
       "verify": "node --import tsx --test test/compare-web.test.ts",
       "done": "/riwayat/banding?a=&b= memuat GET /api/compare; selisih B - A benar; peringatan 'Tidak setara: tim atau perintah berbeda.' bila comparable=false; jumlah run bukan 2 -> galat 'Pilih tepat 2 run.' + Ke Riwayat; tes lib.",
-      "notes": "[Fase 3]"
+      "notes": "[Fase 3]",
+      "attempts": 1,
+      "startedAt": "2026-11-24T17:40:55.651Z"
     },
     {
       "status": "todo",
@@ -5129,5 +5131,5 @@
       "finishedAt": "2026-11-24T17:31:12.712Z"
     }
   ],
-  "updatedAt": "2026-11-24T17:40:55.171Z"
+  "updatedAt": "2026-11-24T17:40:55.654Z"
 }
