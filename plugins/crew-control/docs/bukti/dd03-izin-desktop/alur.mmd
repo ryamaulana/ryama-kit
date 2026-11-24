@@ -1,0 +1,24 @@
+sequenceDiagram
+  participant CC as Claude Code desktop
+  participant S as POST /hook/desktop
+  participant D as DesktopSessions
+  participant DB as Store
+  participant UI as Dashboard
+  CC->>S: PermissionRequest (Bash / AskUserQuestion)
+  S->>D: handle(body, signal)
+  D->>DB: pesan permission/question pending, run needs_owner
+  Note over S,D: koneksi hook ditahan (janji per pesan)
+  alt Dashboard menjawab
+    UI->>D: POST .../messages/:mid/answer
+    D->>DB: answered, from dashboard
+    D-->>CC: decision allow/deny+pesan atau updatedInput.answers
+  else Claude Code menutup koneksi lebih dulu
+    CC--xS: close (abort)
+    D->>DB: answered, from desktop (< 2 dtk)
+  else Stop dari dashboard
+    UI->>D: POST .../stop
+    D->>DB: pesan tertahan cancelled, run stopped
+    D-->>CC: decision deny (interrupt)
+    CC->>S: hook berikutnya
+    S-->>CC: continue false, stopReason
+  end
