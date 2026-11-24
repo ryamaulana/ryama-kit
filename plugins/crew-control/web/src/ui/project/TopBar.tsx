@@ -3,7 +3,7 @@ import { Pips } from '../parts/Pips.js';
 import { withSeps } from '../parts/Sep.js';
 import { StatusDot, type AgentStatus } from '../parts/StatusDot.js';
 
-export type RunPhase = 'run' | 'paused' | 'stopped' | 'ask';
+export type RunPhase = 'run' | 'paused' | 'stopped' | 'ask' | 'done';
 
 export interface TopBarProps {
   name: string;
@@ -34,12 +34,19 @@ export interface TopBarProps {
   onStopRequest?: () => void;
   onStopConfirm?: () => void;
   onStopCancel?: () => void;
+  /** Sesi dari aplikasi desktop (F10): chip "dari desktop" di samping status. */
+  fromDesktop?: boolean;
+  /** Run lama (F12): chip "Baca saja", tanpa Jeda/Stop; angka run tampil sebagai fakta berlabel. */
+  readOnly?: boolean;
+  /** Run lama: nama proyek sebagai tautan kembali di atas judul run. */
+  parentName?: string;
+  facts?: { label: string; value: string }[];
   /** Tombol bar kanan tambahan (mis. Run baru pada run dihentikan). */
   children?: ReactNode;
 }
 
-const PHASE_TEXT: Record<RunPhase, string> = { run: 'Jalan', paused: 'Dijeda', stopped: 'Dihentikan', ask: 'Butuh kamu' };
-const PHASE_DOT: Record<RunPhase, AgentStatus | 'paused' | 'stopped'> = { run: 'run', paused: 'paused', stopped: 'stopped', ask: 'ask' };
+const PHASE_TEXT: Record<RunPhase, string> = { run: 'Jalan', paused: 'Dijeda', stopped: 'Dihentikan', ask: 'Butuh kamu', done: 'Selesai' };
+const PHASE_DOT: Record<RunPhase, AgentStatus | 'paused' | 'stopped'> = { run: 'run', paused: 'paused', stopped: 'stopped', ask: 'ask', done: 'done' };
 
 function PhaseDot({ phase }: { phase: RunPhase }) {
   const k = PHASE_DOT[phase];
@@ -65,18 +72,26 @@ export function TopBar(p: TopBarProps) {
     ? `${m.name} · ${m.done}/${m.total} item${m.batch ? ` · ${m.batch}` : ''}`
     : p.freeText;
   return (
-    <header className={`topbar topbar--${p.phase}`}>
-      <a className="topbar__back" href="/" aria-label="Kembali ke daftar proyek" onClick={(e) => { if (p.onBack) { e.preventDefault(); p.onBack(); } }}>
+    <header className={`topbar topbar--${p.phase}${p.readOnly ? ' topbar--readonly' : ''}${p.parentName ? ' topbar--crumb' : ''}`}>
+      {!p.parentName && <a className="topbar__back" href="/" aria-label="Kembali ke daftar proyek" onClick={(e) => { if (p.onBack) { e.preventDefault(); p.onBack(); } }}>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" /></svg>
-      </a>
+      </a>}
       <div className="topbar__title">
+        {p.parentName && (
+          <a className="topbar__crumb" href="/" onClick={(e) => { if (p.onBack) { e.preventDefault(); p.onBack(); } }}>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" /></svg>
+            <span className="vh">Kembali ke proyek </span>{p.parentName}
+          </a>
+        )}
         <h1 title={p.command}>{p.name}</h1>
-        {p.path && <span className="topbar__path">{p.path}</span>}
+        {p.path && !p.parentName && <span className="topbar__path">{p.path}</span>}
         {p.sampleLabel && <span className="topbar__sample">{p.sampleLabel}</span>}
       </div>
       <span className="topbar__status">
         <PhaseDot phase={p.phase} />
         <span>{p.statusText ?? PHASE_TEXT[p.phase]}</span>
+        {p.fromDesktop && <span className="topbar__chip topbar__chip--ink">dari desktop</span>}
+        {p.readOnly && <span className="topbar__chip">Baca saja</span>}
         {p.sampleLabel && <span className="topbar__sample topbar__sample--hp">{p.sampleLabel}</span>}
       </span>
       {(m || p.freeText) && (
@@ -85,7 +100,12 @@ export function TopBar(p: TopBarProps) {
           <span className="topbar__progress-text"><b>{progressText && withSeps(progressText)}</b></span>
         </div>
       )}
-      {(p.tokens || p.duration) && (
+      {p.facts && (
+        <dl className="topbar__facts">
+          {p.facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{withSeps(f.value)}</dd></div>)}
+        </dl>
+      )}
+      {!p.facts && (p.tokens || p.duration) && (
         <div className="topbar__meta">
           {p.tokens && <span>{p.tokens}</span>}
           {p.duration && <span>{p.duration}</span>}
@@ -99,7 +119,7 @@ export function TopBar(p: TopBarProps) {
       )}
       <div className="topbar__controls">
         {p.children}
-        {!stopped && (
+        {!stopped && !p.readOnly && (
           <>
             {!p.noPause && (
               <button type="button" className="btn" onClick={p.phase === 'paused' ? p.onResume : p.onPause}>

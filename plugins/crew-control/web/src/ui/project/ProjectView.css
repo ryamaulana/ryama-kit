@@ -120,6 +120,61 @@
 /* Kolom Chat (slot) */
 .pv-side { background: var(--surface); border-left: var(--line-w) solid var(--line); display: flex; flex-direction: column; min-height: 0; }
 
+/* Varian: run lama (baca saja) dan sesi desktop. Tata letak sama dengan layar proyek; yang hilang bukan disembunyikan, tidak dirender. */
+.topbar--done .topbar__status { color: var(--text-2); }
+.topbar__chip {
+  display: inline-flex; align-items: center; min-height: var(--sp-24); padding: 0 var(--sp-8); border-radius: var(--radius-round);
+  border: var(--line-w) solid var(--edge); background: var(--sunk); color: var(--text-2); font-size: var(--fs-12); font-weight: var(--fw-semibold); white-space: nowrap;
+}
+.topbar__chip--ink { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.topbar__crumb {
+  display: inline-flex; align-items: center; gap: var(--sp-4); color: var(--text-2); font-size: var(--fs-13); text-decoration: none; white-space: nowrap;
+  border-radius: var(--radius-s);
+}
+.topbar__crumb svg { width: var(--sp-16); height: var(--sp-16); flex: none; }
+.topbar__crumb:hover { color: var(--text); text-decoration: underline; }
+.topbar--crumb { padding-left: var(--sp-16); }
+.topbar__title:has(.topbar__crumb) { align-items: center; }
+.topbar__facts { display: flex; gap: var(--sp-24); margin: 0; white-space: nowrap; }
+.topbar__facts dt { font-size: var(--fs-12); color: var(--text-3); }
+.topbar__facts dd { margin: 0; font-weight: var(--fw-semibold); }
+.topbar--readonly .topbar__progress { display: none; }
+.project-view--v-desktop .agents__head span, .project-view--v-history .agents__head span { display: none; }
+
+.pv-banner {
+  grid-column: 1 / 4; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-16);
+  padding: var(--sp-8) var(--sp-24); background: var(--sunk); border-bottom: var(--line-w) solid var(--line); color: var(--text-2);
+}
+.pv-banner p { margin: 0; }
+.project-view--banner { grid-template-rows: var(--topbar-h) auto minmax(0, 1fr); }
+
+.pv-tabs { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.pv-tabs__bar { flex: none; }
+.pv-tabs__panel { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
+.pv-tabs__panel[hidden] { display: none; }
+.pv-tabs__panel > .chatp { flex: 1; }
+.project-view--v-history .pv-map { padding: 0; }
+.project-view--v-history .pv-tabs__bar { padding-inline: var(--sp-24); }
+.project-view--v-history .pv-tabs__panel { padding: var(--sp-24); }
+.pv-tabs__panel .pv-map__canvas { flex: 1; }
+
+.pv-batch table { width: 100%; border-collapse: collapse; background: var(--surface); border: var(--line-w) solid var(--line); }
+.pv-batch th, .pv-batch td { height: var(--row-table); padding: 0 var(--sp-16); text-align: left; font-weight: var(--fw-regular); border-bottom: var(--line-w) solid var(--line); }
+.pv-batch thead th { font-size: var(--fs-12); font-weight: var(--fw-semibold); color: var(--text-2); background: var(--sunk); }
+.pv-batch .num { text-align: right; }
+.pv-batch code { font-family: var(--font-mono); font-size: var(--fs-13); }
+.pv-foot { margin: var(--sp-12) 0 0; font-size: var(--fs-12); color: var(--text-3); }
+.pv-evidence { list-style: none; margin: 0; padding: 0; }
+.pv-evidence li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-16); padding: var(--sp-12) 0; border-bottom: var(--line-w) solid var(--line); }
+.pv-evidence li > span:not(.pv-evidence__note) { color: var(--text-3); font-size: var(--fs-13); }
+.pv-evidence__note { grid-column: 1 / -1; color: var(--text-2); font-size: var(--fs-13); }
+
+.pv-notfound { flex: 1; display: flex; flex-direction: column; padding: var(--sp-24) var(--sp-32); }
+.pv-notfound h1 { font-size: var(--fs-28); font-weight: var(--fw-semibold); line-height: var(--lh-title); }
+.pv-notfound__body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-8); text-align: center; padding-bottom: var(--sp-48); }
+.pv-notfound__body h2 { font-size: var(--fs-18); font-weight: var(--fw-semibold); }
+.pv-notfound__body p { margin: 0 0 var(--sp-8); color: var(--text-2); }
+
 /* HP (< 900): Chat penuh layar. Kepala 2 baris, garis progres 24 ruas, baris Agent; tanpa peta, kolom agent, tab bawah. */
 @media (max-width: 899px) {
   .app-shell:has(.project-view) { height: 100dvh; min-height: 0; grid-template-rows: minmax(0, 1fr); }
@@ -140,7 +195,7 @@
   .topbar__back svg { width: var(--sp-24); height: var(--sp-24); }
   .topbar__title { grid-area: title; flex-wrap: nowrap; gap: var(--sp-8); align-items: baseline; }
   .topbar__title h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-  .topbar__path, .topbar__meta, .topbar__waiting, .topbar__title .topbar__sample { display: none; }
+  .topbar__path, .topbar__meta, .topbar__facts, .topbar__waiting, .topbar__title .topbar__sample { display: none; }
   .topbar__sample--hp { display: inline; font-weight: var(--fw-regular); }
   .topbar__sample--hp::before { content: "·"; margin-inline: var(--sp-4) var(--sp-8); color: var(--text-3); }
   .topbar__status { grid-area: status; font-size: var(--fs-13); }
@@ -176,7 +231,7 @@
   .agent__full, .agent__item, .agent__st, .agents__head span, .agents__fold summary span, .agents__team { display: none; }
   .agent__init { display: inline; }
   .agents__head { padding-inline: var(--sp-4); }
-  .topbar__path, .topbar__meta { display: none; }
+  .topbar__path, .topbar__meta, .topbar__facts { display: none; }
 }
 @media (min-width: 900px) and (max-width: 1199px) { .topbar__progress .pips { display: none; } }
 
@@ -184,3 +239,5 @@
   .train { display: none; }
   .project-view * { transition-duration: 0ms !important; }
 }
+@media (max-width: 899px) { .pv-notfound .btn { min-height: var(--tap); } }
+.topbar__crumb { min-height: var(--sp-32); }
