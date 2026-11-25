@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseFilters, withParams, apiQuery, buildMetrics, itemRows, drillLinks } from '../web/src/app/lib/kitHealth.js';
+import { parseFilters, withParams, apiQuery, buildMetrics, itemRows, drillLinks, milestoneSeries } from '../web/src/app/lib/kitHealth.js';
+import { formatTokens } from '../web/src/app/lib/format.js';
 
 test('saringan dibaca dari URL, nilai tak sah jatuh ke bawaan', () => {
   const f = parseFilters('?proyek=p1&rentang=7&urut=tokens&arah=asc&hal=3&drill=agents');
@@ -44,4 +45,23 @@ test('drill: tautan ke proyek run, ?pesan= untuk pesan, null bila proyek tak dik
   const d = { rows: [{ label: 'a', value: 30 * 60_000, runId: 'r1', messageId: 'm1' }, { label: 'b', value: 1, runId: 'r2' }] };
   const l = drillLinks('waitMs', d, (r) => (r === 'r1' ? 'p1' : null));
   assert.equal(l[0]!.href, '/proyek/p1?pesan=m1'); assert.equal(l[0]!.value, '30 mnt'); assert.equal(l[1]!.href, null);
+});
+
+test('angka batch dari API: token per milestone, revisi (persen/jumlah), melar, menunggu = ownerWaitMs', () => {
+  const b = { previous: null, changePct: null, flagged: false, partial: false };
+  const kh = { byAgent: [], metrics: [
+    { id: 'tokensPerMilestone', value: 50_000, base: 2, ...b }, { id: 'ownerWaitMs', value: 120_000, base: 1, ...b }, { id: 'waitMs', value: 999, base: 1, ...b },
+    { id: 'revisions', value: 12.5, base: 8, ...b }, { id: 'backlogGrowth', value: 2, base: 3, ...b, flagged: true },
+  ] };
+  const m = buildMetrics(kh as never);
+  assert.equal(m[1]!.value, formatTokens(50_000)); assert.equal(m[2]!.value, '2 mnt');
+  assert.equal(m[3]!.value, '12,5%'); assert.equal(m[4]!.value, '2 item'); assert.equal(m[4]!.flagged, true);
+});
+
+test('milestoneSeries: satu garis per jenis, titik di dalam rentang', () => {
+  const kh = { tokensPerMilestone: [{ milestoneId: 'a', kind: 'UI', tokens: 10 }, { milestoneId: 'b', kind: 'BE', tokens: 20 }, { milestoneId: 'c', kind: 'UI', tokens: 30 }] };
+  const s = milestoneSeries(kh as never, 0, 400);
+  assert.deepEqual(s.map((x) => [x.kind, x.points.length]), [['ui', 2], ['be', 1]]);
+  assert.ok(s.flatMap((x) => x.points).every((p) => p.date > 0 && p.date < 400));
+  assert.deepEqual(milestoneSeries({ tokensPerMilestone: [] } as never, 0, 1), []);
 });

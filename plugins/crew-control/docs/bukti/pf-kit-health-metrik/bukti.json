@@ -1,0 +1,4 @@
+{ "item": "pf-kit-health-metrik", "entries": [
+  { "kind": "image", "path": "docs/bukti/pf-kit-health-metrik/kesehatan-1440.png", "caption": "Layar Kesehatan kit di 1440 px dengan angka Token per milestone dari API." },
+  { "kind": "image", "path": "docs/bukti/pf-kit-health-metrik/kesehatan-375.png", "caption": "Layar Kesehatan kit di 375 px dengan angka yang sama." }
+]}

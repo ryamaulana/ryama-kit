@@ -7,7 +7,7 @@ import type { Config, RunList } from '../../../../src/contract/runs.js';
 import { KitHealthView, type ItemSortKey } from '../../ui/screens/KitHealthView.js';
 import { api } from '../api.js';
 import { useProjects } from '../hooks/useProjects.js';
-import { RANGES, SORT_OF, apiQuery, buildMetrics, byAgentRows, drillLinks, issueRows, itemRows, parseFilters, withParams } from '../lib/kitHealth.js';
+import { RANGES, SORT_OF, apiQuery, buildMetrics, byAgentRows, drillLinks, issueRows, itemRows, milestoneSeries, parseFilters, withParams } from '../lib/kitHealth.js';
 
 const DAY = 86_400_000;
 const fmt = (ms: number) => new Date(ms).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
@@ -17,7 +17,8 @@ export function KitHealthContainer() {
   const { search } = useLocation();
   const navigate = useNavigate();
   const f = useMemo(() => parseFilters(search), [search]);
-  const now = useMemo(() => Math.floor(Date.now() / 60_000) * 60_000, [f.project, f.team, f.range]); // eslint-disable-line react-hooks/exhaustive-deps
+  const now = useMemo(() => Math.ceil(Date.now() / 60_000) * 60_000, // ke atas: data yang baru masuk tetap masuk rentang
+     [f.project, f.team, f.range]); // eslint-disable-line react-hooks/exhaustive-deps
   const qs = apiQuery(f, now);
   const keep = { placeholderData: keepPreviousData };
 
@@ -69,7 +70,7 @@ export function KitHealthContainer() {
         metrics={kh ? buildMetrics(kh) : buildMetrics({ metrics: [], byAgent: [] } as unknown as z.infer<typeof KitHealth>)}
         issues={kh ? issueRows(kh) : []}
         // shortcut: garis token per milestone kosong sampai kh01b mengisi tanggal milestone.
-        chart={{ series: [], kind: f.kind, onKindChange: (k) => go({ jenis: k }), start: prev, split: from, end: to, startLabel: fmt(prev), splitLabel: fmt(from), endLabel: fmt(to) }}
+        chart={{ series: kh ? milestoneSeries(kh, from, to) : [], kind: f.kind, onKindChange: (k) => go({ jenis: k }), start: prev, split: from, end: to, startLabel: fmt(prev), splitLabel: fmt(from), endLabel: fmt(to) }}
         byAgent={kh ? byAgentRows(kh) : []}
         waitByProject={(kh?.waitByProject ?? []).map((w) => ({ id: w.projectId, name: board?.projects.find((p) => p.id === w.projectId)?.name ?? w.projectId, value: `${Math.round(w.waitMs / 60_000)} mnt`, href: '/kesehatan?drill=waitMs' }))}
         revisionsByAgent={(kh?.revisionsByAgent ?? []).map((r) => ({ id: r.agent, name: r.agent, value: `${r.revisions} item`, href: '/kesehatan?drill=revisions' }))}

@@ -63,19 +63,27 @@ export interface MetricView {
   partial?: boolean; flagged?: boolean; threshold?: string; rule?: string; href: string; noneLabel?: string; 
 }
 
+type BatchM = KitHealth['metrics'][number] | undefined;
+/** Revisi/melar: persen bila basis >= 5, selain itu jumlah item (kontrak health.ts). */
+function shareView(m: BatchM) {
+  const fmtN = (n: number) => (m!.base >= 5 ? `${n.toLocaleString('id-ID')}%` : `${n} item`);
+  return { value: m && m.value !== null ? fmtN(m.value) : null, previous: m && m.previous !== null ? fmtN(m.previous) : undefined, change: change(m?.changePct ?? null), flagged: m?.flagged, partial: m?.partial, smallBase: m && m.value !== null && m.base < 5 ? `dari ${m.base} item` : undefined };
+}
+
 /** Enam angka urutan UX 6.3. Tanpa data (atau menunggu kh01b) = value null ("belum ada data"), bukan 0. */
 export function buildMetrics(kh: KitHealth): MetricView[] {
-  const item = kh.metrics.find((x) => x.id === 'tokensPerItem'), wait = kh.metrics.find((x) => x.id === 'waitMs'), top = kh.byAgent[0], agentSum = kh.byAgent.reduce((n, a) => n + a.tokens, 0);
+  const item = kh.metrics.find((x) => x.id === 'tokensPerItem'), wait = kh.metrics.find((x) => x.id === 'ownerWaitMs'), mile = kh.metrics.find((x) => x.id === 'tokensPerMilestone'), rev = kh.metrics.find((x) => x.id === 'revisions'), grow = kh.metrics.find((x) => x.id === 'backlogGrowth'), top = kh.byAgent[0], agentSum = kh.byAgent.reduce((n, a) => n + a.tokens, 0);
   const itemSmall = item && item.base > 0 && item.base < 5 ? `dari ${item.base} item` : undefined;
   return [
     { id: 'tokenPerItem', label: 'Token per item selesai', value: orNull(item?.value ?? null, formatTokens), sub: item?.base ? `median dari ${item.base} item` : undefined,
       previous: orNull(item?.previous ?? null, formatTokens), change: change(item?.changePct ?? null), flagged: item?.flagged, threshold: '> 1,5× median lalu',
       smallBase: itemSmall, rule: 'Ditandai bila lebih dari 1,5× median periode sebelumnya, pada basis minimal 5 item', href: drillHref('tokensPerItem') },
-    { id: 'tokenPerMilestone', label: 'Token per milestone', value: null, href: drillHref('tokensPerMilestone') },
+    { id: 'tokenPerMilestone', label: 'Token per milestone', value: orNull(mile?.value ?? null, formatTokens), sub: mile?.base ? `rata-rata dari ${mile.base} milestone` : undefined, previous: mile?.previous != null ? formatTokens(mile.previous) : undefined, // tanpa pembanding = baris 'lalu' disembunyikan
+      change: change(mile?.changePct ?? null), partial: mile?.partial, href: drillHref('tokensPerMilestone') },
     { id: 'waitTime', label: 'Waktu menunggu kamu', value: wait?.value ? formatDuration(wait.value) : null, noneLabel: wait?.value === 0 ? 'belum ada pertanyaan' : undefined, previous: orNull(wait?.previous ?? null, formatDuration),
       change: change(wait?.changePct ?? null), flagged: wait?.flagged, href: drillHref('waitMs'), rule: 'Total jeda antar sesi dalam satu run' },
-    { id: 'revisions', label: 'Revisi berulang', value: null, href: drillHref('revisions') },
-    { id: 'backlogGrowth', label: 'Backlog melar', value: null, href: drillHref('backlogGrowth') },
+    { id: 'revisions', label: 'Revisi berulang', ...shareView(rev), threshold: '> 20% item', href: drillHref('revisions') },
+    { id: 'backlogGrowth', label: 'Backlog melar', ...shareView(grow), threshold: '> 25% item awal', href: drillHref('backlogGrowth') },
     { id: 'topAgent', label: 'Agent paling boros', value: top?.share != null ? `${top.agent} ${pct(top.share)}` : null,
       smallBase: top && top.share === null ? 'data masih sedikit' : undefined,
       sub: top?.share != null ? `${formatTokens(top.tokens)} dari ${formatTokens(agentSum)} token` : undefined, flagged: top?.flagged, threshold: '> 40% token',
@@ -110,4 +118,12 @@ export function drillLinks(metric: string, d: HealthDrill, projectOfRun: (runId:
     const qs = r.messageId ? `?pesan=${encodeURIComponent(r.messageId)}` : r.itemKey ? `?item=${encodeURIComponent(r.itemKey)}` : '';
     return { id: `${r.runId}-${n}`, label: r.label, value: drillValue(metric, r.value), href: p ? `/proyek/${p}${qs}` : null };
   });
+}
+
+/** Garis token per milestone per jenis. shortcut: API belum memberi tanggal selesai, titik disebar rata menurut urutan di rentang; beri tanggal bila kontrak menambahnya. */
+export function milestoneSeries(kh: KitHealth, from: number, to: number) {
+  const kinds = new Map<string, KitHealth['tokensPerMilestone']>();
+  for (const m of kh.tokensPerMilestone) kinds.set(m.kind.toLowerCase(), [...(kinds.get(m.kind.toLowerCase()) ?? []), m]);
+  const n = kh.tokensPerMilestone.length; let i = 0;
+  return [...kinds].map(([kind, ms]) => ({ kind, label: ms[0]!.kind, points: ms.map((m) => ({ id: m.milestoneId, date: from + ((to - from) * (++i)) / (n + 1), label: `${m.kind} ${m.milestoneId}`, value: m.tokens, valueLabel: formatTokens(m.tokens), href: drillHref('tokensPerMilestone') })) }));
 }

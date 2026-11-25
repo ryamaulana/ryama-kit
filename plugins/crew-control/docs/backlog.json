@@ -5146,7 +5146,7 @@
       "finishedAt": "2026-11-24T17:31:12.712Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [],
       "criteria": [
         "F9"
@@ -5175,7 +5175,9 @@
       "done": "F9-04: buildMetrics memakai tokensPerMilestone/revisions/backlogGrowth dari /api/kit-health (bukan value:null); Waktu menunggu membaca ownerWaitMs, bukan waitMs; grafik di KitHealthContainer berisi series dari API; layar tidak lagi selalu \"belum ada data\" bila API punya data; tes web lulus dan e2e F9-04 hijau.",
       "notes": "asal: qa-fase3 (GAP F9-04, tinggi)",
       "attempts": 1,
-      "startedAt": "2026-11-25T06:00:55.447Z"
+      "startedAt": "2026-11-25T06:00:55.447Z",
+      "evidence": "kit-health-web.test 8 lulus, e2e F9-04 lulus, npm test+tsc bersih; docs/bukti/pf-kit-health-metrik/bukti.json",
+      "finishedAt": "2026-11-25T06:07:30.503Z"
     },
     {
       "status": "todo",
@@ -5613,7 +5615,7 @@
       "fixOf": "qa-fase3"
     }
   ],
-  "updatedAt": "2026-11-25T06:00:55.451Z",
+  "updatedAt": "2026-11-25T06:07:30.511Z",
   "milestones": [
     {
       "id": "perbaikan",

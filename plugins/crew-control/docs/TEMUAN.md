@@ -34,3 +34,5 @@
 2026-11-25 | ui-critic-fase3 | FIX 5-7: bar atas sesi desktop tanpa token/durasi berlabel, nama dobel; catatan desain lo-fi bocor ke produk; path proyek 3 format; Token total kartu pertama di Banding 375; DESIGN.md tanpa rancangan layar; bukti 375 Riwayat/desktop tak sah (dirender ~500px) | sedang
 2026-11-25 | pf-hook-desktop-batas | batas 600 kejadian/menit dan 32 tahanan belum diuji beban nyata; header X-Forwarded-For dari Claude Code akan ditolak 403; perilaku tailscale serve belum diuji tangan | rendah
 2026-11-25 | pf-fe-run-lama-status | agent terpotong di run stopped tampil Selesai (AgentStatus tanpa nilai stopped); tanpa screenshot bukti | rendah
+2026-11-25 | pf-kit-health-metrik | KitHealth.tokensPerMilestone tanpa tanggal selesai (acceptedAt); titik grafik disebar rata menurut urutan; perlu kontrak health.ts | sedang
+2026-11-25 | pf-kit-health-metrik | titik grafik hanya tautan ke /kesehatan?drill=tokensPerMilestone, bukan ke milestone | rendah
