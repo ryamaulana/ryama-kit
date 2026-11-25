@@ -43,6 +43,15 @@ export class DesktopSessions {
 
   constructor(private o: DesktopOptions) {}
 
+  /** Buang sesi sebuah run (dipakai saat run dihapus): tahanan dilepas {} supaya hook tidak menggantung, peta dibersihkan. */
+  forget(runId: string): void {
+    const s = this.byRun.get(runId);
+    if (!s) return;
+    this.releaseAll(s, {}, 'system');
+    this.byRun.delete(runId);
+    if (this.bySession.get(s.sessionId) === s) this.bySession.delete(s.sessionId);
+  }
+
   owns(runId: string): boolean { return this.byRun.has(runId); }
 
   async handle(b: DesktopHookBody, signal?: AbortSignal): Promise<DesktopHookResponse> {
@@ -51,6 +60,7 @@ export class DesktopSessions {
     if (!(DESKTOP_HOOK_EVENTS as readonly string[]).includes(ev)) return {};
     const fresh = ev === 'SessionStart' || ev === 'UserPromptSubmit';
     let s: Sess | null | undefined = this.bySession.get(sid);
+    if (s && !this.o.store.getRun(s.runId)) { this.forget(s.runId); s = null; } // run dihapus pemilik (DELETE): sesi dibuang, kejadian berikutnya membuat run baru
     if (s?.stopped) { // pemilik menekan Stop: semua kejadian berikutnya dihentikan, kecuali pemilik mengetik lagi (run baru)
       if (!fresh) return { continue: false, stopReason: STOP_REASON };
       s = null;

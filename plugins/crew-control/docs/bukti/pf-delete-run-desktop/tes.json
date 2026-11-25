@@ -1,0 +1,1 @@
+{"passed":18,"failed":0,"command":"node --import tsx --test test/desktop-delete.test.ts test/desktop.test.ts","files":["test/desktop-delete.test.ts","test/desktop.test.ts"]}
