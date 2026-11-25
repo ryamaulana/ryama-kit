@@ -2,26 +2,14 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 126/130 selesai** · berjalan 2 · siap 1 · menunggu 1 · gagal 0
-
-## Berjalan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| cyber-fase3 | sec | Tinjauan keamanan dan kode Fase 3 sekali: hook sesi desktop dan transkrip, API Riwayat dan Kesehatan | cyber (sonnet) | high/m |
-| ui-critic-fase3 | review | Kritik tampilan Fase 3: Riwayat, Banding, run lama, sesi desktop dibanding lo-fi dan hi-fi | ui-critic | high/m |
+**Progres: 128/130 selesai** · berjalan 0 · siap 2 · menunggu 0 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
+| audit-akhir | audit-akhir | Audit akhir keamanan dan kualitas kode | cyber (opus) | low/l |
 | dd07-uji-tangan-desktop | keputusan | Uji tangan 2 menit sesi desktop, lalu putuskan mematikan Flow Viewer (keputusan pemilik) | - | mid/s |
-
-## Menunggu dependensi
-
-| ID | Judul | Menunggu |
-|---|---|---|
-| audit-akhir | Audit akhir keamanan dan kualitas kode | cyber-fase3, ui-critic-fase3 |
 
 ## Selesai
 
@@ -109,6 +97,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | kh03-ui-kesehatan | Layar Kesehatan kit (bangun dan audit dalam satu item) | screenshot docs/bukti/kh03-ui-kesehatan/{terang,gelap}/kesehatan/audit-1440.png + bukti.json ada; typecheck bersih; audit ui-craft --lang id 8 halaman 0 high 0 medium. Terbuka: --bad dipakai juga untuk lewat-ambang (konfirmasi pemilik), NavRail Kesehatan masih segera (kh04) |
 | kh04-fe-kesehatan | Kesehatan kit tersambung: saringan URL dan telusur | npm test 250/250 pada 3 jalan ulang (1 jalan awal 1 gagal, tak stabil, sudah diparkir); KitHealthContainer.tsx + kitHealth.ts + test/kit-health-web.test.ts ada; typecheck dan build bersih (kata agent). Belum dicek di browser |
 | qa-fase3 | Uji Fase 3 sekali: sesi desktop, Riwayat, tim sebagai data (Kesehatan kit sudah dibangun di Fase 2) | gaps_found: e2e fase3.spec 17 lulus 2 gagal (F1-E1, F9-04), npm test 392 lulus; docs/bukti/qa-fase3/bukti.json |
+| cyber-fase3 | Tinjauan keamanan dan kode Fase 3 sekali: hook sesi desktop dan transkrip, API Riwayat dan Kesehatan | PASS ASVS1 tanpa temuan tinggi; 2 sedang 4 rendah; docs/bukti/cyber-fase3/bukti.json |
 | lp07a-keputusan-screenshot | Pemilik menilai screenshot layar proyek dengan data contoh sebelum disambung ke data | Keputusan pemilik: Setuju, sambungkan: tampilan 1440 disetujui; HP penuh di item berikutnya |
 | sc01-jaringan | Keamanan jaringan: pengguna Tailscale, CSP, batas laju | npm test 111 lulus/1 gagal (A3 lama); test/security.test.ts 6 tes; tsc bersih |
 | tl02-timeline | Layar proyek: tampilan timeline (batang agent paralel) dan tombol alih grafik/timeline | test/web-lib.test.ts 32 lulus 0 gagal; e2e tl02-timeline + F4-06 2 lulus (laporan agent); tsc web bersih; docs/bukti/tl02-timeline/bukti.json |
@@ -152,6 +141,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | ui-varian-proyek | Varian Layar proyek: run lama baca saja dan sesi dari desktop | tsc server+web bersih, npm test 366 lulus, bukti docs/bukti/ui-varian-proyek/bukti.json (screenshot 1440/375 terang+gelap) |
 | rw03b-fe-run-lama | Buka run lama baca saja: Chat, riwayat batch, bukti | archive-run-web.test 7 lulus, npm test lulus, tsc+vite build bersih; docs/bukti/rw03b-fe-run-lama/bukti.json |
 | rw03c-fe-banding | Banding dua run tersambung | compare-web.test 4 lulus, npm test+tsc+vite build bersih; docs/bukti/rw03c-fe-banding/bukti.json |
+| ui-critic-fase3 | Kritik tampilan Fase 3: Riwayat, Banding, run lama, sesi desktop dibanding lo-fi dan hi-fi | putusan FIX: 7 perbaikan berprioritas; bukti dibaca dari docs/bukti rw02/rw03*/dd04/lp05 |
 | fe-hapus-rute-kesehatan-kit | Hapus rute kembar /kesehatan-kit (usulan 1 lo-fi, disetujui pemilik) | tsc web bersih, web.test 1 lulus, grep kesehatan-kit kosong |
 
 ## Ide / nanti (diparkir, belum dikerjakan)

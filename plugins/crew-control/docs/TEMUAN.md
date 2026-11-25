@@ -24,3 +24,11 @@
 2026-11-25 | qa-fase3 | GAP F1: backlog-flow.ts baris 22,24 hardcode /fullstack-dev (lihat tm01) | sedang
 2026-11-25 | qa-fase3 | kolom kiri '3 di tim' termasuk agent di luar tim; PRD F1 AC1 'kolom kiri dan grafik' ambigu (agent .md baru tak masuk grafik sebelum flow.nodes diperbarui); Riwayat tanpa penanda 'dari desktop' | rendah
 2026-11-25 | qa-fase3 | butuh cek manusia: sesi desktop nyata (dd07), visual 1440/375, label Jalan saat sesi lanjutan, kejelasan pesan galat, performa Riwayat banyak run | rendah
+2026-11-25 | cyber-fase3 | /hook/desktop hanya cek loopback; lewat tailscale serve semua peer tailnet tampak loopback, tanpa batas laju: banjir run palsu dan hold PermissionRequest tak terbatas (server.ts:427, desktop.ts:37) | sedang
+2026-11-25 | cyber-fase3 | DELETE run desktop yang sesinya hidup: hook berikutnya TypeError 500 dan hold bocor (desktop.ts:184-194); belum ada tes; doneBatchId dapat menggantung | sedang
+2026-11-25 | cyber-fase3 | compare.ts:30 satu baris run rusak membuat seluruh Riwayat 500; cache transkrip tanpa batas (transcripts.ts:26); tool_input/response desktop disimpan utuh; npm audit 2 rendah (katex via mermaid) | rendah
+2026-11-25 | ui-critic-fase3 | FIX 1 (tinggi): Run lama baca-saja menampilkan status hidup (Butuh kamu, Jalan); harus status akhir/Terhenti (AC F12) | tinggi
+2026-11-25 | ui-critic-fase3 | FIX 2 (tinggi): judul run tak konsisten antar Riwayat/Run lama/Banding ('/fullstack-dev:run' vs 'Lanjut backlog'); satu sumber judul | sedang
+2026-11-25 | ui-critic-fase3 | FIX 3 (tinggi): Banding item selesai/batch 0 vs Riwayat Inti 6/6; data tak tercatat harus '–'; kartu run belum selesai beri 'Masih jalan' | tinggi
+2026-11-25 | ui-critic-fase3 | FIX 4 (tinggi): sesi desktop grafik skala pecah (stasiun 48 vs 16), cincin oranye di sesi utama, kartu 'Izin · sesi utama' | tinggi
+2026-11-25 | ui-critic-fase3 | FIX 5-7: bar atas sesi desktop tanpa token/durasi berlabel, nama dobel; catatan desain lo-fi bocor ke produk; path proyek 3 format; Token total kartu pertama di Banding 375; DESIGN.md tanpa rancangan layar; bukti 375 Riwayat/desktop tak sah (dirender ~500px) | sedang
