@@ -53,3 +53,4 @@
 2026-11-25 | audit-akhir | rendah: git.ts:33 buffer 2MB sinkron per berkas; git.ts:67 hapus .db/.env ter-commit menolak commit dan menjeda run; GET /api/runs?project= bisa menebak folder; npm audit 2 low (mermaid->katex); shortcut Kesehatan kit (KitHealthContainer:73, kitHealth.ts:107,123) kh01b-fe-tampil diparkir | rendah
 2026-11-25 | af-policy-path-gitbash | token POSIX tanpa '/' kedua (/c, /etc) dianggap bendera Windows dan lolos (ls /c tak ditanya); pola drive 's:/' cocok URL sehingga git clone https://... selalu ditanya | rendah
 2026-11-25 | af-replay-halaman | archive (index.ts:128) memuat semua event ke memori sekaligus; tanpa bukti.json | rendah
+2026-11-25 | laporan-pemilik | Riwayat: saringan Proyek 'crew-control' memberi galat 'Folder proyek harus berupa path absolut'; id tak dikenal kini 200 kosong (server.ts); pemicu asli di UI belum direproduksi (dugaan id basi atau server asli belum restart); perlu restart dashboard agar kode baru dipakai | sedang

@@ -95,6 +95,19 @@ test('GET /api/runs: saringan proyek (id atau path), status, tim, q, origin', as
   assert.deepEqual(await g(`project=${s.A}&status=done&team=t1`), ['r3', 'r1']);
 });
 
+test('GET /api/runs: id proyek dari papan (folder belum tersimpan) dan id tak dikenal memberi daftar kosong, bukan galat path', async (t) => {
+  const s = setup(); t.after(s.close);
+  const dirG = path.join(path.dirname(s.dirA), 'gamma'); fs.mkdirSync(dirG);
+  const gid = projectId(dirG);
+  for (const id of [gid, 'abcdef123456']) {
+    const r = await s.call('GET', `/api/runs?project=${id}`);
+    assert.equal(r.status, 200, id);
+    assert.deepEqual(r.body.runs, []);
+  }
+  const bad = await s.call('GET', `/api/runs?project=${encodeURIComponent(path.join(path.dirname(s.dirA), 'tidak-ada'))}`);
+  assert.equal(bad.status, 400); // path absolut tetap divalidasi (PathError)
+});
+
 test('GET /api/runs: kursor melanjutkan tanpa duplikat; masukan salah = 400', async (t) => {
   const s = setup(); t.after(s.close);
   const p1 = (await s.call('GET', '/api/runs?limit=2')).body;

@@ -281,7 +281,13 @@ export function createApp(o: AppOptions): FastifyInstance {
       if (i < 1 || i === q.cursor.length - 1 || Number.isNaN(Date.parse(q.cursor.slice(0, i)))) throw new HarnessError('invalid_request', 'Kursor tidak sah.', 400);
       after = { startedAt: q.cursor.slice(0, i), id: q.cursor.slice(i + 1) };
     }
-    const known = q.project ? findProject(store, q.project) : undefined;
+    // Id dikenal: tersimpan/pernah ada run, atau folder di folder kerja (papan). Path absolut: divalidasi. Selain itu: daftar kosong.
+    let known = q.project ? findProject(store, q.project) : undefined;
+    if (q.project && !known) {
+      const f = listProjects(o.workRoot).find((p) => projectId(p.path) === q.project);
+      if (f) known = { id: q.project, path: f.path, name: f.name, teamId: null, batchSize: null, lastActivityAt: null };
+    }
+    if (q.project && !known && !path.isAbsolute(q.project)) return ok(reply, RunListV2, { runs: [], nextCursor: null });
     const projectPath = q.project ? known?.path ?? resolveProject(o.workRoot, q.project) : undefined;
     const hits = store.searchRuns({ projectPath, projectId: projectPath && (known?.id ?? projectId(projectPath)), status: q.status, team: q.team, origin: q.origin, q: q.q, after, limit: limit + 1 });
     const page = hits.slice(0, limit);
