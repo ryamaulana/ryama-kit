@@ -2,19 +2,13 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 138/143 selesai** · berjalan 2 · siap 1 · menunggu 2 · gagal 0
-
-## Berjalan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| pf-fe-judul-run | fe | Judul run seragam di Riwayat, Run lama, dan Banding dari satu sumber | fe (sonnet) | mid/s |
-| pf-fe-desktop-data | fe | Sesi desktop: skala grafik, token dan durasi, nama, dan format path proyek konsisten dari data | fe (sonnet) | high/m |
+**Progres: 140/143 selesai** · berjalan 0 · siap 2 · menunggu 1 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
+| pf-qa-ulang | qa | Uji ulang sekali setelah semua perbaikan Fase 3 | qa (sonnet) | high/m |
 | dd07-uji-tangan-desktop | keputusan | Uji tangan 2 menit sesi desktop, lalu putuskan mematikan Flow Viewer (keputusan pemilik) | - | mid/s |
 
 ## Menunggu dependensi
@@ -22,7 +16,6 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | ID | Judul | Menunggu |
 |---|---|---|
 | audit-akhir | Audit akhir keamanan dan kualitas kode | pf-qa-ulang |
-| pf-qa-ulang | Uji ulang sekali setelah semua perbaikan Fase 3 | pf-fe-judul-run, pf-fe-desktop-data |
 
 ## Selesai
 
@@ -166,6 +159,8 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | pf-ui-desktop-grafik | Sesi desktop: grafik berskala sama, tanpa cincin oranye di sesi utama, kartu izin "sesi utama" sesuai lo-fi dan tak terpotong di 375 | tsc web bersih, web-lib.test 40 lulus, audit ui-craft 0 tinggi/sedang; docs/bukti/pf-ui-desktop-grafik/bukti.json |
 | pf-ui-desktop-bar | Sesi desktop: bar atas dengan token dan durasi berlabel, tanpa nama dobel; rancangan layar Riwayat, Banding, Run lama, dan Sesi desktop masuk DESIGN.md | tsc bersih, audit ui-craft 0 tinggi/sedang 375+1440; DESIGN.md rancangan layar; docs/bukti/pf-ui-desktop-bar/bukti.json |
 | pf-fe-banding-data | Banding dan Riwayat menampilkan angka yang sama: item selesai dan batch dihitung benar, data tak tercatat "-" | compare-web+history-api 12 lulus, npm test 404 lulus, tsc bersih; docs/bukti/pf-fe-banding-data/bukti.json |
+| pf-fe-judul-run | Judul run seragam di Riwayat, Run lama, dan Banding dari satu sumber | run-title-web+archive-run-web 10 lulus, npm test 411 lulus, tsc web bersih |
+| pf-fe-desktop-data | Sesi desktop: skala grafik, token dan durasi, nama, dan format path proyek konsisten dari data | web-lib.test 41 lulus, npm test 411 lulus, tsc bersih (displayPath, token '–', 'Izin · sesi utama'; tanpa screenshot) |
 
 ## Ide / nanti (diparkir, belum dikerjakan)
 

@@ -41,3 +41,5 @@
 2026-11-25 | pf-fe-banding-data | RunStats.tokens/itemsDone/batches kini nullable (src/contract/runs.ts, di luar files item; perubahan kontrak longgar); ARCHITECTURE.md baris 259 belum menyebut | rendah
 2026-11-25 | pf-ui-desktop-bar | PermissionCard masih menampilkan 'Tanpa "Selalu setujui"' (catatan lo-fi bocor); Token total belum kartu pertama di Banding 375 (historyDemo/ComparisonView); path proyek 3 format di layar lain; bukti 375 Riwayat/Banding perlu render ulang | sedang
 2026-11-25 | pf-tim-pesan-rusak | pesan tim rusak di Kesehatan kit memakai slot error dengan tombol 'Coba lagi' yang memuat ulang angka, bukan config (perlu perubahan KitHealthView/ui); tests/test-results dilacak git dan berubah tiap e2e (sebaiknya diabaikan) | rendah
+2026-11-25 | pf-fe-desktop-data | path di history.ts, compare.ts, ReviewContainer.tsx belum lewat displayPath; kartu non-izin ikut berlabel 'sesi utama' di desktop; tanpa screenshot/bukti.json | rendah
+2026-11-25 | pf-fe-judul-run | respons run lama dari server belum dipastikan membawa title (bila tidak, jatuh ke prompt 80 huruf); tak ada tes dengan respons asli | rendah

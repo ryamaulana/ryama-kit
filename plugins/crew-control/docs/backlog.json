@@ -5530,7 +5530,7 @@
       "finishedAt": "2026-11-25T06:20:29.244Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "pf-fe-run-lama-status",
         "pf-fe-banding-data"
@@ -5564,10 +5564,12 @@
       "done": "FIX 2: satu fungsi judul run dipakai ketiga layar; run yang sama berjudul sama (\"Lanjut backlog\" vs \"/fullstack-dev:run\" tidak lagi berbeda); tes memeriksa kesamaan judul; tes terkait lulus.",
       "notes": "asal: ui-critic-fase3 FIX 2. Berbagi berkas dengan dua item sebelumnya, maka needs.",
       "attempts": 1,
-      "startedAt": "2026-11-25T06:23:06.290Z"
+      "startedAt": "2026-11-25T06:23:06.290Z",
+      "evidence": "run-title-web+archive-run-web 10 lulus, npm test 411 lulus, tsc web bersih",
+      "finishedAt": "2026-11-25T06:26:00.831Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "pf-ui-desktop-grafik",
         "pf-ui-desktop-bar"
@@ -5602,7 +5604,9 @@
       "done": "FIX 4-7 sisi data: sesi desktop memberi skala stasiun yang sama, token dan durasi berlabel, nama tidak dobel, path proyek satu format di semua layar; kartu izin sesi utama tersambung ke komponen baru; tes lib lulus; tsc web bersih.",
       "notes": "asal: ui-critic-fase3 FIX 4-7",
       "attempts": 1,
-      "startedAt": "2026-11-25T06:23:06.080Z"
+      "startedAt": "2026-11-25T06:23:06.080Z",
+      "evidence": "web-lib.test 41 lulus, npm test 411 lulus, tsc bersih (displayPath, token '–', 'Izin · sesi utama'; tanpa screenshot)",
+      "finishedAt": "2026-11-25T06:26:00.626Z"
     },
     {
       "id": "pf-qa-ulang",
@@ -5643,7 +5647,7 @@
       "fixOf": "qa-fase3"
     }
   ],
-  "updatedAt": "2026-11-25T06:23:06.294Z",
+  "updatedAt": "2026-11-25T06:26:00.838Z",
   "milestones": [
     {
       "id": "perbaikan",
