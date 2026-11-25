@@ -51,3 +51,5 @@
 2026-11-25 | audit-akhir | SEDANG store/index.ts:147-148 + queries.ts:52: layar hanya memutar ulang 5000 event pertama; run >5000 event kehilangan event tengah; putar ulang per halaman + tes 5001 event | sedang
 2026-11-25 | audit-akhir | SEDANG web/src/app/lib/review.ts:10: Review hanya menampilkan bukti pertama tiap item (PRD F7 minta galeri); shortcut terlewati | sedang
 2026-11-25 | audit-akhir | rendah: git.ts:33 buffer 2MB sinkron per berkas; git.ts:67 hapus .db/.env ter-commit menolak commit dan menjeda run; GET /api/runs?project= bisa menebak folder; npm audit 2 low (mermaid->katex); shortcut Kesehatan kit (KitHealthContainer:73, kitHealth.ts:107,123) kh01b-fe-tampil diparkir | rendah
+2026-11-25 | af-policy-path-gitbash | token POSIX tanpa '/' kedua (/c, /etc) dianggap bendera Windows dan lolos (ls /c tak ditanya); pola drive 's:/' cocok URL sehingga git clone https://... selalu ditanya | rendah
+2026-11-25 | af-replay-halaman | archive (index.ts:128) memuat semua event ke memori sekaligus; tanpa bukti.json | rendah

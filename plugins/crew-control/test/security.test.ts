@@ -85,16 +85,18 @@ test('createRateLimiter: jendela 60 dtk bergeser', () => {
   assert.equal(allow('a'), false);
 });
 
-test('SSE replay maksimal 5000 event per sambungan', () => {
+test('SSE replay memutar ulang semua event per halaman 5000 (5003 event, tidak terpotong)', () => {
   const store = new Store(':memory:');
   const run: Run = {
     id: 'r1', project: 'C:\\p', projectName: 'p', prompt: 'x', model: 'sonnet', origin: 'dashboard', status: 'running', reason: null, lastLog: null,
     sessionId: null, pending: 0, tokens: null, startedAt: new Date(0).toISOString(), endedAt: null, durationMs: null,
   };
   for (let i = 0; i < 5003; i++) store.saveRun(run);
-  let n = 0;
-  store.replayAndSubscribe('r1', 0, () => n++)();
-  assert.equal(n, 5000);
+  const seqs: number[] = [];
+  store.replayAndSubscribe('r1', 0, (e) => seqs.push(e.seq))();
+  assert.equal(seqs.length, 5004); // 5003 event run + 1 event status dari simpan pertama
+  assert.equal(new Set(seqs).size, 5004);
+  assert.deepEqual(seqs, [...seqs].sort((a, b) => a - b));
   store.close();
 });
 

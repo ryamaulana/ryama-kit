@@ -5655,7 +5655,7 @@
       "finishedAt": "2026-11-25T06:34:24.700Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [],
       "criteria": [],
       "context": [
@@ -5681,10 +5681,12 @@
       "fixOf": "audit-akhir",
       "notes": "Temuan SEDANG keamanan V4.1/V12.3 audit-akhir, src/policy.ts:36-45 [SEC].",
       "attempts": 1,
-      "startedAt": "2026-11-25T06:43:05.840Z"
+      "startedAt": "2026-11-25T06:43:05.840Z",
+      "evidence": "policy.test 56 lulus (5 kasus merah sebelumnya), tsc bersih; docs/bukti/af-policy-path-gitbash/bukti.json",
+      "finishedAt": "2026-11-25T06:47:18.282Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [],
       "criteria": [],
       "context": [
@@ -5711,10 +5713,12 @@
       "fixOf": "audit-akhir",
       "notes": "Temuan SEDANG audit-akhir, index.ts:147-148 dan queries.ts:52.",
       "attempts": 1,
-      "startedAt": "2026-11-25T06:43:05.953Z"
+      "startedAt": "2026-11-25T06:43:05.953Z",
+      "evidence": "store-replay.test 3 lulus (2 merah sebelumnya), security.test diperbarui 8 lulus, npm test+tsc bersih (tanpa bukti.json)",
+      "finishedAt": "2026-11-25T06:47:18.483Z"
     }
   ],
-  "updatedAt": "2026-11-25T06:43:05.956Z",
+  "updatedAt": "2026-11-25T06:47:18.488Z",
   "milestones": [
     {
       "id": "perbaikan",
