@@ -30,6 +30,8 @@ export interface DesktopOptions {
   teamIdFor?: (projectId: string) => string | null;
   teamAgentsOf?: (teamId: string) => string[] | null;
   transcriptRoot?: string; // default ~/.claude/projects
+  /** PermissionRequest tertahan serentak (semua sesi); di atas batas dijawab {} = aplikasi desktop menanyakan sendiri. Default 32. */
+  maxHolds?: number;
 }
 
 export class DesktopSessions {
@@ -268,6 +270,8 @@ export class DesktopSessions {
 
   // ---------- izin dan pertanyaan yang ditahan ----------
   private permission(s: Sess, b: DesktopHookBody, signal?: AbortSignal): Promise<DesktopHookResponse> | DesktopHookResponse {
+    // Batas tahanan: cek dan holds.set terjadi sinkron di giliran yang sama, jadi permintaan serentak tidak bisa melewatinya.
+    if (this.holds.size >= (this.o.maxHolds ?? 32)) return {};
     const tool = b.tool_name ?? 'unknown';
     const input = isObj(b.tool_input) ? b.tool_input : {};
     let m: Message;
