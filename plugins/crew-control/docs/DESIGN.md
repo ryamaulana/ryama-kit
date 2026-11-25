@@ -208,7 +208,7 @@ Aturan: aksen yang disengaja = **biru ruas aktif** (hidup); oranye hanya untuk B
 | kandidat fokus h1 "Proyek" vs angka "1" (rendah) | `daftar-proyek.html` | Skrip mengukur ukuran huruf; fokus dirancang pada tombol oranye [Jawab] + cincin oranye baris toconnect, yang terbaca pertama di kedua screenshot |
 | kartu-seragam 63 (rendah) | `daftar-proyek.html` | Yang terhitung adalah baris daftar dan titik deret milestone, bukan kartu fitur; baris berbeda tinggi per kelompok (72 / 44) |
 | Path proyek diam terpotong dengan elipsis di laptop | `daftar-proyek.html` kelompok Diam | Baris diam 44 px satu baris; nama tetap utuh, path lengkap di `title` dan di HP |
-| Baris Agent HP: "1 butuh kamu · 2 jalan" (urutan dibalik dari UX 8) | `layar-proyek.html` < 900 | Butuh kamu dibaca lebih dulu, sama dengan urutan kolom kiri (UX 6.2) |
+| Baris Agent HP ditulis "2 jalan · 1 butuh kamu" (jalan dulu, sesuai UX 8 dan lo-fi) | `layar-proyek.html` < 900, sesi desktop | Urutan kolom kiri (butuh kamu di atas) tetap; di baris satu-baris HP, yang menunggu sudah terbaca dari bulatan oranye dan kartu di Chat, jadi jumlah jalan boleh lebih dulu (dibaca bersama kata "butuh kamu") |
 | titik-fokus: 7 tombol berlatar solid di 1440, 4 di 375 (sedang) | `review-milestone.html` | Yang terhitung adalah area bukti (tombol "lihat penuh" berlatar `--sunk`) + [Run baru] di rel; satu-satunya tombol tinta di isi adalah [Setujui] |
 | copy-tombol 6-16 kata (rendah) | `review-milestone.html`, area bukti | Seluruh bukti adalah tombol pembuka Lihat penuh; nama aksesnya `aria-label` "Lihat penuh: <judul item>", teks di dalamnya adalah isi bukti |
 | kartu-seragam 19 (rendah) / copy-ulang "Agent tidak menyimpan hasil…" (rendah) | `review-milestone.html` | Galeri bukti memang koleksi sejenis (PRD F7); hierarki datang dari isi bukti dan bulatan status. Kalimat tanpa bukti sama untuk dua item karena keadaannya sama |
@@ -217,6 +217,8 @@ Aturan: aksen yang disengaja = **biru ruas aktif** (hidup); oranye hanya untuk B
 | big-n 28/700 hasil tes jadi "elemen terkuat" | `review-milestone.html` | Angka lulus adalah bukti itu sendiri (fokus rancangan = bukti); 28 adalah ukuran angka besar di skala |
 | titik-fokus: dua angka 28 hampir sama kuat (rendah) | Kesehatan kit | Keenam angka memang setara ukurannya; fokus dibedakan lewat warna `--bad` + chip ambang pada angka yang melewati aturan, dan skrip menempatkan angka merah "58,9 rb" sebagai elemen terkuat |
 | `--bad` dipakai untuk "melewati ambang" selain Gagal | Kesehatan kit | Perubahan buruk pada basis >= 5 adalah hal yang harus diurus (dashboard-design: merah hanya untuk perubahan buruk); ikonnya segitiga peringatan, bukan silang Gagal, dan selalu dengan chip teks ambang |
+| titik-fokus: "Bash: git status" vs h1 "flow-viewer" hampir sama kuat (rendah) | Sesi desktop @375 dan 1440 | Kartu izin dirancang sebagai fokus (tepi oranye 2 px, [Setujui] tinta); h1 18/600 sama dengan Layar proyek. Ukuran huruf judul kartu 16/700 hampir sama dengan h1, tetapi kartu membawa tepi oranye dan sepertiga layar |
+| copy-tombol 6 kata (rendah) | baris agent "sesi utama, Butuh kamu, Izin Bash git status" | Seluruh baris adalah tombol pembuka Detail; isinya data, bukan label aksi (sama dengan baris agent Layar proyek) |
 
 ## Decision log
 | Tanggal | Perubahan | Alasan |
@@ -258,3 +260,32 @@ Status: usulan 2026-11-18, belum Approved. Bagian lain DESIGN.md tidak berubah.
 - **Halaman offline** `web/public/offline.html` (layar tugas, dial 3/2/1): berdiri sendiri, gaya inline dengan nilai token yang sama (terang/gelap ikut sistem; pilihan tema aplikasi tidak terbaca karena CSP melarang skrip inline). Tugas: tahu kenapa Crew Control tidak terbuka dan memulihkannya. Fokus: judul "Crew Control tidak terjangkau" 28/700 (satu-satunya pemakaian 28 di luar angka besar, karena halaman ini hanya punya satu pesan). Urutan baca: judul → peta dua stasiun (HP ini, Laptop kerja) dengan ruas putus-putus "Tailscale · Terputus" bersilang merah → 2 langkah bernomor bulat → [Muat ulang] tinta (tautan ke `/`, tanpa skrip). Konsep terlihat di peta mini itu: jalur yang putus, memakai komponen Stasiun yang sama.
 - Sengaja tidak ada: logo besar, ilustrasi, tombol kedua, pesan teknis (kode galat). 375: satu kolom, peta selebar layar, tombol selebar kolom setinggi 44; 1440: kolom `--measure-note` 480 di tengah layar.
 - Huruf: Overpass hanya bila terpasang di perangkat (font aplikasi ada di bundel yang tidak ikut tersimpan); cadangan Segoe UI / Roboto / system-ui.
+
+## Rancangan layar: Riwayat, Banding, Run lama, Sesi desktop (fase 3, F10/F12)
+Tiga layar tugas memakai dial baris "Layar tugas" (3 / 2 / 4); Sesi desktop memakai baris "Dashboard" (5 / 3 / 5) karena varian Layar proyek. Konsep peta jalur dipakai hemat: hanya bulatan status dan peta akhir, tanpa kereta bergerak di layar baca-saja.
+
+### Riwayat `/riwayat` (HistoryView)
+- **Tugas:** menemukan satu run lama, atau memilih 2 untuk dibanding. **Titik fokus:** judul run di baris yang dicari; saat 2 baris dicentang, bilah "2 run dipilih" + [Banding] (satu-satunya tombol tinta di isi). Alasan: pertanyaannya "cari satu baris", bukan angka.
+- **Urutan baca:** 1) saringan Proyek / Status / cari, 2) judul run + status teks, 3) token, durasi, tanggal rata kanan.
+- **Blok:** PageHead + saringan (disimpan di URL) | tabel penuh, baris 40 px (sah untuk "cari satu baris"; angka rata kanan, tabular) | paginasi. Bilah pilihan muncul hanya setelah ada centangan. Judul run satu sumber dengan Run lama dan Banding.
+- **Konsep terlihat di:** bulatan status yang sama dengan seluruh produk. **Sengaja tidak ada:** kartu KPI, grafik, ikon per baris. Data tak tercatat ditulis "–", bukan 0.
+- **Mobile 375:** tabel jadi daftar kartu 2 baris; tiga saringan tetap; bilah "2 run dipilih + Banding" menempel di atas tab bawah.
+
+### Banding `/riwayat/banding?a=&b=`
+- **Tugas:** apakah run B lebih hemat dari run A. **Titik fokus:** token total dan selisih B - A. **Urutan baca:** kartu A | B (judul, proyek, tim, model, tanggal) > baris Token total + selisih > rincian (masuk, keluar, cache tulis, cache baca) > durasi, item selesai, token per item, menunggu, batch.
+- **Blok:** dua kartu identitas berdampingan (bukan kartu KPI) | tabel metrik tiga kolom A, B, selisih; selisih abu, kecuali memburuk melewati ambang. Peringatan "Tidak setara: tim atau perintah berbeda." satu baris di atas tabel. Token total = masuk + keluar + cache tulis; data tak tercatat "–", run belum selesai diberi "Masih jalan".
+- **Sengaja tidak ada:** grafik selisih, penilaian "menang/kalah". Galat "Pilih tepat 2 run." + [Ke Riwayat].
+- **Mobile 375:** kartu A/B di atas berdampingan, lalu satu kartu per metrik (A, B, selisih); kartu pertama adalah Token total, bukan metrik lain.
+
+### Run lama `/riwayat/:id` (varian history Layar proyek, baca saja)
+- **Tugas:** melihat bagaimana run itu berakhir. **Titik fokus:** status akhir + angka bar atas (Milestone, Batch, Token, Durasi, Model, Mulai, berlabel). **Urutan baca:** 1) bar atas (status akhir, chip "Baca saja"), 2) tab Riwayat batch, 3) Chat baca saja.
+- **Blok:** bar atas dengan tautan nama proyek di atas judul | pita "Bukan run terakhir proyek" + [Buka run terakhir proyek] | agent (status akhir, tanpa status hidup) | tab Peta akhir / Riwayat batch (tabel baris 40) / Bukti | Chat tanpa kotak ketik dan tombol jawab.
+- **Konsep:** peta akhir = rel `--text-2` semua selesai, tanpa kereta bergerak. **Sengaja tidak ada:** Jeda, Stop, status Butuh kamu/Jalan, pips milestone di bar (angka berlabel menggantikannya).
+- **Mobile 375:** satu kolom; baris "Agent: 6 selesai"; tab Chat / Batch / Bukti; peta akhir tidak ditampilkan (PRD F11).
+
+### Sesi desktop (varian desktop Layar proyek, F10)
+- **Tugas:** menyetujui izin yang diminta sesi di aplikasi desktop, atau menghentikannya. **Titik fokus:** kartu izin menunggu (tepi oranye) + [Setujui]; sama dengan Layar proyek. **Urutan baca:** 1) kartu izin, 2) bar atas: status Jalan + chip "dari desktop" + Token + Durasi berlabel, 3) peta sesi utama dan 2 subagent.
+- **Blok:** bar atas 56 (judul = nama proyek, path hanya induknya supaya nama tidak dobel; Token dan Durasi berlabel; "1 menunggu kamu"; hanya [Stop], tanpa Jeda) | kolom agent (sesi utama + subagent) | peta jalur 3 simpul, ruas sesi utama bercabang ke dua subagent | Chat dengan kartu izin tanpa "Selalu setujui", kotak ketik diganti catatan "Sesi dari aplikasi desktop tidak bisa dikirimi pesan dari sini."
+- **Konsep:** stasiun bercincin oranye + kartu oranye + baris agent, seperti Layar proyek; skala stasiun sama (tanpa ukuran khusus).
+- **Sengaja tidak ada:** milestone, batch, timeline, deret 24 stasiun, catatan desain di layar (keterangan seperti "tanpa milestone dan tim" hanya milik dokumen lo-fi).
+- **Mobile 375:** kepala 2 baris, baris Agent "2 jalan · 1 butuh kamu", Chat penuh; token dan durasi berlabel ("Token 156 rb · Durasi 38 mnt") di dalam baris Agent yang dibuka.

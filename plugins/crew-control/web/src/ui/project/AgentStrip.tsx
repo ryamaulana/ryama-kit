@@ -15,14 +15,14 @@ export interface AgentStripProps {
 
 const WORD = { ask: 'butuh kamu', bad: 'gagal', run: 'jalan' } as const;
 
-/** HP (< 900): pengganti kolom agent. Tanpa onSelect = daftar status saja (baris bukan tombol). Satu baris 44: deret bulatan status + "1 butuh kamu · 2 jalan"; ketuk membuka daftar singkat + token, durasi, tim. */
+/** HP (< 900): pengganti kolom agent. Tanpa onSelect = daftar status saja (baris bukan tombol). Satu baris 44: deret bulatan status + "2 jalan · 1 butuh kamu"; ketuk membuka daftar singkat + token, durasi, tim. */
 export function AgentStrip({ agents, selectedId = null, onSelect, tokens, duration, teamNote }: AgentStripProps) {
   const ref = useRef<HTMLDetailsElement>(null);
-  const parts = (['ask', 'bad', 'run'] as const)
+  const parts = (['run', 'ask', 'bad'] as const)
     .map((k) => [agents.filter((a) => a.status === k).length, WORD[k]] as const)
     .filter(([n]) => n > 0).map(([n, w]) => `${n} ${w}`);
   const text = parts.length ? parts.join(' · ') : `${agents.filter((a) => a.status === 'done').reduce((n, a) => n + (a.rounds || 1), 0)} selesai`;
-  const meta = [tokens, duration].filter(Boolean).join(' · ');
+  const meta = [tokens && `Token ${tokens.replace(/\s*token$/i, '')}`, duration && `Durasi ${duration}`].filter(Boolean).join(' · ');
   return (
     <details className="agent-strip" ref={ref}>
       <summary>
