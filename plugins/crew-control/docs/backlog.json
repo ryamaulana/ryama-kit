@@ -5213,7 +5213,7 @@
       "notes": "asal: qa-fase3 (GAP F1-E1, sedang). KitHealthContainer dibagi dengan pf-kit-health-metrik, maka needs."
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F1"
@@ -5241,7 +5241,9 @@
       ],
       "verify": "node --import tsx --test test/backlog-flow.test.ts test/tim-data.test.ts",
       "done": "backlog-flow.ts baris 22 dan 24 tidak berisi \"/fullstack-dev:\"; EDIT_TEMPLATE/BATCH_TEMPLATE datang dari data tim (tim kedua memakai templatenya sendiri); dua pengecualian di tes pemindaian nama tim dihapus; tes lulus.",
-      "notes": "asal: qa-fase3 dan tm01 (GAP F1, sedang)"
+      "notes": "asal: qa-fase3 dan tm01 (GAP F1, sedang)",
+      "attempts": 1,
+      "startedAt": "2026-11-25T06:07:31.624Z"
     },
     {
       "status": "done",
@@ -5615,7 +5617,7 @@
       "fixOf": "qa-fase3"
     }
   ],
-  "updatedAt": "2026-11-25T06:07:30.511Z",
+  "updatedAt": "2026-11-25T06:07:31.630Z",
   "milestones": [
     {
       "id": "perbaikan",
