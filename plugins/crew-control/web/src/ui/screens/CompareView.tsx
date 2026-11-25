@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react';
 import { Icon } from '../parts/icons.js';
+import { Mark } from '../parts/Mark.js';
 import './CompareView.css';
 
 export interface CompareRun {
@@ -12,6 +13,8 @@ export interface CompareRun {
   /** "30 Okt"; lengkap di `dateFull` (title). */
   date: string;
   dateFull?: string;
+  /** Run belum selesai: kartu berlabel "Masih jalan"; angkanya sementara, yang tak tercatat "–". */
+  running?: boolean;
 }
 
 export interface CompareMetric {
@@ -46,6 +49,10 @@ const back = (
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9.5 4.5L6 8l3.5 3.5" /></svg>
 );
 
+/** Urutan baku (lo-fi): rincian token dulu, Token total sesudah komponennya, lalu ukuran kerja. Id lain mengikuti urutan masuk. */
+const ORDER = ['in', 'out', 'cw', 'cr', 'total', 'dur', 'items', 'per', 'wait', 'batch'];
+const rank = (id: string) => { const i = ORDER.indexOf(id); return i < 0 ? ORDER.length : i; };
+
 const Dash = () => <span className="cv-dim"><span aria-hidden="true">–</span><span className="vh">tidak ada</span></span>;
 
 function RunCard({ side, run, differs }: { side: 'A' | 'B'; run: CompareRun; differs: ('team' | 'command')[] }) {
@@ -55,7 +62,7 @@ function RunCard({ side, run, differs }: { side: 'A' | 'B'; run: CompareRun; dif
   );
   return (
     <section className="cv-card" aria-label={`Run ${side}`}>
-      <p className="cv-card__side">Run {side}</p>
+      <p className="cv-card__side">Run {side}{run.running && <span className="cv-live"><Mark kind="run" small /><span>Masih jalan</span></span>}</p>
       <h2 className="cv-card__title" title={run.title}>{run.title}</h2>
       <p className="cv-card__path" translate="no">
         {run.project.map((s, i) => <span key={i}>{i > 0 && <span className="cv-gt" aria-hidden="true">›</span>}{i > 0 && <span className="vh">/</span>}{s}</span>)}
@@ -100,7 +107,7 @@ export function CompareView(p: CompareViewProps) {
                 <tr><th scope="col">Metrik</th><th scope="col" className="num">Run A</th><th scope="col" className="num">Run B</th><th scope="col" className="num">Selisih</th></tr>
               </thead>
               <tbody>
-                {p.metrics.map((m) => (
+                {[...p.metrics].sort((x, y) => rank(x.id) - rank(y.id)).map((m) => (
                   <tr key={m.id} className={m.total ? 'cv-total' : undefined}>
                     <th scope="row" className="cv-c-lbl">{m.label}{m.note && <span className="cv-note">{m.note}</span>}</th>
                     <td className="num cv-c-a" data-label="A">{m.a ?? <Dash />}</td>

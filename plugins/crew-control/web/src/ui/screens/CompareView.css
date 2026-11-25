@@ -27,6 +27,8 @@
   background: var(--surface); border: var(--line-w) solid var(--line); border-radius: var(--radius-m);
 }
 .cv-card__side { font-size: var(--fs-13); font-weight: var(--fw-semibold); color: var(--text-2); }
+.cv-card__side { display: flex; align-items: center; gap: var(--sp-8); flex-wrap: wrap; }
+.cv-live { display: inline-flex; align-items: center; gap: var(--sp-4); color: var(--run); }
 .cv-card__title { font-size: var(--fs-14); font-weight: var(--fw-bold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cv-card__path { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cv-gt { margin: 0 var(--sp-4); color: var(--text-3); }

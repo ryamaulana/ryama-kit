@@ -25,12 +25,13 @@ export interface HistoryRun {
   status: RunStatusKind;
   model: string;
   milestone: { name: string; done: number; total: number } | null;
-  /** Ringkas ("412 rb"); angka persis di `tokensExact` (title). */
-  tokens: string;
+  /** Ringkas ("412 rb"); angka persis di `tokensExact` (title). null = tidak tercatat, tampil "–" (bukan 0). */
+  tokens: string | null;
   tokensExact?: string;
-  duration: string;
-  /** "4 Nov"; lengkap di `startedFull` (title). */
-  started: string;
+  /** null = tidak tercatat, tampil "–". */
+  duration: string | null;
+  /** "4 Nov"; lengkap di `startedFull` (title). null = tidak tercatat. */
+  started: string | null;
   startedFull?: string;
   /** Tujuan baris: run lama (baca saja) atau Layar proyek untuk run terakhir yang Selesai (fe). */
   href: string;
@@ -90,6 +91,9 @@ export function RunStatus({ status }: { status: RunStatusKind }) {
     </span>
   );
 }
+
+/** Nilai tak tercatat: "–" untuk mata, "tidak tercatat" untuk pembaca layar. Tidak pernah 0. */
+const Dash = () => <span className="hv-dim"><span aria-hidden="true">–</span><span className="vh">tidak tercatat</span></span>;
 
 const dots = (
   <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.4" /><circle cx="8" cy="8" r="1.4" /><circle cx="12.5" cy="8" r="1.4" /></svg>
@@ -264,9 +268,9 @@ export function HistoryView(p: HistoryViewProps) {
                       <td className="hv-c-ms">{r.milestone
                         ? <>{r.milestone.name}<span className="sep" aria-hidden="true" /><span className="vh">, </span>{r.milestone.done}/{r.milestone.total}</>
                         : <span className="hv-dim"><span aria-hidden="true">–</span><span className="vh">tanpa milestone</span></span>}</td>
-                      <td className="hv-c-tok num" title={r.tokensExact}><span className="hv-lbl">Token </span>{r.tokens}</td>
-                      <td className="hv-c-du num"><span className="hv-lbl">Durasi </span>{r.duration}</td>
-                      <td className="hv-c-da" title={r.startedFull}><span className="hv-lbl">Mulai </span>{r.started}</td>
+                      <td className="hv-c-tok num" title={r.tokensExact}><span className="hv-lbl">Token </span>{r.tokens ?? <Dash />}</td>
+                      <td className="hv-c-du num"><span className="hv-lbl">Durasi </span>{r.duration ?? <Dash />}</td>
+                      <td className="hv-c-da" title={r.startedFull}><span className="hv-lbl">Mulai </span>{r.started ?? <Dash />}</td>
                       <td className="hv-c-menu"><RowMenu run={r} onOpen={p.onOpen} onDelete={() => setConfirmId(r.id)} /></td>
                     </tr>
                   );
