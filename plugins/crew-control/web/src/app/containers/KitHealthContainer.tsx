@@ -7,6 +7,7 @@ import type { Config, RunList } from '../../../../src/contract/runs.js';
 import { KitHealthView, type ItemSortKey } from '../../ui/screens/KitHealthView.js';
 import { api } from '../api.js';
 import { useProjects } from '../hooks/useProjects.js';
+import { teamProblems } from '../lib/newRun.js';
 import { RANGES, SORT_OF, apiQuery, buildMetrics, byAgentRows, drillLinks, issueRows, itemRows, milestoneSeries, parseFilters, withParams } from '../lib/kitHealth.js';
 
 const DAY = 86_400_000;
@@ -58,7 +59,7 @@ export function KitHealthContainer() {
       )}
       <KitHealthView
         status={!kh || health.isFetching && health.isPlaceholderData ? 'loading' : empty ? 'empty' : 'ready'}
-        error={health.isError ? `Angka tidak bisa dimuat. ${(health.error as Error).message}` : null}
+        error={health.isError ? `Angka tidak bisa dimuat. ${(health.error as Error).message}` : teamProblems(cfg.data?.teams ?? [])}
         onRetry={() => void health.refetch()}
         rangeLabel={`${fmt(from)} – ${fmt(to)}`} compareLabel={`dibanding ${fmt(prev)} – ${fmt(from)}`}
         filters={[

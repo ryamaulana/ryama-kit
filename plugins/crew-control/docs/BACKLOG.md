@@ -2,13 +2,7 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 137/143 selesai** · berjalan 1 · siap 3 · menunggu 2 · gagal 0
-
-## Berjalan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| pf-tim-pesan-rusak | fe | Pesan tim rusak (berkas dan bagian yang salah) tampil di layar Run baru dan Kesehatan kit | fe (sonnet) | mid/s |
+**Progres: 138/143 selesai** · berjalan 0 · siap 3 · menunggu 2 · gagal 0
 
 ## Siap dikerjakan
 
@@ -23,7 +17,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | ID | Judul | Menunggu |
 |---|---|---|
 | audit-akhir | Audit akhir keamanan dan kualitas kode | pf-qa-ulang |
-| pf-qa-ulang | Uji ulang sekali setelah semua perbaikan Fase 3 | pf-tim-pesan-rusak, pf-fe-judul-run, pf-fe-desktop-data |
+| pf-qa-ulang | Uji ulang sekali setelah semua perbaikan Fase 3 | pf-fe-judul-run, pf-fe-desktop-data |
 
 ## Selesai
 
@@ -158,6 +152,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | ui-critic-fase3 | Kritik tampilan Fase 3: Riwayat, Banding, run lama, sesi desktop dibanding lo-fi dan hi-fi | putusan FIX: 7 perbaikan berprioritas; bukti dibaca dari docs/bukti rw02/rw03*/dd04/lp05 |
 | fe-hapus-rute-kesehatan-kit | Hapus rute kembar /kesehatan-kit (usulan 1 lo-fi, disetujui pemilik) | tsc web bersih, web.test 1 lulus, grep kesehatan-kit kosong |
 | pf-kit-health-metrik | Layar Kesehatan kit menampilkan angka batch yang sebenarnya (token per milestone, revisi berulang, backlog melar, waktu menunggu pemilik) | kit-health-web.test 8 lulus, e2e F9-04 lulus, npm test+tsc bersih; docs/bukti/pf-kit-health-metrik/bukti.json |
+| pf-tim-pesan-rusak | Pesan tim rusak (berkas dan bagian yang salah) tampil di layar Run baru dan Kesehatan kit | new-run-tim.test 4 lulus, e2e F1-E1 lulus, npm test 408 lulus, tsc bersih; docs/bukti/pf-tim-pesan-rusak/bukti.json |
 | pf-tim-hardcode | Nama perintah tim tidak lagi tertulis di kode alur backlog; template dibaca dari data tim | backlog-flow.ts tanpa '/fullstack-dev:'; tim-data+backlog-flow+review-api tes lulus, npm test 399 lulus, tsc bersih; docs/bukti/pf-tim-hardcode/bukti.json |
 | pf-hook-desktop-batas | Hook sesi desktop tidak bisa dibanjiri atau ditahan tanpa batas dari jaringan tailnet | desktop-guard+desktop.test 18 lulus, tsc bersih; docs/bukti/pf-hook-desktop-batas/bukti.json |
 | pf-delete-run-desktop | Menghapus run desktop yang sesinya masih hidup tidak membuat server galat atau menahan izin tanpa ujung | desktop-delete+desktop.test 18 lulus, npm test 404 lulus, tsc bersih; docs/bukti/pf-delete-run-desktop/bukti.json |

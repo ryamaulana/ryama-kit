@@ -78,3 +78,15 @@ export function startNotice(e: StartErr, ctx: { activeRunId?: string | null }): 
   if (e.code === 'project_not_found' || e.code === 'invalid_project') return { kind: 'failed', message: e.message, folderGone: true };
   return { kind: 'failed', message: e.message };
 }
+
+interface TeamLike { name: string; valid: boolean; error?: { file: string; section: string; message: string } }
+
+/** Tim yang gagal dibaca tidak disaring diam-diam: satu pesan dengan nama tim, berkas, dan bagian yang salah. null = semua sah. */
+export function teamProblems(teams: TeamLike[]): string | null {
+  const bad = teams.filter((t) => !t.valid);
+  if (!bad.length) return null;
+  return bad.map((t) => {
+    const file = t.error?.file.split(/[\\/]/).pop();
+    return `Tim "${t.name}" tidak bisa dipakai${t.error ? `: ${file}, bagian ${t.error.section} (${t.error.message})` : ''}.`;
+  }).join(' ');
+}

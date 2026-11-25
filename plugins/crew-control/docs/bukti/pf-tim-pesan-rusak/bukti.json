@@ -1,0 +1,7 @@
+{ "item": "pf-tim-pesan-rusak", "entries": [
+  { "kind": "image", "path": "docs/bukti/pf-tim-pesan-rusak/run-baru-1440.png", "caption": "Run baru di 1440 px menampilkan pesan tim rusak dengan berkas dan bagian yang salah." },
+  { "kind": "image", "path": "docs/bukti/pf-tim-pesan-rusak/run-baru-375.png", "caption": "Run baru di 375 px dengan pesan tim rusak yang sama." },
+  { "kind": "image", "path": "docs/bukti/pf-tim-pesan-rusak/kesehatan-1440.png", "caption": "Kesehatan kit di 1440 px menampilkan pesan tim rusak yang sama." },
+  { "kind": "image", "path": "docs/bukti/pf-tim-pesan-rusak/kesehatan-375.png", "caption": "Kesehatan kit di 375 px menampilkan pesan tim rusak yang sama." },
+  { "kind": "tests", "path": "docs/bukti/pf-tim-pesan-rusak/tes.json", "caption": "Tes teamProblems lulus 4 dari 4." }
+]}

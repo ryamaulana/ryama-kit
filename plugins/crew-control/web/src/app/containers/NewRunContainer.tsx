@@ -13,7 +13,7 @@ import { TERMINAL_STATUSES } from '../../../../src/contract/common.js';
 import type { FolderItem } from '../../ui/screens/FolderPopover.js';
 import { api, ApiError } from '../api.js';
 import {
-  DRAFT_KEY, FOLDER_RESET_MSG, MAX_PROMPT, PREFS_KEY, parseDraft, parsePrefs, pickCommand, pickId, rememberRun, startNotice, validatePrompt,
+  DRAFT_KEY, FOLDER_RESET_MSG, MAX_PROMPT, PREFS_KEY, parseDraft, parsePrefs, pickCommand, pickId, rememberRun, startNotice, teamProblems, validatePrompt,
 } from '../lib/newRun.js';
 
 type Cfg = z.infer<typeof Config>;
@@ -57,6 +57,7 @@ export function NewRunContainer() {
 
   const teams = useMemo(() => (cfg?.teams ?? []).filter((t) => t.valid), [cfg]);
   const team = teams.find((t) => t.id === teamId);
+  const teamMsg = teamProblems(cfg?.teams ?? []);
 
   // Bawaan: folder dari ?folder= (Layar proyek) atau yang terakhir; tidak sah -> folder kerja + satu baris pesan.
   useEffect(() => {
@@ -204,7 +205,7 @@ export function NewRunContainer() {
       modelId={modelId}
       onModelChange={setModelId}
       submitting={submitting}
-      notice={notice}
+      notice={notice ?? (teamMsg ? { kind: 'failed', message: teamMsg } : null)}
       onSubmit={submit}
       onNavigate={(href, e) => { e.preventDefault(); navigate(href); }}
     />
