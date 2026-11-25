@@ -5392,7 +5392,7 @@
       "finishedAt": "2026-11-25T06:00:54.837Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F10"
@@ -5427,7 +5427,9 @@
         "web/src/ui/chat/chat.css"
       ],
       "done": "FIX 4 sisi tampilan: grafik sesi desktop satu skala stasiun (tidak 48 vs 16); sesi utama tanpa cincin oranye; kartu \"Izin - sesi utama\" sesuai lo-fi; kartu izin dan catatan tidak terpotong di tepi kanan 375px; screenshot 1440 dan 375 asli di docs/bukti/pf-ui-desktop-grafik; audit ui-craft --tokens bersih.",
-      "notes": "asal: ui-critic-fase3 FIX 4 (tinggi) dan dd04 (sedang, 375px)"
+      "notes": "asal: ui-critic-fase3 FIX 4 (tinggi) dan dd04 (sedang, 375px)",
+      "attempts": 1,
+      "startedAt": "2026-11-25T06:07:41.854Z"
     },
     {
       "status": "todo",
@@ -5617,7 +5619,7 @@
       "fixOf": "qa-fase3"
     }
   ],
-  "updatedAt": "2026-11-25T06:07:31.630Z",
+  "updatedAt": "2026-11-25T06:07:41.859Z",
   "milestones": [
     {
       "id": "perbaikan",
