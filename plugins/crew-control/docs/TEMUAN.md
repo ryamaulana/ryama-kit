@@ -36,3 +36,5 @@
 2026-11-25 | pf-fe-run-lama-status | agent terpotong di run stopped tampil Selesai (AgentStatus tanpa nilai stopped); tanpa screenshot bukti | rendah
 2026-11-25 | pf-kit-health-metrik | KitHealth.tokensPerMilestone tanpa tanggal selesai (acceptedAt); titik grafik disebar rata menurut urutan; perlu kontrak health.ts | sedang
 2026-11-25 | pf-kit-health-metrik | titik grafik hanya tautan ke /kesehatan?drill=tokensPerMilestone, bukan ke milestone | rendah
+2026-11-25 | pf-ui-desktop-grafik | projectDemo.tsx SessionMap (pratinjau) masih cincin oranye dan skala sendiri; samakan dengan FlowMap; kartu terpotong 375 tak bisa direproduksi (perbaikan pencegahan) | rendah
+2026-11-25 | pf-tim-hardcode | perintah Ubah mengasumsikan agent 'backlog' ada di tiap tim (shortcut: di catalog.ts); fullstack.fallback.json tanpa perintah backlog; backlogTemplate(null) memakai tim sah pertama; tes antrean tulis/checkpoint gagal hanya di worktree (lingkungan) | rendah

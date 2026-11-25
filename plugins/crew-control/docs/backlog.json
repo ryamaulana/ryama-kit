@@ -5213,7 +5213,7 @@
       "notes": "asal: qa-fase3 (GAP F1-E1, sedang). KitHealthContainer dibagi dengan pf-kit-health-metrik, maka needs."
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [],
       "criteria": [
         "F1"
@@ -5243,7 +5243,9 @@
       "done": "backlog-flow.ts baris 22 dan 24 tidak berisi \"/fullstack-dev:\"; EDIT_TEMPLATE/BATCH_TEMPLATE datang dari data tim (tim kedua memakai templatenya sendiri); dua pengecualian di tes pemindaian nama tim dihapus; tes lulus.",
       "notes": "asal: qa-fase3 dan tm01 (GAP F1, sedang)",
       "attempts": 1,
-      "startedAt": "2026-11-25T06:07:31.624Z"
+      "startedAt": "2026-11-25T06:07:31.624Z",
+      "evidence": "backlog-flow.ts tanpa '/fullstack-dev:'; tim-data+backlog-flow+review-api tes lulus, npm test 399 lulus, tsc bersih; docs/bukti/pf-tim-hardcode/bukti.json",
+      "finishedAt": "2026-11-25T06:16:40.327Z"
     },
     {
       "status": "done",
@@ -5392,7 +5394,7 @@
       "finishedAt": "2026-11-25T06:00:54.837Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [],
       "criteria": [
         "F10"
@@ -5429,7 +5431,9 @@
       "done": "FIX 4 sisi tampilan: grafik sesi desktop satu skala stasiun (tidak 48 vs 16); sesi utama tanpa cincin oranye; kartu \"Izin - sesi utama\" sesuai lo-fi; kartu izin dan catatan tidak terpotong di tepi kanan 375px; screenshot 1440 dan 375 asli di docs/bukti/pf-ui-desktop-grafik; audit ui-craft --tokens bersih.",
       "notes": "asal: ui-critic-fase3 FIX 4 (tinggi) dan dd04 (sedang, 375px)",
       "attempts": 1,
-      "startedAt": "2026-11-25T06:07:41.854Z"
+      "startedAt": "2026-11-25T06:07:41.854Z",
+      "evidence": "tsc web bersih, web-lib.test 40 lulus, audit ui-craft 0 tinggi/sedang; docs/bukti/pf-ui-desktop-grafik/bukti.json",
+      "finishedAt": "2026-11-25T06:16:40.088Z"
     },
     {
       "status": "todo",
@@ -5619,7 +5623,7 @@
       "fixOf": "qa-fase3"
     }
   ],
-  "updatedAt": "2026-11-25T06:07:41.859Z",
+  "updatedAt": "2026-11-25T06:16:40.335Z",
   "milestones": [
     {
       "id": "perbaikan",

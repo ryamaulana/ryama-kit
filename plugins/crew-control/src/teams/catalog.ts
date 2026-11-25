@@ -95,8 +95,10 @@ export function createCatalog(dirs: string[]): TeamCatalog {
     agentOf: (team, name) => team.agents.find((a) => a.id === name),
     command: (team, id) => fullCommands.get(team)?.find((c) => c.id === id),
     backlogTemplate: (teamId) => {
-      const t = teamId ? all().find((x) => x.id === teamId && x.valid) : undefined;
-      return t && fullCommands.get(t)?.find((c) => c.kind === 'backlog')?.template;
+      // run lama tanpa tim: tim sah pertama yang punya perintah backlog (sama dengan tim bawaan proyek di server)
+      const find = (t: Team) => fullCommands.get(t)?.find((c) => c.kind === 'backlog')?.template;
+      if (teamId) { const t = all().find((x) => x.id === teamId && x.valid); return t && find(t); }
+      return all().filter((x) => x.valid).map(find).find((x) => x);
     },
   };
 }

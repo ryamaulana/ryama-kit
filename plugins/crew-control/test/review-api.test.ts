@@ -46,7 +46,7 @@ async function setup() {
   batch('b1', 'ms1', 1, 'run1', 10, 'abc'); batch('b2', 'ms1', 2, 'run1', 5, null);
   const harness = new Harness({ store, hookBaseUrl: 'http://127.0.0.1:1', bin: process.execPath, binArgs: [FAKE], maxRuns: 2 });
   new FreeFlow({ harness, graceMs: 150 }); // menutup sesi yang diam, seperti main.ts
-  const app = createApp({ store, harness, workRoot: root, maxRuns: 2 });
+  const app = createApp({ store, harness, workRoot: root, maxRuns: 2, teamDirs: [path.join(import.meta.dirname, '..', '..')] }); // plugin tim asli: template perintah backlog dari team.json
   await app.listen({ port: 0, host: '127.0.0.1' }); // port 0 langsung: probe lalu close memicu EADDRINUSE saat paralel
   const port = (app.server.address() as { port: number }).port;
   const call = async (method: string, url: string, body?: unknown) => {
