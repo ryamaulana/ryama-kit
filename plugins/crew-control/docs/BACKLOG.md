@@ -2,13 +2,15 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 142/143 selesai** · berjalan 0 · siap 1 · menunggu 0 · gagal 0
+**Progres: 142/145 selesai** · berjalan 0 · siap 3 · menunggu 0 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
+| af-policy-path-gitbash | be | Perintah dengan path gaya Git Bash (/c/Users/...) kini ditanyakan ke pemilik, bukan lolos diam-diam | be (opus) | urgent/s |
 | dd07-uji-tangan-desktop | keputusan | Uji tangan 2 menit sesi desktop, lalu putuskan mematikan Flow Viewer (keputusan pemilik) | - | mid/s |
+| af-replay-halaman | be | Layar memutar ulang semua event run per halaman, bukan hanya 5000 pertama | be | high/s |
 
 ## Selesai
 
