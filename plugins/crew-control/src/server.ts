@@ -90,7 +90,7 @@ export function createApp(o: AppOptions): FastifyInstance {
   harness.teamAgentsOf = (id) => catalog.get(id)?.agents.map((a) => a.id) ?? null;
   // shortcut: berkas dan CLI backlog kit Fullstack untuk semua tim; baca dari team.json `backlog` bila katalog menyimpannya.
   const backlogCfg = { file: 'docs/backlog.json', cli: ['node', '{home}/.claude/skills/backlog/backlog.js'] };
-  const backlog = new BacklogFlow({ store, harness, conductor, config: () => backlogCfg,
+  const backlog = new BacklogFlow({ store, harness, conductor, config: () => backlogCfg, template: (id) => catalog.backlogTemplate(id),
     batchSize: (pid) => effectiveBatchSize(store, o.defaultBatchSize ?? 5, store.getProject(pid)),
     port: createBacklogPort({ sessionActive: (d) => !!harness.activeRunId(d) }) });
   const desktopHookAllowed = createRateLimiter(o.desktopHookLimits?.perMinute ?? 600, 60_000);

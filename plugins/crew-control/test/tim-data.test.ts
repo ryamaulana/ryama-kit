@@ -34,11 +34,7 @@ test('pemindaian: tak ada nama agent/perintah tim Fullstack tertulis di src/ dan
       if (re.test(code)) hits.push(`${path.relative(ROOT, f)}:${i + 1}: ${code.trim().slice(0, 100)}`);
     });
   }
-  // Celah diketahui (TEMUAN tm01): template perintah backlog masih tertulis di conductor/backlog-flow.ts, bukan dari team.json.
-  // Test gagal bila ada nama baru; hapus pengecualian ini setelah backlog-flow memakai template dari definisi tim.
-  const known = hits.filter((h) => /backlog-flow\.ts:\d+: const (EDIT|BATCH)_TEMPLATE = '\/fullstack-dev:/.test(h));
-  assert.equal(known.length, 2);
-  assert.deepEqual(hits.filter((h) => !known.includes(h)), []);
+  assert.deepEqual(hits, []);
 });
 
 test('tim kedua: agent, perintah diambil dari definisi; agent baru muncul tanpa ubah kode', () => {

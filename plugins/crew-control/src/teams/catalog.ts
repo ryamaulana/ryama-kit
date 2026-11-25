@@ -8,7 +8,24 @@ import { AgentMdError, parseAgentMd, type AgentDef } from './agent-md.js';
 const FALLBACK = path.join(import.meta.dirname, 'fullstack.fallback.json');
 const FALLBACK_PLUGIN = 'fullstack-dev';
 
-export interface TeamCatalog { list(): TeamSummary[]; get(id: string): Team | null; agentOf(team: Team, name: string): Team['agents'][number] | undefined; command(team: Team, id: string): TeamCommand | undefined }
+export interface TeamCatalog {
+  list(): TeamSummary[]; get(id: string): Team | null; agentOf(team: Team, name: string): Team['agents'][number] | undefined; command(team: Team, id: string): TeamCommand | undefined;
+  /** Template perintah `kind: backlog` milik tim (undefined bila tim tidak ada atau tidak punya). */
+  backlogTemplate(teamId: string | null): string | undefined;
+}
+
+/**
+ * Perintah sesi alur backlog dari satu template perintah backlog tim: batch = template itu ({note} dikosongkan),
+ * Ubah = perintah agent `backlog` di plugin yang sama (awalan "/plugin:" diambil dari template).
+ * shortcut: nama agent `backlog` diasumsikan ada di tiap tim; pindah ke field team.json bila ada tim yang menamainya lain.
+ */
+export function backlogPrompts(template: string): { batch: string; edit: string } {
+  const prefix = /^\/([^:\s/]+):/.exec(template)?.[1];
+  return {
+    batch: template.replaceAll('{note}', ''),
+    edit: `${prefix ? `/${prefix}:backlog ` : ''}Ubah usulan milestone {milestone}: {note}`,
+  };
+}
 
 // Template perintah hanya dipakai server (tidak ada di kontrak API Team): disimpan di samping objek Team.
 const fullCommands = new WeakMap<Team, TeamCommand[]>();
@@ -77,5 +94,9 @@ export function createCatalog(dirs: string[]): TeamCatalog {
     get: (id) => all().find((t) => t.id === id) ?? null,
     agentOf: (team, name) => team.agents.find((a) => a.id === name),
     command: (team, id) => fullCommands.get(team)?.find((c) => c.id === id),
+    backlogTemplate: (teamId) => {
+      const t = teamId ? all().find((x) => x.id === teamId && x.valid) : undefined;
+      return t && fullCommands.get(t)?.find((c) => c.kind === 'backlog')?.template;
+    },
   };
 }
