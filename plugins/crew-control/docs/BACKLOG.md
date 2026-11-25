@@ -2,14 +2,32 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 128/130 selesai** · berjalan 0 · siap 2 · menunggu 0 · gagal 0
+**Progres: 128/143 selesai** · berjalan 0 · siap 7 · menunggu 8 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| audit-akhir | audit-akhir | Audit akhir keamanan dan kualitas kode | cyber (opus) | low/l |
+| pf-hook-desktop-batas | be | Hook sesi desktop tidak bisa dibanjiri atau ditahan tanpa batas dari jaringan tailnet | be (opus) | urgent/m |
+| pf-kit-health-metrik | fe | Layar Kesehatan kit menampilkan angka batch yang sebenarnya (token per milestone, revisi berulang, backlog melar, waktu menunggu pemilik) | fe (sonnet) | high/m |
+| pf-fe-run-lama-status | fe | Run lama (baca-saja) menampilkan status akhir atau Terhenti, bukan status hidup | fe (sonnet) | high/s |
+| pf-ui-riwayat-banding | ui | Rancang ulang tampilan Riwayat dan Banding: data kosong tampil "-", kartu run belum selesai "Masih jalan", token total di 375, tanpa catatan lo-fi | ui-designer (sonnet) | high/m |
+| pf-ui-desktop-grafik | ui | Sesi desktop: grafik berskala sama, tanpa cincin oranye di sesi utama, kartu izin "sesi utama" sesuai lo-fi dan tak terpotong di 375 | ui-designer (sonnet) | high/m |
 | dd07-uji-tangan-desktop | keputusan | Uji tangan 2 menit sesi desktop, lalu putuskan mematikan Flow Viewer (keputusan pemilik) | - | mid/s |
+| pf-tim-hardcode | be | Nama perintah tim tidak lagi tertulis di kode alur backlog; template dibaca dari data tim | be (sonnet) | mid/s |
+
+## Menunggu dependensi
+
+| ID | Judul | Menunggu |
+|---|---|---|
+| audit-akhir | Audit akhir keamanan dan kualitas kode | pf-qa-ulang |
+| pf-tim-pesan-rusak | Pesan tim rusak (berkas dan bagian yang salah) tampil di layar Run baru dan Kesehatan kit | pf-kit-health-metrik |
+| pf-delete-run-desktop | Menghapus run desktop yang sesinya masih hidup tidak membuat server galat atau menahan izin tanpa ujung | pf-hook-desktop-batas |
+| pf-ui-desktop-bar | Sesi desktop: bar atas dengan token dan durasi berlabel, tanpa nama dobel; rancangan layar Riwayat, Banding, Run lama, dan Sesi desktop masuk DESIGN.md | pf-ui-riwayat-banding |
+| pf-fe-banding-data | Banding dan Riwayat menampilkan angka yang sama: item selesai dan batch dihitung benar, data tak tercatat "-" | pf-ui-riwayat-banding |
+| pf-fe-judul-run | Judul run seragam di Riwayat, Run lama, dan Banding dari satu sumber | pf-fe-run-lama-status, pf-fe-banding-data |
+| pf-fe-desktop-data | Sesi desktop: skala grafik, token dan durasi, nama, dan format path proyek konsisten dari data | pf-ui-desktop-grafik, pf-ui-desktop-bar |
+| pf-qa-ulang | Uji ulang sekali setelah semua perbaikan Fase 3 | pf-kit-health-metrik, pf-tim-pesan-rusak, pf-tim-hardcode, pf-hook-desktop-batas, pf-delete-run-desktop, pf-fe-run-lama-status, pf-ui-riwayat-banding, pf-ui-desktop-grafik, pf-ui-desktop-bar, pf-fe-banding-data, pf-fe-judul-run, pf-fe-desktop-data |
 
 ## Selesai
 

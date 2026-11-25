@@ -2583,7 +2583,8 @@
       "needs": [
         "qa-fase3",
         "cyber-fase3",
-        "ui-critic-fase3"
+        "ui-critic-fase3",
+        "pf-qa-ulang"
       ],
       "criteria": [],
       "context": [
@@ -5143,7 +5144,467 @@
       "startedAt": "2026-11-24T17:25:23.865Z",
       "evidence": "tsc web bersih, web.test 1 lulus, grep kesehatan-kit kosong",
       "finishedAt": "2026-11-24T17:31:12.712Z"
+    },
+    {
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F9"
+      ],
+      "context": [
+        "docs/bukti/qa-fase3/ringkasan.md#Gap",
+        "docs/PRD.md#F9"
+      ],
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "slice": "fase-3",
+      "id": "pf-kit-health-metrik",
+      "title": "Layar Kesehatan kit menampilkan angka batch yang sebenarnya (token per milestone, revisi berulang, backlog melar, waktu menunggu pemilik)",
+      "type": "fe",
+      "agent": "fe",
+      "model": "sonnet",
+      "value": "high",
+      "size": "m",
+      "fixOf": "qa-fase3",
+      "files": [
+        "web/src/app/lib/kitHealth.ts",
+        "web/src/app/containers/KitHealthContainer.tsx",
+        "test/kit-health-web.test.ts"
+      ],
+      "verify": "node --import tsx --test test/kit-health-web.test.ts",
+      "done": "F9-04: buildMetrics memakai tokensPerMilestone/revisions/backlogGrowth dari /api/kit-health (bukan value:null); Waktu menunggu membaca ownerWaitMs, bukan waitMs; grafik di KitHealthContainer berisi series dari API; layar tidak lagi selalu \"belum ada data\" bila API punya data; tes web lulus dan e2e F9-04 hijau.",
+      "notes": "asal: qa-fase3 (GAP F9-04, tinggi)"
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "pf-kit-health-metrik"
+      ],
+      "criteria": [
+        "F1"
+      ],
+      "context": [
+        "docs/bukti/qa-fase3/ringkasan.md#Gap",
+        "docs/PRD.md#F1"
+      ],
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "slice": "fase-3",
+      "id": "pf-tim-pesan-rusak",
+      "title": "Pesan tim rusak (berkas dan bagian yang salah) tampil di layar Run baru dan Kesehatan kit",
+      "type": "fe",
+      "agent": "fe",
+      "model": "sonnet",
+      "value": "mid",
+      "size": "s",
+      "fixOf": "qa-fase3",
+      "files": [
+        "web/src/app/containers/NewRunContainer.tsx",
+        "web/src/app/containers/KitHealthContainer.tsx",
+        "web/src/app/lib/newRun.ts",
+        "test/new-run-tim.test.ts"
+      ],
+      "verify": "node --import tsx --test test/new-run-tim.test.ts",
+      "done": "F1-E1: tim yang gagal dibaca tidak disaring diam-diam di NewRunContainer (baris ~58); pesan memuat nama berkas dan bagian yang salah dari /api/config; pesan yang sama tampil di KitHealthContainer; tes baru lulus dan e2e F1-E1 hijau.",
+      "notes": "asal: qa-fase3 (GAP F1-E1, sedang). KitHealthContainer dibagi dengan pf-kit-health-metrik, maka needs."
+    },
+    {
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F1"
+      ],
+      "context": [
+        "docs/bukti/qa-fase3/ringkasan.md#Gap",
+        "docs/PRD.md#F1"
+      ],
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "slice": "fase-3",
+      "id": "pf-tim-hardcode",
+      "title": "Nama perintah tim tidak lagi tertulis di kode alur backlog; template dibaca dari data tim",
+      "type": "be",
+      "agent": "be",
+      "model": "sonnet",
+      "value": "mid",
+      "size": "s",
+      "fixOf": "qa-fase3",
+      "files": [
+        "src/conductor/backlog-flow.ts",
+        "src/teams/catalog.ts",
+        "test/backlog-flow.test.ts",
+        "test/tim-data.test.ts"
+      ],
+      "verify": "node --import tsx --test test/backlog-flow.test.ts test/tim-data.test.ts",
+      "done": "backlog-flow.ts baris 22 dan 24 tidak berisi \"/fullstack-dev:\"; EDIT_TEMPLATE/BATCH_TEMPLATE datang dari data tim (tim kedua memakai templatenya sendiri); dua pengecualian di tes pemindaian nama tim dihapus; tes lulus.",
+      "notes": "asal: qa-fase3 dan tm01 (GAP F1, sedang)"
+    },
+    {
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F10"
+      ],
+      "context": [
+        "docs/bukti/cyber-fase3/ringkasan.md#Sedang",
+        "docs/ARCHITECTURE.md#9. Permukaan keamanan [SEC]",
+        "docs/ARCHITECTURE.md#10. Threat model"
+      ],
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "slice": "fase-3",
+      "id": "pf-hook-desktop-batas",
+      "title": "Hook sesi desktop tidak bisa dibanjiri atau ditahan tanpa batas dari jaringan tailnet",
+      "type": "be",
+      "agent": "be",
+      "model": "opus",
+      "value": "urgent",
+      "size": "m",
+      "fixOf": "cyber-fase3",
+      "files": [
+        "src/server.ts",
+        "src/desktop.ts",
+        "test/desktop-guard.test.ts"
+      ],
+      "verify": "node --import tsx --test test/desktop-guard.test.ts test/desktop.test.ts",
+      "done": "/hook/desktop menolak Host non-loopback (permintaan lewat tailscale serve tidak lagi dianggap loopback); ada batas laju dan batas jumlah PermissionRequest tertahan (server.ts:427, desktop.ts:37); tes menutup kasus banjir dan tahanan melebihi batas; tes desktop lama tetap lulus.",
+      "notes": "asal: cyber-fase3 (V13/V4 sedang, keamanan; model opus karena batas tahanan menyentuh konkurensi)"
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "pf-hook-desktop-batas"
+      ],
+      "criteria": [
+        "F12"
+      ],
+      "context": [
+        "docs/bukti/cyber-fase3/ringkasan.md#Sedang",
+        "docs/ARCHITECTURE.md#9. Permukaan keamanan [SEC]"
+      ],
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "slice": "fase-3",
+      "id": "pf-delete-run-desktop",
+      "title": "Menghapus run desktop yang sesinya masih hidup tidak membuat server galat atau menahan izin tanpa ujung",
+      "type": "be",
+      "agent": "be",
+      "model": "sonnet",
+      "value": "urgent",
+      "size": "s",
+      "fixOf": "cyber-fase3",
+      "files": [
+        "src/desktop.ts",
+        "src/store/queries3.ts",
+        "test/desktop-delete.test.ts"
+      ],
+      "verify": "node --import tsx --test test/desktop-delete.test.ts test/desktop.test.ts",
+      "done": "Hook berikutnya setelah DELETE run desktop hidup tidak TypeError 500: handle() membuang sesi bila store.getRun kosong (run baru dibuat) atau forget(runId) saat delete; hold dilepas; doneBatchId tidak menggantung; tes baru mencakup alurnya.",
+      "notes": "asal: cyber-fase3 (V7 sedang, keamanan). Berbagi desktop.ts dengan pf-hook-desktop-batas, maka needs."
+    },
+    {
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F12"
+      ],
+      "context": [
+        "docs/TEMUAN.md#ui-critic-fase3 FIX 1",
+        "docs/desain/ekspor/lofi/riwayat-run-1440.png",
+        "docs/PRD.md#F12"
+      ],
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "slice": "fase-3",
+      "id": "pf-fe-run-lama-status",
+      "title": "Run lama (baca-saja) menampilkan status akhir atau Terhenti, bukan status hidup",
+      "type": "fe",
+      "agent": "fe",
+      "model": "sonnet",
+      "value": "high",
+      "size": "s",
+      "fixOf": "ui-critic-fase3",
+      "files": [
+        "web/src/app/lib/archiveRun.ts",
+        "web/src/app/containers/ArchiveRunContainer.tsx",
+        "test/archive-run-web.test.ts"
+      ],
+      "verify": "node --import tsx --test test/archive-run-web.test.ts",
+      "done": "FIX 1: Run lama tidak pernah menampilkan \"Butuh kamu\" atau \"Jalan\"; status yang tampil adalah status akhir run atau Terhenti (AC F12); tes lib mencakup run berstatus waiting/running di arsip; tes lulus.",
+      "notes": "asal: ui-critic-fase3 FIX 1 (tinggi)"
+    },
+    {
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F12"
+      ],
+      "context": [
+        "docs/desain/LOFI.md#Tabel layar",
+        "docs/desain/ekspor/lofi/riwayat-1440.png",
+        "docs/desain/ekspor/lofi/riwayat-run-1440.png",
+        "docs/desain/ekspor/lofi/riwayat-banding-1440.png",
+        "docs/DESIGN.md#Dial per jenis area",
+        "docs/UX.md#3. Penggolongan layar",
+        "docs/TEMUAN.md#ui-critic-fase3 FIX 3",
+        "docs/TEMUAN.md#ui-critic-fase3 FIX 5-7"
+      ],
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "slice": "fase-3",
+      "id": "pf-ui-riwayat-banding",
+      "title": "Rancang ulang tampilan Riwayat dan Banding: data kosong tampil \"-\", kartu run belum selesai \"Masih jalan\", token total di 375, tanpa catatan lo-fi",
+      "type": "ui",
+      "agent": "ui-designer",
+      "model": "sonnet",
+      "value": "high",
+      "size": "m",
+      "fixOf": "ui-critic-fase3",
+      "screen": "riwayat-banding",
+      "files": [
+        "web/src/ui/screens/HistoryView.tsx",
+        "web/src/ui/screens/HistoryView.css",
+        "web/src/ui/screens/CompareView.tsx",
+        "web/src/ui/screens/CompareView.css",
+        "web/src/ui/preview/historyDemo.tsx",
+        "web/src/ui/preview/main.tsx",
+        "docs/KOMPONEN.md"
+      ],
+      "done": "FIX 3 dan 5-7 sisi tampilan: nilai tak tercatat tampil \"-\" (bukan 0); kartu run belum selesai berlabel \"Masih jalan\"; Token total tidak lagi kartu pertama di Banding 375 (urutan sesuai lo-fi); catatan desain lo-fi tidak bocor ke produk (historyDemo); path proyek satu format; sorot rail Riwayat benar di preview; bukti 375 dirender di lebar 375 sungguhan (bukan ~500px) di terang dan gelap; audit ui-craft --tokens bersih.",
+      "notes": "asal: ui-critic-fase3 FIX 3, 5-7 (tinggi/sedang). Pecah ui vs fe: data di pf-fe-banding-data."
+    },
+    {
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F10"
+      ],
+      "context": [
+        "docs/desain/LOFI.md#Tabel layar",
+        "docs/desain/ekspor/lofi/proyek-desktop-1440.png",
+        "docs/DESIGN.md#Dial per jenis area",
+        "docs/UX.md#3. Penggolongan layar",
+        "docs/UX.md#6.2 Layar proyek (bagian dashboard)",
+        "docs/TEMUAN.md#ui-critic-fase3 FIX 4",
+        "docs/TEMUAN.md#dd04-fe-desktop"
+      ],
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "slice": "fase-3",
+      "id": "pf-ui-desktop-grafik",
+      "title": "Sesi desktop: grafik berskala sama, tanpa cincin oranye di sesi utama, kartu izin \"sesi utama\" sesuai lo-fi dan tak terpotong di 375",
+      "type": "ui",
+      "agent": "ui-designer",
+      "model": "sonnet",
+      "value": "high",
+      "size": "m",
+      "fixOf": "ui-critic-fase3",
+      "screen": "proyek-desktop",
+      "files": [
+        "web/src/ui/project/RailMap.tsx",
+        "web/src/ui/project/RailMap.css",
+        "web/src/ui/project/Station.tsx",
+        "web/src/ui/project/AgentColumn.tsx",
+        "web/src/ui/chat/ChatCards.tsx",
+        "web/src/ui/chat/chat.css"
+      ],
+      "done": "FIX 4 sisi tampilan: grafik sesi desktop satu skala stasiun (tidak 48 vs 16); sesi utama tanpa cincin oranye; kartu \"Izin - sesi utama\" sesuai lo-fi; kartu izin dan catatan tidak terpotong di tepi kanan 375px; screenshot 1440 dan 375 asli di docs/bukti/pf-ui-desktop-grafik; audit ui-craft --tokens bersih.",
+      "notes": "asal: ui-critic-fase3 FIX 4 (tinggi) dan dd04 (sedang, 375px)"
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "pf-ui-riwayat-banding"
+      ],
+      "criteria": [
+        "F10",
+        "F12"
+      ],
+      "context": [
+        "docs/desain/LOFI.md#Tabel layar",
+        "docs/desain/ekspor/lofi/proyek-desktop-1440.png",
+        "docs/DESIGN.md#Dial per jenis area",
+        "docs/UX.md#3. Penggolongan layar",
+        "docs/UX.md#6.2 Layar proyek (bagian dashboard)",
+        "docs/TEMUAN.md#ui-critic-fase3 FIX 5-7",
+        "docs/DESIGN.md#Rancangan layar: Kesehatan kit"
+      ],
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "slice": "fase-3",
+      "id": "pf-ui-desktop-bar",
+      "title": "Sesi desktop: bar atas dengan token dan durasi berlabel, tanpa nama dobel; rancangan layar Riwayat, Banding, Run lama, dan Sesi desktop masuk DESIGN.md",
+      "type": "ui",
+      "agent": "ui-designer",
+      "model": "sonnet",
+      "value": "mid",
+      "size": "m",
+      "fixOf": "ui-critic-fase3",
+      "screen": "proyek-desktop",
+      "files": [
+        "web/src/ui/project/TopBar.tsx",
+        "web/src/ui/project/AgentStrip.tsx",
+        "web/src/ui/project/ProjectView.tsx",
+        "web/src/ui/project/ProjectView.css",
+        "web/src/ui/project/MobileProjectView.tsx",
+        "web/src/ui/project/MobileProjectView.css",
+        "web/src/ui/preview/projectDemo.tsx",
+        "docs/DESIGN.md"
+      ],
+      "done": "FIX 5-7: bar atas sesi desktop memuat token dan durasi berlabel, nama tidak dobel; strip HP berurutan \"2 jalan - 1 butuh kamu\"; docs/DESIGN.md memuat \"Rancangan layar\" untuk Riwayat+Banding (baris tabel 40), Run lama, dan Sesi desktop serta pelanggaran sengaja titik-fokus; screenshot 375 asli; audit ui-craft --tokens bersih.",
+      "notes": "asal: ui-critic-fase3 FIX 5-7 (sedang). Menulis DESIGN.md setelah ui Riwayat selesai, maka needs."
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "pf-ui-riwayat-banding"
+      ],
+      "criteria": [
+        "F12"
+      ],
+      "context": [
+        "docs/TEMUAN.md#ui-critic-fase3 FIX 3",
+        "docs/PRD.md#F12",
+        "docs/ARCHITECTURE.md#6.2"
+      ],
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "slice": "fase-3",
+      "id": "pf-fe-banding-data",
+      "title": "Banding dan Riwayat menampilkan angka yang sama: item selesai dan batch dihitung benar, data tak tercatat \"-\"",
+      "type": "fe",
+      "agent": "fe",
+      "model": "sonnet",
+      "value": "high",
+      "size": "m",
+      "fixOf": "ui-critic-fase3",
+      "files": [
+        "src/compare.ts",
+        "web/src/app/lib/compare.ts",
+        "web/src/app/containers/CompareContainer.tsx",
+        "test/compare-web.test.ts",
+        "test/history-api.test.ts"
+      ],
+      "verify": "node --import tsx --test test/compare-web.test.ts test/history-api.test.ts",
+      "done": "FIX 3 sisi data: Banding item selesai/batch sama dengan Riwayat (mis. Inti 6/6, bukan 0); nilai yang tak tercatat null dan tampil \"-\"; run belum selesai ditandai untuk label \"Masih jalan\"; tes mencakup run dengan data lengkap dan kosong.",
+      "notes": "asal: ui-critic-fase3 FIX 3 (tinggi)"
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "pf-fe-run-lama-status",
+        "pf-fe-banding-data"
+      ],
+      "criteria": [
+        "F12"
+      ],
+      "context": [
+        "docs/TEMUAN.md#ui-critic-fase3 FIX 2",
+        "docs/PRD.md#F12"
+      ],
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "slice": "fase-3",
+      "id": "pf-fe-judul-run",
+      "title": "Judul run seragam di Riwayat, Run lama, dan Banding dari satu sumber",
+      "type": "fe",
+      "agent": "fe",
+      "model": "sonnet",
+      "value": "mid",
+      "size": "s",
+      "fixOf": "ui-critic-fase3",
+      "files": [
+        "web/src/app/lib/runTitle.ts",
+        "web/src/app/lib/history.ts",
+        "web/src/app/lib/compare.ts",
+        "web/src/app/lib/archiveRun.ts",
+        "test/run-title-web.test.ts"
+      ],
+      "verify": "node --import tsx --test test/run-title-web.test.ts test/history-web.test.ts test/compare-web.test.ts test/archive-run-web.test.ts",
+      "done": "FIX 2: satu fungsi judul run dipakai ketiga layar; run yang sama berjudul sama (\"Lanjut backlog\" vs \"/fullstack-dev:run\" tidak lagi berbeda); tes memeriksa kesamaan judul; tes terkait lulus.",
+      "notes": "asal: ui-critic-fase3 FIX 2. Berbagi berkas dengan dua item sebelumnya, maka needs."
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "pf-ui-desktop-grafik",
+        "pf-ui-desktop-bar"
+      ],
+      "criteria": [
+        "F10"
+      ],
+      "context": [
+        "docs/TEMUAN.md#ui-critic-fase3 FIX 4",
+        "docs/TEMUAN.md#ui-critic-fase3 FIX 5-7",
+        "docs/PRD.md#F10"
+      ],
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "slice": "fase-3",
+      "id": "pf-fe-desktop-data",
+      "title": "Sesi desktop: skala grafik, token dan durasi, nama, dan format path proyek konsisten dari data",
+      "type": "fe",
+      "agent": "fe",
+      "model": "sonnet",
+      "value": "high",
+      "size": "m",
+      "fixOf": "ui-critic-fase3",
+      "files": [
+        "web/src/app/containers/ProjectContainer.tsx",
+        "web/src/app/containers/ChatContainer.tsx",
+        "web/src/app/lib/projectScreen.ts",
+        "web/src/app/lib/projectList.ts",
+        "test/web-lib.test.ts"
+      ],
+      "verify": "node --import tsx --test test/web-lib.test.ts",
+      "done": "FIX 4-7 sisi data: sesi desktop memberi skala stasiun yang sama, token dan durasi berlabel, nama tidak dobel, path proyek satu format di semua layar; kartu izin sesi utama tersambung ke komponen baru; tes lib lulus; tsc web bersih.",
+      "notes": "asal: ui-critic-fase3 FIX 4-7"
+    },
+    {
+      "id": "pf-qa-ulang",
+      "title": "Uji ulang sekali setelah semua perbaikan Fase 3",
+      "type": "qa",
+      "agent": "qa",
+      "status": "todo",
+      "needs": [
+        "pf-kit-health-metrik",
+        "pf-tim-pesan-rusak",
+        "pf-tim-hardcode",
+        "pf-hook-desktop-batas",
+        "pf-delete-run-desktop",
+        "pf-fe-run-lama-status",
+        "pf-ui-riwayat-banding",
+        "pf-ui-desktop-grafik",
+        "pf-ui-desktop-bar",
+        "pf-fe-banding-data",
+        "pf-fe-judul-run",
+        "pf-fe-desktop-data"
+      ],
+      "criteria": [
+        "F1",
+        "F9",
+        "F10",
+        "F12"
+      ],
+      "context": [
+        "docs/bukti/qa-fase3/ringkasan.md"
+      ],
+      "value": "high",
+      "size": "m",
+      "done": "Tes e2e yang gagal (F1-E1, F9-04) hijau, perbaikan ui-critic dan cyber terverifikasi; sisa temuan satu kali: rendah ke TEMUAN.md, tinggi ke checkpoint (aturan 10).",
+      "slice": "fase-3",
+      "model": "sonnet",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "fixOf": "qa-fase3"
     }
   ],
-  "updatedAt": "2026-11-25T05:29:08.001Z"
+  "updatedAt": "2026-11-25T05:45:22.979Z",
+  "milestones": [
+    {
+      "id": "perbaikan",
+      "name": "Perbaikan Fase 3",
+      "kind": "Perbaikan"
+    }
+  ]
 }
