@@ -1,5 +1,5 @@
 // Logika murni run lama baca saja (/riwayat/:runId): data RunDetail -> props tampilan (UX T7, PRD F12).
-import { countTokens } from '../../../../src/contract/common.js';
+import { countTokens, TERMINAL_STATUSES } from '../../../../src/contract/common.js';
 import type { Batch, AgentActivity } from '../../../../src/contract/messages.js';
 import type { Evidence } from '../../../../src/contract/evidence.js';
 import type { Run } from '../../../../src/contract/runs.js';
@@ -68,3 +68,16 @@ export const isNotFound = (e: unknown): boolean => (e as { status?: number } | n
 export const freezeCards = (items: PanelItem[]): PanelItem[] =>
   items.map((it) => (('resolved' in it || it.kind === 'permission' || it.kind === 'question' || it.kind === 'milestone' || it.kind === 'decision') && !(it as { resolved?: unknown }).resolved
     ? { ...it, resolved: { text: 'Tidak dijawab di run ini', tone: 'cancel' as const } } : it) as PanelItem);
+
+type Settled = { run: Run; activities: AgentActivity[]; messages: { state: string | null }[] };
+
+/** Run lama tidak punya status hidup (PRD F12): run non-final jadi Terhenti, agent Jalan jadi status akhir run (Gagal bila run gagal/terputus), pertanyaan pending tidak lagi menunggu. */
+export function settleArchive<T extends Settled>(d: T): T {
+  const terminal = TERMINAL_STATUSES.includes(d.run.status);
+  const run = terminal ? d.run : { ...d.run, status: 'stopped' as const, pending: 0 };
+  const failed = run.status === 'failed' || run.status === 'disconnected';
+  const activities = d.activities.map((a) => (a.status === 'running' ? { ...a, status: failed ? 'failed' as const : 'done' as const } : a));
+  // 'cancelled' = nilai state yang sudah ada di kontrak Message untuk pertanyaan yang tak lagi bisa dijawab.
+  const messages = d.messages.map((m) => (m.state === 'pending' ? { ...m, state: 'cancelled' as const } : m));
+  return { ...d, run: { ...run, pending: 0 }, activities, messages };
+}
