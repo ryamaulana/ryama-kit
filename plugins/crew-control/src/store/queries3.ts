@@ -107,6 +107,7 @@ export function searchRuns(db: DatabaseSync, f: RunSearch): { id: string; starte
 export function deleteRun(db: DatabaseSync, id: string): void {
   db.exec('BEGIN');
   try {
+    db.prepare('UPDATE items SET done_batch_id = NULL WHERE done_batch_id IN (SELECT id FROM batches WHERE run_id = ?)').run(id); // sebelum batch dihapus
     for (const t of ['events', 'messages', 'sessions', 'batches', 'agent_activity', 'notifications']) db.prepare(`DELETE FROM ${t} WHERE run_id = ?`).run(id);
     db.prepare('UPDATE milestones SET run_id = NULL WHERE run_id = ?').run(id);
     db.prepare('DELETE FROM runs WHERE id = ?').run(id);
