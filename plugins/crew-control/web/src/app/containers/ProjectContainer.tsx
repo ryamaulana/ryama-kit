@@ -12,6 +12,7 @@ import { useRunStream } from '../hooks/useRunStream.js';
 import { agentStates } from '../lib/agentStates.js';
 import { agentRows, isDesktopRun, phaseOf, sessionTeam, SESSION_NOTE, topBarStats } from '../lib/projectScreen.js';
 import { canContinue, topBarStatusText } from '../lib/answers.js';
+import { displayPath } from '../lib/projectList.js';
 import { allowedActions } from '../lib/runState.js';
 import { toDetailData } from '../lib/agentDetail.js';
 import type { AgentDetail as AgentDetailResp } from '../../../../src/contract/messages.js';
@@ -76,11 +77,11 @@ export function ProjectContainer() {
     );
   }
   if (!project.latestRunId) {
-    return <><PageHead title={project.name} sub={project.relPath} subMono /><p>Belum ada run di proyek ini.</p><Link to={`/baru?folder=${encodeURIComponent(project.path)}`}>Mulai run baru</Link></>;
+    return <><PageHead title={project.name} sub={displayPath(project.relPath)} subMono /><p>Belum ada run di proyek ini.</p><Link to={`/baru?folder=${encodeURIComponent(project.path)}`}>Mulai run baru</Link></>;
   }
   if (!run) {
     return (
-      <><PageHead title={project.name} sub={project.relPath} subMono />
+      <><PageHead title={project.name} sub={displayPath(project.relPath)} subMono />
         <p role="status">{status === 'reconnecting' ? 'Menyambung ulang ke server…' : 'Memuat run…'}</p></>
     );
   }
@@ -106,7 +107,7 @@ export function ProjectContainer() {
       {mobile ? (
         <MobileProjectView variant={desktop ? 'desktop' : 'live'}
         topBar={{
-          name: project.name, path: project.relPath, phase,
+          name: project.name, path: displayPath(project.relPath), phase,
           statusText: topBarStatusText(run, project.limitResetAt),
           milestone, freeText: milestone || desktop ? undefined : command, command, onBack: () => navigate('/'),
           tokens: stats.tokens, duration: stats.duration, waiting: stats.waiting,
@@ -128,7 +129,7 @@ export function ProjectContainer() {
       ) : (
       <ProjectView variant={desktop ? 'desktop' : 'live'}
         topBar={{
-          name: project.name, path: project.relPath, phase,
+          name: project.name, path: displayPath(project.relPath), phase,
           statusText: topBarStatusText(run, project.limitResetAt),
           milestone, freeText: milestone || desktop ? undefined : command, command, onBack: () => navigate('/'),
           tokens: stats.tokens, duration: stats.duration, waiting: stats.waiting,
