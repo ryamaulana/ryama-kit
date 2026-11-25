@@ -11,15 +11,15 @@ FigCraft = aplikasi desain open source (storytold/figcraft, status alpha) yang d
 Build (be, fe, ui-designer di aplikasi) baru dimulai setelah keduanya Approved.
 
 ## Server MCP
-- `figcraft-live`: menempel ke aplikasi yang dibuka pemilik (`figcraft --control 47800`), pemilik melihat layar bergerak. **Utamakan ini** bila tool-nya ada dan menjawab.
+- `figcraft-live`: menempel ke aplikasi FigCraft (`--control 47800`), pemilik melihat layar bergerak. Didaftarkan lewat pembungkus kit `scripts/figcraft-live.js`, yang **membuka FigCraft sendiri** saat sesi mulai bila belum terbuka; pemilik tidak perlu membukanya manual. **Utamakan ini** bila tool-nya ada dan menjawab.
 - `figcraft`: headless, tanpa jendela.
-- `figcraft-live` hanya tersambung bila aplikasi sudah terbuka dengan `--control 47800` SEBELUM sesi Claude Code dimulai, atau setelah pemilik menekan Reconnect di `/mcp`. Agent tidak bisa menyambung ulang MCP sendiri.
+- MCP tersambung saat sesi mulai. Agent tidak bisa menyambung ulang MCP sendiri; bila `figcraft-live` gagal di tengah sesi, agent membuka aplikasinya lewat shell (langkah Cek live 2) dan pemilik cukup menekan Reconnect.
 - **Cek live (orkestrator, sebelum mendelegasikan pekerjaan FigCraft; lihat bagian "Cek live").** Subagent tidak bertanya ke pemilik: ia memakai `figcraft-live` bila menjawab, selain itu `figcraft`.
 - Cek di awal dengan satu panggilan murah (`list_commands {filter: "template"}`) ke `figcraft-live`, bila gagal ke `figcraft`. Keduanya tidak ada atau gagal: BERHENTI dan lapor ke pemilik ("FigCraft belum tersambung, cek `claude mcp list`"). Jangan diam-diam beralih ke mockup HTML.
 
 ## Cek live (dijalankan orkestrator)
 1. Panggil `list_commands {filter: "template"}` ke `figcraft-live`. Menjawab: lanjut, sebut "mode live" di ringkasan.
-2. Tidak menjawab dan sesi bukan `--crew`/tanpa pemilik: tanya lewat AskUserQuestion: "FigCraft belum terbuka untuk mode live. Buka FigCraft dengan `figcraft.exe --control 47800`, lalu ketik `/mcp` -> figcraft-live -> Reconnect." Opsi: "Sudah dibuka dan reconnect (rekomendasi)" / "Pakai headless saja". Boleh membantu membuka aplikasinya lewat Bash bila pemilik meminta (`start "" "<folder FigCraft>\figcraft.exe" --control 47800`); reconnect tetap oleh pemilik.
+2. Tidak menjawab dan sesi bukan `--crew`/tanpa pemilik: **buka aplikasinya sendiri**, jangan menyuruh pemilik. Windows (Bash tool): `powershell -NoProfile -Command "if (-not (Get-NetTCPConnection -LocalPort 47800 -State Listen -ErrorAction SilentlyContinue)) { Start-Process -FilePath $(if ($env:FIGCRAFT_EXE) { $env:FIGCRAFT_EXE } else { 'C:\Program Files\ArtCraft\FigCraft\figcraft.exe' }) -ArgumentList '--control','47800' }"` lalu tunggu sampai port 47800 terbuka (satu perintah dengan batas ~30 dtk, tanpa polling berulang). macOS/Linux: `figcraft --control 47800 &`. Setelah itu satu AskUserQuestion: "FigCraft sudah aku buka. Ketik `/mcp` -> figcraft-live -> Reconnect supaya kamu bisa melihat layarnya bergerak." Opsi: "Sudah reconnect (rekomendasi)" / "Pakai headless saja". Bila pemilik belum mendaftarkan pembungkus kit, sebut sekali perintah pendaftarannya (lihat README kit, bagian FigCraft) supaya berikutnya tanpa reconnect.
 3. "Sudah": cek sekali lagi (langkah 1). Masih gagal: sebut satu baris, lanjut headless. "Headless": lanjut headless; pemilik melihat hasil dari file `.figcraft` dan ekspor PNG.
 4. Mode `--crew` atau pemilik tidak ada: langsung headless, jangan bertanya.
 - Mode live: panggilan yang gagal karena koneksi TIDAK diulang otomatis, karena aplikasi mungkin sudah menerapkannya. Periksa dokumen (`inspect_document`) dulu sebelum mengulang edit.

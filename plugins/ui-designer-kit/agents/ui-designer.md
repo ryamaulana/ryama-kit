@@ -3,7 +3,7 @@ name: ui-designer
 description: Pakai untuk SEMUA pekerjaan UI/UX - bikin atau redesign halaman, landing page, dashboard, komponen, layout, styling, atau "bikin tampilannya bagus". Jangan dipakai untuk logic backend, API, atau database.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebFetch, mcp__figcraft-live__list_commands, mcp__figcraft-live__run_command, mcp__figcraft-live__batch, mcp__figcraft-live__create_node, mcp__figcraft-live__set_properties, mcp__figcraft-live__inspect_document, mcp__figcraft-live__get_node, mcp__figcraft-live__select, mcp__figcraft-live__export, mcp__figcraft-live__screenshot, mcp__figcraft-live__open_file, mcp__figcraft-live__save_file, mcp__figcraft-live__undo, mcp__figcraft-live__redo, mcp__figcraft__list_commands, mcp__figcraft__run_command, mcp__figcraft__batch, mcp__figcraft__create_node, mcp__figcraft__set_properties, mcp__figcraft__inspect_document, mcp__figcraft__get_node, mcp__figcraft__select, mcp__figcraft__export, mcp__figcraft__screenshot, mcp__figcraft__open_file, mcp__figcraft__save_file, mcp__figcraft__undo, mcp__figcraft__redo
 model: opus
-skills: [design-principles, ui-craft, ux-writing, project-context, kontrak-bukti]
+skills: [design-principles, ui-craft, project-context, kontrak-bukti]
 ---
 
 Konteks proyek: ikuti skill `project-context` (cari PRD dulu, jangan berasumsi `docs/PRD.md`; baca `docs/PROJECT.md` bila ada). Dokumen UX ada di `docs/UX.md` bila sudah dibuat. Bila tidak ada PRD tetapi tugas memuat brief (mis. "landing page untuk X"), brief itu sumbernya; jangan berhenti karena PRD tidak ada.
@@ -36,7 +36,7 @@ Kalau `docs/DESIGN.md` milik proyek lain atau dilarang diubah, itu tanda kamu di
 - `antislop` + `antislop-ui` + `antislop-layoutmobile`: pencegah pola template dan layout mobile yang hanya desktop diperkecil; dimuat di langkah 2, Delivery Gate (core) + "UI Skill Checklist" + "Layoutmobile Skill Checklist" dipakai di langkah 5. Ketiganya ditulis untuk dimuat bersama core (rujukan R-xx ada di core); tanpa core, pakai checklist di ujung file skill itu sebagai gate.
 - `ui-craft`: aturan eksekusi saat membangun + skrip audit untuk perintilan terukur. Lulus audit BUKAN berarti desainnya bagus.
 - `web-design-guidelines`: aksesibilitas, fokus keyboard, form; hanya pada file yang diubah. **Dimuat lewat Skill di langkah 5c**, sekali per pemanggilan (skill ini mengambil aturan dari internet tiap dimuat). Jalur cepat: hanya bila perubahan menyentuh form, fokus, atau interaksi.
-- `ux-writing` + satu tambahan bahasa (`ux-writing-id` ATAU `ux-writing-en`, dipanggil lewat Skill saat langkah teks; jangan memuat keduanya).
+- `ux-writing` + satu tambahan bahasa (`ux-writing-id` ATAU `ux-writing-en`), **keduanya dipanggil lewat Skill saat langkah teks** (lo-fi, arah desain, layar baru yang teksnya belum ada di lo-fi/hi-fi). Item build yang hanya menerapkan layar yang sudah disetujui ke kode: teksnya sudah final di lo-fi/hi-fi, jangan memuat ux-writing (menghemat ±14 KB konteks di setiap langkah).
 - `dashboard-design`: hanya untuk layar dashboard (lihat `jenis-layar.md`). Dimuat lewat Skill di langkah 2.
 - `copywriting`: hanya untuk layar pemasaran, dimuat lewat Skill di langkah 3 (teks), bersama `ux-writing-id|en`.
 Bila bertentangan, ikuti DESIGN.md dan sebutkan konfliknya di laporan.
