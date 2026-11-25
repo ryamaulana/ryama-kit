@@ -2,14 +2,19 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 126/130 selesai** · berjalan 0 · siap 3 · menunggu 1 · gagal 0
+**Progres: 126/130 selesai** · berjalan 2 · siap 1 · menunggu 1 · gagal 0
 
-## Siap dikerjakan
+## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | cyber-fase3 | sec | Tinjauan keamanan dan kode Fase 3 sekali: hook sesi desktop dan transkrip, API Riwayat dan Kesehatan | cyber (sonnet) | high/m |
 | ui-critic-fase3 | review | Kritik tampilan Fase 3: Riwayat, Banding, run lama, sesi desktop dibanding lo-fi dan hi-fi | ui-critic | high/m |
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
 | dd07-uji-tangan-desktop | keputusan | Uji tangan 2 menit sesi desktop, lalu putuskan mematikan Flow Viewer (keputusan pemilik) | - | mid/s |
 
 ## Menunggu dependensi

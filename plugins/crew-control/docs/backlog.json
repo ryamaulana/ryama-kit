@@ -2549,7 +2549,7 @@
       "title": "Tinjauan keamanan dan kode Fase 3 sekali: hook sesi desktop dan transkrip, API Riwayat dan Kesehatan",
       "type": "sec",
       "agent": "cyber",
-      "status": "todo",
+      "status": "running",
       "needs": [
         "dd03-izin-desktop",
         "rw01-api-riwayat",
@@ -2568,7 +2568,9 @@
       "slice": "fase-3",
       "notes": "[Fase 3] Pengganti sc06-push.",
       "model": "sonnet",
-      "origin": "asli"
+      "origin": "asli",
+      "attempts": 1,
+      "startedAt": "2026-11-25T05:26:37.992Z"
     },
     {
       "id": "audit-akhir",
@@ -5072,7 +5074,7 @@
       "finishedAt": "2026-11-24T17:44:27.280Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "rw03c-fe-banding",
         "rw03b-fe-run-lama",
@@ -5104,7 +5106,9 @@
       "origin": "asli",
       "slice": "fase-3",
       "done": "Laporan kritik semua layar Fase 3 vs lo-fi (field, aksi, state) dan hi-fi kunci sejenis; temuan tinggi jadi item Perbaikan.",
-      "notes": "[Fase 3] Satu kritikus untuk semua layar baru (aturan 4). Item verifikasi baru: perlu konfirmasi pemilik."
+      "notes": "[Fase 3] Satu kritikus untuk semua layar baru (aturan 4). Item verifikasi baru: perlu konfirmasi pemilik.",
+      "attempts": 1,
+      "startedAt": "2026-11-25T05:26:38.244Z"
     },
     {
       "status": "done",
@@ -5137,5 +5141,5 @@
       "finishedAt": "2026-11-24T17:31:12.712Z"
     }
   ],
-  "updatedAt": "2026-11-25T05:26:37.092Z"
+  "updatedAt": "2026-11-25T05:26:38.249Z"
 }
