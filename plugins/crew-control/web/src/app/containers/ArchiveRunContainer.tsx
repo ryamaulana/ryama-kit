@@ -15,7 +15,7 @@ import { useIsMobile } from '../hooks/useIsMobile.js';
 import { useProjects } from '../hooks/useProjects.js';
 import { agentStates } from '../lib/agentStates.js';
 import { toDetailData } from '../lib/agentDetail.js';
-import { agentNames, archiveBanner, batchRows, evidenceRows, freezeCards, isNotFound, runFacts } from '../lib/archiveRun.js';
+import { agentNames, archiveBanner, batchRows, evidenceRows, freezeCards, isNotFound, runFacts, settleArchive } from '../lib/archiveRun.js';
 import { panelItems, topBarStatusText } from '../lib/answers.js';
 import { formatDuration, formatTokens, countTokens } from '../lib/format.js';
 import { agentRows, phaseOf, sessionTeam } from '../lib/projectScreen.js';
@@ -47,7 +47,7 @@ export function ArchiveRunContainer() {
     return <><PageHead title="Run lama" /><div role="alert"><p>{q.error.message}</p><button type="button" className="btn" onClick={() => q.refetch()}>Coba lagi</button></div></>;
   }
 
-  const { run, messages, batches, milestone, activities, isLatest } = d;
+  const { run, messages, batches, milestone, activities, isLatest } = settleArchive(d);
   const project = board?.projects.find((p) => p.path === run.project);
   const latestHref = project ? `/proyek/${project.id}` : null;
   const banner = archiveBanner(isLatest, latestHref);
