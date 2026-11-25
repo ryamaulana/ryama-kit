@@ -1,0 +1,4 @@
+{ "item": "pf-hook-desktop-batas", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/pf-hook-desktop-batas/alur.mmd", "caption": "Alur penjaga /hook/desktop: peer, Host loopback, header proksi, batas laju, dan batas tahanan izin." },
+  { "kind": "tests", "path": "docs/bukti/pf-hook-desktop-batas/tes.json", "caption": "Tes penjaga baru dan tes desktop lama lulus 18 dari 18." }
+]}
