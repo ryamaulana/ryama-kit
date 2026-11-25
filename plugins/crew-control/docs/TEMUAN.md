@@ -46,3 +46,4 @@
 2026-11-25 | pf-qa-ulang | e2e F4-08 (tests/e2e/f4-layar.spec.ts:115) usang: tautan 'Mulai run' sengaja membawa ?folder=; perbarui assertion | rendah
 2026-11-25 | pf-qa-ulang | e2e F8-03 (fase2.spec.ts:251): item be dd01-plugin-hook tanpa docs/bukti/dd01-plugin-hook (item tak mengubah berkas); perlu bukti mermaid atau pengecualian di tes | sedang
 2026-11-25 | pf-qa-ulang | e2e F1-E2 flaky di suite penuh (lulus saat diulang sendiri); penyebab belum diselidiki | rendah
+2026-11-25 | pf-qa-ulang | KEPUTUSAN PEMILIK: 3 sisa uji ulang (F4-08, F8-03, F1-E2) diparkir ke fase berikutnya; tidak jadi item | rendah

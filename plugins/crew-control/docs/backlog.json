@@ -2579,7 +2579,7 @@
       "title": "Audit akhir keamanan dan kualitas kode",
       "type": "audit-akhir",
       "agent": "cyber",
-      "status": "todo",
+      "status": "running",
       "needs": [
         "qa-fase3",
         "cyber-fase3",
@@ -2598,7 +2598,9 @@
       "slice": "fase-3",
       "model": "opus",
       "notes": "[Fase 3] Opsional di ujung, bila pemilik ingin rilis. l diizinkan: audit seluruh repo satu kali oleh opus, tidak dipecah per seam karena membaca seluruh repo.",
-      "origin": "asli"
+      "origin": "asli",
+      "attempts": 1,
+      "startedAt": "2026-11-25T06:35:26.990Z"
     },
     {
       "status": "done",
@@ -5651,7 +5653,7 @@
       "finishedAt": "2026-11-25T06:34:24.700Z"
     }
   ],
-  "updatedAt": "2026-11-25T06:34:24.705Z",
+  "updatedAt": "2026-11-25T06:35:26.993Z",
   "milestones": [
     {
       "id": "perbaikan",

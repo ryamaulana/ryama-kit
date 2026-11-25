@@ -2,13 +2,18 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 141/143 selesai** · berjalan 0 · siap 2 · menunggu 0 · gagal 0
+**Progres: 141/143 selesai** · berjalan 1 · siap 1 · menunggu 0 · gagal 0
+
+## Berjalan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
+| audit-akhir | audit-akhir | Audit akhir keamanan dan kualitas kode | cyber (opus) | low/l |
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| audit-akhir | audit-akhir | Audit akhir keamanan dan kualitas kode | cyber (opus) | low/l |
 | dd07-uji-tangan-desktop | keputusan | Uji tangan 2 menit sesi desktop, lalu putuskan mematikan Flow Viewer (keputusan pemilik) | - | mid/s |
 
 ## Selesai
