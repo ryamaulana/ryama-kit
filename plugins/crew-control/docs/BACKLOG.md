@@ -2,25 +2,14 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 140/143 selesai** · berjalan 1 · siap 1 · menunggu 1 · gagal 0
-
-## Berjalan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| pf-qa-ulang | qa | Uji ulang sekali setelah semua perbaikan Fase 3 | qa (sonnet) | high/m |
+**Progres: 141/143 selesai** · berjalan 0 · siap 2 · menunggu 0 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
+| audit-akhir | audit-akhir | Audit akhir keamanan dan kualitas kode | cyber (opus) | low/l |
 | dd07-uji-tangan-desktop | keputusan | Uji tangan 2 menit sesi desktop, lalu putuskan mematikan Flow Viewer (keputusan pemilik) | - | mid/s |
-
-## Menunggu dependensi
-
-| ID | Judul | Menunggu |
-|---|---|---|
-| audit-akhir | Audit akhir keamanan dan kualitas kode | pf-qa-ulang |
 
 ## Selesai
 
@@ -166,6 +155,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | pf-fe-banding-data | Banding dan Riwayat menampilkan angka yang sama: item selesai dan batch dihitung benar, data tak tercatat "-" | compare-web+history-api 12 lulus, npm test 404 lulus, tsc bersih; docs/bukti/pf-fe-banding-data/bukti.json |
 | pf-fe-judul-run | Judul run seragam di Riwayat, Run lama, dan Banding dari satu sumber | run-title-web+archive-run-web 10 lulus, npm test 411 lulus, tsc web bersih |
 | pf-fe-desktop-data | Sesi desktop: skala grafik, token dan durasi, nama, dan format path proyek konsisten dari data | web-lib.test 41 lulus, npm test 411 lulus, tsc bersih (displayPath, token '–', 'Izin · sesi utama'; tanpa screenshot) |
+| pf-qa-ulang | Uji ulang sekali setelah semua perbaikan Fase 3 | e2e penuh 90 lulus 3 gagal; F1-E1 dan F9-04 lulus; sisa: F4-08 tes usang, F8-03 dd01 tanpa bukti, F1-E2 flaky; docs/bukti/pf-qa-ulang/bukti.json |
 
 ## Ide / nanti (diparkir, belum dikerjakan)
 

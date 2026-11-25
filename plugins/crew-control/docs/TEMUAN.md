@@ -43,3 +43,6 @@
 2026-11-25 | pf-tim-pesan-rusak | pesan tim rusak di Kesehatan kit memakai slot error dengan tombol 'Coba lagi' yang memuat ulang angka, bukan config (perlu perubahan KitHealthView/ui); tests/test-results dilacak git dan berubah tiap e2e (sebaiknya diabaikan) | rendah
 2026-11-25 | pf-fe-desktop-data | path di history.ts, compare.ts, ReviewContainer.tsx belum lewat displayPath; kartu non-izin ikut berlabel 'sesi utama' di desktop; tanpa screenshot/bukti.json | rendah
 2026-11-25 | pf-fe-judul-run | respons run lama dari server belum dipastikan membawa title (bila tidak, jatuh ke prompt 80 huruf); tak ada tes dengan respons asli | rendah
+2026-11-25 | pf-qa-ulang | e2e F4-08 (tests/e2e/f4-layar.spec.ts:115) usang: tautan 'Mulai run' sengaja membawa ?folder=; perbarui assertion | rendah
+2026-11-25 | pf-qa-ulang | e2e F8-03 (fase2.spec.ts:251): item be dd01-plugin-hook tanpa docs/bukti/dd01-plugin-hook (item tak mengubah berkas); perlu bukti mermaid atau pengecualian di tes | sedang
+2026-11-25 | pf-qa-ulang | e2e F1-E2 flaky di suite penuh (lulus saat diulang sendiri); penyebab belum diselidiki | rendah

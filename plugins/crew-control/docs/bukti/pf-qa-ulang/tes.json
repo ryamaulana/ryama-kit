@@ -1,0 +1,1 @@
+{"passed":90,"failed":3,"skipped":0,"command":"npx playwright test --reporter=line (di tests/, port 4791, DB sementara)","files":["tests/e2e/fase3.spec.ts","tests/e2e/f4-layar.spec.ts","tests/e2e/fase2.spec.ts"]}

@@ -5613,7 +5613,7 @@
       "title": "Uji ulang sekali setelah semua perbaikan Fase 3",
       "type": "qa",
       "agent": "qa",
-      "status": "running",
+      "status": "done",
       "needs": [
         "pf-kit-health-metrik",
         "pf-tim-pesan-rusak",
@@ -5646,10 +5646,12 @@
       "origin": "perbaikan",
       "fixOf": "qa-fase3",
       "attempts": 1,
-      "startedAt": "2026-11-25T06:26:01.653Z"
+      "startedAt": "2026-11-25T06:26:01.653Z",
+      "evidence": "e2e penuh 90 lulus 3 gagal; F1-E1 dan F9-04 lulus; sisa: F4-08 tes usang, F8-03 dd01 tanpa bukti, F1-E2 flaky; docs/bukti/pf-qa-ulang/bukti.json",
+      "finishedAt": "2026-11-25T06:34:24.700Z"
     }
   ],
-  "updatedAt": "2026-11-25T06:26:01.657Z",
+  "updatedAt": "2026-11-25T06:34:24.705Z",
   "milestones": [
     {
       "id": "perbaikan",
