@@ -5146,7 +5146,7 @@
       "finishedAt": "2026-11-24T17:31:12.712Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F9"
@@ -5173,7 +5173,9 @@
       ],
       "verify": "node --import tsx --test test/kit-health-web.test.ts",
       "done": "F9-04: buildMetrics memakai tokensPerMilestone/revisions/backlogGrowth dari /api/kit-health (bukan value:null); Waktu menunggu membaca ownerWaitMs, bukan waitMs; grafik di KitHealthContainer berisi series dari API; layar tidak lagi selalu \"belum ada data\" bila API punya data; tes web lulus dan e2e F9-04 hijau.",
-      "notes": "asal: qa-fase3 (GAP F9-04, tinggi)"
+      "notes": "asal: qa-fase3 (GAP F9-04, tinggi)",
+      "attempts": 1,
+      "startedAt": "2026-11-25T06:00:55.447Z"
     },
     {
       "status": "todo",
@@ -5611,7 +5613,7 @@
       "fixOf": "qa-fase3"
     }
   ],
-  "updatedAt": "2026-11-25T06:00:54.843Z",
+  "updatedAt": "2026-11-25T06:00:55.451Z",
   "milestones": [
     {
       "id": "perbaikan",
