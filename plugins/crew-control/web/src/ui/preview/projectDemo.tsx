@@ -199,7 +199,7 @@ function VariantChat({ history, agentId, tabs }: { history: boolean; agentId: st
   return (
     <ChatPanel
       tabs={tabs} tab={tab} onTabChange={setTab} items={items} actions={actions} waiting={waiting}
-      readOnly={history ? 'Tanpa kotak ketik dan tombol jawab.' : undefined} noAlways={!history}
+      readOnly={history ? 'Tidak bisa dikirimi pesan atau jawaban.' : undefined} noAlways={!history}
       composer={{ mode: history ? 'done' : 'desktop', value: '', onChange: noop, onSend: noop }}
       detail={<AgentDetail agent={agentData[agentId ?? 'fe'] ?? null} />}
     />
@@ -270,7 +270,7 @@ function VariantDemo({ keadaan, mobile }: { keadaan: string; mobile: boolean }) 
         agents={{ agents: doneAgents, selectedId: sel, onSelect: setSel, heading: 'Agent (6)', teamNote: note }}
         defaultTab="batch"
         tabs={[
-          { id: 'peta', label: 'Peta akhir', content: <><div className="pv-map__canvas"><DoneMap /></div><p className="pv-map__caption">Peta akhir: keadaan akhir run, tanpa kereta bergerak.</p></> },
+          { id: 'peta', label: 'Peta akhir', content: <><div className="pv-map__canvas"><DoneMap /></div><p className="pv-map__caption">Keadaan akhir run.</p></> },
           { id: 'batch', label: 'Riwayat batch', content: <BatchHistory rows={batchRows} note="Token = masuk + keluar + cache tulis." /> },
           { id: 'bukti', label: 'Bukti', content: <EvidenceList rows={evidenceRows} /> },
         ]}
@@ -285,16 +285,14 @@ function VariantDemo({ keadaan, mobile }: { keadaan: string; mobile: boolean }) 
     onStopRequest: () => setStopOpen(true), onStopCancel: () => setStopOpen(false),
     onStopConfirm: () => { setStopOpen(false); setPhase('stopped'); },
   };
-  const note = <>Sesi desktop: satu sesi utama,<br />tanpa milestone dan tim.</>;
   if (mobile) {
-    return <MobileProjectView variant="desktop" phase={phase} topBar={topBar} agents={{ agents: sessionAgents, teamNote: note }} chat={<VariantChat history={false} agentId={null} tabs={false} />} />;
+    return <MobileProjectView variant="desktop" phase={phase} topBar={topBar} agents={{ agents: sessionAgents }} chat={<VariantChat history={false} agentId={null} tabs={false} />} />;
   }
   return (
     <ProjectView
       variant="desktop" phase={phase} topBar={topBar}
-      agents={{ agents: sessionAgents, selectedId: sel, onSelect: setSel, heading: 'Agent (3)', teamNote: note }}
+      agents={{ agents: sessionAgents, selectedId: sel, onSelect: setSel, heading: 'Agent (3)' }}
       mapTitle="Agent sesi" mapNote="Sesi utama dan 2 subagent" map={<SessionMap />}
-      mapCaption="Tanpa milestone, batch, dan timeline untuk sesi desktop."
       chat={<VariantChat history={false} agentId={sel} tabs />}
     />
   );

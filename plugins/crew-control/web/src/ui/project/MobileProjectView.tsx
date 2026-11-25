@@ -8,7 +8,7 @@ import './MobileProjectView.css';
 export interface MobileProjectViewProps {
   /** Kepala 2 baris + garis progres; `onBack` menampilkan tombol kembali 44. */
   topBar: TopBarProps;
-  /** Baris "Agent: 1 butuh kamu · 2 jalan"; tanpa `onSelect` daftarnya hanya status (tanpa tab Detail di HP). */
+  /** Baris "Agent: 2 jalan · 1 butuh kamu"; tanpa `onSelect` daftarnya hanya status (tanpa tab Detail di HP). */
   agents: Pick<AgentStripProps, 'agents' | 'teamNote'>;
   /** Isi Chat: `<ChatPanel tabs={false} … />`. Dengan `tabs`, ini menjadi isi tab Chat. */
   chat: ReactNode;

@@ -28,7 +28,9 @@
 .topbar .pips li { width: var(--sp-8); height: var(--sp-8); }
 .topbar__progress-text { white-space: nowrap; color: var(--text-2); }
 .topbar__progress-text b { color: var(--text); font-weight: var(--fw-semibold); }
-.topbar__meta { display: flex; gap: var(--sp-12); color: var(--text-2); white-space: nowrap; }
+.topbar__meta { display: flex; gap: var(--sp-24); margin: 0; white-space: nowrap; }
+.topbar__meta dt { font-size: var(--fs-12); color: var(--text-3); }
+.topbar__meta dd { margin: 0; font-weight: var(--fw-semibold); }
 .topbar__waiting {
   display: inline-flex; align-items: center; gap: var(--sp-8); border: 0; background: none; cursor: pointer;
   color: var(--ask); font-weight: var(--fw-semibold); padding: var(--sp-4) var(--sp-8); margin: 0 calc(var(--sp-8) * -1);

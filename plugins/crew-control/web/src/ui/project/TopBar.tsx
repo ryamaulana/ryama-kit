@@ -45,6 +45,16 @@ export interface TopBarProps {
   children?: ReactNode;
 }
 
+/** Nilai token tanpa kata "token" (labelnya sudah "Token"). */
+const bare = (t: string) => t.replace(/\s*token$/i, '');
+/** Path tanpa segmen terakhir bila sama dengan nama (nama sudah jadi judul, jangan dobel). */
+function parentPath(path: string | undefined, name: string) {
+  if (!path) return undefined;
+  const parts = path.split('›').map((x) => x.trim()).filter(Boolean);
+  if (parts[parts.length - 1] === name) parts.pop();
+  return parts.length ? parts.join(' › ') : undefined;
+}
+
 const PHASE_TEXT: Record<RunPhase, string> = { run: 'Jalan', paused: 'Dijeda', stopped: 'Dihentikan', ask: 'Butuh kamu', done: 'Selesai' };
 const PHASE_DOT: Record<RunPhase, AgentStatus | 'paused' | 'stopped'> = { run: 'run', paused: 'paused', stopped: 'stopped', ask: 'ask', done: 'done' };
 
@@ -67,6 +77,7 @@ export function TopBar(p: TopBarProps) {
   }, [p.stopOpen]);
 
   const m = p.milestone;
+  const shownPath = parentPath(p.path, p.name);
   const stopped = p.phase === 'stopped';
   const progressText = m
     ? `${m.name} · ${m.done}/${m.total} item${m.batch ? ` · ${m.batch}` : ''}`
@@ -84,7 +95,7 @@ export function TopBar(p: TopBarProps) {
           </a>
         )}
         <h1 title={p.command}>{p.name}</h1>
-        {p.path && !p.parentName && <span className="topbar__path">{p.path}</span>}
+        {shownPath && !p.parentName && <span className="topbar__path">{shownPath}</span>}
         {p.sampleLabel && <span className="topbar__sample">{p.sampleLabel}</span>}
       </div>
       <span className="topbar__status">
@@ -106,10 +117,10 @@ export function TopBar(p: TopBarProps) {
         </dl>
       )}
       {!p.facts && (p.tokens || p.duration) && (
-        <div className="topbar__meta">
-          {p.tokens && <span>{p.tokens}</span>}
-          {p.duration && <span>{p.duration}</span>}
-        </div>
+        <dl className="topbar__meta">
+          {p.tokens && <div><dt>Token</dt><dd>{bare(p.tokens)}</dd></div>}
+          {p.duration && <div><dt>Durasi</dt><dd>{p.duration}</dd></div>}
+        </dl>
       )}
       {!!p.waiting && (
         <button type="button" className="topbar__waiting" onClick={p.onJumpWaiting}>
