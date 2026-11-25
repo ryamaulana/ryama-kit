@@ -1,0 +1,148 @@
+[
+  {
+    "viewport": {
+      "w": 375,
+      "h": 812
+    },
+    "counts": {
+      "high": 0,
+      "medium": 0,
+      "low": 1
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        13,
+        14,
+        16,
+        18
+      ],
+      "keluargaHuruf": [
+        "Overpass"
+      ],
+      "nilaiSpasi": 4,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [
+        4,
+        8
+      ],
+      "bayangan": 0,
+      "warnaTeks": 6,
+      "tombolSolidDiLayarPertama": 2,
+      "elemenTerkuat": [
+        "span \"Bash: git status\"",
+        "h1 \"flow-viewer\"",
+        "h2.vh \"Chat\""
+      ],
+      "tepiKiriTerbanyak": [
+        "16px(7)",
+        "34px(5)",
+        "40px(4)",
+        "326px(2)",
+        "0px(1)",
+        "8px(1)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 3,
+      "jumlahSvg": 11,
+      "warnaAksen": 2,
+      "grupKartuSeragam": 0,
+      "jumlahKartuSeragam": 0,
+      "kandidatFokus": [
+        "span \"Bash: git status\"",
+        "h1 \"flow-viewer\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 0,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: span \"Bash: git status\" vs h1 \"flow-viewer\""
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "counts": {
+      "high": 0,
+      "medium": 0,
+      "low": 2
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        13,
+        14,
+        16,
+        18
+      ],
+      "keluargaHuruf": [
+        "Overpass"
+      ],
+      "nilaiSpasi": 5,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [
+        4,
+        8
+      ],
+      "bayangan": 0,
+      "warnaTeks": 6,
+      "tombolSolidDiLayarPertama": 3,
+      "elemenTerkuat": [
+        "span \"Bash: git status\"",
+        "h1 \"flow-viewer\"",
+        "h2.vh \"Chat\""
+      ],
+      "tepiKiriTerbanyak": [
+        "96px(6)",
+        "1100px(6)",
+        "1082px(5)",
+        "254px(2)",
+        "328px(2)",
+        "872px(2)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 3,
+      "jumlahSvg": 12,
+      "warnaAksen": 2,
+      "grupKartuSeragam": 0,
+      "jumlahKartuSeragam": 0,
+      "kandidatFokus": [
+        "span \"Bash: git status\"",
+        "h1 \"flow-viewer\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 0,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "tombol 6 kata (ideal 1-3): \"sesi utamaseButuh kamuIzin Bash git status\"",
+        "at": "button.agent \"sesi utamaseButuh kamuIzin B\""
+      },
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: span \"Bash: git status\" vs h1 \"flow-viewer\""
+      }
+    ]
+  }
+]

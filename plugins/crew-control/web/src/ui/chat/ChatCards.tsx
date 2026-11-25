@@ -16,7 +16,8 @@ export function ResolvedLine({ resolved }: { resolved: Resolved }) {
   );
 }
 
-function Kicker({ label, from }: { label: string; from: string }) {
+function Kicker({ label, from, joined = false }: { label: string; from: string; joined?: boolean }) {
+  if (joined) return <p className="card__k"><Mark kind="ask" small />{label}<Sep /><span className="card__from">{from}</span></p>;
   return <p className="card__k"><Mark kind="ask" small />{label}<span className="vh">, </span><span className="card__from">dari {from}</span></p>;
 }
 
@@ -186,12 +187,13 @@ export function PermissionCard({ from, tool, command, why, alwaysRule, resolved,
   const [rejecting, setRejecting] = useState(defaultRejecting);
   const [reason, setReason] = useState('');
   if (resolved) return <ResolvedLine resolved={resolved} />;
+  /* Sesi desktop (tanpa "Selalu setujui"): perintah pendek jadi judul, seperti lo-fi. */
+  const short = !onAlways && command.length > 0 && command.length <= 48 && !/\n/.test(command);
   return (
     <section className="card" data-pending="" aria-label={`Izin ${tool} dari ${from}`}>
-      <Kicker label="Izin" from={from} />
-      <h3>Izinkan {tool}?</h3>
-      <pre className="cmd" translate="no"><code>{command}</code></pre>
-      <p className="card__why"><span>Kenapa ditanya</span>{why}</p>
+      <Kicker label="Izin" from={from} joined={!onAlways} />
+      {short ? <h3><span translate="no">{tool}: {command}</span></h3> : <><h3>Izinkan {tool}?</h3><pre className="cmd" translate="no"><code>{command}</code></pre></>}
+      <p className="card__why"><span className={short ? 'vh' : undefined}>Kenapa ditanya</span>{why}</p>
       {rejecting ? (
         <div className="reject">
           <label htmlFor="rj" className="reject__l">Alasan penolakan (boleh kosong)</label>
@@ -207,7 +209,7 @@ export function PermissionCard({ from, tool, command, why, alwaysRule, resolved,
         <div className="card__foot card__foot--wrap">
           <button type="button" className="btn btn--primary" onClick={onAllow}>Setujui</button>
           <button type="button" className="btn" onClick={() => setRejecting(true)}>Tolak</button>
-          {onAlways && <button type="button" className="link-btn" onClick={onAlways}>Selalu setujui</button>}
+          {onAlways ? <button type="button" className="link-btn" onClick={onAlways}>Selalu setujui</button> : <span className="card__hint">Tanpa “Selalu setujui”</span>}
         </div>
       )}
       {!rejecting && onAlways && alwaysRule && <p className="card__hint">Selalu setujui berlaku untuk proyek ini: {alwaysRule}</p>}

@@ -1,0 +1,5 @@
+{ "item": "pf-ui-desktop-grafik", "entries": [
+  { "kind": "image", "path": "docs/bukti/pf-ui-desktop-grafik/audit-1440.png", "caption": "Sesi desktop 1440 px: kartu izin sesuai lo-fi (Izin, sesi utama; Bash: git status; Tanpa Selalu setujui)." },
+  { "kind": "image", "path": "docs/bukti/pf-ui-desktop-grafik/audit-375.png", "caption": "Sesi desktop 375 px: kartu izin utuh tanpa terpotong di tepi kanan." },
+  { "kind": "image", "path": "docs/bukti/pf-ui-desktop-grafik/peta-sesi-1440.png", "caption": "Peta sesi lewat FlowMap asli: tiga stasiun satu skala 16 px, sesi utama tinta tanpa cincin oranye." }
+]}

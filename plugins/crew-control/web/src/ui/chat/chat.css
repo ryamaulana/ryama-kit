@@ -172,3 +172,5 @@ details.sys .kv { max-width: calc(var(--col-chat) - var(--sp-48)); margin-inline
 .detail__st--ask { color: var(--ask); } .detail__st--run { color: var(--run); } .detail__st--bad { color: var(--bad); }
 .msg-agent__from .sep, .tools .sep { margin-inline: var(--sp-8); }
 @media (max-width: 899px) { .card .link-btn, .sys .link-btn { min-height: var(--tap); } }
+.chat > *, .card { min-width: 0; }
+.card, .card h3, .card__why, .card__hint { overflow-wrap: anywhere; }
