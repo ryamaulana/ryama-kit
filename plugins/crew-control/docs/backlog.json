@@ -5613,7 +5613,7 @@
       "title": "Uji ulang sekali setelah semua perbaikan Fase 3",
       "type": "qa",
       "agent": "qa",
-      "status": "todo",
+      "status": "running",
       "needs": [
         "pf-kit-health-metrik",
         "pf-tim-pesan-rusak",
@@ -5644,10 +5644,12 @@
       "model": "sonnet",
       "milestone": "perbaikan",
       "origin": "perbaikan",
-      "fixOf": "qa-fase3"
+      "fixOf": "qa-fase3",
+      "attempts": 1,
+      "startedAt": "2026-11-25T06:26:01.653Z"
     }
   ],
-  "updatedAt": "2026-11-25T06:26:00.838Z",
+  "updatedAt": "2026-11-25T06:26:01.657Z",
   "milestones": [
     {
       "id": "perbaikan",
