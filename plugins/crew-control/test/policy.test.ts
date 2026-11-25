@@ -8,6 +8,8 @@ import { decide } from '../src/policy.js';
 import { browseFolder, resolveProject, PathError } from '../src/projects.js';
 
 const P = path.resolve(os.tmpdir(), 'cc-proj');
+// Bentuk Git Bash dari path Windows (C:\a\b -> /c/a/b); di POSIX path sudah berbentuk itu.
+const gitBash = (p: string) => (/^[A-Za-z]:\\/.test(p) ? `/${p[0].toLowerCase()}/${p.slice(3).replace(/\\/g, '/')}` : p);
 const rows: [string, string, unknown, 'allow' | 'ask'][] = [
   ['tulis file relatif di proyek', 'Write', { file_path: 'a.txt' }, 'allow'],
   ['tulis file absolut di proyek', 'Edit', { file_path: path.join(P, 'src', 'x.ts') }, 'allow'],
@@ -26,6 +28,14 @@ const rows: [string, string, unknown, 'allow' | 'ask'][] = [
   ['cd keluar proyek', 'Bash', { command: 'cd .. && dir' }, 'ask'],
   ['path drive lain', 'PowerShell', { command: 'Get-Content C:\\Windows\\win.ini' }, 'ask'],
   ['path drive di proyek', 'PowerShell', { command: `Get-Content ${path.join(P, 'a.txt')}` }, 'allow'],
+  // Git Bash memetakan drive ke /<huruf>/...; temuan audit-akhir 2 (V4.1/V12.3).
+  ['Git Bash: kunci SSH di drive lain', 'Bash', { command: 'cat /c/Users/x/.ssh/id_rsa' }, 'ask'],
+  ['Git Bash: salin folder drive lain', 'Bash', { command: 'cp -r /d/other/secret .' }, 'ask'],
+  ['Git Bash: drive huruf besar dalam kutip', 'Bash', { command: 'cat "/E/data/x.txt"' }, 'ask'],
+  ['Git Bash: path di proyek', 'Bash', { command: `cat ${gitBash(path.join(P, 'src', 'a.ts'))}` }, 'allow'],
+  ['path POSIX absolut di luar proyek', 'Bash', { command: 'cat /etc/passwd' }, 'ask'],
+  ['path POSIX lewat opsi =', 'Bash', { command: 'node x.js --out=/tmp/zz/y' }, 'ask'],
+  ['bendera gaya Windows bukan path', 'Bash', { command: 'cmd /c dir' }, 'allow'],
   ['alat tak dikenal', 'mcp__x__y', {}, 'ask'],
   ['subagent Task', 'Task', { prompt: 'x' }, 'allow'],
 ];

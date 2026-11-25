@@ -41,6 +41,14 @@ function shellReason(command: string, projectDir: string): { why: string; risky:
   for (const m of command.matchAll(/[A-Za-z]:[\\/][^\s"'|;&<>]*/g)) {
     if (!isInside(projectDir, m[0], true)) return { why: `Perintah menyentuh path di luar folder proyek: ${m[0]}`, risky: false };
   }
+  // Path absolut POSIX; Git Bash memetakan drive ke /<huruf>/... (mis. /c/Users -> C:\Users).
+  // shortcut: token tanpa "/" kedua (/c, /etc, /s) dianggap bendera gaya Windows (cmd /c, dir /s) dan lolos; naikkan bila akar disk perlu dijaga.
+  for (const m of command.matchAll(/(?:^|[\s"'=])(\/[^\s"'|;&<>/]+\/[^\s"'|;&<>]*)/g)) {
+    const drive = /^\/([A-Za-z])\/(.*)$/.exec(m[1]);
+    // Hanya di Windows; di POSIX "C:\\..." bukan absolut dan akan di-resolve relatif cwd.
+    const abs = drive && path.sep === '\\' ? `${drive[1].toUpperCase()}:\\${drive[2]}` : m[1];
+    if (!isInside(projectDir, abs, true)) return { why: `Perintah menyentuh path di luar folder proyek: ${m[1]}`, risky: false };
+  }
   return null;
 }
 
