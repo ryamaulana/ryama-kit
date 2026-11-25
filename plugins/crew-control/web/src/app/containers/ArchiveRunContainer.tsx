@@ -15,7 +15,7 @@ import { useIsMobile } from '../hooks/useIsMobile.js';
 import { useProjects } from '../hooks/useProjects.js';
 import { agentStates } from '../lib/agentStates.js';
 import { toDetailData } from '../lib/agentDetail.js';
-import { agentNames, archiveBanner, batchRows, evidenceRows, freezeCards, isNotFound, runFacts, settleArchive } from '../lib/archiveRun.js';
+import { agentNames, archiveBanner, batchRows, evidenceRows, freezeCards, isNotFound, runFacts, runTitle, settleArchive } from '../lib/archiveRun.js';
 import { panelItems, topBarStatusText } from '../lib/answers.js';
 import { formatDuration, formatTokens, countTokens } from '../lib/format.js';
 import { agentRows, phaseOf, sessionTeam } from '../lib/projectScreen.js';
@@ -71,7 +71,7 @@ export function ArchiveRunContainer() {
   const batchTab = bRows.length === 0 ? <p>Run ini tidak punya batch.</p> : <BatchHistory rows={bRows} note="Token = masuk + keluar + cache tulis." />;
 
   const phase = run.status === 'done' ? 'done' : phaseOf(run);
-  const title = run.prompt;
+  const title = runTitle(run as { title?: string; prompt: string });
   const topBar: TopBarProps = {
     name: title, parentName: run.projectName, phase, readOnly: true, statusText: topBarStatusText(run, null),
     onBack: () => navigate(project ? `/proyek/${project.id}` : '/riwayat'),

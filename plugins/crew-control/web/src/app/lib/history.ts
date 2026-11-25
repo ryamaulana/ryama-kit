@@ -1,6 +1,7 @@
 import type { RunV2 } from '../../../../src/contract/runs.js';
 import type { RunStatus } from '../../../../src/contract/common.js';
 import { countTokens } from '../../../../src/contract/common.js';
+import { runTitle } from './runTitle.js';
 import { formatDuration, formatNumber, formatTokens } from './format.js';
 
 // Tipe tampilan disalin struktural (lib murni tidak menarik .tsx ke tes).
@@ -63,7 +64,7 @@ const dayMonth = (iso: string) => new Date(iso).toLocaleDateString('id-ID', { da
 export function toHistoryRow(run: RunV2, project: { relPath: string; latestRunId: string | null } | undefined): HistoryRow {
   const total = run.tokens ? countTokens(run.tokens) : null;
   return {
-    id: run.id, title: run.title || run.prompt, status: KIND[run.status],
+    id: run.id, title: runTitle(run), status: KIND[run.status],
     project: (project?.relPath || run.projectName).split(/[\\/]/).filter(Boolean),
     model: run.model ?? '—',
     milestone: run.milestone ? { name: run.milestone.name, done: run.milestone.done, total: run.milestone.total } : null,
