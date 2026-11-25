@@ -2,15 +2,20 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 138/143 selesai** · berjalan 0 · siap 3 · menunggu 2 · gagal 0
+**Progres: 138/143 selesai** · berjalan 2 · siap 1 · menunggu 2 · gagal 0
+
+## Berjalan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
+| pf-fe-judul-run | fe | Judul run seragam di Riwayat, Run lama, dan Banding dari satu sumber | fe (sonnet) | mid/s |
+| pf-fe-desktop-data | fe | Sesi desktop: skala grafik, token dan durasi, nama, dan format path proyek konsisten dari data | fe (sonnet) | high/m |
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| pf-fe-desktop-data | fe | Sesi desktop: skala grafik, token dan durasi, nama, dan format path proyek konsisten dari data | fe (sonnet) | high/m |
 | dd07-uji-tangan-desktop | keputusan | Uji tangan 2 menit sesi desktop, lalu putuskan mematikan Flow Viewer (keputusan pemilik) | - | mid/s |
-| pf-fe-judul-run | fe | Judul run seragam di Riwayat, Run lama, dan Banding dari satu sumber | fe (sonnet) | mid/s |
 
 ## Menunggu dependensi
 
