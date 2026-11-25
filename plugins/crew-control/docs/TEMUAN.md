@@ -19,3 +19,8 @@
 2026-11-25 | rw03b-fe-run-lama | klik baris Riwayat batch belum ada: BatchHistory (ui/project/ProjectView.tsx) tanpa onSelect; rincian batch hanya lewat baris 'Batch N selesai' di Chat; perlu item ui-designer + fe | sedang
 2026-11-25 | rw03b-fe-run-lama | tab Bukti hanya teruji di keadaan kosong (seed tanpa bukti); progres milestone n/N tak tampil (RunDetail.milestone tanpa hitungan); Peta akhir dari activity, bukan tim penuh (run tanpa teamId) | rendah
 2026-11-25 | rw03c-fe-banding | kartu A/B mencari run lewat paging GET /api/runs (tak ada saringan id); boros bila riwayat besar; alternatif tambah metadata ke RunStats | rendah
+2026-11-25 | qa-fase3 | GAP tinggi-sedang F9-04: kitHealth.ts buildMetrics value:null tetap (Token per milestone, Revisi berulang, Backlog melar), Waktu menunggu baca waitMs bukan ownerWaitMs; KitHealthContainer baris 71 chart series:[]; layar selalu 'belum ada data' | tinggi
+2026-11-25 | qa-fase3 | GAP F1-E1: pesan tim rusak (berkas+bagian) tak tampil di NewRunContainer baris 58 / KitHealthContainer | sedang
+2026-11-25 | qa-fase3 | GAP F1: backlog-flow.ts baris 22,24 hardcode /fullstack-dev (lihat tm01) | sedang
+2026-11-25 | qa-fase3 | kolom kiri '3 di tim' termasuk agent di luar tim; PRD F1 AC1 'kolom kiri dan grafik' ambigu (agent .md baru tak masuk grafik sebelum flow.nodes diperbarui); Riwayat tanpa penanda 'dari desktop' | rendah
+2026-11-25 | qa-fase3 | butuh cek manusia: sesi desktop nyata (dd07), visual 1440/375, label Jalan saat sesi lanjutan, kejelasan pesan galat, performa Riwayat banyak run | rendah

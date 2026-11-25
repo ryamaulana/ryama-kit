@@ -2488,7 +2488,7 @@
       "title": "Uji Fase 3 sekali: sesi desktop, Riwayat, tim sebagai data (Kesehatan kit sudah dibangun di Fase 2)",
       "type": "qa",
       "agent": "qa",
-      "status": "running",
+      "status": "done",
       "needs": [
         "dd04-fe-desktop",
         "rw03-fe-riwayat",
@@ -2517,7 +2517,9 @@
       "model": "sonnet",
       "origin": "asli",
       "attempts": 1,
-      "startedAt": "2026-11-25T05:17:00.239Z"
+      "startedAt": "2026-11-25T05:17:00.239Z",
+      "evidence": "gaps_found: e2e fase3.spec 17 lulus 2 gagal (F1-E1, F9-04), npm test 392 lulus; docs/bukti/qa-fase3/bukti.json",
+      "finishedAt": "2026-11-25T05:26:37.085Z"
     },
     {
       "id": "dd07-uji-tangan-desktop",
@@ -5135,5 +5137,5 @@
       "finishedAt": "2026-11-24T17:31:12.712Z"
     }
   ],
-  "updatedAt": "2026-11-25T05:17:00.241Z"
+  "updatedAt": "2026-11-25T05:26:37.092Z"
 }
