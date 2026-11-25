@@ -4,7 +4,7 @@
 // Perintah: init | import <file|-> | add | list | ready | next | start <id> | done <id> --evidence "..."
 //           fail <id> --reason "..." | decide <id> --answer "..." | reject <id> --reason "..." | unpark <id> | retry <id>
 //           set <id[,id2]> --model opus|sonnet|haiku [--size s|m|l] | validate | md | status
-//           waves [--milestone <id>] [--json] | packet <id[,id2]> | melar [--milestone <id>] | laporan [--milestone a,b] | config
+//           waves [--milestone <id>] [--json] | packet <id[,id2]> | melar [--milestone <id>] | laporan [--milestone a,b] | gelombang buka|tutup | config
 //           worktree buat <id> | worktree gabung <id> | worktree hapus <id> | worktree daftar | fase [--json]
 // Konfigurasi proyek opsional: docs/kit.json (lihat skill backlog, bagian "kit.json").
 const fs = require('fs'), path = require('path');
@@ -387,6 +387,98 @@ switch (cmd) {
     if (sub === 'hapus') { wtRemove(root, id); console.log('dihapus: ' + id); break; }
     die('worktree buat|gabung|hapus <id> | worktree daftar');
   }
+  case 'gelombang': {
+    // Satu gelombang dalam DUA panggilan orkestrator (bukan ~10): `buka` = pilih gelombang, start, worktree, paket;
+    // `tutup` = gabung, done/fail, TEMUAN, gerbang, md, melar, satu commit. Tiap panggilan orkestrator membaca ulang
+    // seluruh konteksnya, jadi langkah yang digabung = token orkestrator yang dihemat (crew-control Fase 3: orkestrator 38%).
+    const { spawnSync } = require('child_process');
+    const self = (args) => { const r = spawnSync(process.execPath, [process.argv[1], ...args, '--file', FILE], { encoding: 'utf8' }); return { code: r.status, out: (r.stdout || '') + (r.stderr || '') }; };
+    const sub = pos[0], cfg = kitConfig(), root = (() => { try { return git(['rev-parse', '--show-toplevel'], nearestDir(path.dirname(FILE))); } catch { return null; } })();
+    const rel = root ? projRel(root) : '';
+    const STATUS_FILES = ['backlog.json', 'BACKLOG.md', 'TEMUAN.md', 'SERAH-TERIMA.md', 'LAPORAN-RUN.md'].map((f) => path.join(path.dirname(FILE), f));
+    const toRoot = (f) => path.relative(root, path.isAbsolute(f) ? f : path.join(root, rel, f)).replace(/\\/g, '/');
+    if (sub === 'buka') {
+      const msArg = msFlag() ? ['--milestone', msFlag()] : [];
+      const w = self(['waves', ...msArg, '--json']); if (w.code) die(w.out);
+      const wave = (JSON.parse(w.out).waves || []).find((x) => x.items.every((i) => !i.blocked));
+      if (!wave) { console.log('FASE SELESAI: tidak ada gelombang siap' + (msFlag() ? ' di ' + msFlag() : '') + '. Lanjut ke Akhir fase.'); break; }
+      const ids = wave.items.map((i) => i.id), db = load(), its = ids.map((id) => find(db, id));
+      const kerja = its.filter((i) => !i.checkpoint);
+      for (const it of kerja) { const r = self(['start', it.id]); if (r.code) die(r.out); }
+      let pakaiWt = false, alasan = '';
+      if (flags.crew) alasan = 'mode --crew';
+      else if (!(cfg.paralel && cfg.paralel.worktree)) alasan = 'paralel.worktree mati';
+      else if (kerja.length < 2) alasan = 'gelombang satu item';
+      else if (!root) alasan = 'bukan repo git';
+      else {
+        // Berkas status orkestrator sendiri di-commit otomatis supaya worktree (basis HEAD) melihat hasil gelombang sebelumnya.
+        const st = STATUS_FILES.filter((f) => fs.existsSync(f)).map(toRoot);
+        try { git(['add', '--', ...st], root); if (git(['diff', '--cached', '--name-only'], root)) git(['commit', '-q', '-m', 'status backlog sebelum gelombang'], root); } catch { /* tidak ada perubahan */ }
+        const dirty = git(['status', '--porcelain', '--', rel || '.'], root).split('\n').filter((l) => l && !/\.wt\//.test(l));
+        if (dirty.length) alasan = `${dirty.length} berkas lain belum di-commit (${dirty.slice(0, 3).map((l) => l.slice(3)).join(', ')}${dirty.length > 3 ? ', ...' : ''}); sebut ke pemilik`;
+        else pakaiWt = true;
+      }
+      if (pakaiWt) for (const it of kerja) { const r = self(['worktree', 'buat', it.id]); if (r.code) die(r.out); }
+      console.log(`GELOMBANG ${ids.join(',')} | paralel ${kerja.length} | worktree ${pakaiWt ? 'ya' : 'tidak (' + alasan + ')'}`);
+      console.log('Kirim tiap paket di bawah APA ADANYA (diawali baris ITEM) ke agent yang disebut, semua dalam SATU pesan. Lalu: gelombang tutup.\n');
+      const pk = self(['packet', ids.join(',')]); console.log(pk.out); break;
+    }
+    if (sub === 'tutup') {
+      // Masukan JSON (berkas atau stdin "-"): [{"id":"..","hasil":"selesai"|"gagal","bukti":"..","alasan":"..","temuan":["teks | berat"]}]
+      const src = pos[1]; if (!src) die('gelombang tutup <berkas.json|-> [--gerbang "<perintah cek>"] [--tanpa-commit]');
+      let hasil; try { hasil = JSON.parse(src === '-' ? fs.readFileSync(0, 'utf8') : readText(src)); } catch (e) { die('JSON hasil tidak valid: ' + e.message); }
+      if (!Array.isArray(hasil) || !hasil.length) die('JSON hasil harus array berisi minimal satu item');
+      const out = [], konflik = []; let code = 0;
+      for (const h of hasil) {
+        if (root && fs.existsSync(wtPath(root, h.id))) {
+          if (h.hasil === 'selesai') { const r = self(['worktree', 'gabung', h.id]); out.push(r.out.trim()); if (r.code === 4) { konflik.push(h.id); h.hasil = 'gagal'; h.alasan = 'konflik gabung; ulang tanpa paralel'; code = 4; } }
+          else { self(['worktree', 'hapus', h.id]); out.push('worktree dibuang: ' + h.id); }
+        }
+      }
+      const db = load(), today = new Date().toISOString().slice(0, 10), temuan = [];
+      // verify item dijalankan di sini (folder utama, setelah gabung), bukan satu panggilan orkestrator per item.
+      const projDir = path.dirname(path.dirname(FILE));
+      for (const h of hasil) {
+        const it = find(db, h.id);
+        if (h.hasil !== 'selesai' || !it.verify || flags['tanpa-verify']) continue;
+        const v = spawnSync(it.verify, { shell: true, cwd: projDir, encoding: 'utf8', timeout: 180000 });
+        if (v.status !== 0) { h.hasil = 'verify-gagal'; code = code || 6; out.push(`VERIFY GAGAL ${h.id} (${it.verify}):\n` + ((v.stdout || '') + (v.stderr || '')).trim().split('\n').slice(-12).join('\n')); }
+        else out.push(`verify lulus: ${h.id}`);
+      }
+      for (const h of hasil) {
+        const it = find(db, h.id);
+        if (h.hasil === 'verify-gagal') { it.lastFailure = 'verify gagal setelah gabung'; out.push(`tetap berjalan: ${h.id} (kirim balik ke agent yang sama sekali dengan output di atas, lalu tutup lagi)`); for (const t of h.temuan || []) temuan.push(`${today} | ${h.id} | ${String(t).replace(/\n/g, ' ')}`); continue; }
+        if (h.hasil === 'selesai') { if (!h.bukti) die(`${h.id}: "bukti" wajib untuk hasil selesai`); it.status = 'done'; it.evidence = String(h.bukti); it.finishedAt = new Date().toISOString(); out.push('selesai: ' + h.id); }
+        else { it.lastFailure = String(h.alasan || 'tanpa alasan'); it.status = (it.attempts || 0) >= 2 ? 'failed' : 'todo'; out.push(`${it.status === 'failed' ? 'GAGAL dua kali (keputusan pemilik)' : 'kembali ke antrean'}: ${h.id}`); }
+        for (const t of h.temuan || []) temuan.push(`${today} | ${h.id} | ${String(t).replace(/\n/g, ' ')}`);
+      }
+      save(db);
+      if (temuan.length) { const tf = path.join(path.dirname(FILE), 'TEMUAN.md'); const cur = fs.existsSync(tf) ? fs.readFileSync(tf, 'utf8') : '# Temuan\n\n'; fs.writeFileSync(tf, cur + (cur.endsWith('\n') ? '' : '\n') + temuan.map((l) => '- ' + l).join('\n') + '\n'); out.push(`temuan ditulis: ${temuan.length}`); }
+      let gerbang = 'tidak dijalankan';
+      if (typeof flags.gerbang === 'string') {
+        const g = spawnSync(flags.gerbang, { shell: true, cwd: path.dirname(path.dirname(FILE)), encoding: 'utf8', timeout: Number(flags['gerbang-timeout'] || 600) * 1000 });
+        const ok = g.status === 0; gerbang = ok ? 'lulus' : (g.error && g.error.code === 'ETIMEDOUT' ? 'TIMEOUT (dianggap gagal)' : 'GAGAL');
+        if (!ok) { code = code || 5; out.push('gerbang setelah gabung ' + gerbang + ':\n' + ((g.stdout || '') + (g.stderr || '')).trim().split('\n').slice(-15).join('\n')); }
+      }
+      const msIds = [...new Set(hasil.map((h) => find(db, h.id).milestone).filter(Boolean))];
+      const m = self(['melar', ...(msIds.length ? ['--milestone', msIds.join(',')] : [])]); if (m.code === 3) { code = code || 3; out.push(m.out.trim()); }
+      if (!flags['tanpa-commit'] && root) {
+        const files = hasil.filter((h) => h.hasil === 'selesai' && !fs.existsSync(wtPath(root, h.id))).flatMap((h) => find(db, h.id).files || []).map(toRoot);
+        const bukti = path.join(path.dirname(FILE), 'bukti');
+        const paths = [...STATUS_FILES.filter((f) => fs.existsSync(f)), ...(fs.existsSync(bukti) ? [bukti] : [])].map(toRoot).concat(files.filter((f) => fs.existsSync(path.join(root, f))));
+        try { git(['add', '--', ...paths], root); } catch (e) { out.push('peringatan staging: ' + e.message.split('\n')[0]); }
+        let lain = []; try { lain = git(['status', '--porcelain', '--', rel || '.'], root).split('\n').filter((l) => l && !l.startsWith('M ') && !l.startsWith('A ') && !/\.wt\//.test(l)); } catch { /* */ }
+        try { if (git(['diff', '--cached', '--name-only'], root)) { git(['commit', '-q', '-m', `${msIds.join(',') || 'gelombang'}: ${hasil.map((h) => h.id).join(', ')} (gerbang ${gerbang})`], root); out.push('commit: ' + git(['rev-parse', '--short', 'HEAD'], root)); } else out.push('commit: tidak ada perubahan'); }
+        catch (e) { out.push('COMMIT GAGAL: ' + e.message.split('\n')[0] + ' (jangan hapus .git/index.lock otomatis; sebut ke pemilik)'); }
+        if (lain.length) out.push(`berkas lain tidak ikut commit (${lain.length}): ${lain.slice(0, 5).map((l) => l.slice(3)).join(', ')}`);
+      }
+      out.push(`gerbang: ${gerbang}${konflik.length ? ' | konflik: ' + konflik.join(',') : ''}`);
+      const nx = self(['waves', ...(msFlag() ? ['--milestone', msFlag()] : []), '--json']);
+      try { const wv = (JSON.parse(nx.out).waves || []).find((x) => x.items.every((i) => !i.blocked)); out.push(wv ? `berikutnya: gelombang ${wv.items.map((i) => i.id).join(',')}` : 'berikutnya: fase selesai'); } catch { /* */ }
+      console.log(out.join('\n')); process.exit(code);
+    }
+    die('gelombang buka [--milestone a,b] [--crew] | gelombang tutup <hasil.json|-> [--milestone a,b] [--gerbang "<cmd>"] [--tanpa-commit] [--tanpa-verify]  (keluar: 3 melar, 4 konflik, 5 gerbang gagal, 6 verify gagal)');
+  }
   case 'fase': {
     // Urutan fase (milestone) dan status tiap fase; dipakai `run --semua` untuk pindah ke fase berikutnya.
     const db = load(); const ms = db.milestones || [];
@@ -467,5 +559,5 @@ switch (cmd) {
     break; }
   case 'md': { const db = load(); save(db); console.log('diperbarui: ' + MD); break; }
   case 'status': { const db = load(); const n = (s) => db.items.filter((i) => i.status === s).length; console.log(JSON.stringify({ total: db.items.length, done: n('done'), running: n('running'), ready: readyList(db).length, failed: n('failed'), todo: n('todo') })); break; }
-  default: console.log('Perintah: init | import <file|-> | add | list | ready | next | start <id> | done <id> --evidence | fail <id> --reason | decide <id> --answer | reject <id> | retry <id> | set <id> --model | waves | packet | fase | melar | laporan | config | worktree | validate | md | status'); process.exit(cmd ? 1 : 0);
+  default: console.log('Perintah: init | import <file|-> | add | list | ready | next | start <id> | done <id> --evidence | fail <id> --reason | decide <id> --answer | reject <id> | retry <id> | set <id> --model | waves | packet | fase | melar | laporan | gelombang | config | worktree | validate | md | status'); process.exit(cmd ? 1 : 0);
 }

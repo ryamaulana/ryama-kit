@@ -83,3 +83,30 @@ Catatan: 89 item diparkir di versi lama sebagian besar bertanda `[Fase 3]`, jadi
 ## 7. Kesimpulan
 
 Versi baru menyelesaikan masalah yang membuat versi lama terasa berantakan dan lambat: rencana yang membengkak dan pengujian yang berulang. Kecepatan agent tidak berubah; yang berubah adalah jumlah pekerjaan yang dikerjakan. Dua bagian inti (worktree, commit per gelombang) masih harus dibuktikan lewat `uji-wt`. Bukti yang adil untuk pembengkakan dan biaya token hanya bisa didapat dari proyek panjang berikutnya (TOconnect lewat `peta-kode`, atau crew-control Fase 3), dengan memantau `melar` dan token per fase di crew-control.
+
+## 8. Proyek yang sama: crew-control Fase 2 (kit lama) vs Fase 3 (kit baru), 25 Nov
+
+Sumber: crew-control `/api/runs` + `/api/runs/:id` (token per pemanggilan agent), `docs/backlog.json`, git.
+
+| Ukuran | Fase 2, kit lama (9-18 Nov) | Fase 3, kit baru (24-25 Nov) |
+|---|---|---|
+| Sesi | 15 | 2 (start, run --semua) |
+| Item selesai | 55 | 33 (14 build, 3 uji, 13 perbaikan + uji ulang, audit + 2 perbaikan) |
+| Pemanggilan agent | 67 | 40 |
+| Token output / cache read total | 1,13 jt / 112 jt | 0,74 jt / 94,7 jt |
+| Per item: output / cache read | 20,5K / 2,04 jt | 22,5K / 2,87 jt (**+41% cache read**) |
+| Orkestrator (total sesi - subagent): cache read | 44,1 jt (39%) | 36,3 jt (38%); per item 0,80 -> 1,10 jt |
+| be per pemanggilan (output / cache read) | 15K / 0,98 jt | 10K / 0,83 jt |
+| fe per pemanggilan | 13K / 1,03 jt | 12K / 1,22 jt |
+| ui-designer per pemanggilan | 25K / 2,48 jt | 33K / 3,31 jt |
+| Worktree / commit per gelombang | tidak ada | 53 commit, semua gabung bersih |
+| Waktu aktif agent | (sesi lama tidak bisa dipisah dari jeda) | build 45 mnt, uji 12, perbaikan 38, audit 12 |
+
+Rincian cache read subagent Fase 3 (dari waktu mulai): build 27,3 jt (ui-designer 14,1 jt di antaranya; `rw02-ui-riwayat` sendiri 6,8 jt, 53 alat), pengujian 5,8 jt, perbaikan 16,4 jt (**31% biaya subagent = kerja ulang**), audit 5,0 jt.
+
+**Kesimpulan jujur:** di proyek yang sama, kit baru **belum lebih hemat per item**. Penyebab terbesar, berurutan:
+1. **Kerja ulang 31%**: lo-fi layar baru dikerjakan bersamaan dengan layar UI (gerbang desain dilewati), 8 dari 15 item perbaikan dari ui-critic. Sudah diperbaiki (validate + pemeriksa 8b/8c BLOCK).
+2. **Orkestrator 38% dan naik per item**: satu sesi panjang `--semua` (836 menit) dengan banyak langkah kecil per gelombang (start, packet, worktree buat, gabung, done, md, melar, commit status, commit lagi). Tiap langkah membaca ulang konteks orkestrator yang terus membesar. GSD menjaga orkestrator ~10-15% konteks.
+3. **ui-designer**: item UI besar (7-8 file per layar) = separuh biaya build.
+
+Atribusi token per item: 60% pemanggilan tidak punya `itemKey` di crew-control (kit baru tidak lagi menyuruh agent menjalankan `backlog.js start`). crew-control sekarang membaca id item dari path worktree `.wt/<id>/` sebagai cadangan.

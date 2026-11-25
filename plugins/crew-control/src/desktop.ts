@@ -13,6 +13,12 @@ import { isInside, projectId } from './projects.js';
 import type { ActivityRow, Store } from './store/index.js';
 import { defaultRoot, usage } from './transcripts.js';
 
+// Agent paralel bekerja di worktree `.wt/<id>/`: id item bisa dibaca dari path file yang disentuh bila prompt tidak memuat "ITEM <id>".
+const wtItem = (files: readonly string[] | undefined): string | null => {
+  for (const f of files ?? []) { const m = /[\\/]\.wt[\\/]([a-z0-9][a-z0-9-]*)[\\/]/.exec(f); if (m) return m[1]; }
+  return null;
+};
+
 const STOP_REASON = 'Dihentikan dari Crew Control';
 const FILE_TOOLS = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit']);
 const ZERO = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
@@ -272,7 +278,7 @@ export class DesktopSessions {
     for (const ua of u.agents) {
       const a = [...s.acts.values()].find((x) => x.id === `agent-${ua.agentId}`);
       if (a) {
-        Object.assign(a, { tokens: ua.tokens, modelUsed: ua.modelUsed, toolCount: Math.max(a.toolCount, ua.toolCount), itemKey: ua.itemKey ?? a.itemKey });
+        Object.assign(a, { tokens: ua.tokens, modelUsed: ua.modelUsed, toolCount: Math.max(a.toolCount, ua.toolCount), itemKey: ua.itemKey ?? a.itemKey ?? wtItem(a.files) });
         store.saveActivity(a);
       }
     }
