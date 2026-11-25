@@ -2,7 +2,13 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 137/143 selesai** · berjalan 0 · siap 4 · menunggu 2 · gagal 0
+**Progres: 137/143 selesai** · berjalan 1 · siap 3 · menunggu 2 · gagal 0
+
+## Berjalan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
+| pf-tim-pesan-rusak | fe | Pesan tim rusak (berkas dan bagian yang salah) tampil di layar Run baru dan Kesehatan kit | fe (sonnet) | mid/s |
 
 ## Siap dikerjakan
 
@@ -10,7 +16,6 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 |---|---|---|---|---|
 | pf-fe-desktop-data | fe | Sesi desktop: skala grafik, token dan durasi, nama, dan format path proyek konsisten dari data | fe (sonnet) | high/m |
 | dd07-uji-tangan-desktop | keputusan | Uji tangan 2 menit sesi desktop, lalu putuskan mematikan Flow Viewer (keputusan pemilik) | - | mid/s |
-| pf-tim-pesan-rusak | fe | Pesan tim rusak (berkas dan bagian yang salah) tampil di layar Run baru dan Kesehatan kit | fe (sonnet) | mid/s |
 | pf-fe-judul-run | fe | Judul run seragam di Riwayat, Run lama, dan Banding dari satu sumber | fe (sonnet) | mid/s |
 
 ## Menunggu dependensi

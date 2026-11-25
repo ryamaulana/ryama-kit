@@ -5180,7 +5180,7 @@
       "finishedAt": "2026-11-25T06:07:30.503Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "pf-kit-health-metrik"
       ],
@@ -5210,7 +5210,9 @@
       ],
       "verify": "node --import tsx --test test/new-run-tim.test.ts",
       "done": "F1-E1: tim yang gagal dibaca tidak disaring diam-diam di NewRunContainer (baris ~58); pesan memuat nama berkas dan bagian yang salah dari /api/config; pesan yang sama tampil di KitHealthContainer; tes baru lulus dan e2e F1-E1 hijau.",
-      "notes": "asal: qa-fase3 (GAP F1-E1, sedang). KitHealthContainer dibagi dengan pf-kit-health-metrik, maka needs."
+      "notes": "asal: qa-fase3 (GAP F1-E1, sedang). KitHealthContainer dibagi dengan pf-kit-health-metrik, maka needs.",
+      "attempts": 1,
+      "startedAt": "2026-11-25T06:20:30.191Z"
     },
     {
       "status": "done",
@@ -5635,7 +5637,7 @@
       "fixOf": "qa-fase3"
     }
   ],
-  "updatedAt": "2026-11-25T06:20:29.514Z",
+  "updatedAt": "2026-11-25T06:20:30.196Z",
   "milestones": [
     {
       "id": "perbaikan",
