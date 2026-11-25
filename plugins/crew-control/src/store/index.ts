@@ -145,7 +145,14 @@ export class Store {
 
   /** Replay lalu langganan dalam satu putaran sinkron, jadi tidak ada event yang terlewat di antaranya. */
   replayAndSubscribe(runId: string, after: number, fn: (e: RunEvent) => void): () => void {
-    for (const e of this.eventsAfter(runId, after)) fn(e);
+    // Berhalaman sampai habis (halaman penuh = mungkin masih ada); semuanya sinkron sebelum langganan.
+    const PAGE = 5000;
+    for (;;) {
+      const page = this.eventsAfter(runId, after, PAGE);
+      for (const e of page) fn(e);
+      if (page.length < PAGE) break;
+      after = page[page.length - 1].seq;
+    }
     this.bus.on(runId, fn);
     return () => this.bus.off(runId, fn);
   }
