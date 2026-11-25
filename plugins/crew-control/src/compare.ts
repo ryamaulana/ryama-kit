@@ -35,12 +35,15 @@ export function runRow(store: Store, run: Run, defaultBatchSize: number, miles =
 function runStats(store: Store, runId: string): RunStats | undefined {
   const a = store.runArchive(runId);
   if (!a) return undefined;
-  const tokens = a.sessions.length ? a.tokens.total : a.run.tokens ?? ZERO;
+  const tokens = a.sessions.length ? a.tokens.total : a.run.tokens ?? null;
+  // Sama dengan kolom milestone n/N di Riwayat (runRow): item milestone run ini berstatus done. Tanpa milestone: dari hasil batch; tanpa keduanya: tak tercatat.
+  const ms = a.milestones.filter((m) => m.runId === runId).pop();
   const batchIds = new Set(a.batches.map((b) => b.id));
-  const done = new Set<string>([...a.batches.flatMap((b) => b.result?.done ?? []), ...a.items.filter((i) => i.doneBatchId && batchIds.has(i.doneBatchId)).map((i) => i.itemKey)]);
+  const fromBatches = new Set<string>([...a.batches.flatMap((b) => b.result?.done ?? []), ...a.items.filter((i) => i.doneBatchId && batchIds.has(i.doneBatchId)).map((i) => i.itemKey)]);
+  const itemsDone = ms ? a.items.filter((i) => i.milestoneId === ms.id && i.status === 'done').length : a.batches.length ? fromBatches.size : null;
   return {
-    runId, title: a.title || a.run.prompt.slice(0, 80), tokens, durationMs: a.durationMs, itemsDone: done.size,
-    tokensPerItem: done.size ? Math.round(countTokens(tokens) / done.size) : null, ownerWaitMs: ownerWaitMs(a), batches: a.batches.length,
+    runId, title: a.title || a.run.prompt.slice(0, 80), tokens, durationMs: a.durationMs, itemsDone,
+    tokensPerItem: tokens && itemsDone ? Math.round(countTokens(tokens) / itemsDone) : null, ownerWaitMs: ownerWaitMs(a), batches: a.batches.length || null,
   };
 }
 

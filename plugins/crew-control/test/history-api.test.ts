@@ -122,10 +122,16 @@ test('GET /api/compare: angka kedua run, comparable dan alasan', async (t) => {
   });
   assert.deepEqual(ok.body.b, {
     runId: 'r4', title: 'Beta 100% aman', tokens: { input: 10, output: 20, cacheRead: 5, cacheWrite: 0 },
-    durationMs: 600_000, itemsDone: 0, tokensPerItem: null, ownerWaitMs: 0, batches: 0,
+    durationMs: 600_000, itemsDone: null, tokensPerItem: null, ownerWaitMs: 0, batches: null, // tanpa milestone/batch = tak tercatat
   });
   assert.equal(ok.body.comparable, true);
   assert.equal(ok.body.reason, null);
+  // Item selesai sama dengan kolom milestone di Riwayat (2/3), meski item tak punya doneBatchId.
+  const list = (await s.call('GET', '/api/runs')).body.runs.find((r: { id: string }) => r.id === 'r1');
+  assert.equal(ok.body.a.itemsDone, list.milestone.done);
+  // Run tanpa data sama sekali (r5): semua tak tercatat, bukan 0.
+  const empty = (await s.call('GET', '/api/compare?a=r1&b=r5')).body.b;
+  assert.deepEqual([empty.tokens, empty.itemsDone, empty.batches, empty.tokensPerItem], [null, null, null, null]);
   const diff = (await s.call('GET', '/api/compare?a=r1&b=r2')).body; // tim dan perintah beda
   assert.equal(diff.comparable, false);
   assert.match(diff.reason, /tim/i);
