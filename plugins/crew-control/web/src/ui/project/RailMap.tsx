@@ -40,6 +40,9 @@ export const perRowFor = (n: number) => (n <= 6 ? Math.max(n, 1) : Math.min(6, M
 
 const GAP = 104, X0 = 72, R = 24, LANE2 = 56, LANE3 = 104, LBL_BELOW = 84, LBL_ABOVE = 52, GUTTER = 72, PAD = 16;
 
+/** Simpul induk sesi desktop: stasiun tinta tanpa cincin oranye; "Butuh kamu" cukup lewat kata dan kartu izin. */
+const SESSION_MAIN = 'sesi utama';
+
 interface Placed { node: RailNode; x: number; y: number; above: boolean; row: number; stage: number }
 
 function layout(stages: RailStage[], perRow: number) {
@@ -133,11 +136,11 @@ export function RailMap({ stages, edges, empty = false, onStart, perRow = 6, ari
   const label = ariaLabel ?? (empty ? 'Alur tim, belum ada run: semua agent siap.' : `Alur tim: ${summary(shown)}.`);
   return (
     <div className={`railmap${empty ? ' railmap--empty' : ''}`}>
-      <svg viewBox={`0 0 ${width} ${height}`} role={onSelect ? 'group' : 'img'} aria-label={label}>
+      <svg viewBox={`0 0 ${width} ${height}`} style={{ ['--rw' as string]: width }} role={onSelect ? 'group' : 'img'} aria-label={label}>
         <TrackSegments segments={segments} />
         {placed.map((p) => {
           const st = <Station x={p.x} y={p.y} status={p.node.status} name={p.node.name}
-            statusText={p.node.statusText} tool={p.node.tool} labelAbove={p.above} />;
+            statusText={p.node.statusText} tool={p.node.tool} labelAbove={p.above} main={p.node.name === SESSION_MAIN} />;
           if (!onSelect) return <g key={p.node.id}>{st}</g>;
           const sel = selectedId === p.node.id;
           return (

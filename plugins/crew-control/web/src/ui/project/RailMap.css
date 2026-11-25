@@ -1,5 +1,8 @@
 .railmap { width: 100%; display: grid; justify-items: center; gap: var(--sp-24); }
-.railmap svg { width: 100%; max-width: 712px; height: auto; overflow: visible; }
+/* Satu skala stasiun: lebar svg = lebar viewBox (maks 640), tidak diregangkan memenuhi kolom; zoom lewat --zoom. */
+.railmap svg { width: calc(min(var(--rw, 640) * 1px, 640px) * var(--zoom, 1)); max-width: 100%; height: auto; overflow: visible; }
+.stn-main { fill: var(--text); }
+.sub--main { fill: var(--text-2); font-weight: var(--fw-semibold); }
 .rtrain { fill: var(--run); }
 .railmap--empty .lbl { fill: var(--text-2); }
 .railmap__start { display: grid; justify-items: center; gap: var(--sp-12); text-align: center; max-width: 40ch; }
