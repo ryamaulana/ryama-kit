@@ -2,16 +2,21 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 128/143 selesai** · berjalan 0 · siap 7 · menunggu 8 · gagal 0
+**Progres: 128/143 selesai** · berjalan 3 · siap 4 · menunggu 8 · gagal 0
+
+## Berjalan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
+| pf-hook-desktop-batas | be | Hook sesi desktop tidak bisa dibanjiri atau ditahan tanpa batas dari jaringan tailnet | be (opus) | urgent/m |
+| pf-fe-run-lama-status | fe | Run lama (baca-saja) menampilkan status akhir atau Terhenti, bukan status hidup | fe (sonnet) | high/s |
+| pf-ui-riwayat-banding | ui | Rancang ulang tampilan Riwayat dan Banding: data kosong tampil "-", kartu run belum selesai "Masih jalan", token total di 375, tanpa catatan lo-fi | ui-designer (sonnet) | high/m |
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| pf-hook-desktop-batas | be | Hook sesi desktop tidak bisa dibanjiri atau ditahan tanpa batas dari jaringan tailnet | be (opus) | urgent/m |
 | pf-kit-health-metrik | fe | Layar Kesehatan kit menampilkan angka batch yang sebenarnya (token per milestone, revisi berulang, backlog melar, waktu menunggu pemilik) | fe (sonnet) | high/m |
-| pf-fe-run-lama-status | fe | Run lama (baca-saja) menampilkan status akhir atau Terhenti, bukan status hidup | fe (sonnet) | high/s |
-| pf-ui-riwayat-banding | ui | Rancang ulang tampilan Riwayat dan Banding: data kosong tampil "-", kartu run belum selesai "Masih jalan", token total di 375, tanpa catatan lo-fi | ui-designer (sonnet) | high/m |
 | pf-ui-desktop-grafik | ui | Sesi desktop: grafik berskala sama, tanpa cincin oranye di sesi utama, kartu izin "sesi utama" sesuai lo-fi dan tak terpotong di 375 | ui-designer (sonnet) | high/m |
 | dd07-uji-tangan-desktop | keputusan | Uji tangan 2 menit sesi desktop, lalu putuskan mematikan Flow Viewer (keputusan pemilik) | - | mid/s |
 | pf-tim-hardcode | be | Nama perintah tim tidak lagi tertulis di kode alur backlog; template dibaca dari data tim | be (sonnet) | mid/s |

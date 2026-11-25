@@ -5240,7 +5240,7 @@
       "notes": "asal: qa-fase3 dan tm01 (GAP F1, sedang)"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F10"
@@ -5268,7 +5268,9 @@
       ],
       "verify": "node --import tsx --test test/desktop-guard.test.ts test/desktop.test.ts",
       "done": "/hook/desktop menolak Host non-loopback (permintaan lewat tailscale serve tidak lagi dianggap loopback); ada batas laju dan batas jumlah PermissionRequest tertahan (server.ts:427, desktop.ts:37); tes menutup kasus banjir dan tahanan melebihi batas; tes desktop lama tetap lulus.",
-      "notes": "asal: cyber-fase3 (V13/V4 sedang, keamanan; model opus karena batas tahanan menyentuh konkurensi)"
+      "notes": "asal: cyber-fase3 (V13/V4 sedang, keamanan; model opus karena batas tahanan menyentuh konkurensi)",
+      "attempts": 1,
+      "startedAt": "2026-11-25T05:56:40.576Z"
     },
     {
       "status": "todo",
@@ -5303,7 +5305,7 @@
       "notes": "asal: cyber-fase3 (V7 sedang, keamanan). Berbagi desktop.ts dengan pf-hook-desktop-batas, maka needs."
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F12"
@@ -5331,10 +5333,12 @@
       ],
       "verify": "node --import tsx --test test/archive-run-web.test.ts",
       "done": "FIX 1: Run lama tidak pernah menampilkan \"Butuh kamu\" atau \"Jalan\"; status yang tampil adalah status akhir run atau Terhenti (AC F12); tes lib mencakup run berstatus waiting/running di arsip; tes lulus.",
-      "notes": "asal: ui-critic-fase3 FIX 1 (tinggi)"
+      "notes": "asal: ui-critic-fase3 FIX 1 (tinggi)",
+      "attempts": 1,
+      "startedAt": "2026-11-25T05:56:40.668Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F12"
@@ -5371,7 +5375,9 @@
         "docs/KOMPONEN.md"
       ],
       "done": "FIX 3 dan 5-7 sisi tampilan: nilai tak tercatat tampil \"-\" (bukan 0); kartu run belum selesai berlabel \"Masih jalan\"; Token total tidak lagi kartu pertama di Banding 375 (urutan sesuai lo-fi); catatan desain lo-fi tidak bocor ke produk (historyDemo); path proyek satu format; sorot rail Riwayat benar di preview; bukti 375 dirender di lebar 375 sungguhan (bukan ~500px) di terang dan gelap; audit ui-craft --tokens bersih.",
-      "notes": "asal: ui-critic-fase3 FIX 3, 5-7 (tinggi/sedang). Pecah ui vs fe: data di pf-fe-banding-data."
+      "notes": "asal: ui-critic-fase3 FIX 3, 5-7 (tinggi/sedang). Pecah ui vs fe: data di pf-fe-banding-data.",
+      "attempts": 1,
+      "startedAt": "2026-11-25T05:56:40.776Z"
     },
     {
       "status": "todo",
@@ -5599,7 +5605,7 @@
       "fixOf": "qa-fase3"
     }
   ],
-  "updatedAt": "2026-11-25T05:45:22.979Z",
+  "updatedAt": "2026-11-25T05:56:40.778Z",
   "milestones": [
     {
       "id": "perbaikan",
