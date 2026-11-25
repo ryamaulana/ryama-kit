@@ -4,6 +4,7 @@ import type { Batch, AgentActivity } from '../../../../src/contract/messages.js'
 import type { Evidence } from '../../../../src/contract/evidence.js';
 import type { Run } from '../../../../src/contract/runs.js';
 import type { PanelItem } from './answers.js';
+export { runTitle } from './runTitle.js'; // judul run lama: ArchiveRunContainer memakai ini
 import { formatDuration, formatTokens } from './format.js';
 
 export type BatchRow = { batch: number; items: string; commit: string; tokens: string; duration: string };

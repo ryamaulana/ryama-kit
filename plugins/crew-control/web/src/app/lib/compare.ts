@@ -1,5 +1,6 @@
 import type { RunComparison, RunStats, RunV2 } from '../../../../src/contract/runs.js';
 import { countTokens, type Tokens } from '../../../../src/contract/common.js';
+import { runTitle } from './runTitle.js';
 import { formatDuration, formatTokens } from './format.js';
 
 // Tipe tampilan disalin struktural (lib murni tidak menarik .tsx ke tes).
@@ -64,7 +65,7 @@ const dayMonth = (iso: string) => new Date(iso).toLocaleDateString('id-ID', { da
 /** Kartu run; team/command = nama tampilan (jatuh ke id bila nama tak diketahui). */
 export function toCompareRun(r: RunV2, relPath: string | undefined, team: string, command: string): CompareRun {
   return {
-    title: r.title || r.prompt, project: (relPath || r.projectName).split(/[\/]/).filter(Boolean),
+    title: runTitle(r), project: (relPath || r.projectName).split(/[\/]/).filter(Boolean),
     team, command, model: r.model ?? '—', date: dayMonth(r.startedAt), dateFull: new Date(r.startedAt).toLocaleString('id-ID'), running: isLive(r.status),
   };
 }
