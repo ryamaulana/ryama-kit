@@ -454,6 +454,14 @@ switch (cmd) {
     const red = todo.filter((i) => RED.test(`${i.title} ${i.done || ''} ${i.notes || ''}`));
     if (red.length) console.log(`peringatan: bahasa pengurangan lingkup di ${red.map((i) => i.id).join(', ')} (cek terhadap PRD; tanpa alasan = BLOCK di pemeriksa-backlog)`);
     const ms = db.milestones || [];
+    // Backlog lama (tanpa fase) yang menerima pekerjaan baru: item baru wajib punya fase, kalau tidak `fase`/`run --semua` tidak melihatnya
+    // dan urutan waterfall (desain/UI sebelum fe, pengujian terkumpul) tidak berlaku (crew-control Fase 3, 25 Nov).
+    const noMs = todo.filter((i) => !i.milestone && !i.checkpoint);
+    if (noMs.length) console.log(`peringatan: ${noMs.length} item todo tanpa milestone fase (${noMs.slice(0, 8).map((i) => i.id).join(', ')}${noMs.length > 8 ? ', ...' : ''}); susun ke fase Fondasi/Backend/UI/Frontend/Pengujian/Perbaikan (pemeriksa-backlog: BLOCK)`);
+    // Gerbang desain per layar: item ux/lo-fi yang masih terbuka harus menjadi prasyarat item ui-designer/fe, bukan berjalan bersamaan.
+    const uxOpen = todo.filter((i) => i.agent === 'ux' || /lofi|lo-fi/i.test(`${i.id} ${i.title}`));
+    if (uxOpen.length) { const uxIds = new Set(uxOpen.map((i) => i.id)); const lepas = todo.filter((i) => ['ui-designer', 'fe'].includes(i.agent) && !(i.needs || []).some((n) => uxIds.has(n)));
+      if (lepas.length) console.log(`peringatan: item desain/lo-fi terbuka (${[...uxIds].join(', ')}) bukan prasyarat item ui-designer/fe: ${lepas.slice(0, 8).map((i) => i.id).join(', ')} (gerbang desain dilewati; pemeriksa-backlog: BLOCK)`); }
     if (ms.some((m) => m.kind === 'Fondasi') && !db.items.some((i) => i.type === 'tracer' || /tracer/i.test(i.id)))
       console.log('peringatan: fase Fondasi tanpa item tracer (jalur tipis ujung ke ujung, aturan 2 skill backlog)');
     break; }

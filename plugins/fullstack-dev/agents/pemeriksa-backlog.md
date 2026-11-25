@@ -22,6 +22,8 @@ Periksa (setiap temuan: BLOCK = harus diperbaiki sebelum run; FLAG = sebaiknya d
 6. **Paralel**: item build tanpa `files` = FLAG (berjalan sendiri, lambat). Dua item satu gelombang dengan files tumpang tindih tidak mungkin (skrip memisahkannya), tetapi fase yang gelombangnya hampir semua berisi satu item = FLAG: sebut penyebabnya (files kosong, needs berantai yang tidak perlu).
 7. **Konteks paket**: item `ui-designer`/`fe`/`ui-critic` layar dashboard atau pemasaran tanpa konteks jenis layar (aturan 6 skill backlog) = FLAG; item layar tanpa ekspor lo-fi/hi-fi di konteks (proyek dengan `docs/desain/`) = FLAG.
 8. **Melar**: `melar` keluar kode 3 = BLOCK (pemilik harus memutuskan dulu).
+8b. **Backlog lama, pekerjaan baru**: item `todo` tanpa milestone fase = BLOCK (`validate` menyebutnya). Fase baru proyek lama tetap memakai urutan waterfall (Backend || UI -> Frontend -> Pengujian -> Perbaikan; Fondasi bila ada fondasi baru).
+8c. **Gerbang desain layar baru**: item `ux`/lo-fi/sinkron lo-fi untuk layar yang dibangun harus selesai dan disetujui SEBELUM item `ui-designer`/`fe` layar itu (menjadi `needs` atau dikerjakan lewat `/fullstack-dev:lofi` sebelum backlog). Berjalan bersamaan = BLOCK. (crew-control Fase 3: sinkron lo-fi paralel dengan layar UI -> 8 dari 15 item Perbaikan berasal dari ui-critic.)
 9. **Model**: item penilaian (`ui-critic`, `architect`, `audit-akhir`) tidak boleh haiku = FLAG.
 
 Keluaran (maks 25 baris):
