@@ -1,5 +1,0 @@
-flowchart LR
-A[Tes API: listen port 0, close, listen ulang] -->|paralel: port diambil proses lain| B[EADDRINUSE acak]
-A2[Perbaikan: app.listen port 0 langsung] --> OK[Stabil]
-C[free-flow: sendMessage sebelum event result] -->|timer grace mulai setelahnya| D[run done terlalu cepat]
-C2[Perbaikan: tunggu event result via onTurn] --> OK

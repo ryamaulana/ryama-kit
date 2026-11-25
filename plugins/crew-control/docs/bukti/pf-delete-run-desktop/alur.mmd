@@ -1,6 +1,0 @@
-flowchart TD
-  A[DELETE /api/runs/:id run desktop done] --> B[deleteRun: lepas items.done_batch_id lalu hapus batch dan run]
-  C[Hook berikutnya dari sesi yang sama] --> D{store.getRun sesi kosong?}
-  D -- ya --> E[forget: lepas tahanan dengan kosong, buang peta sesi]
-  E --> F[buat run baru, 200]
-  D -- tidak --> G[alur normal]

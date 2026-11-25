@@ -1,6 +1,0 @@
-{ "item": "tl02-timeline", "entries": [
-  { "kind": "image", "path": "docs/bukti/tl02-timeline/timeline-1440.png", "caption": "Timeline di 1440 px: fe dan be berjalan bersamaan sebagai batang tumpang tindih di dua lajur." },
-  { "kind": "image", "path": "docs/bukti/tl02-timeline/timeline-375.png", "caption": "Timeline di 375 px (layar HP; kolom tengah desktop tersembunyi di bawah 900 px)." },
-  { "kind": "image", "path": "docs/bukti/tl02-timeline/grafik-1440.png", "caption": "Grafik setelah zoom, tombol alih Grafik/Timeline di atasnya." },
-  { "kind": "tests", "path": "docs/bukti/tl02-timeline/tes.json", "caption": "Tes unit buildTimeline dan e2e alih tampilan, ingatan pilihan, zoom grafik tetap lulus." }
-]}

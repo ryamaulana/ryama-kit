@@ -1,6 +1,0 @@
-flowchart LR
-  T[team.json: perintah kind=backlog] --> C[catalog.backlogTemplate teamId]
-  C --> F[BacklogFlow.prompts runId]
-  F --> P[backlogPrompts: batch, edit]
-  P --> S[harness.startSession]
-  C -. tim tanpa perintah .-> E[409 no_backlog]

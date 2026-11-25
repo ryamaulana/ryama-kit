@@ -1,1 +1,0 @@
-{"item":"sec-symlink-allowedroots","entries":[{"kind":"mermaid","path":"docs/bukti/sec-symlink-allowedroots/alur.mmd","caption":"Alur cek allowedRoots dengan realpath."},{"kind":"tests","path":"docs/bukti/sec-symlink-allowedroots/tes.json","caption":"Tes junction/symlink masuk dan keluar root plus log antrean gagal lulus."}]}

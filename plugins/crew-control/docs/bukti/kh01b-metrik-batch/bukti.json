@@ -1,4 +1,0 @@
-{ "item": "kh01b-metrik-batch", "entries": [
-  { "kind": "mermaid", "path": "docs/bukti/kh01b-metrik-batch/alur.mmd", "caption": "Alur metricsBatch dari tabel milestone, batch, item, dan pesan ke keluaran Kesehatan kit." },
-  { "kind": "tests", "path": "docs/bukti/kh01b-metrik-batch/tes.json", "caption": "Suite penuh lulus, termasuk 4 tes angka batch berhitung tangan." }
-]}

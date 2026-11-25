@@ -1,3 +1,0 @@
-{"item":"bug-policy-a3-glob-absolut","entries":[
-{"kind":"mermaid","path":"docs/bukti/bug-policy-a3-glob-absolut/alur.mmd","caption":"Alur keputusan Glob: pola absolut atau .. selalu ask."},
-{"kind":"tests","path":"docs/bukti/bug-policy-a3-glob-absolut/tes.json","caption":"npm test hijau termasuk A3 Glob absolut."}]}

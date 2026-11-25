@@ -1,6 +1,0 @@
-{ "item": "rv04-perbaikan-kritik-1", "entries": [
-  { "kind": "image", "path": "docs/bukti/rv04-ui-review/terang/review/audit-1440.png", "caption": "Review 1440 terang setelah 6 butir kritik ditutup." },
-  { "kind": "image", "path": "docs/bukti/rv04-ui-review/gelap/review/audit-1440.png", "caption": "Review 1440 gelap setelah perbaikan." },
-  { "kind": "image", "path": "docs/bukti/rv04-ui-review/terang/review/audit-375.png", "caption": "Review 375 terang halaman penuh tanpa gulir horizontal." },
-  { "kind": "image", "path": "docs/bukti/rv04-ui-review/gelap/review/viewport-375x812.png", "caption": "Review viewport 375x812 gelap." }
-]}

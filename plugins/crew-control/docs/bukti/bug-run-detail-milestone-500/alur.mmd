@@ -1,5 +1,0 @@
-flowchart LR
-  A[GET /api/runs/:id] --> B[store.listMessages]
-  B --> C{RunDetail.messages}
-  C -->|sebelum: Message v1| X[kind milestone/decision ditolak -> 500]
-  C -->|sesudah: union MessageV2 atau Message| OK[200]

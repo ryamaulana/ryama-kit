@@ -1,6 +1,0 @@
-flowchart TD
-  A[main.ts start] --> B{CREW_HOST loopback?}
-  B -- ya --> OK[server jalan]
-  B -- tidak --> C{CREW_TAILSCALE_USERS terisi?}
-  C -- ya --> OK
-  C -- tidak --> X[exit 1 dengan pesan galat]

@@ -1,4 +1,0 @@
-{ "item": "pf-tim-hardcode", "entries": [
-  { "kind": "mermaid", "path": "docs/bukti/pf-tim-hardcode/alur.mmd", "caption": "Template perintah backlog dibaca dari data tim, bukan dari kode." },
-  { "kind": "tests", "path": "docs/bukti/pf-tim-hardcode/tes.json", "caption": "18 lulus; 2 gagal sudah gagal sebelum perubahan (antrean tulis, checkpoint)." }
-]}

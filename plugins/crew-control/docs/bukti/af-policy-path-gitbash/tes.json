@@ -1,1 +1,0 @@
-{"passed": 56, "failed": 0, "skipped": 0, "command": "node --import tsx --test test/policy.test.ts", "files": ["test/policy.test.ts"]}

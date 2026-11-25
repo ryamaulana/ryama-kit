@@ -1,8 +1,0 @@
-# Pencarian jalur hapus/pangkas di src (rg -niE, hasil: hanya 4 baris tak terkait data)
-$ grep -rniE "delete +from|drop +(table|index|column)|truncate|vacuum|prune|purge|retention|slice\(-|rmSync|unlinkSync|unlink|rm\(" src --include=*.ts
-src/harness/index.ts:120:    child.stderr!.on('data', (d) => { l.stderrTail = (l.stderrTail + d).slice(-2000); });
-src/seed.ts:21:  for (const f of [file, `${file}-wal`, `${file}-shm`]) fs.rmSync(f, { force: true }); // hanya berkas demo yang diminta
-src/seed.ts:41:    const m: MessageV2 = { id: `m-${r.id.slice(-6)}-${++n}`, runId: r.id, kind, text, createdAt: at(minAgo), state: null, questions: null, tool: 
-src/store/queries.ts:68:  return [...merged.values()].slice(-limit);
-
-Penjelasan: harness/index.ts:120 memangkas ekor stderr proses (memori, bukan DB); store/queries.ts:68 mengambil langkah alat terakhir untuk tampilan agentSteps (baca saja, event tetap utuh); seed.ts:21 hanya menimpa berkas demo; seed.ts:41 slice id. Tidak ada DELETE/DROP/TRUNCATE/VACUUM/INSERT OR REPLACE. Dijaga tes DK02-6.

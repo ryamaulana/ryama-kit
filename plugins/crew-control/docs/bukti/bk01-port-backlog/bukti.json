@@ -1,4 +1,0 @@
-{ "item": "bk01-port-backlog", "entries": [
-  { "kind": "mermaid", "path": "docs/bukti/bk01-port-backlog/alur.mmd", "caption": "Alur apply: validasi, antrean saat sesi berjalan, lalu panggilan CLI tim tanpa shell" },
-  { "kind": "tests", "path": "docs/bukti/bk01-port-backlog/tes.json", "caption": "npm test hijau, termasuk 8 tes BacklogPort" }
-]}

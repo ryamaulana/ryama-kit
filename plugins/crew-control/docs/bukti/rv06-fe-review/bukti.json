@@ -1,6 +1,0 @@
-{ "item": "rv06-fe-review", "entries": [
-  { "kind": "image", "path": "docs/bukti/rv06-fe-review/review-1440-catatan.png", "caption": "Review di 1440 px dengan data nyata lewat container: satu catatan, tombol Kirim perbaikan (1), item tanpa bukti dan berkas hilang di ringkasan." },
-  { "kind": "image", "path": "docs/bukti/rv06-fe-review/review-375-catatan.png", "caption": "Review yang sama di 375 px." },
-  { "kind": "image", "path": "docs/bukti/rv06-fe-review/review-1440-siap.png", "caption": "Keadaan siap review di 1440 px sebelum ada catatan." },
-  { "kind": "tests", "path": "docs/bukti/rv06-fe-review/tes.json", "caption": "Dua tes pemetaan review dan badan Kirim perbaikan lulus." }
-]}

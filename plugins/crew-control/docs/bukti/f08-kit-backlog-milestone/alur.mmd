@@ -1,6 +1,0 @@
-flowchart LR
- A[add --milestone --origin --fix-of] --> V{validate}
- V -->|milestone ada, origin valid, fixOf ada| S[simpan backlog.json]
- V -->|tidak| E[ERROR, tidak disimpan]
- S --> R[ready/next --milestone id]
- L[backlog lama tanpa field baru] --> V

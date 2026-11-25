@@ -1,4 +1,0 @@
-{ "item": "af-policy-path-gitbash", "entries": [
-  { "kind": "mermaid", "path": "docs/bukti/af-policy-path-gitbash/alur.mmd", "caption": "Alur keputusan izin perintah shell termasuk path Git Bash dan path POSIX absolut." },
-  { "kind": "tests", "path": "docs/bukti/af-policy-path-gitbash/tes.json", "caption": "Tes policy lulus termasuk kasus /c/Users/x/.ssh/id_rsa dan cp -r /d/other/secret yang kini ditanya." }
-]}

@@ -1,1 +1,0 @@
-{ "passed": 339, "failed": 0, "skipped": 1, "command": "npm test", "files": ["test/kit-health-batch.test.ts", "test/kit-health.test.ts", "test/kit-health-api.test.ts", "test/kit-health-web.test.ts"] }

@@ -1,4 +1,0 @@
-{ "item": "bug-run-detail-milestone-500", "entries": [
-  { "kind": "mermaid", "path": "docs/bukti/bug-run-detail-milestone-500/alur.mmd", "caption": "Alur validasi RunDetail sebelum dan sesudah perbaikan." },
-  { "kind": "tests", "path": "docs/bukti/bug-run-detail-milestone-500/tes.json", "caption": "npm test lulus 350 dari 351 (1 skip), termasuk tes run backlog baru." }
-]}

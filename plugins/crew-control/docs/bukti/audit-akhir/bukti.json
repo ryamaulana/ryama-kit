@@ -1,4 +1,0 @@
-{ "item": "audit-akhir", "entries": [
-  { "kind": "summary", "path": "docs/bukti/audit-akhir/ringkasan.md", "caption": "Audit akhir seluruh repo: 0 kritis/tinggi, 3 sedang, 4 rendah, status kontrol threat model dan komentar shortcut." },
-  { "kind": "tests", "path": "docs/bukti/audit-akhir/tes.json", "caption": "Tes unit 411 lulus, 0 gagal, typecheck lulus, npm audit tanpa high/critical." }
-]}

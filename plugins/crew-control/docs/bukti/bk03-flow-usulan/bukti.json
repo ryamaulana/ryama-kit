@@ -1,4 +1,0 @@
-{ "item": "bk03-flow-usulan", "entries": [
-  { "kind": "mermaid", "path": "docs/bukti/bk03-flow-usulan/alur.mmd", "caption": "Alur usulan milestone dari mulai run sampai Setujui, Ubah, atau Stop." },
-  { "kind": "tests", "path": "docs/bukti/bk03-flow-usulan/tes.json", "caption": "Suite penuh lulus, termasuk tes BacklogFlow dengan backlog dan claude tiruan." }
-]}

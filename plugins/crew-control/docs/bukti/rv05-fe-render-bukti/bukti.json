@@ -1,5 +1,0 @@
-{ "item": "rv05-fe-render-bukti", "entries": [
-  { "kind": "image", "path": "docs/bukti/rv05-fe-render-bukti/render-1440.png", "caption": "Mermaid strict, grafik SVG, markdown aman, dan hasil tes dirender di 1440 px dengan payload XSS di dalamnya; tidak ada yang dieksekusi." },
-  { "kind": "image", "path": "docs/bukti/rv05-fe-render-bukti/render-375.png", "caption": "Tampilan yang sama di 375 px." },
-  { "kind": "tests", "path": "docs/bukti/rv05-fe-render-bukti/tes.json", "caption": "Delapan tes render aman lulus (markdown, escape teks, grafik, Mermaid, sandbox mockup)." }
-]}

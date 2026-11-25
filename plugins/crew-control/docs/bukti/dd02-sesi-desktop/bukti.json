@@ -1,4 +1,0 @@
-{ "item": "dd02-sesi-desktop", "entries": [
-  { "kind": "mermaid", "path": "docs/bukti/dd02-sesi-desktop/alur.mmd", "caption": "Alur POST /hook/desktop dari penjaga sampai efek per jenis kejadian." },
-  { "kind": "tests", "path": "docs/bukti/dd02-sesi-desktop/tes.json", "caption": "Tes sesi desktop lulus 14 dari 14, termasuk payload per jenis hook." }
-]}

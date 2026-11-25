@@ -1,4 +1,0 @@
-{ "item": "pf-delete-run-desktop", "entries": [
-  { "kind": "mermaid", "path": "docs/bukti/pf-delete-run-desktop/alur.mmd", "caption": "Alur hook setelah run desktop dihapus: sesi dibuang dan run baru dibuat." },
-  { "kind": "tests", "path": "docs/bukti/pf-delete-run-desktop/tes.json", "caption": "18 tes lulus, termasuk 3 tes baru untuk alur hapus run desktop." }
-]}

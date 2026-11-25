@@ -1,8 +1,0 @@
-{
-  "mode": "interaktif",
-  "profil_model": "seimbang",
-  "profil_model_override": {},
-  "paralel": { "aktif": true, "maks_agent": 3, "worktree": true },
-  "tahap": { "periksa_rencana": true, "review_kode": true, "keamanan": { "asvs": 1, "blokir_di": "tinggi" } },
-  "rem_melar": { "batas_tambahan_persen": 20 }
-}

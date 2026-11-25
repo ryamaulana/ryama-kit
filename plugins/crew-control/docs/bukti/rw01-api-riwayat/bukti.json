@@ -1,4 +1,0 @@
-{ "item": "rw01-api-riwayat", "entries": [
-  { "kind": "mermaid", "path": "docs/bukti/rw01-api-riwayat/alur.mmd", "caption": "Alur daftar berfilter, banding, dan hapus run." },
-  { "kind": "tests", "path": "docs/bukti/rw01-api-riwayat/tes.json", "caption": "Enam tes API riwayat lulus." }
-]}

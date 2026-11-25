@@ -1,3 +1,0 @@
-{"item":"qa-ulang-runs-id","entries":[
-{"kind":"tests","path":"docs/bukti/qa-ulang-runs-id/tes.json","caption":"GET /api/runs/:id untuk run backlog dengan pesan milestone dan decision kini 200, 5 tes lulus dan server sungguhan 200."}
-]}

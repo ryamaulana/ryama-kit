@@ -1,8 +1,0 @@
-{ "item": "qa-fase3", "entries": [
-  { "kind": "tests", "path": "docs/bukti/qa-fase3/tes.json", "caption": "17 tes e2e Fase 3 lulus dan 2 gagal karena bug nyata." },
-  { "kind": "summary", "path": "docs/bukti/qa-fase3/ringkasan.md", "caption": "Ringkasan status gaps_found dan daftar gap per baris." },
-  { "kind": "image", "path": "docs/screenshots/qa-fase3-f12-01-riwayat-1440.png", "caption": "Riwayat 1440: Jalan hanya untuk run yang berjalan, model tiap baris." },
-  { "kind": "image", "path": "docs/screenshots/qa-fase3-f12-03-banding-tidak-setara-375.png", "caption": "Banding 375 dengan peringatan tidak setara." },
-  { "kind": "image", "path": "docs/screenshots/qa-fase3-f10-01-izin-375.png", "caption": "Sesi desktop 375: label dari desktop, izin disetujui, tanpa kotak ketik." },
-  { "kind": "image", "path": "docs/screenshots/qa-fase3-f9-01-kesehatan-1440.png", "caption": "Kesehatan kit 1440 dengan saringan proyek, tim, rentang." }
-]}

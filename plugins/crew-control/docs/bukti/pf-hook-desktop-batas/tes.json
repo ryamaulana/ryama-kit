@@ -1,1 +1,0 @@
-{ "passed": 18, "failed": 0, "command": "node --import tsx --test test/desktop-guard.test.ts test/desktop.test.ts", "files": ["test/desktop-guard.test.ts", "test/desktop.test.ts"] }

@@ -1,1 +1,0 @@
-{ "passed": 411, "failed": 0, "skipped": 1, "command": "npm test (node --import tsx --test test/*.test.ts); npm run typecheck lulus; npm audit --omit=dev: 2 low, 0 high/critical", "files": ["test/security.test.ts", "test/desktop-guard.test.ts", "test/activity.test.ts", "test/arsip-lengkap.test.ts"] }

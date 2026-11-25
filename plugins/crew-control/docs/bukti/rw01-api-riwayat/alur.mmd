@@ -1,7 +1,0 @@
-flowchart LR
-  L[GET /api/runs saring + kursor] --> S[Store.searchRuns id terbaru dulu] --> R[runRow RunV2 + milestone n/N + token] --> O[RunListV2 + nextCursor]
-  C[GET /api/compare a,b] --> V{a=b atau kosong?} -->|ya| E400[400 invalid_request]
-  V -->|tidak| K[compareRuns RunStats a,b] -->|run hilang| E404[404 not_found]
-  K --> CMP[RunComparison comparable + reason tim/perintah]
-  D[DELETE /api/runs/:id] --> T{status akhir?} -->|aktif| E409[409 run_active]
-  T -->|ya| X[Store.deleteRun: events, messages, sessions, batches, aktivitas, notifikasi, runs; milestone/item/bukti tetap] --> N204[204]

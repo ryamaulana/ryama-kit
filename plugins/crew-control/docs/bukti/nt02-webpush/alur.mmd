@@ -1,8 +1,0 @@
-flowchart LR
-  B[Browser HP] -->|POST subscriptions| V{https + host allowlist?}
-  V -- tidak --> R[400 push_endpoint_rejected]
-  V -- ya --> S[(push_subscriptions)]
-  N[Notifier] --> S
-  N -->|web-push, timeout 10 dtk, tanpa redirect| P[Layanan push]
-  P -- 404/410 --> D[failures=5, dilewati]
-  B -->|DELETE subscriptions| D

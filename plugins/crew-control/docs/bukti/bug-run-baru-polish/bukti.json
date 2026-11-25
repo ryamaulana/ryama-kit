@@ -1,9 +1,0 @@
-{ "item": "bug-run-baru-polish", "entries": [
-  { "kind": "image", "path": "docs/bukti/bug-run-baru-polish/terakhir-1440.png", "caption": "Terakhir dipakai menampilkan label sedang jalan di 1440 px." },
-  { "kind": "image", "path": "docs/bukti/bug-run-baru-polish/terakhir-375.png", "caption": "Terakhir dipakai dengan label sedang jalan di lembar folder 375 px." },
-  { "kind": "image", "path": "docs/bukti/bug-run-baru-polish/memuat-1440.png", "caption": "Keadaan memuat Run baru bergaya (kerangka) di 1440 px." },
-  { "kind": "image", "path": "docs/bukti/bug-run-baru-polish/memuat-375.png", "caption": "Keadaan memuat Run baru bergaya di 375 px." },
-  { "kind": "image", "path": "docs/bukti/bug-run-baru-polish/galat-1440.png", "caption": "Keadaan galat Run baru bergaya dengan Coba lagi di 1440 px." },
-  { "kind": "image", "path": "docs/bukti/bug-run-baru-polish/galat-375.png", "caption": "Keadaan galat Run baru bergaya dengan Coba lagi di 375 px." },
-  { "kind": "tests", "path": "docs/bukti/bug-run-baru-polish/tes.json", "caption": "Tes e2e label sedang jalan, tautan Run baru dari Layar proyek, memuat dan galat lulus." }
-]}

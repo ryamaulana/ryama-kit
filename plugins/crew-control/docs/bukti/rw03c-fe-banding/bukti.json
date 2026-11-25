@@ -1,8 +1,0 @@
-{ "item": "rw03c-fe-banding", "entries": [
-  { "kind": "image", "path": "docs/bukti/rw03c-fe-banding/setara-1440.png", "caption": "Banding dua run setara di 1440 px, selisih B - A." },
-  { "kind": "image", "path": "docs/bukti/rw03c-fe-banding/tidak-setara-1440.png", "caption": "Banding tidak setara di 1440 px dengan peringatan dan perintah digarisbawahi." },
-  { "kind": "image", "path": "docs/bukti/rw03c-fe-banding/setara-375.png", "caption": "Banding di 375 px, kartu A/B berdampingan." },
-  { "kind": "image", "path": "docs/bukti/rw03c-fe-banding/tidak-setara-375.png", "caption": "Banding tidak setara di 375 px." },
-  { "kind": "image", "path": "docs/bukti/rw03c-fe-banding/galat-375.png", "caption": "Jumlah run bukan 2: Pilih tepat 2 run. dengan Ke Riwayat." },
-  { "kind": "tests", "path": "docs/bukti/rw03c-fe-banding/tes.json", "caption": "Tes lib banding lulus 4 dari 4." }
-]}

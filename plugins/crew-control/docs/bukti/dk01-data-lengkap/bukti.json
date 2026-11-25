@@ -1,4 +1,0 @@
-{ "item": "dk01-data-lengkap", "entries": [
-  { "kind": "mermaid", "path": "docs/bukti/dk01-data-lengkap/alur.mmd", "caption": "Sumber data yang digabung Store.runArchive dan metrik turunannya" },
-  { "kind": "tests", "path": "docs/bukti/dk01-data-lengkap/tes.json", "caption": "npm test hijau termasuk tes arsip run dan bahan metrik" }
-]}
