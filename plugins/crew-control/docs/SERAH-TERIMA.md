@@ -3,22 +3,20 @@
 Perintah: `/fullstack-dev:run --semua`. Mode kit.json: interaktif.
 
 ## Riwayat fase
-- Build (Fase 3, tanpa milestone): 14 item selesai. Gerbang: tsc, vite build, npm test lulus.
+- Build (Fase 3): 14 item selesai.
 - Pengujian: qa-fase3 gaps_found, cyber-fase3 PASS, ui-critic-fase3 FIX.
-- Perbaikan: 12 item pf-* selesai di 6 gelombang + pf-qa-ulang. Gerbang akhir: tsc root+web bersih, npm test 411 lulus, 0 gagal. Uji ulang e2e penuh: 90 lulus, 3 gagal (F1-E1 dan F9-04 sudah lulus).
+- Perbaikan: 12 item pf-* + pf-qa-ulang selesai. Uji ulang e2e 90 lulus, 3 gagal; ketiganya DIPARKIR atas keputusan pemilik (F4-08 tes usang, F8-03 dd01 tanpa bukti, F1-E2 flaky).
+- audit-akhir: PASS (0 tinggi, 3 sedang, 4 rendah). Dua sedang diangkat jadi item dan selesai: af-policy-path-gitbash (keamanan) dan af-replay-halaman. Sedang ketiga (galeri bukti Review, review.ts:10) tetap di TEMUAN.md.
 
-## Posisi sekarang (berhenti: rem rantai perbaikan, uji ulang masih gagal)
-Tiga kegagalan sisa di docs/TEMUAN.md (baris pf-qa-ulang): F4-08 tes usang (rendah), F8-03 dd01-plugin-hook tanpa docs/bukti/dd01-plugin-hook (sedang), F1-E2 flaky (rendah). Aturan 10: tidak jadi item otomatis; pemilik memutuskan Lanjut perbaiki / Parkir / Ubah kriteria.
-
-Item siap: `audit-akhir` (opus, ponytail-audit seluruh repo; pemilik memilih jalankan setelah Perbaikan) dan `dd07-uji-tangan-desktop` (uji 2 menit sesi desktop nyata, lalu putuskan mematikan hook Flow Viewer; ditunda pemilik).
-
-Item running: tidak ada. Worktree: tidak ada sisa. Semua pekerjaan sudah di-commit lokal, belum di-push.
+## Posisi sekarang
+- Progres backlog 144/237. Gerbang akhir: tsc root+web bersih, npm test 421 lulus, 0 gagal. Tidak ada item running, tidak ada worktree sisa. Semua di-commit lokal, belum di-push.
+- Sisa satu item: `dd07-uji-tangan-desktop` (PEMILIK=ya): uji 2 menit sesi Claude Code desktop nyata (minta aksi yang butuh izin, tekan Setujui di dashboard), lalu putuskan mematikan hook Flow Viewer. Ditunda pemilik; keputusan dicatat dengan `node backlog.js decide dd07-uji-tangan-desktop --answer "<hasil>"`.
 
 ## Catatan
-- Server uji e2e WAJIB port lain (4791/4792), jangan 4780 (server asli). Run palsu 0ca7e5f0-7a2f-4509-b87b-be067f4fb41e tersisa di dashboard asli (dibiarkan atas pilihan pemilik).
-- Setelah e2e penuh, PNG bukti yang dilacak git berubah; kembalikan dengan git checkout (sudah dilakukan untuk run ini).
-- Perubahan kontrak kecil: RunStats.tokens/itemsDone/batches kini nullable (pf-fe-banding-data); ARCHITECTURE.md belum menyebut.
-- Temuan rendah/sedang non-keamanan lain tetap di TEMUAN.md.
+- Server uji e2e wajib port lain (4791/4792), bukan 4780. Run palsu 0ca7e5f0-7a2f-4509-b87b-be067f4fb41e tersisa di dashboard asli (dibiarkan).
+- E2E penuh menimpa PNG bukti yang dilacak git; kembalikan dengan git checkout setelahnya.
+- RunStats.tokens/itemsDone/batches kini nullable; ARCHITECTURE.md belum menyebut.
+- Temuan rendah/sedang non-keamanan lain di docs/TEMUAN.md (mis. BatchHistory tanpa klik baris, SOON_DESTS di nav.ts, galeri bukti Review).
 
 ## Lanjut
-Putuskan 3 sisa uji ulang, lalu `/clear` dan `/fullstack-dev:run --semua` (akan menjalankan audit-akhir dan dd07).
+Lakukan uji tangan dd07, lalu `/clear` dan `/fullstack-dev:run` untuk mencatat keputusannya. Fase berikutnya (fitur baru, kh01b-fe-tampil yang diparkir) lewat `/fullstack-dev:backlog`.
