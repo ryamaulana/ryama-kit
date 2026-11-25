@@ -13,15 +13,12 @@ import type { BatchRow, ItemRow, MilestoneRow, RunMeta } from '../store/types.js
 import { commitBatch, GitError } from '../git.js';
 import type { Conductor } from './index.js';
 import { canTransition } from './status.js';
+import { backlogPrompts } from '../teams/catalog.js';
 
 const CLOSED = ['done', 'rejected', 'parked'];
 const ACTIVE: MilestoneRow['status'][] = ['running', 'ready_review'];
 const now = () => new Date().toISOString();
 
-// shortcut: perintah agent backlog kit Fullstack ditulis di sini; pindah ke team.json bila ada tim lain yang punya alur backlog.
-const EDIT_TEMPLATE = '/fullstack-dev:backlog Ubah usulan milestone {milestone}: {note}';
-// shortcut: sama dengan EDIT_TEMPLATE; bentuknya sama dengan perintah `backlog` di team.json tim Fullstack.
-const BATCH_TEMPLATE = '/fullstack-dev:run {batchSize} --crew --milestone {milestone}';
 const ORIGINS: ItemRow['origin'][] = ['asli', 'perbaikan', 'ditambah'];
 /** Masih bisa dikerjakan batch berikutnya (gagal tidak: keputusannya di bk05). */
 const open = (status: string) => !CLOSED.includes(status) && status !== 'failed';
@@ -31,6 +28,8 @@ export interface BacklogFlowOptions {
   store: Store; harness: Harness; conductor: Conductor; port: BacklogPort;
   /** Konfigurasi backlog tim run (team.json `backlog`). */
   config: (teamId: string | null) => BacklogConfig;
+  /** Template perintah backlog tim run (team.json, perintah `kind: backlog`); undefined = tim tidak punya. */
+  template: (teamId: string | null) => string | undefined;
   /** Ukuran batch efektif proyek (pengaturan proyek, lalu bawaan). */
   batchSize: (projectId: string) => number;
   /** Pengganti git.commitBatch (tes). */
@@ -115,7 +114,7 @@ export class BacklogFlow {
     const run = this.o.store.getRun(runId)!;
     const ms = this.o.store.getMilestone(this.pendingProposal(runId)!.ref?.milestoneId ?? '');
     this.o.conductor.admit(run.project, runId);
-    const prompt = EDIT_TEMPLATE.replace('{milestone}', () => ms?.backlogKey ?? '').replace('{note}', () => text);
+    const prompt = this.prompts(runId).edit.replace('{milestone}', () => ms?.backlogKey ?? '').replace('{note}', () => text);
     this.editing.add(runId);
     try { this.o.harness.startSession(runId, prompt); } catch (e) { this.editing.delete(runId); throw e; }
     const m: Message = { id: crypto.randomUUID(), runId, kind: 'owner', text, createdAt: now(), state: 'sent', questions: null, tool: null, answer: null, answeredAt: null, sentOnResume: false };
@@ -243,7 +242,7 @@ export class BacklogFlow {
       this.mirror(pid, snap, ms, null, !first);
       const size = this.o.batchSize(pid);
       const planned = snap.items.filter((i) => i.milestone === ms.backlogKey && open(i.status)).slice(0, size).map((i) => i.id);
-      const started = this.o.harness.startSession(runId, this.batchPrompt(pid, ms));
+      const started = this.o.harness.startSession(runId, this.batchPrompt(runId, ms));
       const b: BatchRow = { id: crypto.randomUUID(), runId, milestoneId: ms.id, number: this.o.store.listBatches(runId).length + 1, sessionId: started.sessionId,
         itemKeys: planned, commitHash: null, commitError: null, startedAt: now(), endedAt: null, tokens: ZERO(), result: null };
       this.o.store.saveBatch(b);
@@ -253,8 +252,16 @@ export class BacklogFlow {
     }
   }
 
-  private batchPrompt(pid: string, ms: MilestoneRow) {
-    return BATCH_TEMPLATE.replace('{batchSize}', () => String(this.o.batchSize(pid))).replace('{milestone}', () => ms.backlogKey);
+  /** Perintah sesi dari data tim run; tim tanpa perintah backlog = galat jelas (bukan menebak nama perintah). */
+  private prompts(runId: string) {
+    const t = this.o.template(this.o.store.runTeamId(runId));
+    if (!t) throw new HarnessError('no_backlog', 'Tim run ini tidak punya perintah backlog di team.json.', 409);
+    return backlogPrompts(t);
+  }
+
+  private batchPrompt(runId: string, ms: MilestoneRow) {
+    const pid = projectId(this.o.store.getRun(runId)!.project);
+    return this.prompts(runId).batch.replace('{batchSize}', () => String(this.o.batchSize(pid))).replace('{milestone}', () => ms.backlogKey);
   }
 
   /** Batch yang belum berakhir di run ini (dari DB, bukan memori: bertahan saat server restart). */
@@ -266,7 +273,7 @@ export class BacklogFlow {
   private repeatBatch(run: Run): string | null {
     const b = this.openBatch(run.id);
     const ms = b && this.o.store.getMilestone(b.milestoneId!);
-    return ms ? this.batchPrompt(projectId(run.project), ms) : null;
+    return ms ? this.batchPrompt(run.id, ms) : null;
   }
 
   /** Sesi batch selesai: snapshot sesudah, diff terhadap cermin (= snapshot sebelum), commit, simpan, lalu keputusan. */

@@ -29,7 +29,9 @@ const TWO = {
   ],
 };
 
-async function setup(o: { batchSize?: number; commit?: (dir: string, message: string) => { hash: string } | GitError } = {}) {
+// Template perintah backlog tim (sama dengan plugins/fullstack-dev/crew/team.json); tim lain memberi template sendiri.
+const TEMPLATE = '/fullstack-dev:run {batchSize} --crew --milestone {milestone}{note}';
+async function setup(o: { batchSize?: number; template?: string; commit?: (dir: string, message: string) => { hash: string } | GitError } = {}) {
   const h = await setupHarness({ maxRuns: 3 });
   const conductor = new Conductor({ store: h.store, harness: h.harness, maxRuns: 2 });
   // CLI backlog tiruan: hanya `decide <id> --answer <teks>` (perilaku backlog.js: item checkpoint -> done + evidence)
@@ -44,12 +46,32 @@ async function setup(o: { batchSize?: number; commit?: (dir: string, message: st
   };
   // sessionActive sama dengan server.ts: tulis saat sesi proyek berjalan diantrekan
   const port = createBacklogPort({ exec, sessionActive: (d) => !!h.harness.activeRunId(d) });
-  const flow = new BacklogFlow({ store: h.store, harness: h.harness, conductor, port, config: () => cfg, batchSize: () => o.batchSize ?? 5, commit: o.commit });
+  const flow = new BacklogFlow({ store: h.store, harness: h.harness, conductor, port, config: () => cfg, template: () => 'template' in o ? o.template : TEMPLATE, batchSize: () => o.batchSize ?? 5, commit: o.commit });
+  const prompts: string[] = [];
+  const startSession = h.harness.startSession.bind(h.harness);
+  h.harness.startSession = ((id: string, prompt: string) => { prompts.push(prompt); return startSession(id, prompt); }) as typeof h.harness.startSession;
   const { dir } = tmpProject('app');
   const start = () => flow.start({ projectDir: dir, model: 'sonnet', meta: { teamId: 't', commandId: 'backlog', title: 'Jalankan backlog' } });
   const proposal = (runId: string) => h.messages(runId).find((m) => (m.kind as string) === 'milestone' && m.state === 'pending') as any;
-  return { ...h, conductor, flow, port, dir, start, proposal, pid: projectId(dir), cli };
+  return { ...h, conductor, flow, port, dir, start, proposal, pid: projectId(dir), cli, prompts };
 }
+
+test('perintah sesi datang dari template tim: tim kedua memakai templatenya sendiri; tim tanpa template = galat jelas', async (t) => {
+  const s = await setup({ template: '/tim-lain:run {batchSize} --crew --milestone {milestone}{note}' }); t.after(s.close);
+  write(s.dir, TWO); write(s.dir, TWO, 'backlog.next.json');
+  const run = s.start();
+  s.flow.change(run.id, '[ubah-backlog] ganti urutan');
+  assert.equal(s.prompts[0], '/tim-lain:backlog Ubah usulan milestone ui: [ubah-backlog] ganti urutan');
+  await waitFor(() => s.store.getRun(run.id)!.status === 'needs_owner', 8000, 'sesi Ubah selesai');
+  s.flow.approve(run.id, s.proposal(run.id).id);
+  assert.equal(s.prompts[1], '/tim-lain:run 5 --crew --milestone ui');
+
+  const n = await setup({ template: undefined }); t.after(n.close);
+  write(n.dir, TWO);
+  const r2 = n.start();
+  const e = thrown(() => n.flow.change(r2.id, 'x'));
+  assert.equal(e.code, 'no_backlog'); assert.equal(n.prompts.length, 0);
+});
 
 test('antrean tulis: perubahan backlog saat sesi berjalan diantrekan, lalu diterapkan begitu sesi selesai (tidak hilang)', async (t) => {
   const s = await setup(); t.after(s.close);
@@ -78,7 +100,7 @@ test('start: tanpa backlog atau tanpa item tersisa = 409 no_backlog, tidak ada r
 
 test('start: milestone proposed menjadi pesan milestone di Chat, run needs_owner tanpa sesi', async (t) => {
   const s = await setup(); t.after(s.close);
-  write(s.dir, TWO);
+  write(s.dir, TWO); write(s.dir, TWO, 'backlog.next.json');
   const run = s.start();
   assert.equal(run.status, 'needs_owner');
   assert.equal(run.sessionId, null);
@@ -106,7 +128,7 @@ test('start: backlog lama tanpa milestone = satu usulan "Backlog" berisi semua i
 
 test('approve: milestone running, run running, pesan terjawab; jawaban kedua 409 already_answered', async (t) => {
   const s = await setup(); t.after(s.close);
-  write(s.dir, TWO);
+  write(s.dir, TWO); write(s.dir, TWO, 'backlog.next.json');
   const run = s.start();
   const m = s.proposal(run.id);
   const res = s.flow.approve(run.id, m.id);
@@ -125,7 +147,7 @@ test('approve: milestone running, run running, pesan terjawab; jawaban kedua 409
 
 test('hanya satu milestone running/ready_review per proyek', async (t) => {
   const s = await setup(); t.after(s.close);
-  write(s.dir, TWO);
+  write(s.dir, TWO); write(s.dir, TWO, 'backlog.next.json');
   const run = s.start();
   const m = s.proposal(run.id);
   s.store.saveMilestone({ id: 'lain', projectId: s.pid, backlogKey: 'lama', name: 'Lama', kind: 'UI', status: 'ready_review', reviewRound: 0, runId: null,
@@ -139,7 +161,7 @@ test('hanya satu milestone running/ready_review per proyek', async (t) => {
 
 test('change (Ubah): sesi singkat agent backlog, snapshot dibaca ulang, usulan baru menggantikan yang lama', async (t) => {
   const s = await setup(); t.after(s.close);
-  write(s.dir, TWO);
+  write(s.dir, TWO); write(s.dir, TWO, 'backlog.next.json');
   write(s.dir, { ...TWO, milestones: [{ id: 'ui-kecil', name: 'UI inti', kind: 'UI' }, ...TWO.milestones],
     items: [...TWO.items, { id: 'f', title: 'Layar F', status: 'todo', milestone: 'ui-kecil' }] }, 'backlog.next.json');
   const run = s.start();
@@ -165,7 +187,7 @@ test('change (Ubah): sesi singkat agent backlog, snapshot dibaca ulang, usulan b
 
 test('change ditolak bila run tidak sedang menunggu usulan; stop run tertahan melepas proyek', async (t) => {
   const s = await setup(); t.after(s.close);
-  write(s.dir, TWO);
+  write(s.dir, TWO); write(s.dir, TWO, 'backlog.next.json');
   const run = s.start();
   s.flow.approve(run.id, s.proposal(run.id).id);
   assert.equal(thrown(() => s.flow.change(run.id, 'ubah')).code, 'run_not_active');

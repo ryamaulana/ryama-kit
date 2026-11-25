@@ -178,7 +178,7 @@ test('DK02-4 batch penuh dengan limit di tengah dan item ditambah: arsip memuat 
   const conductor = new Conductor({ store: h.store, harness: h.harness, maxRuns: 2 });
   const flow = new BacklogFlow({
     store: h.store, harness: h.harness, conductor, port: createBacklogPort({ exec: () => { throw new Error('tak dipakai'); } }),
-    config: () => ({ file: 'docs/backlog.json', cli: ['node', 'x'] }), batchSize: () => 3,
+    config: () => ({ file: 'docs/backlog.json', cli: ['node', 'x'] }), template: () => '/fullstack-dev:run {batchSize} --crew --milestone {milestone}{note}', batchSize: () => 3,
   });
   t.after(() => { h.close(); });
   const { dir } = tmpProject('app');
