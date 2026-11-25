@@ -10,6 +10,9 @@ type Row = {
   action?: { kind: 'answer' | 'review'; href: string }; canResume?: boolean; reason?: string;
 };
 
+/** Satu format path proyek di semua layar: segmen dipisah " › " (relPath dari server memakai / atau \). */
+export const displayPath = (rel: string): string => rel.split(/[\\/]/).filter(Boolean).join(' › ');
+
 const hhmm = (d: Date) => d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', hour12: false }).replace(':', '.');
 /** "10.42" hari ini, "Kemarin 16.20", selain itu tanggal. */
 export function formatWhen(iso: string | null, now = new Date()): string {
@@ -33,7 +36,7 @@ export function toRow(p: ProjectSummary, now = new Date()): Row {
   const resumable = !asking && (s === 'failed' || s === 'disconnected');
   const meta = [p.tokens ? `${formatTokens(countTokens(p.tokens))} token` : '', p.durationMs != null ? formatDuration(p.durationMs) : ''].filter(Boolean).join(' · ');
   return {
-    id: p.id, name: p.name, path: p.relPath.split('/').join(' › '), href: `/proyek/${p.id}`, state, stateLabel,
+    id: p.id, name: p.name, path: displayPath(p.relPath), href: `/proyek/${p.id}`, state, stateLabel,
     pending: p.pending > 0 ? p.pending : undefined, fromDesktop: p.origin === 'desktop' || undefined,
     milestone: p.milestone ? { name: p.milestone.name, done: p.milestone.done, total: p.milestone.total, batch: p.milestone.batch ?? undefined } : undefined,
     runLine: p.activeAgents.length ? `${p.activeAgents.join(', ')} jalan` : undefined, runMeta: meta || undefined,

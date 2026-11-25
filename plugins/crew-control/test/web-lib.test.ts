@@ -403,3 +403,13 @@ test('sesi desktop (F10): tanpa milestone, tim sintetis = sesi utama + subagent,
   assert.equal(isDesktopRun({ origin: 'desktop' }), true);
   assert.equal(isDesktopRun({ origin: 'dashboard' }), false);
 });
+
+import { displayPath } from '../web/src/app/lib/projectList.js';
+test('sesi desktop: token tak tercatat tampil "–", path proyek satu format', () => {
+  const run = { status: 'running', pending: 0, tokens: null, durationMs: 1000, startedAt: '2026-01-01T00:00:00Z' } as any;
+  assert.equal(topBarStats(run, 0, true).tokens, '–');
+  assert.equal(topBarStats(run, 0).tokens, undefined);
+  assert.equal(displayPath('ryama-kit/plugins/crew-control'), 'ryama-kit › plugins › crew-control');
+  assert.equal(displayPath(`a${String.fromCharCode(92)}b`), 'a › b');
+  assert.equal(displayPath('a › b'), 'a › b');
+});

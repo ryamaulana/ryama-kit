@@ -5,7 +5,7 @@ import type { Batch, Message, MessageV2, ToolEvent } from '../../../../src/contr
 import type { Run } from '../../../../src/contract/runs.js';
 import { ChatPanel, type ChatActions, type SideTab } from '../../ui/chat/ChatPanel.js';
 import { api, ApiError } from '../api.js';
-import { isDesktopRun } from '../lib/projectScreen.js';
+import { isDesktopRun, SESSION_MAIN } from '../lib/projectScreen.js';
 import { EDIT_MILESTONE_PREFIX, answerFailure, decisionAnswer, milestoneAnswer, sendFailureText, canContinue, composerMode, panelItems, permissionAnswer, questionAnswer, runNotice } from '../lib/answers.js';
 
 interface Props {
@@ -65,7 +65,9 @@ export function ChatContainer({ run, messages, tools, batches, latestRunId, proj
     answerQuestion: (id, byIndex) => { const m = byId.current.get(id); if (m) answer.mutate({ id, body: questionAnswer(m, byIndex) }); },
   };
   const notice = runNotice(run, limitResetAt);
-  const items = [...panelItems(messages, tools, conflicts, batches), ...(notice ? [notice] : [])].map((it) => {
+  const items = [...panelItems(messages, tools, conflicts, batches), ...(notice ? [notice] : [])].map((raw) => {
+    // Sesi desktop tidak punya orkestrator tim: kartu menyebut "sesi utama" (sama dengan peta dan kolom agent).
+    const it = isDesktop && 'from' in raw && raw.from === 'orkestrator' ? { ...raw, from: SESSION_MAIN } : raw;
     if (it.kind !== 'system') return it;
     const { ruleId, continueRun, ...rest } = it;
     if (ruleId && !undone.has(ruleId)) return { ...rest, action: { label: 'Batalkan', onClick: () => undo.mutate(ruleId) } };
