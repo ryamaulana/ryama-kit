@@ -5655,7 +5655,7 @@
       "finishedAt": "2026-11-25T06:34:24.700Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [],
       "context": [
@@ -5679,10 +5679,12 @@
       "milestone": "perbaikan",
       "origin": "perbaikan",
       "fixOf": "audit-akhir",
-      "notes": "Temuan SEDANG keamanan V4.1/V12.3 audit-akhir, src/policy.ts:36-45 [SEC]."
+      "notes": "Temuan SEDANG keamanan V4.1/V12.3 audit-akhir, src/policy.ts:36-45 [SEC].",
+      "attempts": 1,
+      "startedAt": "2026-11-25T06:43:05.840Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [],
       "context": [
@@ -5707,10 +5709,12 @@
       "milestone": "perbaikan",
       "origin": "perbaikan",
       "fixOf": "audit-akhir",
-      "notes": "Temuan SEDANG audit-akhir, index.ts:147-148 dan queries.ts:52."
+      "notes": "Temuan SEDANG audit-akhir, index.ts:147-148 dan queries.ts:52.",
+      "attempts": 1,
+      "startedAt": "2026-11-25T06:43:05.953Z"
     }
   ],
-  "updatedAt": "2026-11-25T06:42:55.566Z",
+  "updatedAt": "2026-11-25T06:43:05.956Z",
   "milestones": [
     {
       "id": "perbaikan",
