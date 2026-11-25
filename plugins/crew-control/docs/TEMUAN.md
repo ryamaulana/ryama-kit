@@ -47,3 +47,7 @@
 2026-11-25 | pf-qa-ulang | e2e F8-03 (fase2.spec.ts:251): item be dd01-plugin-hook tanpa docs/bukti/dd01-plugin-hook (item tak mengubah berkas); perlu bukti mermaid atau pengecualian di tes | sedang
 2026-11-25 | pf-qa-ulang | e2e F1-E2 flaky di suite penuh (lulus saat diulang sendiri); penyebab belum diselidiki | rendah
 2026-11-25 | pf-qa-ulang | KEPUTUSAN PEMILIK: 3 sisa uji ulang (F4-08, F8-03, F1-E2) diparkir ke fase berikutnya; tidak jadi item | rendah
+2026-11-25 | audit-akhir | SEDANG (keamanan V4.1/V12.3) src/policy.ts:36-45: path gaya Git Bash lolos tanpa ditanya (cat /c/Users/x/.ssh/id_rsa, cp -r /d/other/secret .); kenali /<huruf>/ sebagai drive lalu isInside | sedang
+2026-11-25 | audit-akhir | SEDANG store/index.ts:147-148 + queries.ts:52: layar hanya memutar ulang 5000 event pertama; run >5000 event kehilangan event tengah; putar ulang per halaman + tes 5001 event | sedang
+2026-11-25 | audit-akhir | SEDANG web/src/app/lib/review.ts:10: Review hanya menampilkan bukti pertama tiap item (PRD F7 minta galeri); shortcut terlewati | sedang
+2026-11-25 | audit-akhir | rendah: git.ts:33 buffer 2MB sinkron per berkas; git.ts:67 hapus .db/.env ter-commit menolak commit dan menjeda run; GET /api/runs?project= bisa menebak folder; npm audit 2 low (mermaid->katex); shortcut Kesehatan kit (KitHealthContainer:73, kitHealth.ts:107,123) kh01b-fe-tampil diparkir | rendah

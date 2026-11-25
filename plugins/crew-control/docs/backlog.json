@@ -2579,7 +2579,7 @@
       "title": "Audit akhir keamanan dan kualitas kode",
       "type": "audit-akhir",
       "agent": "cyber",
-      "status": "running",
+      "status": "done",
       "needs": [
         "qa-fase3",
         "cyber-fase3",
@@ -2600,7 +2600,9 @@
       "notes": "[Fase 3] Opsional di ujung, bila pemilik ingin rilis. l diizinkan: audit seluruh repo satu kali oleh opus, tidak dipecah per seam karena membaca seluruh repo.",
       "origin": "asli",
       "attempts": 1,
-      "startedAt": "2026-11-25T06:35:26.990Z"
+      "startedAt": "2026-11-25T06:35:26.990Z",
+      "evidence": "PASS: npm test 411 lulus, typecheck lulus, npm audit 0 high/critical; 3 sedang 4 rendah; docs/bukti/audit-akhir/bukti.json",
+      "finishedAt": "2026-11-25T06:42:39.014Z"
     },
     {
       "status": "done",
@@ -5653,7 +5655,7 @@
       "finishedAt": "2026-11-25T06:34:24.700Z"
     }
   ],
-  "updatedAt": "2026-11-25T06:35:26.993Z",
+  "updatedAt": "2026-11-25T06:42:39.017Z",
   "milestones": [
     {
       "id": "perbaikan",

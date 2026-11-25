@@ -2,13 +2,7 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 141/143 selesai** · berjalan 1 · siap 1 · menunggu 0 · gagal 0
-
-## Berjalan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| audit-akhir | audit-akhir | Audit akhir keamanan dan kualitas kode | cyber (opus) | low/l |
+**Progres: 142/143 selesai** · berjalan 0 · siap 1 · menunggu 0 · gagal 0
 
 ## Siap dikerjakan
 
@@ -103,6 +97,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | kh04-fe-kesehatan | Kesehatan kit tersambung: saringan URL dan telusur | npm test 250/250 pada 3 jalan ulang (1 jalan awal 1 gagal, tak stabil, sudah diparkir); KitHealthContainer.tsx + kitHealth.ts + test/kit-health-web.test.ts ada; typecheck dan build bersih (kata agent). Belum dicek di browser |
 | qa-fase3 | Uji Fase 3 sekali: sesi desktop, Riwayat, tim sebagai data (Kesehatan kit sudah dibangun di Fase 2) | gaps_found: e2e fase3.spec 17 lulus 2 gagal (F1-E1, F9-04), npm test 392 lulus; docs/bukti/qa-fase3/bukti.json |
 | cyber-fase3 | Tinjauan keamanan dan kode Fase 3 sekali: hook sesi desktop dan transkrip, API Riwayat dan Kesehatan | PASS ASVS1 tanpa temuan tinggi; 2 sedang 4 rendah; docs/bukti/cyber-fase3/bukti.json |
+| audit-akhir | Audit akhir keamanan dan kualitas kode | PASS: npm test 411 lulus, typecheck lulus, npm audit 0 high/critical; 3 sedang 4 rendah; docs/bukti/audit-akhir/bukti.json |
 | lp07a-keputusan-screenshot | Pemilik menilai screenshot layar proyek dengan data contoh sebelum disambung ke data | Keputusan pemilik: Setuju, sambungkan: tampilan 1440 disetujui; HP penuh di item berikutnya |
 | sc01-jaringan | Keamanan jaringan: pengguna Tailscale, CSP, batas laju | npm test 111 lulus/1 gagal (A3 lama); test/security.test.ts 6 tes; tsc bersih |
 | tl02-timeline | Layar proyek: tampilan timeline (batang agent paralel) dan tombol alih grafik/timeline | test/web-lib.test.ts 32 lulus 0 gagal; e2e tl02-timeline + F4-06 2 lulus (laporan agent); tsc web bersih; docs/bukti/tl02-timeline/bukti.json |
