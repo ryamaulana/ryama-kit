@@ -2,13 +2,14 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 134/143 selesai** · berjalan 2 · siap 3 · menunggu 4 · gagal 0
+**Progres: 134/143 selesai** · berjalan 3 · siap 2 · menunggu 4 · gagal 0
 
 ## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | pf-delete-run-desktop | be | Menghapus run desktop yang sesinya masih hidup tidak membuat server galat atau menahan izin tanpa ujung | be (sonnet) | urgent/s |
+| pf-ui-desktop-bar | ui | Sesi desktop: bar atas dengan token dan durasi berlabel, tanpa nama dobel; rancangan layar Riwayat, Banding, Run lama, dan Sesi desktop masuk DESIGN.md | ui-designer (sonnet) | mid/m |
 | pf-fe-banding-data | fe | Banding dan Riwayat menampilkan angka yang sama: item selesai dan batch dihitung benar, data tak tercatat "-" | fe (sonnet) | high/m |
 
 ## Siap dikerjakan
@@ -17,7 +18,6 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 |---|---|---|---|---|
 | dd07-uji-tangan-desktop | keputusan | Uji tangan 2 menit sesi desktop, lalu putuskan mematikan Flow Viewer (keputusan pemilik) | - | mid/s |
 | pf-tim-pesan-rusak | fe | Pesan tim rusak (berkas dan bagian yang salah) tampil di layar Run baru dan Kesehatan kit | fe (sonnet) | mid/s |
-| pf-ui-desktop-bar | ui | Sesi desktop: bar atas dengan token dan durasi berlabel, tanpa nama dobel; rancangan layar Riwayat, Banding, Run lama, dan Sesi desktop masuk DESIGN.md | ui-designer (sonnet) | mid/m |
 
 ## Menunggu dependensi
 

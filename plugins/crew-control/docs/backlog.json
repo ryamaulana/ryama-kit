@@ -5438,7 +5438,7 @@
       "finishedAt": "2026-11-25T06:16:40.088Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "pf-ui-riwayat-banding"
       ],
@@ -5478,7 +5478,9 @@
         "docs/DESIGN.md"
       ],
       "done": "FIX 5-7: bar atas sesi desktop memuat token dan durasi berlabel, nama tidak dobel; strip HP berurutan \"2 jalan - 1 butuh kamu\"; docs/DESIGN.md memuat \"Rancangan layar\" untuk Riwayat+Banding (baris tabel 40), Run lama, dan Sesi desktop serta pelanggaran sengaja titik-fokus; screenshot 375 asli; audit ui-craft --tokens bersih.",
-      "notes": "asal: ui-critic-fase3 FIX 5-7 (sedang). Menulis DESIGN.md setelah ui Riwayat selesai, maka needs."
+      "notes": "asal: ui-critic-fase3 FIX 5-7 (sedang). Menulis DESIGN.md setelah ui Riwayat selesai, maka needs.",
+      "attempts": 1,
+      "startedAt": "2026-11-25T06:17:01.065Z"
     },
     {
       "status": "running",
@@ -5627,7 +5629,7 @@
       "fixOf": "qa-fase3"
     }
   ],
-  "updatedAt": "2026-11-25T06:16:41.408Z",
+  "updatedAt": "2026-11-25T06:17:01.070Z",
   "milestones": [
     {
       "id": "perbaikan",
