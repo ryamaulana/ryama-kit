@@ -5283,7 +5283,7 @@
       "finishedAt": "2026-11-25T06:00:54.350Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "pf-hook-desktop-batas"
       ],
@@ -5312,7 +5312,9 @@
       ],
       "verify": "node --import tsx --test test/desktop-delete.test.ts test/desktop.test.ts",
       "done": "Hook berikutnya setelah DELETE run desktop hidup tidak TypeError 500: handle() membuang sesi bila store.getRun kosong (run baru dibuat) atau forget(runId) saat delete; hold dilepas; doneBatchId tidak menggantung; tes baru mencakup alurnya.",
-      "notes": "asal: cyber-fase3 (V7 sedang, keamanan). Berbagi desktop.ts dengan pf-hook-desktop-batas, maka needs."
+      "notes": "asal: cyber-fase3 (V7 sedang, keamanan). Berbagi desktop.ts dengan pf-hook-desktop-batas, maka needs.",
+      "attempts": 1,
+      "startedAt": "2026-11-25T06:16:41.147Z"
     },
     {
       "status": "done",
@@ -5479,7 +5481,7 @@
       "notes": "asal: ui-critic-fase3 FIX 5-7 (sedang). Menulis DESIGN.md setelah ui Riwayat selesai, maka needs."
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "pf-ui-riwayat-banding"
       ],
@@ -5511,7 +5513,9 @@
       ],
       "verify": "node --import tsx --test test/compare-web.test.ts test/history-api.test.ts",
       "done": "FIX 3 sisi data: Banding item selesai/batch sama dengan Riwayat (mis. Inti 6/6, bukan 0); nilai yang tak tercatat null dan tampil \"-\"; run belum selesai ditandai untuk label \"Masih jalan\"; tes mencakup run dengan data lengkap dan kosong.",
-      "notes": "asal: ui-critic-fase3 FIX 3 (tinggi)"
+      "notes": "asal: ui-critic-fase3 FIX 3 (tinggi)",
+      "attempts": 1,
+      "startedAt": "2026-11-25T06:16:41.402Z"
     },
     {
       "status": "todo",
@@ -5623,7 +5627,7 @@
       "fixOf": "qa-fase3"
     }
   ],
-  "updatedAt": "2026-11-25T06:16:40.335Z",
+  "updatedAt": "2026-11-25T06:16:41.408Z",
   "milestones": [
     {
       "id": "perbaikan",
