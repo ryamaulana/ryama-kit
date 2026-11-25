@@ -2488,7 +2488,7 @@
       "title": "Uji Fase 3 sekali: sesi desktop, Riwayat, tim sebagai data (Kesehatan kit sudah dibangun di Fase 2)",
       "type": "qa",
       "agent": "qa",
-      "status": "todo",
+      "status": "running",
       "needs": [
         "dd04-fe-desktop",
         "rw03-fe-riwayat",
@@ -2515,7 +2515,9 @@
       "slice": "fase-3",
       "notes": "[Fase 3] Pengganti dd05, rw05, kh06. Uji tangan desktop oleh pemilik ada di dd07. Alasan l tidak berlaku (m).",
       "model": "sonnet",
-      "origin": "asli"
+      "origin": "asli",
+      "attempts": 1,
+      "startedAt": "2026-11-25T05:17:00.239Z"
     },
     {
       "id": "dd07-uji-tangan-desktop",
@@ -5133,5 +5135,5 @@
       "finishedAt": "2026-11-24T17:31:12.712Z"
     }
   ],
-  "updatedAt": "2026-11-24T17:44:27.284Z"
+  "updatedAt": "2026-11-25T05:17:00.241Z"
 }

@@ -2,13 +2,18 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 125/130 selesai** · berjalan 0 · siap 3 · menunggu 2 · gagal 0
+**Progres: 125/130 selesai** · berjalan 1 · siap 2 · menunggu 2 · gagal 0
+
+## Berjalan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
+| qa-fase3 | qa | Uji Fase 3 sekali: sesi desktop, Riwayat, tim sebagai data (Kesehatan kit sudah dibangun di Fase 2) | qa (sonnet) | high/m |
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| qa-fase3 | qa | Uji Fase 3 sekali: sesi desktop, Riwayat, tim sebagai data (Kesehatan kit sudah dibangun di Fase 2) | qa (sonnet) | high/m |
 | cyber-fase3 | sec | Tinjauan keamanan dan kode Fase 3 sekali: hook sesi desktop dan transkrip, API Riwayat dan Kesehatan | cyber (sonnet) | high/m |
 | ui-critic-fase3 | review | Kritik tampilan Fase 3: Riwayat, Banding, run lama, sesi desktop dibanding lo-fi dan hi-fi | ui-critic | high/m |
 
