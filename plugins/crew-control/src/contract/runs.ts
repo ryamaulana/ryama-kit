@@ -65,8 +65,8 @@ export const RunListV2 = z.object({ runs: z.array(RunV2), nextCursor: z.string()
 // Banding dua run (F12). Token = 4 jenis; tokensPerItem = total (input+output+cacheWrite) / itemsDone, null bila belum ada item selesai.
 export const CompareQuery = z.object({ a: z.string().min(1).max(100), b: z.string().min(1).max(100) }).strict();
 export const RunStats = z.object({
-  runId: z.string(), title: z.string(), tokens: Tokens, durationMs: z.number().nullable(), itemsDone: z.number().int(),
-  tokensPerItem: z.number().nullable(), ownerWaitMs: z.number(), batches: z.number().int(),
+  runId: z.string(), title: z.string(), tokens: Tokens.nullable(), durationMs: z.number().nullable(), itemsDone: z.number().int().nullable(), // null = tidak tercatat
+  tokensPerItem: z.number().nullable(), ownerWaitMs: z.number(), batches: z.number().int().nullable(),
 }).strict();
 export type RunStats = z.infer<typeof RunStats>;
 export const RunComparison = z.object({ a: RunStats, b: RunStats, comparable: z.boolean(), reason: z.string().nullable() }).strict();
