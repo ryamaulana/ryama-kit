@@ -38,3 +38,5 @@
 2026-11-25 | pf-kit-health-metrik | titik grafik hanya tautan ke /kesehatan?drill=tokensPerMilestone, bukan ke milestone | rendah
 2026-11-25 | pf-ui-desktop-grafik | projectDemo.tsx SessionMap (pratinjau) masih cincin oranye dan skala sendiri; samakan dengan FlowMap; kartu terpotong 375 tak bisa direproduksi (perbaikan pencegahan) | rendah
 2026-11-25 | pf-tim-hardcode | perintah Ubah mengasumsikan agent 'backlog' ada di tiap tim (shortcut: di catalog.ts); fullstack.fallback.json tanpa perintah backlog; backlogTemplate(null) memakai tim sah pertama; tes antrean tulis/checkpoint gagal hanya di worktree (lingkungan) | rendah
+2026-11-25 | pf-fe-banding-data | RunStats.tokens/itemsDone/batches kini nullable (src/contract/runs.ts, di luar files item; perubahan kontrak longgar); ARCHITECTURE.md baris 259 belum menyebut | rendah
+2026-11-25 | pf-ui-desktop-bar | PermissionCard masih menampilkan 'Tanpa "Selalu setujui"' (catatan lo-fi bocor); Token total belum kartu pertama di Banding 375 (historyDemo/ComparisonView); path proyek 3 format di layar lain; bukti 375 Riwayat/Banding perlu render ulang | sedang

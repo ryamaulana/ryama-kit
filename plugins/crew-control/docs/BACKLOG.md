@@ -2,31 +2,23 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 134/143 selesai** · berjalan 3 · siap 2 · menunggu 4 · gagal 0
-
-## Berjalan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| pf-delete-run-desktop | be | Menghapus run desktop yang sesinya masih hidup tidak membuat server galat atau menahan izin tanpa ujung | be (sonnet) | urgent/s |
-| pf-ui-desktop-bar | ui | Sesi desktop: bar atas dengan token dan durasi berlabel, tanpa nama dobel; rancangan layar Riwayat, Banding, Run lama, dan Sesi desktop masuk DESIGN.md | ui-designer (sonnet) | mid/m |
-| pf-fe-banding-data | fe | Banding dan Riwayat menampilkan angka yang sama: item selesai dan batch dihitung benar, data tak tercatat "-" | fe (sonnet) | high/m |
+**Progres: 137/143 selesai** · berjalan 0 · siap 4 · menunggu 2 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
+| pf-fe-desktop-data | fe | Sesi desktop: skala grafik, token dan durasi, nama, dan format path proyek konsisten dari data | fe (sonnet) | high/m |
 | dd07-uji-tangan-desktop | keputusan | Uji tangan 2 menit sesi desktop, lalu putuskan mematikan Flow Viewer (keputusan pemilik) | - | mid/s |
 | pf-tim-pesan-rusak | fe | Pesan tim rusak (berkas dan bagian yang salah) tampil di layar Run baru dan Kesehatan kit | fe (sonnet) | mid/s |
+| pf-fe-judul-run | fe | Judul run seragam di Riwayat, Run lama, dan Banding dari satu sumber | fe (sonnet) | mid/s |
 
 ## Menunggu dependensi
 
 | ID | Judul | Menunggu |
 |---|---|---|
 | audit-akhir | Audit akhir keamanan dan kualitas kode | pf-qa-ulang |
-| pf-fe-judul-run | Judul run seragam di Riwayat, Run lama, dan Banding dari satu sumber | pf-fe-banding-data |
-| pf-fe-desktop-data | Sesi desktop: skala grafik, token dan durasi, nama, dan format path proyek konsisten dari data | pf-ui-desktop-bar |
-| pf-qa-ulang | Uji ulang sekali setelah semua perbaikan Fase 3 | pf-tim-pesan-rusak, pf-delete-run-desktop, pf-ui-desktop-bar, pf-fe-banding-data, pf-fe-judul-run, pf-fe-desktop-data |
+| pf-qa-ulang | Uji ulang sekali setelah semua perbaikan Fase 3 | pf-tim-pesan-rusak, pf-fe-judul-run, pf-fe-desktop-data |
 
 ## Selesai
 
@@ -163,9 +155,12 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | pf-kit-health-metrik | Layar Kesehatan kit menampilkan angka batch yang sebenarnya (token per milestone, revisi berulang, backlog melar, waktu menunggu pemilik) | kit-health-web.test 8 lulus, e2e F9-04 lulus, npm test+tsc bersih; docs/bukti/pf-kit-health-metrik/bukti.json |
 | pf-tim-hardcode | Nama perintah tim tidak lagi tertulis di kode alur backlog; template dibaca dari data tim | backlog-flow.ts tanpa '/fullstack-dev:'; tim-data+backlog-flow+review-api tes lulus, npm test 399 lulus, tsc bersih; docs/bukti/pf-tim-hardcode/bukti.json |
 | pf-hook-desktop-batas | Hook sesi desktop tidak bisa dibanjiri atau ditahan tanpa batas dari jaringan tailnet | desktop-guard+desktop.test 18 lulus, tsc bersih; docs/bukti/pf-hook-desktop-batas/bukti.json |
+| pf-delete-run-desktop | Menghapus run desktop yang sesinya masih hidup tidak membuat server galat atau menahan izin tanpa ujung | desktop-delete+desktop.test 18 lulus, npm test 404 lulus, tsc bersih; docs/bukti/pf-delete-run-desktop/bukti.json |
 | pf-fe-run-lama-status | Run lama (baca-saja) menampilkan status akhir atau Terhenti, bukan status hidup | archive-run-web.test 8 lulus, tsc web bersih, npm test 396 lulus (tanpa screenshot) |
 | pf-ui-riwayat-banding | Rancang ulang tampilan Riwayat dan Banding: data kosong tampil "-", kartu run belum selesai "Masih jalan", token total di 375, tanpa catatan lo-fi | tsc web bersih, audit ui-craft 0 temuan 375/1440; docs/bukti/pf-ui-riwayat-banding/bukti.json |
 | pf-ui-desktop-grafik | Sesi desktop: grafik berskala sama, tanpa cincin oranye di sesi utama, kartu izin "sesi utama" sesuai lo-fi dan tak terpotong di 375 | tsc web bersih, web-lib.test 40 lulus, audit ui-craft 0 tinggi/sedang; docs/bukti/pf-ui-desktop-grafik/bukti.json |
+| pf-ui-desktop-bar | Sesi desktop: bar atas dengan token dan durasi berlabel, tanpa nama dobel; rancangan layar Riwayat, Banding, Run lama, dan Sesi desktop masuk DESIGN.md | tsc bersih, audit ui-craft 0 tinggi/sedang 375+1440; DESIGN.md rancangan layar; docs/bukti/pf-ui-desktop-bar/bukti.json |
+| pf-fe-banding-data | Banding dan Riwayat menampilkan angka yang sama: item selesai dan batch dihitung benar, data tak tercatat "-" | compare-web+history-api 12 lulus, npm test 404 lulus, tsc bersih; docs/bukti/pf-fe-banding-data/bukti.json |
 
 ## Ide / nanti (diparkir, belum dikerjakan)
 

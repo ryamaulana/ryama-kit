@@ -5283,7 +5283,7 @@
       "finishedAt": "2026-11-25T06:00:54.350Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "pf-hook-desktop-batas"
       ],
@@ -5314,7 +5314,9 @@
       "done": "Hook berikutnya setelah DELETE run desktop hidup tidak TypeError 500: handle() membuang sesi bila store.getRun kosong (run baru dibuat) atau forget(runId) saat delete; hold dilepas; doneBatchId tidak menggantung; tes baru mencakup alurnya.",
       "notes": "asal: cyber-fase3 (V7 sedang, keamanan). Berbagi desktop.ts dengan pf-hook-desktop-batas, maka needs.",
       "attempts": 1,
-      "startedAt": "2026-11-25T06:16:41.147Z"
+      "startedAt": "2026-11-25T06:16:41.147Z",
+      "evidence": "desktop-delete+desktop.test 18 lulus, npm test 404 lulus, tsc bersih; docs/bukti/pf-delete-run-desktop/bukti.json",
+      "finishedAt": "2026-11-25T06:20:29.000Z"
     },
     {
       "status": "done",
@@ -5438,7 +5440,7 @@
       "finishedAt": "2026-11-25T06:16:40.088Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "pf-ui-riwayat-banding"
       ],
@@ -5480,10 +5482,12 @@
       "done": "FIX 5-7: bar atas sesi desktop memuat token dan durasi berlabel, nama tidak dobel; strip HP berurutan \"2 jalan - 1 butuh kamu\"; docs/DESIGN.md memuat \"Rancangan layar\" untuk Riwayat+Banding (baris tabel 40), Run lama, dan Sesi desktop serta pelanggaran sengaja titik-fokus; screenshot 375 asli; audit ui-craft --tokens bersih.",
       "notes": "asal: ui-critic-fase3 FIX 5-7 (sedang). Menulis DESIGN.md setelah ui Riwayat selesai, maka needs.",
       "attempts": 1,
-      "startedAt": "2026-11-25T06:17:01.065Z"
+      "startedAt": "2026-11-25T06:17:01.065Z",
+      "evidence": "tsc bersih, audit ui-craft 0 tinggi/sedang 375+1440; DESIGN.md rancangan layar; docs/bukti/pf-ui-desktop-bar/bukti.json",
+      "finishedAt": "2026-11-25T06:20:29.507Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "pf-ui-riwayat-banding"
       ],
@@ -5517,7 +5521,9 @@
       "done": "FIX 3 sisi data: Banding item selesai/batch sama dengan Riwayat (mis. Inti 6/6, bukan 0); nilai yang tak tercatat null dan tampil \"-\"; run belum selesai ditandai untuk label \"Masih jalan\"; tes mencakup run dengan data lengkap dan kosong.",
       "notes": "asal: ui-critic-fase3 FIX 3 (tinggi)",
       "attempts": 1,
-      "startedAt": "2026-11-25T06:16:41.402Z"
+      "startedAt": "2026-11-25T06:16:41.402Z",
+      "evidence": "compare-web+history-api 12 lulus, npm test 404 lulus, tsc bersih; docs/bukti/pf-fe-banding-data/bukti.json",
+      "finishedAt": "2026-11-25T06:20:29.244Z"
     },
     {
       "status": "todo",
@@ -5629,7 +5635,7 @@
       "fixOf": "qa-fase3"
     }
   ],
-  "updatedAt": "2026-11-25T06:17:01.070Z",
+  "updatedAt": "2026-11-25T06:20:29.514Z",
   "milestones": [
     {
       "id": "perbaikan",
