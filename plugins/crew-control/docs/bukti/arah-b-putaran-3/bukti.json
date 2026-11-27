@@ -1,0 +1,5 @@
+{ "item": "arah-b-putaran-3", "entries": [
+  { "kind": "image", "path": "docs/bukti/arah-b-putaran-3/kota-1440.png", "caption": "Kota 1440 pagi: daratan menerus keluar layar dengan sungai, kanal, danau, pelabuhan, dan peta kecil kota di kanan atas." },
+  { "kind": "image", "path": "docs/bukti/arah-b-putaran-3/kota-1440-senja.png", "caption": "Kota 1440 senja: frame yang sama dengan cahaya senja, warna penanda tidak berubah." },
+  { "kind": "image", "path": "docs/bukti/arah-b-putaran-3/gedung-1440.png", "caption": "Gedung 1440: masuk ke lantai ui-designer ryama-kit dari dalam, lift 12 lantai di kiri, laci data di kanan." }
+]}

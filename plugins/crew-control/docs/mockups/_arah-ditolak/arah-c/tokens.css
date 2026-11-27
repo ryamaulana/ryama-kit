@@ -1,0 +1,75 @@
+/* Crew Control 2 · Arah C "Jalan utama, gedung bertingkat terbuka" · token mesin
+   Gedung berjajar di satu jalan isometrik; gedung diklik = bertingkat mundur, semua ruangan terlihat.
+   Semua layar hanya memakai var(--...) dari file ini. Tema terang saja (DESIGN.md, R-21). */
+:root {
+  /* Netral: batu kapur dan tinta tanah */
+  --bg: #EFEDE6;
+  --surface: #FBFAF6;
+  --surface-sunk: #E4E0D4;
+  --text: #26231E;            /* 15.0:1 di surface */
+  --text-muted: #5E584E;      /* 6.7:1 */
+  --rule: #D6D1C4;            /* garis pemisah 1 px */
+  --border-strong: #6F6859;   /* batas field/kontrol, 5.3:1 surface */
+
+  /* Aksi */
+  --action: #4C5A2A;          /* zaitun tua: Izinkan, Kirim, Mulai */
+  --action-hover: #3C4720;
+  --on-action: #FFFFFF;       /* 7.5:1 */
+  --focus-ring: #0E6B73;      /* 2 px + celah 2 px */
+
+  /* Aksen tunggal: Butuh kamu */
+  --wait: #0E6B73;            /* 6.0:1 surface; papan vs tanah 3.4:1 */
+  --wait-tint: #DCEFEF;
+  --on-wait: #FFFFFF;         /* 6.2:1 */
+
+  /* Status (selalu dengan bentuk + kata) */
+  --fail: #A8322A;            /* 6.4:1 */
+  --fail-tint: #F5E0DB;
+  --energy-hemat: #3E6E3A;    /* 5.8:1 */
+  --energy-normal: #87600A;   /* 5.4:1 */
+  --energy-boros: #A8322A;    /* sama dengan gagal; dibedakan bentuk (ruas vs silang) */
+  --energy-none: #5E584E;
+  --expired: #5E584E;
+
+  /* Palet pixel art (semua sprite diwarnai ulang ke 6 warna tanah + lampu) */
+  --px-1: #4A443A;            /* garis gelap, jendela padam */
+  --px-2: #8A8576;            /* bayangan, aspal jalan */
+  --px-3: #B9C3A0;            /* tanah hijau zaitun muda */
+  --px-4: #DAD3C2;            /* trotoar, batu */
+  --px-5: #C9805A;            /* atap tanah liat */
+  --px-6: #F2EADB;            /* dinding kapur */
+  --lamp: #FFD98A;            /* lampu ruangan, 7.1:1 vs --px-1 */
+  --lights-off: #ADA796;
+
+  /* Huruf */
+  --font-label: "Silkscreen", "Figtree", system-ui, sans-serif;  /* hanya 16 px */
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-code: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --text-12: 12px; --text-14: 14px; --text-16: 16px; --text-20: 20px;
+  --text-24: 24px; --text-32: 32px; --text-48: 48px;
+  --lh-body: 1.5; --lh-tight: 1.15;
+  --weight-regular: 400; --weight-semibold: 600; --weight-bold: 700;
+
+  /* Spasi */
+  --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px;
+  --space-24: 24px; --space-32: 32px; --space-48: 48px; --space-64: 64px;
+
+  /* Bentuk: tajam, bergaris, tanpa bayangan */
+  --radius-s: 2px; --radius-m: 4px;
+  --hairline: 1px;
+  --stroke-focus: 2px;
+
+  /* Isometrik */
+  --iso-tile-w: 32px; --iso-tile-h: 16px; --iso-floor-h: 8px;
+  --scale-city: 2; --scale-sheet: 2;
+  --terrace-dx: 16px; --terrace-dy: -8px;   /* geser per lantai (1x) */
+  --room-tile-h: 96px;                      /* ubin ruangan di HP */
+
+  /* Tata letak */
+  --topbar-h: 48px; --sheet-building-w: 960px; --sheet-wait-w: 640px;
+  --tabbar-h: 56px; --content-max: 1280px;
+
+  /* Gerak */
+  --dur-micro: 120ms; --dur-layout: 280ms; --dur-terrace: 400ms; --stagger-floor: 20ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

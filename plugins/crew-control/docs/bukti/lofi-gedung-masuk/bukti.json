@@ -1,0 +1,6 @@
+{ "item": "lofi-gedung-masuk", "entries": [
+  { "kind": "image", "path": "docs/bukti/lofi-gedung-masuk/gedung-1440.png", "caption": "Gedung di laptop: masuk ke dalam gedung dengan ruangan lantai besar, Lift 12 lantai di kiri, laci data di kanan." },
+  { "kind": "image", "path": "docs/bukti/lofi-gedung-masuk/gedung-375.png", "caption": "Gedung di HP: ruangan lantai terpilih lalu Lift 12 lantai terlihat semua tanpa geser." },
+  { "kind": "image", "path": "docs/bukti/lofi-gedung-masuk/kota-1440.png", "caption": "Kota laptop lebih luas dari layar dengan Perbesar/Perkecil dan peta kecil." },
+  { "kind": "image", "path": "docs/bukti/lofi-gedung-masuk/kota-375.png", "caption": "Kota HP dengan pita kota di atas dan baris pertama daftar terlihat tanpa menggulir." }
+]}

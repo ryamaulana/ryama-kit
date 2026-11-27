@@ -1,0 +1,90 @@
+/* Crew Control 2 · Arah A "Rumah boneka sore" · token mesin
+   Kota isometrik di cahaya sore; gedung diklik = rumah boneka terpotong.
+   Semua layar hanya memakai var(--...) dari file ini. Tema terang saja (DESIGN.md, R-21). */
+:root {
+  /* Netral: krem dan coklat tinta */
+  --bg: #F6EBDA;
+  --surface: #FFFAF2;
+  --surface-sunk: #EEDFCB;
+  --text: #2B1E14;            /* 15.6:1 di surface */
+  --text-muted: #6B5444;      /* 6.8:1 di surface */
+  --border: #DFCBB2;          /* dekoratif, bukan batas kontrol */
+  --border-strong: #7E604A;   /* batas field/kontrol, 4.9:1 di bg */
+
+  /* Aksi */
+  --action: #4A2E1E;          /* Izinkan, Kirim, Mulai */
+  --action-hover: #3A2216;
+  --on-action: #FFFAF2;       /* 11.9:1 */
+  --focus-ring: #2457B8;      /* cincin 3 px */
+
+  /* Aksen tunggal: Butuh kamu (satu-satunya warna dingin) */
+  --wait: #2457B8;            /* 6.5:1 di surface; bendera vs rumput 3.0:1 */
+  --wait-tint: #E2EAF7;
+  --on-wait: #FFFFFF;         /* 6.7:1 */
+
+  /* Status (selalu dengan bentuk + kata) */
+  --fail: #B0261E;            /* 6.4:1 */
+  --fail-tint: #F8E0DA;
+  --energy-hemat: #36702F;    /* 5.1:1 di bg */
+  --energy-normal: #8D5C00;   /* 5.5:1 */
+  --energy-boros: #B0261E;    /* sama dengan gagal; dibedakan bentuk (batang vs silang) */
+  --energy-none: #6B5444;
+  --expired: #6B5444;
+
+  /* Kanvas kota dan ruangan (hanya di dalam gambar pixel) */
+  --lamp: #F3B23A;            /* jendela/lampu menyala, 6.0:1 vs --window-off */
+  --window-off: #4A372A;
+  --ground-grass: #B5B26A;    /* rumput sore */
+  --ground-path: #D9C29A;     /* jalan setapak petak */
+  --ground-edge: #8A6E4E;
+  --roof: #B5583A;            /* terakota */
+  --wall-light: #F0DDC0;      /* sisi kiri (kena cahaya) */
+  --wall-shade: #C9AE8C;      /* sisi kanan */
+  --cast-shadow: #9C8A5A;     /* bayangan gedung sebagai ubin, tanpa blur */
+  --lights-off: #A89484;      /* gedung lampu mati: kurang jenuh */
+  --room-floor: #D8B98E;      /* lantai kayu ruangan */
+  --room-wall: #EBD9BD;       /* dinding belakang ruangan */
+  /* Ditambah saat bangun arah (2026-11-26): warna sprite yang belum ada */
+  --ground-grass-alt: #ADAA62;   /* ubin rumput selang-seling (tanda petak tetap) */
+  --room-floor-dim: #A98F6E;     /* lantai ruangan lampu padam */
+  --room-wall-dim: #BCA88C;      /* dinding ruangan lampu padam */
+  --lights-off-shade: #8E7C6E;   /* sisi kanan gedung lampu mati */
+  --lights-off-roof: #96796C;    /* atap gedung lampu mati */
+  --figure-skin: #E2AE84;        /* penghuni dan tamu */
+  --sprite-outline: #4A2E1E;     /* outline 1 px dan potongan dinding (= --action) */
+
+  /* Huruf */
+  --font-display: "Pixelify Sans", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-code: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --text-12: 12px; --text-14: 14px; --text-16: 16px; --text-20: 20px;
+  --text-24: 24px; --text-32: 32px; --text-48: 48px;
+  --lh-body: 1.55; --lh-tight: 1.15;
+  --weight-regular: 400; --weight-semibold: 600; --weight-bold: 700;
+
+  /* Spasi */
+  --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px;
+  --space-24: 24px; --space-32: 32px; --space-48: 48px; --space-64: 64px;
+
+  /* Bentuk */
+  --radius-s: 6px; --radius-m: 10px; --radius-l: 16px;
+  --stroke: 2px;
+  --shadow-1: 0 2px 0 #DFCBB2;                  /* alas papan nama */
+  --shadow-2: 0 4px 0 #CDB497;                  /* item Butuh kamu terbuka */
+  --shadow-3: -8px 0 0 rgba(43, 30, 20, 0.12);  /* tepi panel di atas kota */
+
+  /* Isometrik (proyeksi 2:1) */
+  --iso-tile-w: 32px; --iso-tile-h: 16px;       /* ubin 1x */
+  --iso-floor-h: 8px;                           /* tinggi lantai 1x */
+  --scale-city: 2; --scale-room: 3;             /* hanya bilangan bulat */
+  --room-row-h: 72px;                           /* ruangan 3x di panel */
+  --lobby-row-h: 96px;
+  --room-thumb: 64px;                           /* thumbnail ruangan di Butuh kamu */
+
+  /* Tata letak */
+  --topbar-h: 56px; --panel-w: 640px; --tabbar-h: 56px; --content-max: 1280px;
+
+  /* Gerak */
+  --dur-micro: 160ms; --dur-layout: 280ms; --dur-lamp: 400ms; --dur-guest: 600ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

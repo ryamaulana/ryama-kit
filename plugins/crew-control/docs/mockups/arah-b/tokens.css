@@ -1,0 +1,115 @@
+/* Crew Control 2 · Arah B "Kota kanal, pagi sampai senja" · token mesin
+   Satu daratan isometrik bertepi air; gedung diklik = lantai terurai di tempat.
+   Semua layar hanya memakai var(--...) dari file ini. Tema terang saja (DESIGN.md, R-21). */
+:root {
+  /* Netral: pasir dan tinta biru-hitam */
+  --bg: #F4E4C4;
+  --surface: #FFFDF7;
+  --surface-sunk: #EAD6AE;
+  --text: #22303A;            /* 13.3:1 di surface */
+  --text-muted: #55626B;      /* 6.2:1 */
+  --outline: #22303A;         /* garis luar pixel dan batas kontrol */
+  --border: #D9C49A;          /* pemisah dekoratif di dalam papan */
+
+  /* Aksi */
+  --action: #0F6E6A;          /* toska tua: Izinkan, Kirim, Mulai */
+  --action-hover: #0B5653;
+  --on-action: #FFFFFF;       /* 6.1:1 */
+  --focus-ring: #22303A;      /* cincin 3 px + celah pasir 2 px */
+  --focus-gap: #F4E4C4;       /* celah antara kontrol dan cincin fokus (= --bg) */
+  --focus-shadow: 0 0 0 2px #F4E4C4, 0 0 0 5px #22303A;
+
+  /* Aksen tunggal: Butuh kamu */
+  --wait: #A8420A;            /* teks/lencana, 6.0:1 surface, 4.9:1 bg */
+  --wait-fill: #FF7A2E;       /* bendera suar, selalu bergaris --outline */
+  --wait-tint: #FFE6D3;
+  --on-wait: #FFFFFF;         /* 6.1:1 di --wait */
+
+  /* Status (selalu dengan bentuk + kata) */
+  --fail: #B3261E;            /* 6.4:1 */
+  --fail-tint: #F9DED9;
+  --energy-hemat: #2A7035;    /* 4.8:1 di bg */
+  --energy-normal: #8A5B00;   /* 5.8:1 */
+  --energy-boros: #8E2C6E;    /* berry, beda hue dari gagal; 7.5:1 */
+  --energy-none: #55626B;
+  --expired: #55626B;
+
+  /* Kanvas (hanya di gambar pixel) */
+  --sea: #6CC4C1;
+  --sea-deep: #3E9C9F;
+  --sand: #EBD3A0;
+  --grass: #8CC063;
+  --soil-edge: #9A6A43;       /* tepi pulau yang terlihat */
+  --roof: #E2725B;            /* koral */
+  --wall-light: #FFF8EC;
+  --wall-shade: #DCCDB4;
+  --lamp: #FFD45C;            /* 7.2:1 vs --window-off */
+  --lamp-fail: #E5332A;       /* jendela lantai gagal: lampu merah (putaran 4, ganti silang) */
+  --window-off: #2E4450;
+  --smoke-boros: #8E2C6E;
+  --lights-off: #B9AFA0;
+  --room-floor: #E6C79A;
+  --sky: #DBE1D3;             /* langit kabut di kanvas Gedung (di dalam lantai) */
+  --dim-city: rgba(244, 228, 196, 0.6); /* gedung lain saat satu gedung terurai */
+  --road: #D8C9AC;            /* jalan kota (pemandangan) */
+  --plaza: #E9DDC4;           /* alun-alun, dermaga batu */
+  --quay: #A8957A;            /* dinding tepi daratan dan kanal */
+  --tree-dark: #5E9A4A;       /* sisi bayangan pohon dan baris kebun */
+  --field: #DCC47E;           /* ladang kincir */
+  --streetlamp-on: #FFF1C9;   /* lampu jalan menyala (sore, senja); bukan --lamp */
+
+  /* Pemandangan tidak bisa diklik: dicampur ke kabut, tanpa garis tinta.
+     Gedung + petaknya: warna penuh + garis --outline. Itu satu-satunya pembeda bentuk. */
+  --scenery-haze: #EDE6D6;
+  --scenery-mix: 0.32;
+  --cloud: #FFFFFF;
+  --cloud-mix: 0.55;
+
+  /* Siklus waktu (mengikuti jam lokal). Warna penanda (lampu kerja, jingga, merah, berry, garis tinta) TIDAK diwarnai.
+     Air memakai tint -water supaya laut senja tetap biru, tidak jadi abu. */
+  --tod-pagi-tint: #FFE7C2;  --tod-pagi-water: #FFE7C2;  --tod-pagi-mix: 0.10;   /* 05.00-09.59 */
+  --tod-siang-tint: #FFFFFF; --tod-siang-water: #FFFFFF; --tod-siang-mix: 0;     /* 10.00-14.59 */
+  --tod-sore-tint: #FFB566;  --tod-sore-water: #8CC3C9;  --tod-sore-mix: 0.18;   /* 15.00-17.29 */
+  --tod-senja-tint: #F09A78; --tod-senja-water: #6E9FB8; --tod-senja-mix: 0.30;  /* 17.30-04.59, tidak ada malam */
+
+  /* Huruf */
+  --font-display: "Tiny5", "Rubik", system-ui, sans-serif;   /* hanya 24 / 32 (angka papan) / 48 */
+  --font-body: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-code: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --text-12: 12px; --text-14: 14px; --text-16: 16px; --text-20: 20px;
+  --text-24: 24px; --text-32: 32px; --text-48: 48px;
+  --lh-body: 1.5; --lh-tight: 1.1;
+  --weight-regular: 400; --weight-medium: 500; --weight-bold: 700;
+
+  /* Spasi */
+  --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px;
+  --space-24: 24px; --space-32: 32px; --space-48: 48px; --space-64: 64px;
+
+  /* Bentuk: tanpa radius bulat, sudut tangga pixel */
+  --radius-none: 0;
+  --pixel-corner: 4px;        /* ukuran tangga 9-slice */
+  --pixel-corner-s: 2px;      /* lencana */
+  --stroke: 2px;
+  --shadow-1: 2px 2px 0 #22303A;   /* lencana */
+  --shadow-2: 4px 4px 0 #22303A;   /* papan, tombol */
+  --shadow-3: 8px 8px 0 rgba(34, 48, 58, 0.25); /* laci, modal */
+
+  /* Isometrik */
+  --iso-tile-w: 32px; --iso-tile-h: 16px; --iso-floor-h: 8px;
+  --scale-city: 2; --scale-open: 2;
+  --explode-gap: 44px;        /* celah antar lantai terurai pada 2x (22 px 1x); diubah dari 24 saat bangun arah */
+  --island-edge: 8px;
+  --city-strip-h: 160px;      /* pita kota di HP */
+  --scale-room: 5;            /* isi lantai saat masuk gedung (putaran 4: ruangan diperbesar) */
+  --room-wall-h: 40px;        /* tinggi dinding belakang ruangan pada 1x */
+  --minimap-div: 12;          /* peta kecil = daratan diperkecil 12x, digambar 2x */
+  --lift-w: 216px;            /* panel lift di kanvas gedung (DESIGN.md: 216) */
+
+  /* Tata letak */
+  --topbar-h: 64px; --drawer-w: 420px; --tabbar-h: 56px; --content-max: 1280px;
+
+  /* Gerak */
+  --dur-micro: 160ms; --dur-camera: 280ms; --dur-explode: 400ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --walk-fps: 6;
+}

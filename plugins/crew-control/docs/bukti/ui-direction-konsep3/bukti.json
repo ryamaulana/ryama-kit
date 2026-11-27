@@ -1,0 +1,5 @@
+{ "item": "ui-direction-konsep3", "entries": [
+  { "kind": "summary", "path": "docs/mockups/arah-a/DESIGN.md", "caption": "Arah A Rumah boneka sore: kota isometrik petak berlian, gedung diklik terpotong tanpa dinding depan di panel 640, Pixelify Sans + Plus Jakarta Sans, krem keemasan dengan biru kobalt untuk Butuh kamu." },
+  { "kind": "summary", "path": "docs/mockups/arah-b/DESIGN.md", "caption": "Arah B Diorama pulau pagi: gedung di pulau-petak, diklik lantainya terurai di tempat dengan laci 440, Tiny5 + Rubik, UI berbingkai pixel, suar jingga untuk Butuh kamu." },
+  { "kind": "summary", "path": "docs/mockups/arah-c/DESIGN.md", "caption": "Arah C Jalan utama: gedung berjajar di satu jalan isometrik, diklik membuka bertingkat mundur di lembar 960 sehingga 12 ruangan terlihat sekaligus, Silkscreen + Figtree, palet tanah dengan teal tua untuk Butuh kamu." }
+]}

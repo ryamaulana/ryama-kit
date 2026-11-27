@@ -1,5 +1,5 @@
 # PRD: Crew Control 2 (kota pixel art untuk ryama-kit)
-Status: Locked · Versi: 1.0 · Terakhir diubah: 2026-11-25
+Status: Locked · Versi: 1.2 · Terakhir diubah: 2026-11-26 (F10: masuk ke gedung, peta kecil kota laptop, Lift HP tanpa geser; atas persetujuan pemilik)
 
 ## 1. Masalah & tujuan
 Pemilik membangun web dari idenya dengan ryama-kit (tim agent Claude Code) dan ingin bisa menjualnya cepat dan murah. Untuk itu ia perlu melihat sekilas: siapa yang sedang bekerja, apa yang menunggu dirinya, dan apakah run boros atau hemat, lalu bertindak tanpa membuka terminal. Crew Control 2 menampilkan semua itu sebagai kota pixel art: satu gedung per folder yang dijalankan Claude Code, satu lantai per agent, penghuni lantai adalah skill. Backend dan data Crew Control yang ada tetap dipakai; tampilan dibangun ulang dari nol.
@@ -18,14 +18,14 @@ Pemilik membangun web dari idenya dengan ryama-kit (tim agent Claude Code) dan i
 
 ## 4. Walkthrough
 1. Pemilik menjalankan Claude Code di sebuah folder (terminal, aplikasi desktop, atau dari Crew Control). Di kota, gedung untuk folder itu berdiri tanpa didaftarkan.
-2. Gedung tampak dari samping, terpotong per lantai. Satu lantai = satu agent tim fullstack; orkestrator di lobi.
+2. Kota tampak isometrik dan di laptop bisa lebih luas dari layar (geser, perbesar/perkecil, peta kecil); gedung yang diklik dimasuki: bagian dalam ruangan per lantai, dan Esc kembali ke posisi kota yang sama. Satu lantai = satu agent tim fullstack; orkestrator di lobi.
 3. Tiap lantai berisi penghuni tetap = skill bawaan agent itu yang terbukti termuat.
 4. Saat run berjalan, lantai yang agent-nya bekerja menyala dan penghuninya sibuk; skill yang dipanggil di tengah kerja datang sebagai tamu. Agent paralel = beberapa lantai menyala bersamaan.
 5. Meter energi gedung menunjukkan token: hemat / normal / boros. Diklik: laporan per fase dan per lantai dibanding target dan patokan GSD.
 6. Ada yang butuh pemilik (izin alat, keputusan, persetujuan desain): gedung memberi tanda, HP menerima notifikasi, pemilik menjawab dari gedung di laptop atau HP.
 7. Dari gedung pemilik memulai fase berikutnya (perintah dengan saran otomatis) atau menghentikan run. Sesi yang dijalankan Crew Control bisa dilanjutkan di terminal dengan `claude --resume`.
 8. Fase selesai: gedung menyimpan laporan fase (item, waktu, token, kerja ulang).
-9. Gedung diklik: tampilan detail folder (sesi, agent, item backlog, kejadian), setara detail folder yang sedang berjalan di Crew Control lama.
+9. Dari dalam gedung, tautan Detail gedung: tampilan detail folder (sesi, agent, item backlog, kejadian), setara detail folder yang sedang berjalan di Crew Control lama.
 
 ## 5. Fitur
 
@@ -92,7 +92,7 @@ Acceptance criteria:
 - [ ] Bisa tidaknya sesi Crew Control dilanjutkan dengan `claude --resume` diverifikasi architect di awal; bila tidak bisa, kriteria ini kembali ke pemilik sebelum build.
 
 ### F8. Detail gedung · MVP
-Gedung diklik: detail folder: sesi dan run (aktif dan lampau), agent per pemanggilan (item, model, token, alat, durasi), backlog per fase, kejadian terbaru, laporan fase (F5), hal yang menunggu (F6).
+Dari dalam gedung, tautan Detail gedung: detail folder: sesi dan run (aktif dan lampau), agent per pemanggilan (item, model, token, alat, durasi), backlog per fase, kejadian terbaru, laporan fase (F5), hal yang menunggu (F6).
 Acceptance criteria:
 - [ ] Semua angka di detail sama dengan sumbernya (`docs/backlog.json`, `backlog.js laporan`, transkrip).
 - [ ] Detail bisa dibuka di HP tanpa geser horizontal (lebar 375 px).
@@ -101,8 +101,13 @@ Acceptance criteria:
 - [ ] Folder yang dijalankan tanpa tim fullstack tampil sebagai gedung kecil: lobi saja (pemilik dan Claude), dengan meter energi, hal yang menunggu, dan kendali run (F5-F7).
 
 ### F10. Laptop dan HP · MVP
-- [ ] Laptop: kota penuh + gedung terbuka berdampingan.
+- [ ] Laptop: kota penuh; gedung dibuka dengan masuk ke dalam, kembali ke posisi kota yang sama dalam 1 langkah.
+- [ ] Diberikan kota laptop lebih luas dari layar, ketika pemilik menggeser kanvas atau memakai Perbesar/Perkecil, maka bagian kota lain tampil; peta kecil selalu terlihat dan menandai gedung yang butuh pemilik, termasuk yang di luar layar.
+- [ ] Diberikan peta kecil di kota laptop, ketika pemilik mengeklik petak sebuah gedung, maka kamera pindah sehingga gedung itu di tengah layar.
+- [ ] Diberikan pemilik sudah menggeser/memperbesar kota lalu masuk ke sebuah gedung, ketika ia menekan Esc, mengeklik "Kota" di remah, atau Back browser, maka kota tampil dengan posisi geser dan perbesaran yang sama seperti sebelum masuk.
+- [ ] Diberikan popover, laci, atau modal terbuka di dalam gedung, ketika pemilik menekan Esc, maka hanya itu yang tertutup; Esc berikutnya keluar ke kota.
 - [ ] HP (375 px): daftar gedung yang butuh perhatian di atas, gedung bisa dibuka; semua aksi F6-F7 bisa dilakukan; tanpa geser horizontal.
+- [ ] Diberikan gedung fullstack dibuka di HP (375 px), maka Lift (daftar lantai) menampilkan semua lantai (saat ini 12) sekaligus dengan status masing-masing, tanpa geser horizontal.
 - [ ] Dibuka dari HP hanya lewat Tailscale (aturan akses sekarang tetap).
 
 ### F11. Satu sumber data · MVP
@@ -115,15 +120,15 @@ Animasi run lama bisa ditonton ulang langkah demi langkah.
 ## 6. Layar
 | Layar | Jenis | Tujuan | Fitur terkait | Wireframe |
 |---|---|---|---|---|
-| Kota | dashboard | "Gedung mana yang butuh aku, mana yang sedang kerja, mana yang boros?" | F1, F4, F5, F6, F9 | lo-fi (gerbang 1) |
-| Gedung (potongan lantai) | dashboard | "Siapa sedang mengerjakan apa di proyek ini, dan apa yang menunggu aku?" | F2-F7 | lo-fi |
+| Kota | dashboard | "Gedung mana yang butuh aku, mana yang sedang kerja, mana yang boros?" | F1, F4, F5, F6, F9, F10 (peta kecil, perbesar/perkecil di laptop) | lo-fi (gerbang 1) |
+| Gedung (potongan lantai: Lift + ruangan lantai dari dalam) | dashboard | "Siapa sedang mengerjakan apa di proyek ini, dan apa yang menunggu aku?" | F2-F7, F10 (masuk penuh di laptop, Esc kembali ke kota) | lo-fi (Gedung dibuka ulang di gerbang 1 untuk revisi masuk) |
 | Detail gedung | dashboard | "Apa yang terjadi di run ini dan berapa biayanya?" | F8, F5 | lo-fi |
 | Laporan energi | dashboard | "Fase mana yang boros, dan kenapa (lantai, orkestrator, kerja ulang)?" | F5 | lo-fi |
 | Kotak tunggu (HP) | tugas | "Jawab izin/keputusan/desain secepatnya" | F6, F10 | lo-fi |
 | Kendali run | tugas | "Mulai atau hentikan run di folder ini" | F7 | lo-fi |
 | Pengaturan | tugas | Ambang meter energi, batas run, notifikasi | F5, F7, F6 | lo-fi |
 
-Gaya visual: pixel art, sudut samping dengan potongan lantai (gaya game "tower" sederhana). Detail gaya ditetapkan di arah desain (gerbang 2), tidak di PRD.
+Gaya visual: pixel art, kota tampak isometrik; gedung diklik dimasuki dan memperlihatkan bagian dalam ruangan per lantai (gaya The Sims). Detail gaya ditetapkan di arah desain (gerbang 2), tidak di PRD.
 
 ## 7. Data model
 Memakai model Crew Control yang ada (proyek, run, sesi, aktivitas agent, item, milestone, batch, bukti, langganan push). Tambahan:
@@ -162,3 +167,6 @@ Memakai model Crew Control yang ada (proyek, run, sesi, aktivitas agent, item, m
 | 2026-11-25 | Dokumen lama dihapus, tampilan dibangun dari nol | Menghindari bias dari UX lama |
 | 2026-11-25 | Aset pixel art dari paket gratis berlisensi bebas | Pilihan pemilik: lebih cepat cantik daripada digambar agent |
 | 2026-11-25 | Meter energi memakai ambang tetap (2,04 jt cache read per item, orkestrator 20%); patokan GSD menyusul | Benchmark GSD belum dijalankan |
+| 2026-11-26 | v1.2 F10: "kota penuh + gedung terbuka berdampingan" diganti "kota penuh; gedung dibuka dengan masuk ke dalam, kembali ke posisi kota yang sama dalam 1 langkah"; kota laptop boleh lebih luas dari layar dengan peta kecil dan Perbesar/Perkecil; Esc menutup lapisan teratas dulu | Pemilik ingin kota isometrik luas dan masuk ke lantai gedung (gaya The Sims); jawaban pemilik "Ubah F10 (rekomendasi)" |
+| 2026-11-26 | v1.2 Walkthrough langkah 9 dan F8: "Gedung diklik" diganti "Dari dalam gedung, tautan Detail gedung" | Klik gedung kini berarti masuk (F10); sesuai UX.md 6.2; persetujuan pemilik "Ubah satu kalimat itu" |
+| 2026-11-26 | v1.2 F10: Lift di HP menampilkan semua lantai (12) sekaligus, tanpa geser horizontal | Persetujuan pemilik; konsisten dengan aturan HP tanpa geser horizontal |

@@ -1,0 +1,9 @@
+{ "item": "arah-b-lengkapi", "entries": [
+  { "kind": "image", "path": "docs/bukti/arah-b-lengkapi/kota-1440.png", "caption": "Kota 1440 pagi, layar kunci dashboard dengan bendera jingga sebagai fokus" },
+  { "kind": "image", "path": "docs/bukti/arah-b-lengkapi/kota-375.png", "caption": "Kota 375: pita kota, 4 angka 2x2, daftar 12 gedung urut masalah, tab bawah" },
+  { "kind": "image", "path": "docs/bukti/arah-b-lengkapi/gedung-1440.png", "caption": "Gedung 1440: ruangan lantai 7 dari dalam, lift 12 lantai, laci lengkap" },
+  { "kind": "image", "path": "docs/bukti/arah-b-lengkapi/gedung-375.png", "caption": "Gedung 375: Butuh kamu di atas ruangan, lift 12 lantai satu kolom tanpa geser" },
+  { "kind": "image", "path": "docs/bukti/arah-b-lengkapi/butuh-kamu-1440.png", "caption": "Butuh kamu 1440 sebagai laci 420 di atas kota yang diam" },
+  { "kind": "image", "path": "docs/bukti/arah-b-lengkapi/butuh-kamu-375.png", "caption": "Butuh kamu 375 dengan baris notifikasi, 5 item, Kedaluwarsa, tab bawah" },
+  { "kind": "image", "path": "docs/bukti/arah-b-lengkapi/komponen.png", "caption": "Page Komponen: 14 komponen dengan varian default, hover, fokus, nonaktif, galat" }
+]}

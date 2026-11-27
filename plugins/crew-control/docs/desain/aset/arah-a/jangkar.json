@@ -1,0 +1,120 @@
+{
+ "kota": {
+  "ryama-kit": {
+   "center": 160,
+   "plotFrontY": 452,
+   "top": 164,
+   "pole": {
+    "x": 174,
+    "top": 156
+   }
+  },
+  "api-gudang": {
+   "center": 480,
+   "plotFrontY": 452,
+   "top": 164,
+   "pole": null
+  },
+  "toko-kopi-web": {
+   "center": 800,
+   "plotFrontY": 452,
+   "top": 164,
+   "pole": null
+  },
+  "landing-studio": {
+   "center": 1120,
+   "plotFrontY": 452,
+   "top": 164,
+   "pole": null
+  },
+  "crew-control": {
+   "center": 320,
+   "plotFrontY": 532,
+   "top": 244,
+   "pole": {
+    "x": 334,
+    "top": 236
+   }
+  },
+  "skripsi-nlp": {
+   "center": 640,
+   "plotFrontY": 532,
+   "top": 244,
+   "pole": null
+  },
+  "ujian-online": {
+   "center": 960,
+   "plotFrontY": 532,
+   "top": 244,
+   "pole": null
+  },
+  "dotfiles": {
+   "center": 1280,
+   "plotFrontY": 532,
+   "top": 412,
+   "pole": null
+  }
+ },
+ "lantai": [
+  {
+   "agent": "prd",
+   "top": 114,
+   "height": 72
+  },
+  {
+   "agent": "ux",
+   "top": 186,
+   "height": 72
+  },
+  {
+   "agent": "architect",
+   "top": 258,
+   "height": 72
+  },
+  {
+   "agent": "backlog",
+   "top": 330,
+   "height": 72
+  },
+  {
+   "agent": "pemeriksa-backlog",
+   "top": 402,
+   "height": 72
+  },
+  {
+   "agent": "be",
+   "top": 474,
+   "height": 72
+  },
+  {
+   "agent": "ui-designer",
+   "top": 546,
+   "height": 72
+  },
+  {
+   "agent": "fe",
+   "top": 618,
+   "height": 72
+  },
+  {
+   "agent": "qa",
+   "top": 690,
+   "height": 72
+  },
+  {
+   "agent": "ui-critic",
+   "top": 762,
+   "height": 72
+  },
+  {
+   "agent": "cyber",
+   "top": 834,
+   "height": 72
+  },
+  {
+   "agent": "lobi",
+   "top": 906,
+   "height": 96
+  }
+ ]
+}

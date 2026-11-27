@@ -1,0 +1,5 @@
+{ "item": "arah-a-bangun", "entries": [
+  { "kind": "image", "path": "docs/bukti/arah-a-bangun/kota-1440.png", "caption": "Arah A isometrik, Kota 1440: delapan gedung pixel di petak tetap, bendera biru berangka di atap gedung yang butuh kamu, papan nama berisi lampu, meter, dan lencana." },
+  { "kind": "image", "path": "docs/bukti/arah-a-bangun/gedung-1440.png", "caption": "Arah A isometrik, Gedung ryama-kit 1440: kota bergeser dengan petak ryama-kit disorot krem, panel 640 dengan kepala bergaya dan rumah boneka terpotong; Butuh kamu, angka, dan Kendali run masih abu-abu lo-fi." },
+  { "kind": "image", "path": "docs/bukti/arah-a-bangun/gedung-1440-potongan.png", "caption": "Potongan lantai ryama-kit: 12 ruangan isometrik tanpa dinding depan, tiap ruangan sejajar dengan baris data agen, status, item, penghuni, dan tamu." }
+]}

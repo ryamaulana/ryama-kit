@@ -1,0 +1,10 @@
+{ "item": "arah-b-kritik", "entries": [
+  { "kind": "image", "path": "docs/bukti/arah-b-kritik/kota-1440.png", "caption": "Kota 1440 pagi sesudah kritik: bendera 64 x 48, papan tanpa masalah bergaris tipis tanpa bayangan, lencana Gagal di papan ryama-kit, angka papan Tiny5 32, legenda Asap ungu." },
+  { "kind": "image", "path": "docs/bukti/arah-b-kritik/kota-1440-senja.png", "caption": "Kota 1440 senja dengan perbaikan yang sama, warna penanda tidak berubah." },
+  { "kind": "image", "path": "docs/bukti/arah-b-kritik/kota-375.png", "caption": "Kota 375: baris ryama-kit dengan Menunggu dan Gagal sebaris, angka papan Tiny5 32." },
+  { "kind": "image", "path": "docs/bukti/arah-b-kritik/gedung-1440.png", "caption": "Gedung 1440: bilah atas ryama-kit, tombol Naik/Turun di lift, angka 1 di bendera ruangan, Kirim tenang, radio, meter 3 bata dua baris, Hapus nonaktif dengan teks bantu." },
+  { "kind": "image", "path": "docs/bukti/arah-b-kritik/gedung-375.png", "caption": "Gedung 375: kartu penghuni dan tamu di bawah ruangan sebagai padanan F3, radio, meter 3 bata, satu tombol berisi." },
+  { "kind": "image", "path": "docs/bukti/arah-b-kritik/butuh-kamu-1440.png", "caption": "Butuh kamu 1440: hanya Izinkan teratas berisi, kota berkabut 40 persen, peta kecil di kiri laci." },
+  { "kind": "image", "path": "docs/bukti/arah-b-kritik/butuh-kamu-375.png", "caption": "Butuh kamu 375: satu tombol berisi, radio, Terpilih: SQLite." },
+  { "kind": "image", "path": "docs/bukti/arah-b-kritik/komponen.png", "caption": "Page Komponen di atas latar pasir, dengan tombol utama keadaan Tenang dan opsi radio." }
+]}

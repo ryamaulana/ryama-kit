@@ -1,0 +1,5 @@
+{ "item": "arah-b-putaran-4", "entries": [
+  { "kind": "image", "path": "docs/bukti/arah-b-putaran-4/kota-1440.png", "caption": "Kota 1440 pagi: jendela gagal menyala merah dengan lencana Gagal, 12 gedung (2 terpotong di tepi), peta kecil dengan perbesaran 1x." },
+  { "kind": "image", "path": "docs/bukti/arah-b-putaran-4/kota-1440-senja.png", "caption": "Kota 1440 senja: frame yang sama, warna penanda tidak ikut berubah." },
+  { "kind": "image", "path": "docs/bukti/arah-b-putaran-4/gedung-1440.png", "caption": "Gedung 1440 sore: ruangan lantai 7 diperbesar ke 5x, lift urut lo-fi dengan lampu merah + kata gagal, laci 420." }
+]}

@@ -1,151 +1,145 @@
-# Crew Control
+# Crew Control 2
 
-Dashboard pribadi untuk menjalankan dan mengendalikan tim agent ryama-kit dari laptop atau HP, berhenti hanya saat pemilik dibutuhkan, dan menyajikan hasil sebagai bukti.
+Kota pixel art pribadi untuk memantau dan mengendalikan run ryama-kit dari laptop dan HP: siapa sedang bekerja, apa yang menunggu pemilik, dan apakah run boros atau hemat.
 
-## Kerja dan jalannya
+## Kota
+
+**Kota**:
+Tampilan semua gedung pemilik di satu daratan; tempat melihat gedung mana yang butuh pemilik, bekerja, atau boros.
+_Avoid_: dashboard, beranda
+
+**Gedung**:
+Satu folder yang pernah dijalankan Claude Code, muncul sendiri tanpa didaftarkan.
+_Avoid_: proyek, repo, workspace
+
+**Gedung bertingkat**:
+Gedung untuk folder yang sesinya pernah memanggil agent tim fullstack; punya satu lantai per agent tim.
+
+**Gedung lobi**:
+Gedung untuk folder tanpa tim fullstack; hanya lobi berisi pemilik dan Claude.
+
+**Petak**:
+Tempat tetap sebuah gedung di kota, diberikan menurut urutan kemunculan dan tidak pernah pindah.
+
+**Lampu mati**:
+Keadaan gedung yang tidak punya aktivitas tujuh hari atau lebih; gedung tetap di kota.
+_Avoid_: arsip, nonaktif
+
+**Hapus dari kota**:
+Menyembunyikan gedung dari kota tanpa menyentuh folder di disk; sesi baru di folder itu memunculkannya lagi.
+
+**Data bolong**:
+Rentang waktu tanpa kejadian tercatat karena server Crew Control mati saat sesi berjalan.
+
+**Pemandangan**:
+Semua benda kota selain gedung; pudar dan tidak bisa diklik.
+
+**Peta kecil**:
+Gambaran seluruh kota yang menandai gedung yang butuh pemilik, termasuk yang di luar layar.
+_Avoid_: minimap (di layar)
+
+## Di dalam gedung
+
+**Lantai**:
+Tempat satu agent tim di dalam gedung bertingkat; urutannya sama di semua gedung.
+_Avoid_: node, worker
+
+**Lobi**:
+Lantai dasar: orkestrator di gedung bertingkat, atau pemilik dan Claude di gedung lobi.
+
+**Lift**:
+Daftar semua lantai di dalam gedung beserta statusnya; dipakai untuk pindah lantai.
+
+**Penghuni**:
+Skill bawaan agent sebuah lantai yang terbukti pernah termuat di gedung itu.
+_Avoid_: plugin, skill terdaftar
+
+**Tamu**:
+Skill yang dipanggil di tengah kerja sebuah agent dan ada di lantainya selama pemanggilan itu.
+
+**Status lantai**:
+Salah satu dari diam, bekerja, menunggu kamu, gagal, atau belum bekerja.
+
+**Belum bekerja**:
+Lantai yang agent-nya belum pernah dipanggil di gedung ini.
+
+## Kerja
 
 **Run**:
-Satu kali kerja tim di satu proyek, dari Mulai sampai berhenti; bisa berisi banyak sesi dan batch.
-_Avoid_: job, sesi (untuk arti ini)
+Satu sesi kerja Claude Code di sebuah gedung, dimulai dari terminal, aplikasi desktop, atau Crew Control.
+_Avoid_: job, eksekusi
 
 **Sesi**:
-Satu percakapan Claude Code di dalam sebuah run; satu batch dikerjakan dalam satu sesi.
-_Avoid_: run, thread
+Satu percakapan Claude Code; run yang dimulai Crew Control adalah sesi biasa yang bisa dilanjutkan di terminal.
+_Avoid_: thread
 
-**Run terakhir proyek**:
-Run paling baru di sebuah proyek; hanya run ini yang bisa dilanjut dengan mengetik bila statusnya Selesai.
+**Pemanggilan agent**:
+Satu kali orkestrator menjalankan seorang agent, beserta item, model, token, alat, dan durasinya.
+_Avoid_: task, subagent call
 
-**Baca saja**:
-Run lama yang dibuka dari Riwayat: Chat, bukti, dan batch bisa dilihat, tidak bisa dijawab atau dilanjutkan.
+**Fase**:
+Satu milestone backlog (mis. Fondasi, Backend, UI, Frontend, Pengujian, Perbaikan).
+_Avoid_: sprint, tahap
 
-**Batch**:
-Sekelompok kecil item backlog (bawaan 5) yang dikerjakan dalam satu sesi lalu di-commit lokal.
-_Avoid_: sprint, putaran
-
-**Milestone**:
-Kumpulan item satu scope (mis. "UI · 24 item") yang direview pemilik sebagai satu kesatuan.
-_Avoid_: fase, sprint
-
-**Usulan milestone**:
-Batas milestone yang diajukan agent backlog dan menunggu Setujui pemilik sebelum batch pertamanya.
+**Gelombang**:
+Sekelompok item satu fase yang dikerjakan agent secara paralel.
 
 **Item**:
-Satu pekerjaan di backlog proyek yang dikerjakan satu agent dan menghasilkan bukti.
+Satu pekerjaan di backlog yang dikerjakan satu agent; pemanggilan tanpa item ditandai "tanpa item".
 _Avoid_: task, tiket
 
 **Item perbaikan**:
-Item baru yang lahir dari catatan Minta perbaikan pemilik saat review milestone.
+Item yang lahir untuk memperbaiki hasil item lain; tokennya dihitung sebagai kerja ulang.
 
-**Item tambahan**:
-Item yang masuk ke milestone setelah milestone itu mulai berjalan.
+**Antre**:
+Run dari Crew Control yang menunggu slot karena batas run bersamaan tercapai.
 
-## Tim
+**Dihentikan**:
+Run yang diakhiri pemilik dari gedung atau terminal.
 
-**Tim**:
-Sekumpulan agent dengan alur, perintah, jenis milestone, dan jenis bukti yang didefinisikan oleh plugin tim.
-_Avoid_: crew (untuk arti ini), squad
-
-**Agent**:
-Anggota tim dengan peran, model, dan skill sendiri.
-
-**Orkestrator**:
-Sesi utama yang mengatur antrean dan memanggil agent; satu-satunya yang bisa bertanya ke pemilik.
-_Avoid_: agent utama, master
-
-**Di luar tim**:
-Agent yang dipanggil dalam run tetapi tidak ada di definisi tim.
-
-**Perintah tim**:
-Cara memulai run yang disediakan tim (mis. Mulai dari ide, Lanjut backlog, Prompt bebas).
-
-**Putaran**:
-Berapa kali satu agent dijalankan dalam satu run.
-
-## Tempat
-
-**Proyek**:
-Folder tempat run dimulai, di dalam folder kerja.
-_Avoid_: repo, workspace
-
-**Folder kerja**:
-Folder teratas yang boleh dipakai Crew Control; tidak ada run di atasnya.
-_Avoid_: root, workspace
-
-**Sesi desktop**:
-Sesi Claude Code yang pemilik buka sendiri di aplikasi desktop; bisa dijawab dan dihentikan, tidak bisa dikirimi prompt.
-
-## Pemilik dan keputusan
+## Butuh kamu
 
 **Butuh kamu**:
-Keadaan saat ada pertanyaan, izin, usulan milestone, atau keputusan item yang menunggu pemilik.
-_Avoid_: pending, perlu aksi
-
-**Pertanyaan**:
-Pesan agent di Chat yang meminta jawaban, dengan pilihan atau jawaban bebas.
+Semua hal yang menunggu jawaban pemilik: izin, keputusan, dan persetujuan desain.
+_Avoid_: inbox, notifikasi, pending
 
 **Izin**:
-Permintaan agent untuk memakai alat yang tidak disetujui otomatis; dijawab Setujui, Tolak, atau Selalu setujui.
-_Avoid_: approval
+Permintaan sesi untuk memakai alat, dijawab Izinkan atau Tolak.
+_Avoid_: approval, allow
 
-**Selalu setujui**:
-Jawaban izin yang menyimpan aturan untuk proyek itu sehingga permintaan sejenis tidak ditanyakan lagi.
+**Selalu izinkan**:
+Jawaban izin yang menyimpan aturan untuk gedung itu; tidak pernah tersedia untuk perintah berisiko.
 
-**Chat**:
-Panel percakapan run: pesan agent, pertanyaan, izin, pesan sistem, dan pesan pemilik ke orkestrator.
-_Avoid_: inbox, banner
+**Keputusan**:
+Pertanyaan orkestrator dengan opsi yang sama seperti di terminal, dijawab dengan Kirim.
 
-**Pemberitahuan**:
-Tanda bahwa pemilik dibutuhkan: judul tab, bunyi, notifikasi desktop, dan push ke HP.
-_Avoid_: alert, alarm
+**Persetujuan desain**:
+Gerbang lo-fi atau hi-fi yang menampilkan gambar layar dan dijawab Setuju atau Ubah dengan catatan.
 
-## Hasil dan penilaian
+**Kedaluwarsa**:
+Hal menunggu yang sesinya sudah berakhir sebelum dijawab.
+_Avoid_: gagal, expired
 
-**Bukti**:
-Hasil yang bisa dilihat per item (gambar, mockup, diagram, grafik, hasil tes, ringkasan) beserta keterangan satu kalimat.
-_Avoid_: artefak, evidence
+## Energi
 
-**Kontrak bukti**:
-Aturan yang wajib dipenuhi semua tim tentang jenis, format, dan lokasi bukti tiap item.
+**Meter energi**:
+Status token run berjalan atau terakhir sebuah gedung: hemat, normal, boros, atau tanpa data.
+_Avoid_: skor, efisiensi
 
-**Tanpa bukti**:
-Item selesai yang tidak menyimpan bukti apa pun.
+**Cache read per item**:
+Token cache read sebuah run dibagi jumlah item selesai; salah satu dasar meter energi.
 
-**Bukti hilang**:
-Bukti yang tercatat tetapi berkasnya tidak ada lagi di folder proyek.
+**Porsi orkestrator**:
+Bagian token run yang dipakai lobi, bukan lantai.
 
-**Review milestone**:
-Penilaian pemilik atas satu milestone dari galeri bukti, diakhiri Setujui atau Minta perbaikan.
+**Kerja ulang**:
+Bagian token yang dipakai item perbaikan.
 
-**Kesehatan kit**:
-Evaluasi lintas run tentang di mana kit boros token atau membuat pemilik menunggu, dibanding periode sebelumnya.
+**Ambang**:
+Batas hemat yang ditetapkan pemilik untuk cache read per item dan porsi orkestrator; di atas 1,2 kali ambang berarti boros.
 
-**Token**:
-Ukuran pemakaian model yang dipakai di semua layar; satu definisi untuk semua angka.
+**Laporan fase**:
+Angka per fase (item, waktu, paralel, tambahan, ulang, token per lantai) dibanding run sebelumnya dan patokan GSD.
 
-**Waktu menunggu kamu**:
-Lama dari pertanyaan atau izin masuk sampai dijawab pemilik.
-
-**Revisi berulang**:
-Item yang memerlukan item perbaikan atau diulang setelah gagal.
-
-**Backlog melar**:
-Pertambahan item setelah milestone mulai, dibanding jumlah item awalnya.
-
-## Status run
-
-**Jalan**: Run sedang dikerjakan.
-**Dijeda**: Run ditahan pemilik setelah langkah yang sedang berjalan selesai.
-**Jeda limit**: Run ditahan karena batas pemakaian langganan dan lanjut sendiri setelah jam reset.
-**Siap review**: Milestone selesai dan menunggu review pemilik.
-**Selesai**: Run berakhir normal.
-**Dihentikan**: Run dihentikan pemilik dengan Stop.
-**Gagal**: Run berhenti karena galat atau item gagal dua kali.
-**Terputus**: Run berhenti karena server dashboard atau laptop mati saat run jalan.
-_Avoid_: ready, rate limited, error
-
-**Lanjut**:
-Meneruskan run yang Dijeda di sesi yang sama.
-
-**Lanjutkan**:
-Membuka sesi baru di run yang sama setelah Gagal atau Terputus.
-_Avoid_: resume, retry
+**Total token gedung**:
+Jumlah token semua sesi di folder itu, terpisah dari angka satu run.
