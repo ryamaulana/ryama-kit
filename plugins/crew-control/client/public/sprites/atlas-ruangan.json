@@ -1,0 +1,473 @@
+{
+ "versi": 1,
+ "skala": 5,
+ "ukuran": {
+  "w": 1625,
+  "h": 780
+ },
+ "frames": {
+  "meja-lantai": {
+   "x": 175,
+   "y": 605,
+   "w": 170,
+   "h": 135,
+   "ancora": {
+    "x": 85,
+    "y": 90
+   }
+  },
+  "meja-kecil": {
+   "x": 415,
+   "y": 605,
+   "w": 130,
+   "h": 110,
+   "ancora": {
+    "x": 65,
+    "y": 75
+   }
+  },
+  "monitor": {
+   "x": 1510,
+   "y": 605,
+   "w": 55,
+   "h": 55,
+   "ancora": {
+    "x": 25,
+    "y": 45
+   }
+  },
+  "lampu-meja": {
+   "x": 1570,
+   "y": 605,
+   "w": 25,
+   "h": 40,
+   "ancora": {
+    "x": 10,
+    "y": 40
+   }
+  },
+  "rak": {
+   "x": 5,
+   "y": 605,
+   "w": 80,
+   "h": 170,
+   "ancora": {
+    "x": 40,
+    "y": 150
+   }
+  },
+  "tanaman": {
+   "x": 350,
+   "y": 605,
+   "w": 60,
+   "h": 115,
+   "ancora": {
+    "x": 30,
+    "y": 100
+   }
+  },
+  "bendera-meja": {
+   "x": 90,
+   "y": 605,
+   "w": 80,
+   "h": 160,
+   "ancora": {
+    "x": 0,
+    "y": 155
+   },
+   "kain": {
+    "x": 5,
+    "y": 5,
+    "w": 70,
+    "h": 50
+   }
+  },
+  "penghuni-1-diam": {
+   "x": 970,
+   "y": 605,
+   "w": 55,
+   "h": 90,
+   "ancora": {
+    "x": 25,
+    "y": 85
+   }
+  },
+  "penghuni-1-sibuk-1": {
+   "x": 1030,
+   "y": 605,
+   "w": 55,
+   "h": 90,
+   "ancora": {
+    "x": 25,
+    "y": 85
+   }
+  },
+  "penghuni-1-sibuk-2": {
+   "x": 1090,
+   "y": 605,
+   "w": 55,
+   "h": 90,
+   "ancora": {
+    "x": 25,
+    "y": 85
+   }
+  },
+  "penghuni-2-diam": {
+   "x": 1150,
+   "y": 605,
+   "w": 55,
+   "h": 90,
+   "ancora": {
+    "x": 25,
+    "y": 85
+   }
+  },
+  "penghuni-2-sibuk-1": {
+   "x": 1210,
+   "y": 605,
+   "w": 55,
+   "h": 90,
+   "ancora": {
+    "x": 25,
+    "y": 85
+   }
+  },
+  "penghuni-2-sibuk-2": {
+   "x": 1270,
+   "y": 605,
+   "w": 55,
+   "h": 90,
+   "ancora": {
+    "x": 25,
+    "y": 85
+   }
+  },
+  "penghuni-3-diam": {
+   "x": 1330,
+   "y": 605,
+   "w": 55,
+   "h": 90,
+   "ancora": {
+    "x": 25,
+    "y": 85
+   }
+  },
+  "penghuni-3-sibuk-1": {
+   "x": 1390,
+   "y": 605,
+   "w": 55,
+   "h": 90,
+   "ancora": {
+    "x": 25,
+    "y": 85
+   }
+  },
+  "penghuni-3-sibuk-2": {
+   "x": 1450,
+   "y": 605,
+   "w": 55,
+   "h": 90,
+   "ancora": {
+    "x": 25,
+    "y": 85
+   }
+  },
+  "penghuni-4-diam": {
+   "x": 550,
+   "y": 605,
+   "w": 55,
+   "h": 100,
+   "ancora": {
+    "x": 25,
+    "y": 95
+   }
+  },
+  "penghuni-4-sibuk-1": {
+   "x": 610,
+   "y": 605,
+   "w": 55,
+   "h": 100,
+   "ancora": {
+    "x": 25,
+    "y": 95
+   }
+  },
+  "penghuni-4-sibuk-2": {
+   "x": 670,
+   "y": 605,
+   "w": 55,
+   "h": 100,
+   "ancora": {
+    "x": 25,
+    "y": 95
+   }
+  },
+  "penghuni-5-diam": {
+   "x": 730,
+   "y": 605,
+   "w": 55,
+   "h": 100,
+   "ancora": {
+    "x": 25,
+    "y": 95
+   }
+  },
+  "penghuni-5-sibuk-1": {
+   "x": 790,
+   "y": 605,
+   "w": 55,
+   "h": 100,
+   "ancora": {
+    "x": 25,
+    "y": 95
+   }
+  },
+  "penghuni-5-sibuk-2": {
+   "x": 850,
+   "y": 605,
+   "w": 55,
+   "h": 100,
+   "ancora": {
+    "x": 25,
+    "y": 95
+   }
+  },
+  "tamu-lift": {
+   "x": 910,
+   "y": 605,
+   "w": 55,
+   "h": 100,
+   "ancora": {
+    "x": 25,
+    "y": 95
+   }
+  },
+  "jendela-laut": {
+   "x": 1060,
+   "y": 325,
+   "w": 235,
+   "h": 210,
+   "ancora": {
+    "x": 0,
+    "y": 200
+   }
+  },
+  "fasad-kiri-mati": {
+   "x": 1220,
+   "y": 5,
+   "w": 320,
+   "h": 275,
+   "ancora": {
+    "x": 0,
+    "y": 0
+   }
+  },
+  "fasad-kiri-kuning": {
+   "x": 5,
+   "y": 325,
+   "w": 320,
+   "h": 275,
+   "ancora": {
+    "x": 0,
+    "y": 0
+   }
+  },
+  "fasad-kiri-merah": {
+   "x": 330,
+   "y": 325,
+   "w": 320,
+   "h": 275,
+   "ancora": {
+    "x": 0,
+    "y": 0
+   }
+  },
+  "pelat-kiri": {
+   "x": 1300,
+   "y": 325,
+   "w": 320,
+   "h": 180,
+   "ancora": {
+    "x": 0,
+    "y": 0
+   }
+  },
+  "fasad-kanan-mati": {
+   "x": 5,
+   "y": 5,
+   "w": 400,
+   "h": 315,
+   "ancora": {
+    "x": 395,
+    "y": 0
+   }
+  },
+  "fasad-kanan-kuning": {
+   "x": 410,
+   "y": 5,
+   "w": 400,
+   "h": 315,
+   "ancora": {
+    "x": 395,
+    "y": 0
+   }
+  },
+  "fasad-kanan-merah": {
+   "x": 815,
+   "y": 5,
+   "w": 400,
+   "h": 315,
+   "ancora": {
+    "x": 395,
+    "y": 0
+   }
+  },
+  "pelat-kanan": {
+   "x": 655,
+   "y": 325,
+   "w": 400,
+   "h": 220,
+   "ancora": {
+    "x": 395,
+    "y": 0
+   }
+  }
+ },
+ "susun": {
+  "catatan": "Semua angka piksel pada 5x (--scale-room). ancora = titik jangkar di dalam frame. Hanya siang. Latar (langit, awan jauh), lantai ubin, dinding ruangan digambar renderer; atlas = benda yang diletakkan, diurut menurut kedalaman (y kaki).",
+  "perabot": {
+   "meja": "meja-lantai",
+   "mejaKecil": "meja-kecil",
+   "monitor": "monitor (di atas meja: ancora monitor = ancora meja + (dx, -tinggi meja))",
+   "lampu": "lampu-meja",
+   "rak": "rak",
+   "tanaman": "tanaman",
+   "bendera": {
+    "frame": "bendera-meja",
+    "catatan": "hanya bila menunggu; angka ditulis renderer di frames.bendera-meja.kain"
+   }
+  },
+  "penghuni": {
+   "pose": 5,
+   "urut": "penghuni-{1..5}-{diam|sibuk-1|sibuk-2}",
+   "catatan": "pose 1-3 duduk menghadap depan, 4-5 berdiri membelakangi; sibuk = bergantian sibuk-1/sibuk-2 (tangan naik), diam = diam; ancora = kaki; kaos = peran warna, ditukar renderer per peran bila perlu"
+  },
+  "tamu": {
+   "frame": "tamu-lift",
+   "catatan": "berdiri di depan pintu lift dinding kanan; ancora = kaki"
+  },
+  "jendela": {
+   "frame": "jendela-laut",
+   "catatan": "laut + kota kecil + awan, digeser mengikuti dinding kiri; ancora = pojok kiri-bawah jendela pada dinding"
+  },
+  "fasad": {
+   "catatan": "satu frame = satu lantai lain (24 baris x 5 = 120 px tinggi dinding), sisi kiri (64 kolom, terang) dan kanan (80 kolom, gelap) digeser 2:1; kuning = bekerja, merah = gagal, mati = lampu padam. Susun ke bawah dari pelat-{sisi} tiap lantai tingginya 24 px 1x; ancora kiri = kolom kiri atas lantai, ancora kanan = kolom kanan atas lantai. Lantai ketiga dipudarkan renderer ke langit.",
+   "lantai": {
+    "tinggi": 120,
+    "pelat": 25
+   }
+  }
+ },
+ "peran": {
+  "catatan": "bidang = satu byte per piksel atlas pada 1x (deflate lalu base64), 0 = kosong, n = warna[n-1]; siang = warna asli token.",
+  "warna": [
+   {
+    "peran": "wall-shade",
+    "siang": "#DCCDB4"
+   },
+   {
+    "peran": "wall-light",
+    "siang": "#FFF8EC"
+   },
+   {
+    "peran": "outline",
+    "siang": "#22303A"
+   },
+   {
+    "peran": "window-off",
+    "siang": "#2E4450"
+   },
+   {
+    "peran": "lamp",
+    "siang": "#FFD45C"
+   },
+   {
+    "peran": "lamp-fail",
+    "siang": "#E5332A"
+   },
+   {
+    "peran": "text-muted",
+    "siang": "#55626B"
+   },
+   {
+    "peran": "energy-normal",
+    "siang": "#8A5B00"
+   },
+   {
+    "peran": "sky",
+    "siang": "#DBE1D3"
+   },
+   {
+    "peran": "cloud",
+    "siang": "#FFFFFF"
+   },
+   {
+    "peran": "soil-edge",
+    "siang": "#9A6A43"
+   },
+   {
+    "peran": "grass",
+    "siang": "#8CC063"
+   },
+   {
+    "peran": "sea-deep",
+    "siang": "#3E9C9F"
+   },
+   {
+    "peran": "sea",
+    "siang": "#6CC4C1"
+   },
+   {
+    "peran": "surface",
+    "siang": "#FFFDF7"
+   },
+   {
+    "peran": "roof",
+    "siang": "#E2725B"
+   },
+   {
+    "peran": "tree-dark",
+    "siang": "#5E9A4A"
+   },
+   {
+    "peran": "wait-fill",
+    "siang": "#FF7A2E"
+   },
+   {
+    "peran": "quay",
+    "siang": "#A8957A"
+   },
+   {
+    "peran": "sand",
+    "siang": "#EBD3A0"
+   },
+   {
+    "peran": "field",
+    "siang": "#DCC47E"
+   },
+   {
+    "peran": "action",
+    "siang": "#0F6E6A"
+   }
+  ],
+  "bidang": {
+   "w": 325,
+   "h": 156,
+   "kode": "deflate+base64",
+   "data": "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"
+  },
+  "kembar": [
+   "#22303A:outline|text"
+  ]
+ }
+}
