@@ -2,16 +2,82 @@
 // kapasitas CREW_MAX_RUNS) dan transisi status tanpa sesi. Alur batch/milestone/limit menyusul (FreeFlow/BacklogFlow).
 import { TERMINAL_STATUSES, type Message, type Run, type RunStatus } from '../contract/index.js';
 import { HarnessError, type Harness } from '../harness/index.js';
-import { projectKey } from '../projects.js';
+import { projectKey, resolveProject } from '../projects.js';
 import type { Store } from '../store/index.js';
 import { canTransition, usesCapacity } from './status.js';
+import { StopRegistry } from './stop.js';
 
 export { HarnessError as ConductorError } from '../harness/index.js'; // satu kelas galat: server memetakannya ke format galat API
+export { StopRegistry } from './stop.js';
 export { canTransition, liveStatus, usesCapacity } from './status.js';
 
 export class Conductor {
-  constructor(private o: { store: Store; harness: Harness; maxRuns: number }) {
+  /** Id antre yang sudah dimulai (Store belum punya baca-per-id; setelah restart id lama dibaca sebagai tidak ada). */
+  private started = new Set<string>();
+  readonly stops: StopRegistry;
+
+  /** workRoot: bila ada, folder antre divalidasi ulang saat dimulai (folder bisa hilang/pindah selama antre). */
+  constructor(private o: { store: Store; harness: Harness; maxRuns: number; workRoot?: string; stops?: StopRegistry }) {
     if (!Number.isInteger(o.maxRuns) || o.maxRuns < 1 || o.maxRuns > 3) throw new RangeError('CREW_MAX_RUNS harus 1..3.');
+    this.stops = o.stops ?? new StopRegistry();
+    // Proses sesi keluar = slot mungkin kosong. Tunda satu tick: Harness menyimpan status akhir run setelah event 'end'.
+    const prev = o.harness.onTurn;
+    o.harness.onTurn = (runId, ev) => { prev?.(runId, ev); if (ev === 'end') setImmediate(() => this.drain()); };
+  }
+
+  /** Mulai run dari gedung projectId; kapasitas penuh -> antre FIFO. project_busy bila gedung sudah punya run aktif atau antrean. */
+  submit(spec: { projectDir: string; projectId: string; prompt: string; model?: string }): { run: Run } | { queued: { id: string; position: number; running: number; max: number } } {
+    this.drain();
+    const mine = this.o.store.listQueuedRuns(spec.projectId)[0];
+    if (mine) throw new HarnessError('project_busy', 'Gedung ini sudah punya run yang mengantre.', 409, { queueId: mine.id });
+    try {
+      this.admit(spec.projectDir, null);
+    } catch (e) {
+      if ((e as HarnessError).code !== 'capacity') throw e;
+      const id = crypto.randomUUID();
+      const position = this.o.store.listQueuedRuns().length + 1;
+      this.o.store.enqueueRun({ id, projectId: spec.projectId, prompt: spec.prompt, model: spec.model ?? null, createdAt: new Date().toISOString() });
+      return { queued: { id, position, running: this.dashboardActive().filter(usesCapacity).length, max: this.o.maxRuns } };
+    }
+    return { run: this.o.harness.startRun({ projectDir: spec.projectDir, prompt: spec.prompt, model: spec.model, meta: { projectId: spec.projectId, origin: 'dashboard', title: spec.prompt.slice(0, 80) } }) };
+  }
+
+  /** Batalkan antre. not_found bila id tak dikenal; already_started bila sudah jadi run. */
+  cancelQueued(id: string): void {
+    if (this.o.store.cancelQueuedRun(id)) return;
+    if (this.started.has(id)) throw new HarnessError('already_started', 'Run ini sudah dimulai.', 409);
+    throw new HarnessError('not_found', 'Antrean tidak ditemukan.', 404);
+  }
+
+  /** Mulai antrean paling depan yang muat. Dipanggil otomatis saat sesi berakhir; aman dipanggil kapan saja. */
+  drain(): void {
+    for (const q of this.o.store.listQueuedRuns()) {
+      const p = this.o.store.getProject(q.projectId);
+      let dir: string;
+      try {
+        if (!p) throw new Error('gedung hilang');
+        dir = this.o.workRoot ? resolveProject(this.o.workRoot, p.path) : p.path;
+        this.admit(dir, null);
+      } catch (e) {
+        const code = (e as HarnessError).code;
+        if (code === 'capacity') return; // FIFO: yang di belakang ikut menunggu
+        if (code !== 'project_busy') this.o.store.cancelQueuedRun(q.id); // folder/gedung hilang: jangan menahan antrean
+        continue;
+      }
+      try {
+        const run = this.o.harness.startRun({ projectDir: dir, prompt: q.prompt, model: q.model ?? undefined, meta: { projectId: q.projectId, origin: 'dashboard', title: q.prompt.slice(0, 80) } });
+        this.o.store.markQueuedStarted(q.id, run.id);
+        this.started.add(q.id);
+      } catch (e) {
+        console.error(e);
+        this.o.store.cancelQueuedRun(q.id);
+      }
+    }
+  }
+
+  /** Hentikan run: pemilik terdaftar (sesi terminal/desktop: ditandai berhenti) atau Harness (proses dimatikan langsung). */
+  stop(runId: string): Run {
+    return this.stops.stop(runId) ?? this.o.harness.stop(runId);
   }
 
   /** projectDir harus sudah divalidasi (resolveProject). */
