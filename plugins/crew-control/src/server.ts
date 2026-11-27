@@ -8,7 +8,7 @@ import {
   AgentDetail, AnswerRequest, AnswerRequestV2, ApiError, MessageV2, Config, EmptyBody, FolderListing, Message, MODELS, OwnerMessageRequest, Project, ProjectBoard, ProjectSettingsRequest,
   ProjectsQuery, Run, RunDetail, StartRunResponse, RunListQuery, RunListV2, CompareQuery, RunComparison, SettingsRequest, SettingsResponse,
   HealthDrill, HealthItems, HealthItemsQuery, HealthMetricId, HealthQuery, KitHealth,
-  PushSubscribeRequest, PushUnsubscribeRequest, StartRunRequestV2, TERMINAL_STATUSES, Review, FixesRequest, FixesResponse, Milestone, Team, DesktopHookBody, DesktopHookResponse, type ModelId, type Tokens,
+  PushSubscribeRequest, PushUnsubscribeRequest, StartRunRequestV2, TERMINAL_STATUSES, Review, FixesRequest, FixesResponse, Milestone, Team, type ModelId, type Tokens,
 } from './contract/index.js';
 import { healthDrill, healthItems, kitHealth } from './kit-health.js';
 import { Conductor } from './conductor/index.js';
@@ -22,11 +22,12 @@ import { createCatalog } from './teams/catalog.js';
 import { HarnessError, type Harness } from './harness/index.js';
 import { open as openEvidence, EvidenceFileError } from './evidence/index.js';
 import { browseFolder, createFolder, listProjects, projectId, PathError, resolveProject } from './projects.js';
-import { createRateLimiter, installNetworkSecurity, isAllowedHost, isAllowedOrigin, isAllowedPeer, isLoopback } from './security.js';
+import { installNetworkSecurity, isAllowedHost, isAllowedOrigin, isAllowedPeer } from './security.js';
 import type { Store } from './store/index.js';
 import { DEAD } from './notifier/index.js';
 import { isAllowedPushEndpoint } from './notifier/webpush.js';
 import { settingsRoutes } from './routes/settings.js';
+import { hookRoutes } from './routes/hook.js';
 
 export interface AppOptions {
   store: Store;
@@ -47,17 +48,9 @@ export interface AppOptions {
   transcriptRoot?: string;
   /** Kunci publik VAPID untuk klien; kosong = Web Push mati. */
   pushPublicKey?: string;
-  /** Batas hook sesi desktop: kejadian per menit (default 600) dan PermissionRequest tertahan serentak (default 32). */
-  desktopHookLimits?: { perMinute?: number; maxHolds?: number };
+  /** Batas hook sesi desktop: kejadian per menit total (default 600) dan per session_id (default 120) dan PermissionRequest tertahan serentak (default 32). */
+  desktopHookLimits?: { perMinute?: number; perSession?: number; maxHolds?: number };
 }
-
-const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '::1']);
-// Header yang ditambahkan proksi (tailscale serve); Claude Code yang memanggil langsung tidak mengirimnya.
-const PROXY_HEADERS = ['tailscale-user-login', 'tailscale-user-name', 'x-forwarded-for', 'x-forwarded-host', 'forwarded'];
-const isLoopbackHost = (host: string | undefined) => {
-  const h = (host ?? '').trim().toLowerCase();
-  return LOOPBACK_HOSTS.has(h.startsWith('[') ? h.slice(1, h.indexOf(']')) : h.replace(/:\d+$/, ''));
-};
 
 /** docs/backlog.json ada dan masih punya item yang belum done. */
 function openBacklog(dir: string): boolean {
@@ -67,13 +60,13 @@ function openBacklog(dir: string): boolean {
   } catch { return false; }
 }
 
-const err = (reply: FastifyReply, status: number, code: string, message: string, details?: Record<string, unknown>) =>
+export const err = (reply: FastifyReply, status: number, code: string, message: string, details?: Record<string, unknown>) =>
   reply.code(status).send({ error: { code, message, ...(details ? { details } : {}) } } satisfies ApiError);
 
 /** Respons divalidasi terhadap kontrak sebelum keluar. */
 export const ok = <T>(reply: FastifyReply, schema: ZodType<T>, data: unknown, status = 200) => reply.code(status).send(schema.parse(data));
 
-function parse<T>(schema: ZodType<T>, data: unknown): T {
+export function parse<T>(schema: ZodType<T>, data: unknown): T {
   const r = schema.safeParse(data ?? {});
   if (!r.success) {
     throw new HarnessError('invalid_request', 'Permintaan tidak valid.', 400, {
@@ -94,7 +87,6 @@ export function createApp(o: AppOptions): FastifyInstance {
   const backlog = new BacklogFlow({ store, harness, conductor, config: () => backlogCfg, template: (id) => catalog.backlogTemplate(id),
     batchSize: (pid) => effectiveBatchSize(store, o.defaultBatchSize ?? 5, store.getProject(pid)),
     port: createBacklogPort({ sessionActive: (d) => !!harness.activeRunId(d) }) });
-  const desktopHookAllowed = createRateLimiter(o.desktopHookLimits?.perMinute ?? 600, 60_000);
   const desktop = new DesktopSessions({
     store, harness, workRoot: o.workRoot, maxHolds: o.desktopHookLimits?.maxHolds, transcriptRoot: o.transcriptRoot, teamAgentsOf: harness.teamAgentsOf,
     teamIdFor: (pid) => store.getProject(pid)?.teamId ?? catalog.list().find((t) => t.valid)?.id ?? null, // tim default proyek, atau tim sah pertama
@@ -141,6 +133,7 @@ export function createApp(o: AppOptions): FastifyInstance {
 
   // ---- API ----
   app.get('/api/health', async () => ({ ok: true }));
+  void app.register(hookRoutes, { harness, desktop, perMinute: o.desktopHookLimits?.perMinute, perSession: o.desktopHookLimits?.perSession });
   void app.register(settingsRoutes, { store, maxRuns: o.maxRuns, pushPublicKey: o.pushPublicKey });
 
   const defaultModel = o.defaultModel ?? 'sonnet';
@@ -440,27 +433,6 @@ export function createApp(o: AppOptions): FastifyInstance {
     });
     const beat = setInterval(() => res.write(': ping\n\n'), 15000);
     req.raw.on('close', () => { clearInterval(beat); off(); });
-  });
-
-  // Hook sesi aplikasi desktop (plugin crew-control, F10): loopback + header X-Crew-Hook. PermissionRequest ditahan sampai dijawab dashboard.
-  app.post('/hook/desktop', { bodyLimit: 1024 * 1024 }, async (req, reply) => {
-    if (!isLoopback(req.socket.remoteAddress)) return err(reply, 403, 'forbidden_peer', 'Hook hanya dari localhost.');
-    // tailscale serve memproksi dari loopback: Host *.ts.net atau header proksi = permintaan tailnet, bukan Claude Code lokal.
-    if (!isLoopbackHost(req.headers.host) || PROXY_HEADERS.some((h) => req.headers[h] !== undefined)) {
-      return err(reply, 403, 'forbidden_host', 'Hook hanya dari localhost.');
-    }
-    if (req.headers['x-crew-hook'] !== '1') return err(reply, 403, 'forbidden_hook', 'Header X-Crew-Hook wajib.');
-    if (!desktopHookAllowed('desktop')) return err(reply, 429, 'rate_limited', 'Terlalu banyak kejadian hook. Tunggu sebentar lalu coba lagi.');
-    const body = parse(DesktopHookBody, req.body);
-    const closed = new AbortController();
-    reply.raw.on('close', () => { if (!reply.raw.writableFinished) closed.abort(); }); // Claude Code menutup lebih dulu = dijawab di desktop
-    return ok(reply, DesktopHookResponse, await desktop.handle(body, closed.signal));
-  });
-
-  // Hook claude (PreToolUse untuk Jeda). Hanya dari mesin ini; token acak per run ada di path.
-  app.post('/hook/:token', async (req, reply) => {
-    if (!isLoopback(req.socket.remoteAddress)) return err(reply, 403, 'forbidden_peer', 'Hook hanya dari localhost.');
-    return reply.send(await harness.hook((req.params as { token: string }).token, req.body));
   });
 
   return app;
