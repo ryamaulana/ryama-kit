@@ -1,0 +1,8 @@
+flowchart TD
+  SS[SessionStart cwd] --> R{realpath di dalam CREW_WORK_ROOT?}
+  R -- tidak --> N[tanpa gedung]
+  R -- ya --> P[projects upsert per id path] --> PL[assignPlot sekali] --> H[hidden_at NULL]
+  SA[SubagentStart] --> I[itemKey: ITEM id atau .wt/id/ atau null]
+  SA --> K{agent tim?}
+  K -- ya --> F[markFullstack]
+  ST[StopRegistry.stop] --> C[hook berikut: continue:false]

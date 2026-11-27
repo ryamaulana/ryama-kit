@@ -11,7 +11,11 @@ import { HarnessError, type Harness } from './harness/index.js';
 import { QuestionsInput, clip, nowIso, summarize } from './harness/stream.js';
 import { isInside, projectId } from './projects.js';
 import type { ActivityRow, Store } from './store/index.js';
-import { defaultRoot, usage } from './transcripts.js';
+import { defaultRoot, itemOf, usage } from './transcripts.js';
+import type { StopRegistry } from './conductor/stop.js';
+
+// Agent tim (ARCHITECTURE 5): memanggil salah satunya menaikkan gedung ke kind fullstack.
+const isTeamAgent = (t: string) => t.startsWith('fullstack-dev:') || t === 'ui-designer-kit:ui-designer';
 
 // Agent paralel bekerja di worktree `.wt/<id>/`: id item bisa dibaca dari path file yang disentuh bila prompt tidak memuat "ITEM <id>".
 const wtItem = (files: readonly string[] | undefined): string | null => {
@@ -25,7 +29,7 @@ const ZERO = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 
 interface Sess {
-  runId: string; sessionId: string; stopped: boolean; transcript: string | null; teamAgents: string[] | null;
+  runId: string; sessionId: string; pid: string; stopped: boolean; transcript: string | null; teamAgents: string[] | null;
   holds: Set<string>; acts: Map<string, ActivityRow>; rounds: Map<string, number>; // acts: agent_id Claude -> aktivitas
 }
 interface Hold { s: Sess; input: Record<string, unknown>; resolve: (r: DesktopHookResponse) => void }
@@ -38,6 +42,8 @@ export interface DesktopOptions {
   transcriptRoot?: string; // default ~/.claude/projects
   /** PermissionRequest tertahan serentak (semua sesi); di atas batas dijawab {} = aplikasi desktop menanyakan sendiri. Default 32. */
   maxHolds?: number;
+  /** Pendaftar penghenti run: Conductor.stop menanyai registry ini dulu sebelum Harness. */
+  stops?: StopRegistry;
 }
 
 export class DesktopSessions {
@@ -47,7 +53,7 @@ export class DesktopSessions {
   private holds = new Map<string, Hold>();
   private own = new Set<string>(); // sesi Harness yang pernah terlihat: hook terlambat setelah prosesnya selesai tetap diabaikan
 
-  constructor(private o: DesktopOptions) {}
+  constructor(private o: DesktopOptions) { o.stops?.add(this); }
 
   /** Buang sesi sebuah run (dipakai saat run dihapus): tahanan dilepas {} supaya hook tidak menggantung, peta dibersihkan. */
   forget(runId: string): void {
@@ -77,6 +83,7 @@ export class DesktopSessions {
       if (!s) return {};
     }
     if (b.transcript_path) s.transcript = b.transcript_path;
+    if (ev === 'SessionStart') this.showBuilding(s);
 
     switch (ev) {
       case 'SessionStart': this.live(s); break;
@@ -186,17 +193,26 @@ export class DesktopSessions {
       const old = store.getProject(pid);
       // Proyek yang lahir dari sesi desktop ikut tim run-nya (tim default), supaya layar proyek bisa memuat agent tim.
       store.saveProject({ id: pid, path: dir, name, teamId: old?.teamId ?? teamId, batchSize: old?.batchSize ?? null, lastCommandId: old?.lastCommandId ?? null, lastActivityAt: run.startedAt });
+      store.assignPlot(pid);
     }
     if (!store.getSession(b.session_id)) {
       store.saveSession({ id: b.session_id, runId: run.id, batchId: null, kind: 'desktop', startedAt: run.startedAt, endedAt: null, end: null, modelUsed: null, tokens: { ...ZERO } });
     }
     const s: Sess = {
-      runId: run.id, sessionId: b.session_id, stopped: false, transcript: null, holds: new Set(), acts: new Map(), rounds: new Map(),
+      runId: run.id, sessionId: b.session_id, pid, stopped: false, transcript: null, holds: new Set(), acts: new Map(), rounds: new Map(),
       teamAgents: teamId ? this.o.teamAgentsOf?.(teamId) ?? null : null,
     };
     this.bySession.set(b.session_id, s);
     this.byRun.set(run.id, s);
     return s;
+  }
+
+  /** SessionStart: gedung yang disembunyikan muncul lagi; petak diberikan bila belum (tetap sekali diberikan). */
+  private showBuilding(s: Sess) {
+    const { store } = this.o;
+    if (!store.getProject(s.pid)) return; // di luar folder kerja: tidak ada gedung
+    store.assignPlot(s.pid);
+    if (store.projectCity(s.pid)?.hiddenAt) store.unhideProject(s.pid);
   }
 
   private run(s: Sess): Run { return this.o.store.getRun(s.runId)!; }
@@ -247,11 +263,13 @@ export class DesktopSessions {
     const id = b.agent_id;
     if (!id || s.acts.has(id)) return;
     this.live(s);
-    const agent = String(b.agent_type || 'general-purpose').split(':').pop()!; // "fullstack-dev:be" -> "be"
+    const type = String(b.agent_type || 'general-purpose');
+    const agent = type.split(':').pop()!; // "fullstack-dev:be" -> "be"
+    if (isTeamAgent(type) && this.o.store.getProject(s.pid)) this.o.store.markFullstack(s.pid);
     const round = (s.rounds.get(agent) ?? 0) + 1;
     s.rounds.set(agent, round);
     const a: ActivityRow = {
-      id: `agent-${id}`, runId: s.runId, sessionId: s.sessionId, agent, inTeam: s.teamAgents?.includes(agent) ?? false, itemKey: null, round,
+      id: `agent-${id}`, runId: s.runId, sessionId: s.sessionId, agent, inTeam: s.teamAgents?.includes(agent) ?? false, itemKey: itemOf(b.prompt), round,
       status: 'running', startedAt: nowIso(), endedAt: null, modelUsed: null, toolCount: 0, files: [], tokens: { ...ZERO },
     };
     s.acts.set(id, a);
