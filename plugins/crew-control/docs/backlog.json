@@ -3,7 +3,7 @@
   "project": "crew-control",
   "items": [
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F6"
@@ -28,10 +28,12 @@
       ],
       "done": "Kedua perintah menyuruh orkestrator menanyakan persetujuan lewat AskUserQuestion berjudul \"Gerbang desain\" dengan satu baris \"Ekspor: docs/desain/ekspor/<folder>/\" (lofi = lofi/, ui-direction hi-fi = hifi/ atau folder arah). Teks lain perintah tidak berubah.",
       "verify": "grep -q \"Gerbang desain\" ../fullstack-dev/commands/lofi.md && grep -q \"Gerbang desain\" ../fullstack-dev/commands/ui-direction.md && grep -q \"Ekspor: docs/desain/ekspor\" ../fullstack-dev/commands/lofi.md && grep -q \"Ekspor: docs/desain/ekspor\" ../fullstack-dev/commands/ui-direction.md",
-      "notes": "Prasyarat plugin yang disetujui pemilik. Dikerjakan di plugin fullstack-dev (folder ../fullstack-dev dari proyek ini)."
+      "notes": "Prasyarat plugin yang disetujui pemilik. Dikerjakan di plugin fullstack-dev (folder ../fullstack-dev dari proyek ini).",
+      "attempts": 1,
+      "startedAt": "2026-11-27T18:18:16.540Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F5",
@@ -57,10 +59,12 @@
       ],
       "done": "`backlog.js laporan --json [--milestone a,b]` mencetak satu objek JSON valid berisi velocity (item, rata-rata, total, rentang, paralel, maks) dan baris per fase (fase, jenis, item, total, rata, rentang, par, maks, tambahan, ulang, parkir) dengan angka dalam milidetik/bilangan, plus mutu rencana; tanpa --json keluaran teks lama tidak berubah. SKILL.md memuat perintah barunya.",
       "verify": "node ../../skills/backlog/backlog.js laporan --json | node -e \"const j=JSON.parse(require('fs').readFileSync(0,'utf8'));if(typeof j!=='object')process.exit(1)\" && node ../../skills/backlog/backlog.js laporan | head -n 3",
-      "notes": "Prasyarat skill backlog yang disetujui pemilik. Keluaran teks lama dipakai pihak lain: jangan ubah formatnya."
+      "notes": "Prasyarat skill backlog yang disetujui pemilik. Keluaran teks lama dipakai pihak lain: jangan ubah formatnya.",
+      "attempts": 1,
+      "startedAt": "2026-11-27T18:18:16.631Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F10",
@@ -94,7 +98,9 @@
         "client/src/main.tsx"
       ],
       "done": "Vite root client dengan alias @contract -> src/contract/index.ts dan proxy /api, /hook ke 4780; skrip npm: dev (server + Vite), build (vite build client -> client/dist), sprites (node scripts/sprites/index.cjs), typecheck (server + client + web selama web ada); engines node >=22.13 dan .nvmrc; .env.example berisi semua variabel bagian 11 tanpa nilai; README \"Run locally\" sesuai bagian 11. client/src/main.tsx merender satu elemen kosong yang valid.",
-      "verify": "npx tsc --noEmit -p client && npx vite build client --logLevel error"
+      "verify": "npx tsc --noEmit -p client && npx vite build client --logLevel error",
+      "attempts": 1,
+      "startedAt": "2026-11-27T18:18:16.736Z"
     },
     {
       "status": "todo",
@@ -2372,7 +2378,7 @@
       "origin": "asli"
     }
   ],
-  "updatedAt": "2026-11-26T18:21:57.957Z",
+  "updatedAt": "2026-11-27T18:18:16.739Z",
   "milestones": [
     {
       "id": "fondasi",

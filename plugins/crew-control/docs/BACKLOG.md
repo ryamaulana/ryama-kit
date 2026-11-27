@@ -2,15 +2,20 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 0/59 selesai** · berjalan 0 · siap 5 · menunggu 54 · gagal 0
+**Progres: 0/59 selesai** · berjalan 3 · siap 2 · menunggu 54 · gagal 0
 
-## Siap dikerjakan
+## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | pra-gerbang-desain | be | Persetujuan desain dari HP: judul pertanyaan "Gerbang desain" dan path ekspor di perintah gerbang 1 dan gerbang 2 | be | high/s |
 | pra-laporan-json | be | Laporan metrik fase bisa keluar sebagai angka mentah (backlog.js laporan --json) supaya laporan energi sama persis | be | high/s |
 | kerangka-klien | fe | Kerangka tampilan baru (folder client) dan cara menjalankan di laptop: satu perintah untuk dev dan build | fe | high/m |
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
 | kontrak-kota-energi | be | Kontrak data kota, gedung, energi, pengaturan, dan aliran langsung (skema bersama server dan tampilan) | be | high/m |
 | skema-db | be | Tempat menyimpan data baru: tipe gedung, nomor petak, penghuni, tamu, data bolong, antrean run | be | high/m |
 
