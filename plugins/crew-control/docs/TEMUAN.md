@@ -21,3 +21,10 @@
 - 2026-11-27 | tracer | client/src/main.tsx dan src/main.ts diubah di luar files atas izin orkestrator (render rute + impor gaya; distDir ke client/dist) | rendah
 - 2026-11-27 | tracer | ARCHITECTURE bagian 6 menulis defaults {2040000, 20} tanpa nama field; skema memakai cacheReadPerItem, orchestratorShare | rendah
 - 2026-11-27 | tracer | Screenshot tracer tidak dibuat (halaman tanpa gaya, dibuang di fe-pengaturan-akses) | rendah
+- 2026-11-27 | perbaikan-seed-v5 | seed bergantung pada PNG di docs/bukti/arah-b-lengkapi; folder dihapus = tes seed gagal lagi | rendah
+- 2026-11-27 | perbaikan-seed-v5 | 4 tes gagal di worktree (antrean tulis, langkah 5-6 checkpoint, backlog.js ber-milestone, fixes putaran+1), dugaan path backlog.js di worktree | sedang
+- 2026-11-27 | be-keamanan-akses | src/main.ts:30 menolak 0.0.0.0 sendiri, duplikat exposureError | rendah
+- 2026-11-27 | be-keamanan-akses | README/.env.example perlu menyebut *.ts.net ditolak tanpa CREW_TAILSCALE_USERS | rendah
+- 2026-11-27 | be-skills | teks pembuka = baris isi pertama SKILL.md maks 80 karakter; baris generik bisa positif palsu | rendah
+- 2026-11-27 | be-skills | ledger skill hanya di memori, hilang saat restart (tidak ada tabel di ARCHITECTURE) | rendah
+- 2026-11-27 | be-skills | pemetaan hook ke SkillEvent (PreToolUse/PostToolUse Skill, SubagentStop) belum ada di server | sedang

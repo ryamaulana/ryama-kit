@@ -355,7 +355,7 @@
       "verify": "node --import tsx --test test/paths.test.ts"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer"
       ],
@@ -384,7 +384,9 @@
       "verify": "node --import tsx --test test/security-akses.test.ts test/security.test.ts test/security-low.test.ts",
       "notes": "Opus: keputusan izin akses berisiko tinggi. CSP style-src ditutup di be-pembersihan-rute-lama, bukan di sini.",
       "attempts": 1,
-      "startedAt": "2026-11-27T18:34:06.984Z"
+      "startedAt": "2026-11-27T18:34:06.984Z",
+      "evidence": "verify 19 lulus 0 gagal; test/server.test.ts 19 lulus 0 gagal; 3 baris tes lama diperbarui dengan persetujuan pemilik (security.test.ts:47-50, security-low.test.ts:27, server.test.ts:74); Self-check: LULUS",
+      "finishedAt": "2026-11-27T18:41:35.193Z"
     },
     {
       "status": "todo",
@@ -418,7 +420,7 @@
       "verify": "node --import tsx --test test/security-hook.test.ts test/desktop.test.ts test/desktop-guard.test.ts"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer"
       ],
@@ -452,7 +454,9 @@
       "done": "observe(event), residentsOf(buildingId), guestsNow(buildingId): skill di daftar skills: file agent dicari (plugin lalu ~/.claude/skills), terbukti termuat bila teks pembuka SKILL.md ada di transkrip pemanggilan; skill terdaftar tapi tidak termuat tidak tercatat; tamu dari alat Skill muncul di lantai agent pemanggil (atau lobi) dan pergi saat pemanggilan berakhir; jumlah termuat/dipanggil per gedung benar. Tes dengan transkrip fixture.",
       "verify": "node --import tsx --test test/skills.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-27T18:34:07.046Z"
+      "startedAt": "2026-11-27T18:34:07.046Z",
+      "evidence": "node --import tsx --test test/skills.test.ts: 4 lulus 0 gagal; tsc 0 galat; Self-check: LULUS",
+      "finishedAt": "2026-11-27T18:41:35.193Z"
     },
     {
       "status": "todo",
@@ -2412,7 +2416,7 @@
       "title": "Perbaiki data contoh demo agar sesuai skema versi 5",
       "type": "be",
       "agent": "be",
-      "status": "running",
+      "status": "done",
       "needs": [],
       "criteria": [],
       "context": [],
@@ -2428,10 +2432,12 @@
       "fixOf": "skema-db",
       "verify": "node --import tsx --test test/seed.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-27T18:34:06.918Z"
+      "startedAt": "2026-11-27T18:34:06.918Z",
+      "evidence": "seed path bukti diganti ke docs/bukti/arah-b-lengkapi; test/seed.test.ts lulus 1 gagal 0; typecheck bersih; Self-check: LULUS",
+      "finishedAt": "2026-11-27T18:41:35.193Z"
     }
   ],
-  "updatedAt": "2026-11-27T18:34:07.048Z",
+  "updatedAt": "2026-11-27T18:41:35.194Z",
   "milestones": [
     {
       "id": "fondasi",

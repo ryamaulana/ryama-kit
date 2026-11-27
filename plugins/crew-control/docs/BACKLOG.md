@@ -2,21 +2,14 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 8/60 selesai** · berjalan 3 · siap 8 · menunggu 41 · gagal 0
-
-## Berjalan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| be-keamanan-akses | be | Akses hanya dari laptop sendiri atau HP dengan login Tailscale terdaftar; situs lain tidak bisa mengirim aksi | be (opus) | high/m |
-| be-skills | be | Penghuni tetap dan tamu tiap lantai: hanya skill yang terbukti termuat yang tercatat | be | high/m |
-| perbaikan-seed-v5 | be | Perbaiki data contoh demo agar sesuai skema versi 5 | be | urgent/s |
+**Progres: 11/60 selesai** · berjalan 0 · siap 9 · menunggu 40 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | be-lokasi-data | be | Satu lokasi data untuk semua cara menyalakan server, dan tes otomatis dilarang menyentuh data asli | be | high/m |
+| be-keamanan-hook | be | Hook Claude Code hanya diterima dari laptop sendiri dan dibatasi per sesi | be | high/m |
 | be-waiting-daftar | be | Daftar hal yang butuh kamu dari semua gedung: izin, keputusan, persetujuan desain, dan yang kedaluwarsa | be | high/m |
 | be-energi-meter | be | Meter energi hemat/normal/boros dan ambang yang bisa diubah di Pengaturan | be (opus) | high/m |
 | be-pengaturan-push | be | Notifikasi HP: tombol uji kirim dan penolakan alamat langganan yang tidak aman | be | high/s |
@@ -29,14 +22,13 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| be-keamanan-hook | Hook Claude Code hanya diterima dari laptop sendiri dan dibatasi per sesi | be-keamanan-akses |
 | be-waiting-jawab | Menjawab izin, keputusan, dan persetujuan desain dari laptop atau HP, termasuk gambar desainnya, dengan aman | be-waiting-daftar |
 | be-energi-laporan | Laporan energi per fase dan per lantai dengan angka yang sama persis dengan laporan backlog | be-energi-meter |
 | be-run-kendali | Mulai, antre, dan hentikan run dari gedung dengan aturan izin yang sama seperti sebelumnya | be-perintah |
 | be-pencatatan-gedung | Gedung muncul sendiri untuk tiap folder sesi Claude Code, dengan tipe, nomor petak, dan pemanggilan agent yang tercatat per item | be-run-kendali |
-| be-pencatatan-skill-pesan | Skill yang dimuat atau dipanggil dan permintaan izin/keputusan tercatat lengkap dengan lantai peminta | be-pencatatan-gedung, be-skills, be-waiting-daftar |
+| be-pencatatan-skill-pesan | Skill yang dimuat atau dipanggil dan permintaan izin/keputusan tercatat lengkap dengan lantai peminta | be-pencatatan-gedung, be-waiting-daftar |
 | be-kota-ringkas | Daftar semua gedung di kota dengan lampu, tanda masalah, meter, dan hapus dari kota | be-energi-meter, be-waiting-daftar |
-| be-gedung | Isi satu gedung: lantai per agent dengan status, penghuni, tamu, fase berjalan, dan tombol Mulai/Hapus beserta alasannya | be-kota-ringkas, be-skills, be-perintah, be-run-kendali, be-pencatatan-gedung |
+| be-gedung | Isi satu gedung: lantai per agent dengan status, penghuni, tamu, fase berjalan, dan tombol Mulai/Hapus beserta alasannya | be-kota-ringkas, be-perintah, be-run-kendali, be-pencatatan-gedung |
 | be-detail | Detail gedung: sesi, pemanggilan agent, item per fase, kejadian, dan angka yang sama dengan sumbernya | be-gedung, be-energi-laporan |
 | be-perakitan | Semua bagian server dirakit: rute baru terpasang, penanda data bolong menyala, tampilan baru disajikan | be-lokasi-data, be-keamanan-hook, be-waiting-jawab, be-energi-laporan, be-pengaturan-push, be-pencatatan-skill-pesan, be-detail, be-live, be-run-kendali, be-kota-ringkas, be-gedung, be-perintah |
 | ui-sprite-ruangan | Gambar isi ruangan lantai dari dalam: meja, penghuni, tamu, bendera, jendela, dan fasad lantai lain | ui-sprite-kota |
@@ -83,6 +75,9 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | skema-db | Tempat menyimpan data baru: tipe gedung, nomor petak, penghuni, tamu, data bolong, antrean run | node --import tsx --test test/store-kota.test.ts test/store.test.ts: 19 lulus 0 gagal; arsip-lengkap.test.ts lulus; docs/bukti/skema-db/bukti.json. Self-check: LULUS |
 | token-impor | Warna, huruf, dan gaya dasar dari desain yang disetujui dipasang di tampilan baru | tokens.css identik docs/design-tokens.css (verify lulus); fonts.css + base.css + font lokal di client/public/font. Self-check: LULUS |
 | tracer | Jalur tipis ujung ke ujung: halaman Pengaturan di tampilan baru membaca batas run dan ambang energi dari server dan database | settings-api.test.ts 2 lulus 0 gagal; tsc client bersih; vite build berhasil; server port 47911: curl /pengaturan -> index.html #root, curl /api/settings -> Settings JSON (2040000, 20, maxRuns 1). Self-check: LULUS |
+| be-keamanan-akses | Akses hanya dari laptop sendiri atau HP dengan login Tailscale terdaftar; situs lain tidak bisa mengirim aksi | verify 19 lulus 0 gagal; test/server.test.ts 19 lulus 0 gagal; 3 baris tes lama diperbarui dengan persetujuan pemilik (security.test.ts:47-50, security-low.test.ts:27, server.test.ts:74); Self-check: LULUS |
+| be-skills | Penghuni tetap dan tamu tiap lantai: hanya skill yang terbukti termuat yang tercatat | node --import tsx --test test/skills.test.ts: 4 lulus 0 gagal; tsc 0 galat; Self-check: LULUS |
+| perbaikan-seed-v5 | Perbaiki data contoh demo agar sesuai skema versi 5 | seed path bukti diganti ke docs/bukti/arah-b-lengkapi; test/seed.test.ts lulus 1 gagal 0; typecheck bersih; Self-check: LULUS |
 
 ## Ide / nanti (diparkir, belum dikerjakan)
 
