@@ -36,3 +36,13 @@
 - 2026-11-27 | be-waiting-daftar | status dismissed disimpan di settings key waiting.dismissed (maks 500 id) dan pemindaian dibatasi 500 run terbaru | rendah
 - 2026-11-27 | be-energi-meter | parse() di src/server.ts tidak diekspor, validasi disalin di src/routes/settings.ts | rendah
 - 2026-11-27 | be-energi-meter | countTokens tidak menghitung cacheRead, totalTokens meter tanpa cache read; pastikan sesuai maksud F5 token run | sedang
+- 2026-11-27 | be-waiting-jawab | waitingRoutes dan waitingJawabRoutes belum didaftarkan di src/server.ts | sedang
+- 2026-11-27 | be-waiting-jawab | GET images tanpa batas laju khusus (baca file sampai 10 MB per permintaan) | rendah
+- 2026-11-27 | be-waiting-jawab | designOf di classify.ts hanya cek folder Ekspor di dalam proyek; batas docs/desain/ekspor baru di image() | rendah
+- 2026-11-27 | be-waiting-jawab | tes symlink/junction dilewati diam-diam bila OS menolak membuatnya | rendah
+- 2026-11-27 | be-energi-laporan | energyRoutes belum didaftarkan di src/server.ts | sedang
+- 2026-11-27 | be-energi-laporan | kontrak PhaseEnergy tanpa kolom waktu total, rata-rata per item, paralel, tambahan, ulang, porsi orkestrator/kerja ulang per fase yang diminta UX 6.4; perlu keputusan ubah kontrak | sedang
+- 2026-11-27 | be-energi-laporan | pembagi cache read per item fase memakai item selesai dari semua run | rendah
+- 2026-11-27 | be-pengaturan-push | pushRoutes belum didaftarkan di src/server.ts dan sender belum diteruskan dari main.ts | sedang
+- 2026-11-27 | be-pengaturan-push | ERROR_STATUS.no_subscription di src/contract/errors.ts bernilai 404, kontrak API 409 | rendah
+- 2026-11-27 | be-pengaturan-push | push notifier lama memakai isi teks pesan sebagai body, bisa bocor ke layar kunci HP | sedang keamanan

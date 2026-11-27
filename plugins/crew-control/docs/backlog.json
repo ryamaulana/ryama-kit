@@ -506,7 +506,7 @@
       "finishedAt": "2026-11-27T18:51:41.003Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "be-waiting-daftar"
@@ -541,7 +541,9 @@
       "verify": "node --import tsx --test test/waiting-jawab.test.ts",
       "notes": "[SEC]. Diperiksa cyber di fase Pengujian.",
       "attempts": 1,
-      "startedAt": "2026-11-27T18:52:24.541Z"
+      "startedAt": "2026-11-27T18:52:24.541Z",
+      "evidence": "node --import tsx --test test/waiting-jawab.test.ts: 7 lulus 0 gagal; tsc bersih; Self-check: LULUS; docs/bukti/be-waiting-jawab/bukti.json",
+      "finishedAt": "2026-11-27T18:57:27.654Z"
     },
     {
       "status": "done",
@@ -583,7 +585,7 @@
       "finishedAt": "2026-11-27T18:51:41.003Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "be-energi-meter",
@@ -617,10 +619,12 @@
       "done": "GET /api/buildings/:id/energy?run=&compare= memuat angka dari backlog.js laporan --json (cache per mtime backlog.json), token per fase dan per lantai (terbesar ditandai), porsi orkestrator dan kerja ulang, run pembanding, patokan GSD null; tanpa backlog -> hasBacklog false; CLI gagal -> 422 report_unavailable. Tes: angka sama dengan keluaran CLI pada fixture.",
       "verify": "node --import tsx --test test/energy-laporan.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-27T18:52:24.669Z"
+      "startedAt": "2026-11-27T18:52:24.669Z",
+      "evidence": "node --import tsx --test test/energy-laporan.test.ts: 7 lulus 0 gagal; tsc bersih; Self-check: LULUS; docs/bukti/be-energi-laporan/bukti.json",
+      "finishedAt": "2026-11-27T18:57:27.654Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer"
       ],
@@ -651,7 +655,9 @@
       "done": "POST /api/push/test mengirim satu notifikasi uji (202) atau 409 no_subscription; endpoint langganan selain https: ditolak 400; push hanya berisi judul + nama gedung + jenis; tes lama push dan notifier tetap hijau.",
       "verify": "node --import tsx --test test/push-test-route.test.ts test/notifier.test.ts test/push-pwa.test.ts test/webpush.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-27T18:52:24.796Z"
+      "startedAt": "2026-11-27T18:52:24.796Z",
+      "evidence": "push-test-route+notifier+push-pwa+webpush tests: 21 lulus 0 gagal; tsc bersih; Self-check: LULUS; docs/bukti/be-pengaturan-push/bukti.json",
+      "finishedAt": "2026-11-27T18:57:27.654Z"
     },
     {
       "status": "todo",
@@ -2459,7 +2465,7 @@
       "finishedAt": "2026-11-27T18:41:35.193Z"
     }
   ],
-  "updatedAt": "2026-11-27T18:52:24.801Z",
+  "updatedAt": "2026-11-27T18:57:27.657Z",
   "milestones": [
     {
       "id": "fondasi",
