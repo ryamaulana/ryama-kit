@@ -1,0 +1,6 @@
+/* Dasar pixel bersama: bingkai tinta + bayangan blok tanpa blur. Sudut tangga 4 px = 9-slice di kode (item lain); di sini sudut persegi. */
+.px { border: var(--stroke) solid var(--outline); border-radius: var(--radius-none); }
+.px-s2 { box-shadow: var(--shadow-1); }
+.px-s4 { box-shadow: var(--shadow-2); }
+/* Fokus: cincin tinta 3 px + celah pasir 2 px (bayangan sebar) */
+.px-focus:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
