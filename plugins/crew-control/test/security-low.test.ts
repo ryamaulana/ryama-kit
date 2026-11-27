@@ -24,7 +24,7 @@ function setup(extra: Partial<AppOptions> = {}) {
 }
 
 test('L1: laju per Tailscale-User-Login saat peer loopback (serve); pengguna lain punya jatah sendiri', async (t) => {
-  const s = setup(); t.after(s.close);
+  const s = setup({ tailscaleUsers: ['a@x.com', 'b@x.com'] }); t.after(s.close);
   const post = (login?: string) => s.app.inject({ method: 'POST', url: '/api/runs/x/stop', payload: '{}', remoteAddress: '127.0.0.1',
     headers: { host: 'laptop.tail1.ts.net', 'content-type': 'application/json', ...(login ? { 'tailscale-user-login': login } : {}) } });
   for (let i = 0; i < 60; i++) assert.equal((await post('a@x.com')).json().error.code, 'not_found');

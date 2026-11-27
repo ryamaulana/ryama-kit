@@ -32,12 +32,18 @@ function hostnameOf(hostHeader: string): string {
 export function isAllowedHost(hostHeader: string | undefined, extra: string[] = []): boolean {
   if (!hostHeader) return false;
   const h = hostnameOf(hostHeader);
-  if (h === 'localhost' || h === '127.0.0.1' || h === '::1') return true;
+  if (isLoopbackHostName(h)) return true;
   const ex = extra.map((e) => e.toLowerCase());
   // L3: bila CREW_ALLOWED_HOSTS memuat nama .ts.net tepat, wildcard *.ts.net mati dan hanya nama itu yang diterima.
   if (h.endsWith('.ts.net') && !ex.some((e) => e.endsWith('.ts.net'))) return true;
-  if (net.isIP(h) && isAllowedPeer(h)) return true;
-  return ex.includes(h);
+  return ex.includes(h); // nama tepat; IP Tailscale sebagai Host tidak lagi diterima otomatis
+}
+
+const isLoopbackHostName = (h: string) => h === 'localhost' || isLoopback(h);
+
+/** Host loopback (laptop sendiri). Host lain hanya boleh bila CREW_TAILSCALE_USERS diisi (ARCHITECTURE 9). */
+function isLoopbackHostHeader(hostHeader: string | undefined): boolean {
+  return !!hostHeader && isLoopbackHostName(hostnameOf(hostHeader));
 }
 
 /** Origin harus sama dengan Host permintaan, atau ada di daftar yang dipercaya (mis. proxy dev Vite). */
@@ -73,14 +79,20 @@ export function isAllowedTailscaleUser(hostHeader: string | undefined, login: st
 /** Jendela bergeser per kunci. Mengembalikan false bila kunci sudah mencapai `max` dalam `windowMs` terakhir. */
 export function createRateLimiter(max = 60, windowMs = 60_000, now: () => number = Date.now) {
   const hits = new Map<string, number[]>();
-  return (key: string): boolean => {
+  let lastSweep = now();
+  const allow = (key: string): boolean => {
     const t = now();
+    if (t - lastSweep >= windowMs) { // buang kunci yang semua hitnya kedaluwarsa, supaya alamat sekali lewat tidak menumpuk di memori
+      for (const [k, v] of hits) if (t - v[v.length - 1] >= windowMs) hits.delete(k);
+      lastSweep = t;
+    }
     const recent = (hits.get(key) ?? []).filter((x) => t - x < windowMs);
     const allowed = recent.length < max;
     if (allowed) recent.push(t);
     if (recent.length) hits.set(key, recent); else hits.delete(key);
     return allowed;
   };
+  return Object.assign(allow, { size: () => hits.size });
 }
 
 const MAX_STREAMS = 10;
@@ -91,6 +103,10 @@ export function installNetworkSecurity(app: FastifyInstance, o: { tailscaleUsers
   const streams = new Map<string, number>(); // SSE terbuka per klien (L1)
   const deny = (reply: FastifyReply, status: number, code: string, message: string) => reply.code(status).send({ error: { code, message } });
   app.addHook('onRequest', async (req, reply) => {
+    // Tanpa daftar login, hanya laptop sendiri: *.ts.net (tailscale serve memproksi siapa pun di tailnet) dan Host lain ditolak.
+    if (!o.tailscaleUsers?.length && !isLoopbackHostHeader(req.headers.host)) {
+      return deny(reply, 403, 'forbidden_host', 'Akses dari luar laptop butuh CREW_TAILSCALE_USERS.');
+    }
     const login = req.headers['tailscale-user-login'];
     if (!isAllowedTailscaleUser(req.headers.host, Array.isArray(login) ? login[0] : login, req.socket.remoteAddress, o.tailscaleUsers ?? [])) {
       return deny(reply, 403, 'forbidden_user', 'Pengguna Tailscale tidak diizinkan.');
@@ -117,6 +133,9 @@ export function installNetworkSecurity(app: FastifyInstance, o: { tailscaleUsers
 /** Pesan galat bila host terbuka (bukan loopback) tanpa daftar pengguna Tailscale; null bila aman. Dipakai main.ts saat start. */
 export function exposureError(host: string, users: string[]): string | null {
   const h = host.trim().toLowerCase().replace(/^\[|\]$/g, '');
+  if (h === '' || h === '0.0.0.0' || (net.isIPv6(h) && /^[0:]+$/.test(h))) {
+    return `CREW_HOST=${host} membuka server di semua antarmuka (0.0.0.0 / ::). Pakai 127.0.0.1 dengan "tailscale serve".`;
+  }
   if (h === 'localhost' || isLoopback(h) || users.length) return null;
   return `CREW_HOST=${host} membuka server di luar localhost tetapi CREW_TAILSCALE_USERS kosong. Isi daftar login Tailscale, atau pakai 127.0.0.1 dengan "tailscale serve".`;
 }

@@ -1,0 +1,1 @@
+{ "passed": 38, "failed": 0, "command": "node --import tsx --test test/security-akses.test.ts test/security.test.ts test/security-low.test.ts && node --import tsx --test test/server.test.ts", "files": ["test/security-akses.test.ts", "test/security.test.ts", "test/security-low.test.ts", "test/server.test.ts"] }
