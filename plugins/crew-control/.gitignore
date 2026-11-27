@@ -3,3 +3,4 @@ data/
 .env
 web/dist/
 .claude/agent-log.txt
+client/dist/
