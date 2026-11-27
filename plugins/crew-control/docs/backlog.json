@@ -2402,9 +2402,30 @@
       "model": "opus",
       "notes": "Aturan 4 skill backlog: opsional di ujung.",
       "origin": "asli"
+    },
+    {
+      "id": "perbaikan-seed-v5",
+      "title": "Perbaiki data contoh demo agar sesuai skema versi 5",
+      "type": "be",
+      "agent": "be",
+      "status": "todo",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "urgent",
+      "size": "s",
+      "done": "test/seed.test.ts lulus; build, typecheck, npm test hijau",
+      "milestone": "backend",
+      "origin": "perbaikan",
+      "files": [
+        "src/seed.ts",
+        "test/seed.test.ts"
+      ],
+      "fixOf": "skema-db",
+      "verify": "node --import tsx --test test/seed.test.ts"
     }
   ],
-  "updatedAt": "2026-11-27T18:29:28.369Z",
+  "updatedAt": "2026-11-27T18:30:46.352Z",
   "milestones": [
     {
       "id": "fondasi",

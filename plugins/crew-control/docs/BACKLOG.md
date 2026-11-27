@@ -2,12 +2,13 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 8/59 selesai** · berjalan 0 · siap 10 · menunggu 41 · gagal 0
+**Progres: 8/60 selesai** · berjalan 0 · siap 11 · menunggu 41 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
+| perbaikan-seed-v5 | be | Perbaiki data contoh demo agar sesuai skema versi 5 | be | urgent/s |
 | be-lokasi-data | be | Satu lokasi data untuk semua cara menyalakan server, dan tes otomatis dilarang menyentuh data asli | be | high/m |
 | be-keamanan-akses | be | Akses hanya dari laptop sendiri atau HP dengan login Tailscale terdaftar; situs lain tidak bisa mengirim aksi | be (opus) | high/m |
 | be-skills | be | Penghuni tetap dan tamu tiap lantai: hanya skill yang terbukti termuat yang tercatat | be | high/m |
