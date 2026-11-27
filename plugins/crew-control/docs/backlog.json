@@ -960,7 +960,8 @@
         "be-run-kendali",
         "be-kota-ringkas",
         "be-gedung",
-        "be-perintah"
+        "be-perintah",
+        "be-notifier-isi-aman"
       ],
       "criteria": [
         "F1",
@@ -975,7 +976,8 @@
         "docs/ARCHITECTURE.md#6. Kontrak API",
         "docs/ARCHITECTURE.md#2. Di atas peta kode#Diubah",
         "src/server.ts#createApp",
-        "src/main.ts"
+        "src/main.ts",
+        "docs/TEMUAN.md"
       ],
       "id": "be-perakitan",
       "milestone": "backend",
@@ -991,7 +993,7 @@
         "src/main.ts",
         "test/perakitan.test.ts"
       ],
-      "done": "src/routes/index.ts memasang semua plugin rute (city, buildings, detail, energy, waiting, waiting-jawab, commands, control, settings, push, live, hook); main.ts memulai heartbeat dan recordStartupGap; test/perakitan.test.ts memanggil setiap baris tabel kontrak API bagian 6 pada app penuh dengan Store :memory: dan memvalidasi respons dengan skema @contract.",
+      "done": "src/routes/index.ts memasang semua plugin rute (city, buildings, detail, energy, waiting, waiting-jawab, commands, control, settings, push, live, hook) dengan dependensinya: waitingRoutes {store}, waitingJawabRoutes {store, harness, desktop}, energyRoutes {store, backlog: backlogCfg}, pushRoutes dengan sender dari main.ts; main.ts memulai heartbeat dan recordStartupGap; test/perakitan.test.ts memanggil setiap baris tabel kontrak API bagian 6 pada app penuh dengan Store :memory: dan memvalidasi respons dengan skema @contract, termasuk GET waiting, POST jawab, GET energy, POST /api/push/test (bukan 404).",
       "verify": "node --import tsx --test test/perakitan.test.ts test/server.test.ts"
     },
     {
@@ -2463,9 +2465,59 @@
       "startedAt": "2026-11-27T18:34:06.918Z",
       "evidence": "seed path bukti diganti ke docs/bukti/arah-b-lengkapi; test/seed.test.ts lulus 1 gagal 0; typecheck bersih; Self-check: LULUS",
       "finishedAt": "2026-11-27T18:41:35.193Z"
+    },
+    {
+      "id": "be-notifier-isi-aman",
+      "title": "Notifikasi HP tidak membocorkan isi pesan: push hanya berisi judul, nama gedung, dan jenis",
+      "type": "be",
+      "agent": "be",
+      "status": "todo",
+      "needs": [
+        "be-pengaturan-push"
+      ],
+      "criteria": [
+        "F6"
+      ],
+      "context": [
+        "src/notifier/index.ts",
+        "src/notifier/webpush.ts",
+        "docs/ARCHITECTURE.md#9. Threat model"
+      ],
+      "value": "urgent",
+      "size": "s",
+      "done": "Body push dari src/notifier/index.ts tidak memuat teks pesan; hanya judul + nama gedung + jenis; tes menegaskan teks pesan tidak ada di payload.",
+      "milestone": "backend",
+      "origin": "perbaikan",
+      "files": [
+        "src/notifier/index.ts",
+        "test/notifier.test.ts"
+      ],
+      "fixOf": "be-pengaturan-push",
+      "verify": "node --import tsx --test test/notifier.test.ts test/push-test-route.test.ts"
+    },
+    {
+      "id": "keputusan-kontrak-phaseenergy",
+      "title": "Keputusan arsitek: kolom laporan energi per fase (waktu total, rata-rata per item, paralel, tambahan, ulang, porsi orkestrator/kerja ulang) sesuai UX 6.4",
+      "type": "keputusan",
+      "agent": "architect",
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F5"
+      ],
+      "context": [
+        "docs/UX.md#6.4",
+        "src/contract/energy.ts",
+        "docs/TEMUAN.md"
+      ],
+      "value": "mid",
+      "size": "s",
+      "done": "ARCHITECTURE.md bagian kontrak API memuat keputusan: kolom PhaseEnergy ditambah atau UX 6.4 disesuaikan; item be/contract turunan dibuat bila perlu.",
+      "milestone": "backend",
+      "origin": "ditambah"
     }
   ],
-  "updatedAt": "2026-11-27T18:57:27.657Z",
+  "updatedAt": "2026-11-27T19:01:01.290Z",
   "milestones": [
     {
       "id": "fondasi",

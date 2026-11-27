@@ -2,17 +2,19 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 18/60 selesai** · berjalan 0 · siap 5 · menunggu 37 · gagal 0
+**Progres: 18/62 selesai** · berjalan 0 · siap 7 · menunggu 37 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
+| be-notifier-isi-aman | be | Notifikasi HP tidak membocorkan isi pesan: push hanya berisi judul, nama gedung, dan jenis | be | urgent/s |
 | be-perintah | be | Saran perintah plugin saat mengetik "/" dan penolakan perintah khusus terminal | be | high/m |
 | be-kota-ringkas | be | Daftar semua gedung di kota dengan lampu, tanda masalah, meter, dan hapus dari kota | be | high/m |
 | be-live | be | Tampilan ikut berubah dalam <= 3 detik lewat satu aliran kabar global | be | high/s |
 | ui-sprite-kota | ui | Gambar kota air isometrik: daratan, jalan, kanal, gedung, jendela, bendera, dan peta kecil (satu waktu tetap, pemandangan diam) | ui-designer (sonnet) | high/l |
 | ui-parts-dasar | ui | Komponen dasar tampilan: tombol, lencana, meter energi 3 bata, papan angka, pilihan, kotak perintah, jendela konfirmasi | ui-designer (sonnet) | high/m |
+| keputusan-kontrak-phaseenergy | keputusan | Keputusan arsitek: kolom laporan energi per fase (waktu total, rata-rata per item, paralel, tambahan, ulang, porsi orkestrator/kerja ulang) sesuai UX 6.4 | architect | mid/s |
 
 ## Menunggu dependensi
 
@@ -23,7 +25,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | be-pencatatan-skill-pesan | Skill yang dimuat atau dipanggil dan permintaan izin/keputusan tercatat lengkap dengan lantai peminta | be-pencatatan-gedung |
 | be-gedung | Isi satu gedung: lantai per agent dengan status, penghuni, tamu, fase berjalan, dan tombol Mulai/Hapus beserta alasannya | be-kota-ringkas, be-perintah, be-run-kendali, be-pencatatan-gedung |
 | be-detail | Detail gedung: sesi, pemanggilan agent, item per fase, kejadian, dan angka yang sama dengan sumbernya | be-gedung |
-| be-perakitan | Semua bagian server dirakit: rute baru terpasang, penanda data bolong menyala, tampilan baru disajikan | be-pencatatan-skill-pesan, be-detail, be-live, be-run-kendali, be-kota-ringkas, be-gedung, be-perintah |
+| be-perakitan | Semua bagian server dirakit: rute baru terpasang, penanda data bolong menyala, tampilan baru disajikan | be-pencatatan-skill-pesan, be-detail, be-live, be-run-kendali, be-kota-ringkas, be-gedung, be-perintah, be-notifier-isi-aman |
 | ui-sprite-ruangan | Gambar isi ruangan lantai dari dalam: meja, penghuni, tamu, bendera, jendela, dan fasad lantai lain | ui-sprite-kota |
 | ui-parts-khusus | Komponen khusus tampilan: tombol lift, item Butuh kamu, papan nama gedung, baris gedung HP, tab bawah, catatan Ubah | ui-parts-dasar |
 | ui-kota | Layar Kota (laptop dan HP): angka ringkas, kanvas kota dengan papan nama, peta kecil, Perbesar/Perkecil, dan daftar gedung di HP | ui-parts-khusus, ui-sprite-kota |
