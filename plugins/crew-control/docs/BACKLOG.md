@@ -2,15 +2,20 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 27/62 selesai** · berjalan 0 · siap 6 · menunggu 29 · gagal 0
+**Progres: 27/62 selesai** · berjalan 3 · siap 3 · menunggu 29 · gagal 0
 
-## Siap dikerjakan
+## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | be-pencatatan-skill-pesan | be | Skill yang dimuat atau dipanggil dan permintaan izin/keputusan tercatat lengkap dengan lantai peminta | be | high/m |
 | be-gedung | be | Isi satu gedung: lantai per agent dengan status, penghuni, tamu, fase berjalan, dan tombol Mulai/Hapus beserta alasannya | be | high/m |
 | ui-parts-khusus | ui | Komponen khusus tampilan: tombol lift, item Butuh kamu, papan nama gedung, baris gedung HP, tab bawah, catatan Ubah | ui-designer (sonnet) | high/m |
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
 | fe-fondasi-app | fe | Kerangka aplikasi tampilan: rute, ambil data lewat kontrak, kabar langsung, notifikasi, dan layar Akses ditolak saat 403 | fe | high/m |
 | fe-render-dasar | fe | Mesin gambar kota: proyeksi isometrik, kamera geser dan perbesar, deteksi klik, atlas gambar, dan penghenti animasi | fe | high/m |
 | keputusan-kontrak-phaseenergy | keputusan | Keputusan arsitek: kolom laporan energi per fase (waktu total, rata-rata per item, paralel, tambahan, ulang, porsi orkestrator/kerja ulang) sesuai UX 6.4 | architect | mid/s |
