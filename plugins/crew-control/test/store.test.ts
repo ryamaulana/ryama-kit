@@ -33,7 +33,7 @@ test('berkas v1 (2 run) tetap terbaca setelah migrasi dengan nilai bawaan', () =
   assert.equal(s.getRun('a')?.prompt, 'x');
   s.close();
   const raw = new DatabaseSync(file);
-  assert.equal((raw.prepare('PRAGMA user_version').get() as any).user_version, 4);
+  assert.equal((raw.prepare('PRAGMA user_version').get() as any).user_version, 5);
   const row = raw.prepare("SELECT origin, title, project_id, team_id FROM runs WHERE id = 'a'").get() as any;
   assert.deepEqual({ ...row }, { origin: 'dashboard', title: '', project_id: null, team_id: null });
   raw.close();
