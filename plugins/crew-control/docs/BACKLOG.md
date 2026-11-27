@@ -2,15 +2,20 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 12/60 selesai** · berjalan 0 · siap 8 · menunggu 40 · gagal 0
+**Progres: 12/60 selesai** · berjalan 3 · siap 5 · menunggu 40 · gagal 0
 
-## Siap dikerjakan
+## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | be-keamanan-hook | be | Hook Claude Code hanya diterima dari laptop sendiri dan dibatasi per sesi | be | high/m |
 | be-waiting-daftar | be | Daftar hal yang butuh kamu dari semua gedung: izin, keputusan, persetujuan desain, dan yang kedaluwarsa | be | high/m |
 | be-energi-meter | be | Meter energi hemat/normal/boros dan ambang yang bisa diubah di Pengaturan | be (opus) | high/m |
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
 | be-pengaturan-push | be | Notifikasi HP: tombol uji kirim dan penolakan alamat langganan yang tidak aman | be | high/s |
 | be-perintah | be | Saran perintah plugin saat mengetik "/" dan penolakan perintah khusus terminal | be | high/m |
 | be-live | be | Tampilan ikut berubah dalam <= 3 detik lewat satu aliran kabar global | be | high/s |

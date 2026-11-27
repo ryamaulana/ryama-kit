@@ -393,7 +393,7 @@
       "finishedAt": "2026-11-27T18:41:35.193Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "be-keamanan-akses"
@@ -421,7 +421,9 @@
         "test/security-hook.test.ts"
       ],
       "done": "Rute /hook/desktop dan /hook/:token dipindah ke plugin src/routes/hook.ts; diterima hanya bila peer loopback, Host loopback, tanpa header Tailscale-User-Login, dan X-Crew-Hook: 1; batas laju per session_id; batas tahanan izin serentak tetap. Tes: tiap syarat dilanggar -> 403/429, hook sah tetap 200.",
-      "verify": "node --import tsx --test test/security-hook.test.ts test/desktop.test.ts test/desktop-guard.test.ts"
+      "verify": "node --import tsx --test test/security-hook.test.ts test/desktop.test.ts test/desktop-guard.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-27T18:46:06.092Z"
     },
     {
       "status": "done",
@@ -463,7 +465,7 @@
       "finishedAt": "2026-11-27T18:41:35.193Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "pra-gerbang-desain"
@@ -495,7 +497,9 @@
         "test/waiting-daftar.test.ts"
       ],
       "done": "GET /api/waiting?building= menggabungkan pesan Harness dan DesktopSessions, mengklasifikasi izin/keputusan/desain (judul \"Gerbang desain\" + baris Ekspor), menyertakan lantai peminta, memindahkan ke expired bila sesi mati, menyembunyikan yang sudah dijawab di terminal; POST /api/waiting/:id/dismiss (409 not_expired). Pertanyaan tanpa konvensi tetap tampil sebagai keputusan.",
-      "verify": "node --import tsx --test test/waiting-daftar.test.ts"
+      "verify": "node --import tsx --test test/waiting-daftar.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-27T18:46:06.149Z"
     },
     {
       "status": "todo",
@@ -534,7 +538,7 @@
       "notes": "[SEC]. Diperiksa cyber di fase Pengujian."
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer"
       ],
@@ -566,7 +570,9 @@
       ],
       "done": "meterOf(runId, thresholds): cache read per item, porsi orkestrator, porsi kerja ulang, status hemat/normal(<=1,2x)/boros, status gedung = terburuk, tanpa_data bila tanpa item selesai; PUT /api/settings/energy (strict, 1..1e9 dan 1..100) menyimpan ambang. Tes angka dengan kasus batas tepat di ambang, 1,2x, dan tanpa item.",
       "verify": "node --import tsx --test test/energy-meter.test.ts test/settings-energi.test.ts test/settings-api.test.ts",
-      "notes": "Opus: perhitungan yang menentukan status yang dibaca pemilik."
+      "notes": "Opus: perhitungan yang menentukan status yang dibaca pemilik.",
+      "attempts": 1,
+      "startedAt": "2026-11-27T18:46:06.202Z"
     },
     {
       "status": "todo",
@@ -2441,7 +2447,7 @@
       "finishedAt": "2026-11-27T18:41:35.193Z"
     }
   ],
-  "updatedAt": "2026-11-27T18:45:31.114Z",
+  "updatedAt": "2026-11-27T18:46:06.204Z",
   "milestones": [
     {
       "id": "fondasi",
