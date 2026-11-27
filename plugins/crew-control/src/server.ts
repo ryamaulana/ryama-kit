@@ -26,6 +26,7 @@ import { createRateLimiter, installNetworkSecurity, isAllowedHost, isAllowedOrig
 import type { Store } from './store/index.js';
 import { DEAD } from './notifier/index.js';
 import { isAllowedPushEndpoint } from './notifier/webpush.js';
+import { settingsRoutes } from './routes/settings.js';
 
 export interface AppOptions {
   store: Store;
@@ -70,7 +71,7 @@ const err = (reply: FastifyReply, status: number, code: string, message: string,
   reply.code(status).send({ error: { code, message, ...(details ? { details } : {}) } } satisfies ApiError);
 
 /** Respons divalidasi terhadap kontrak sebelum keluar. */
-const ok = <T>(reply: FastifyReply, schema: ZodType<T>, data: unknown, status = 200) => reply.code(status).send(schema.parse(data));
+export const ok = <T>(reply: FastifyReply, schema: ZodType<T>, data: unknown, status = 200) => reply.code(status).send(schema.parse(data));
 
 function parse<T>(schema: ZodType<T>, data: unknown): T {
   const r = schema.safeParse(data ?? {});
@@ -140,6 +141,7 @@ export function createApp(o: AppOptions): FastifyInstance {
 
   // ---- API ----
   app.get('/api/health', async () => ({ ok: true }));
+  void app.register(settingsRoutes, { store, maxRuns: o.maxRuns, pushPublicKey: o.pushPublicKey });
 
   const defaultModel = o.defaultModel ?? 'sonnet';
   const defBatch = o.defaultBatchSize ?? 5;

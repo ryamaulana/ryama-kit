@@ -18,3 +18,6 @@
 - 2026-11-27 | kontrak-tunggu-kendali | ARCHITECTURE bagian 6.1 belum mencantumkan 11 kode galat baru (total 44); tugas architect | rendah
 - 2026-11-27 | kontrak-tunggu-kendali | Bentuk CommandSuggestion (name, description, argumentHint, terminalOnly) ditentukan agent; ARCHITECTURE tidak merinci | rendah
 - 2026-11-27 | kontrak-tunggu-kendali | test/contract.test.ts diubah di luar files (hitungan kode galat 33 -> 44) atas izin orkestrator | rendah
+- 2026-11-27 | tracer | client/src/main.tsx dan src/main.ts diubah di luar files atas izin orkestrator (render rute + impor gaya; distDir ke client/dist) | rendah
+- 2026-11-27 | tracer | ARCHITECTURE bagian 6 menulis defaults {2040000, 20} tanpa nama field; skema memakai cacheReadPerItem, orchestratorShare | rendah
+- 2026-11-27 | tracer | Screenshot tracer tidak dibuat (halaman tanpa gaya, dibuang di fe-pengaturan-akses) | rendah

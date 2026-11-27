@@ -2,62 +2,61 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 7/59 selesai** · berjalan 0 · siap 1 · menunggu 51 · gagal 0
+**Progres: 8/59 selesai** · berjalan 0 · siap 10 · menunggu 41 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| tracer | tracer | Jalur tipis ujung ke ujung: halaman Pengaturan di tampilan baru membaca batas run dan ambang energi dari server dan database | fe | urgent/m |
+| be-lokasi-data | be | Satu lokasi data untuk semua cara menyalakan server, dan tes otomatis dilarang menyentuh data asli | be | high/m |
+| be-keamanan-akses | be | Akses hanya dari laptop sendiri atau HP dengan login Tailscale terdaftar; situs lain tidak bisa mengirim aksi | be (opus) | high/m |
+| be-skills | be | Penghuni tetap dan tamu tiap lantai: hanya skill yang terbukti termuat yang tercatat | be | high/m |
+| be-waiting-daftar | be | Daftar hal yang butuh kamu dari semua gedung: izin, keputusan, persetujuan desain, dan yang kedaluwarsa | be | high/m |
+| be-energi-meter | be | Meter energi hemat/normal/boros dan ambang yang bisa diubah di Pengaturan | be (opus) | high/m |
+| be-pengaturan-push | be | Notifikasi HP: tombol uji kirim dan penolakan alamat langganan yang tidak aman | be | high/s |
+| be-perintah | be | Saran perintah plugin saat mengetik "/" dan penolakan perintah khusus terminal | be | high/m |
+| be-live | be | Tampilan ikut berubah dalam <= 3 detik lewat satu aliran kabar global | be | high/s |
+| ui-sprite-kota | ui | Gambar kota air isometrik: daratan, jalan, kanal, gedung, jendela, bendera, dan peta kecil (satu waktu tetap, pemandangan diam) | ui-designer (sonnet) | high/l |
+| ui-parts-dasar | ui | Komponen dasar tampilan: tombol, lencana, meter energi 3 bata, papan angka, pilihan, kotak perintah, jendela konfirmasi | ui-designer (sonnet) | high/m |
 
 ## Menunggu dependensi
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| be-lokasi-data | Satu lokasi data untuk semua cara menyalakan server, dan tes otomatis dilarang menyentuh data asli | tracer |
-| be-keamanan-akses | Akses hanya dari laptop sendiri atau HP dengan login Tailscale terdaftar; situs lain tidak bisa mengirim aksi | tracer |
-| be-keamanan-hook | Hook Claude Code hanya diterima dari laptop sendiri dan dibatasi per sesi | tracer, be-keamanan-akses |
-| be-skills | Penghuni tetap dan tamu tiap lantai: hanya skill yang terbukti termuat yang tercatat | tracer |
-| be-waiting-daftar | Daftar hal yang butuh kamu dari semua gedung: izin, keputusan, persetujuan desain, dan yang kedaluwarsa | tracer |
-| be-waiting-jawab | Menjawab izin, keputusan, dan persetujuan desain dari laptop atau HP, termasuk gambar desainnya, dengan aman | tracer, be-waiting-daftar |
-| be-energi-meter | Meter energi hemat/normal/boros dan ambang yang bisa diubah di Pengaturan | tracer |
-| be-energi-laporan | Laporan energi per fase dan per lantai dengan angka yang sama persis dengan laporan backlog | tracer, be-energi-meter |
-| be-pengaturan-push | Notifikasi HP: tombol uji kirim dan penolakan alamat langganan yang tidak aman | tracer |
-| be-perintah | Saran perintah plugin saat mengetik "/" dan penolakan perintah khusus terminal | tracer |
-| be-run-kendali | Mulai, antre, dan hentikan run dari gedung dengan aturan izin yang sama seperti sebelumnya | tracer, be-perintah |
-| be-pencatatan-gedung | Gedung muncul sendiri untuk tiap folder sesi Claude Code, dengan tipe, nomor petak, dan pemanggilan agent yang tercatat per item | tracer, be-run-kendali |
-| be-pencatatan-skill-pesan | Skill yang dimuat atau dipanggil dan permintaan izin/keputusan tercatat lengkap dengan lantai peminta | tracer, be-pencatatan-gedung, be-skills, be-waiting-daftar |
-| be-kota-ringkas | Daftar semua gedung di kota dengan lampu, tanda masalah, meter, dan hapus dari kota | tracer, be-energi-meter, be-waiting-daftar |
-| be-gedung | Isi satu gedung: lantai per agent dengan status, penghuni, tamu, fase berjalan, dan tombol Mulai/Hapus beserta alasannya | tracer, be-kota-ringkas, be-skills, be-perintah, be-run-kendali, be-pencatatan-gedung |
-| be-detail | Detail gedung: sesi, pemanggilan agent, item per fase, kejadian, dan angka yang sama dengan sumbernya | tracer, be-gedung, be-energi-laporan |
-| be-live | Tampilan ikut berubah dalam <= 3 detik lewat satu aliran kabar global | tracer |
-| be-perakitan | Semua bagian server dirakit: rute baru terpasang, penanda data bolong menyala, tampilan baru disajikan | tracer, be-lokasi-data, be-keamanan-hook, be-waiting-jawab, be-energi-laporan, be-pengaturan-push, be-pencatatan-skill-pesan, be-detail, be-live, be-run-kendali, be-kota-ringkas, be-gedung, be-perintah |
-| ui-sprite-kota | Gambar kota air isometrik: daratan, jalan, kanal, gedung, jendela, bendera, dan peta kecil (satu waktu tetap, pemandangan diam) | tracer |
-| ui-sprite-ruangan | Gambar isi ruangan lantai dari dalam: meja, penghuni, tamu, bendera, jendela, dan fasad lantai lain | tracer, ui-sprite-kota |
-| ui-parts-dasar | Komponen dasar tampilan: tombol, lencana, meter energi 3 bata, papan angka, pilihan, kotak perintah, jendela konfirmasi | tracer |
-| ui-parts-khusus | Komponen khusus tampilan: tombol lift, item Butuh kamu, papan nama gedung, baris gedung HP, tab bawah, catatan Ubah | tracer, ui-parts-dasar |
-| ui-kota | Layar Kota (laptop dan HP): angka ringkas, kanvas kota dengan papan nama, peta kecil, Perbesar/Perkecil, dan daftar gedung di HP | tracer, ui-parts-khusus, ui-sprite-kota |
-| ui-kota-audit | Layar Kota: periksa dengan konteks bersih terhadap desain yang disetujui lalu perbaiki selisihnya | tracer, ui-kota |
-| ui-gedung-ruang | Bagian dalam gedung: remah dan Esc, judul lantai, Lift 12 lantai, kartu penghuni/tamu, popover, dan tempat ruangan | tracer, ui-parts-khusus, ui-sprite-ruangan |
-| ui-gedung-laci | Panel samping gedung: kepala, Butuh kamu gedung ini, angka dan meter, Kendali run, tautan, Hapus, dan jendela Hentikan/Hapus | tracer, ui-parts-khusus |
-| ui-gedung-audit | Layar Gedung: susun bagian dalam dan panel samping jadi satu layar, periksa terhadap desain yang disetujui, perbaiki selisihnya | tracer, ui-gedung-ruang, ui-gedung-laci |
-| ui-butuh-kamu | Layar Butuh kamu (laci dari bilah atas di laptop, tab penuh di HP): izin, keputusan, persetujuan desain, dan yang kedaluwarsa | tracer, ui-parts-khusus |
-| ui-detail-gedung | Layar Detail gedung: angka run, item per fase, pemanggilan agent, kejadian, sesi lain (laptop dan HP tanpa geser) | tracer, ui-parts-khusus |
-| ui-laporan-energi | Layar Laporan energi: 4 angka run, fase boros, dan token per lantai | tracer, ui-parts-khusus |
-| ui-pengaturan-akses | Layar Pengaturan (ambang energi, batas run, notifikasi HP) dan layar Akses ditolak | tracer, ui-parts-khusus |
-| fe-fondasi-app | Kerangka aplikasi tampilan: rute, ambil data lewat kontrak, kabar langsung, notifikasi, dan layar Akses ditolak saat 403 | tracer, be-live, ui-parts-dasar |
-| fe-render-dasar | Mesin gambar kota: proyeksi isometrik, kamera geser dan perbesar, deteksi klik, atlas gambar, dan penghenti animasi | tracer, ui-sprite-kota |
-| fe-render-kota | Gambar kota di layar: daratan sekali gambar, gedung dan tanda masalahnya, peta kecil yang menandai gedung butuh kamu | tracer, fe-render-dasar, ui-sprite-kota |
-| fe-render-ruangan | Gambar ruangan lantai: meja, penghuni yang sibuk, tamu yang datang, bendera, dan fasad lantai lain | tracer, fe-render-dasar, ui-sprite-ruangan |
-| fe-butuh-kamu | Menjawab izin, keputusan, dan persetujuan desain dari laptop dan HP, dengan notifikasi HP | tracer, fe-fondasi-app, be-waiting-jawab, ui-parts-khusus, ui-butuh-kamu |
-| fe-kendali-run | Mulai run dengan saran perintah, antre, hentikan, dan lanjutkan di terminal dari dalam gedung | tracer, fe-fondasi-app, be-run-kendali, be-perintah, ui-gedung-audit |
-| fe-kota | Layar Kota hidup: kota dari data nyata, geser/perbesar yang diingat, peta kecil, daftar HP, dan masuk gedung | tracer, fe-render-kota, fe-butuh-kamu, ui-kota-audit, be-kota-ringkas |
-| fe-gedung | Layar Gedung hidup: masuk ke lantai, Lift, penghuni dan tamu, jawab dan kendali run di panel, Esc berlapis kembali ke kota | tracer, fe-render-ruangan, fe-butuh-kamu, fe-kendali-run, ui-gedung-audit, be-gedung |
-| fe-detail-energi | Layar Detail gedung dan Laporan energi hidup dengan angka dari server | tracer, fe-fondasi-app, be-detail, be-energi-laporan, ui-detail-gedung, ui-laporan-energi |
-| fe-pengaturan-akses | Layar Pengaturan dan Akses ditolak yang sungguhan, menggantikan halaman jalur tipis | tracer, fe-butuh-kamu, be-pengaturan-push, be-energi-meter, ui-pengaturan-akses |
+| be-keamanan-hook | Hook Claude Code hanya diterima dari laptop sendiri dan dibatasi per sesi | be-keamanan-akses |
+| be-waiting-jawab | Menjawab izin, keputusan, dan persetujuan desain dari laptop atau HP, termasuk gambar desainnya, dengan aman | be-waiting-daftar |
+| be-energi-laporan | Laporan energi per fase dan per lantai dengan angka yang sama persis dengan laporan backlog | be-energi-meter |
+| be-run-kendali | Mulai, antre, dan hentikan run dari gedung dengan aturan izin yang sama seperti sebelumnya | be-perintah |
+| be-pencatatan-gedung | Gedung muncul sendiri untuk tiap folder sesi Claude Code, dengan tipe, nomor petak, dan pemanggilan agent yang tercatat per item | be-run-kendali |
+| be-pencatatan-skill-pesan | Skill yang dimuat atau dipanggil dan permintaan izin/keputusan tercatat lengkap dengan lantai peminta | be-pencatatan-gedung, be-skills, be-waiting-daftar |
+| be-kota-ringkas | Daftar semua gedung di kota dengan lampu, tanda masalah, meter, dan hapus dari kota | be-energi-meter, be-waiting-daftar |
+| be-gedung | Isi satu gedung: lantai per agent dengan status, penghuni, tamu, fase berjalan, dan tombol Mulai/Hapus beserta alasannya | be-kota-ringkas, be-skills, be-perintah, be-run-kendali, be-pencatatan-gedung |
+| be-detail | Detail gedung: sesi, pemanggilan agent, item per fase, kejadian, dan angka yang sama dengan sumbernya | be-gedung, be-energi-laporan |
+| be-perakitan | Semua bagian server dirakit: rute baru terpasang, penanda data bolong menyala, tampilan baru disajikan | be-lokasi-data, be-keamanan-hook, be-waiting-jawab, be-energi-laporan, be-pengaturan-push, be-pencatatan-skill-pesan, be-detail, be-live, be-run-kendali, be-kota-ringkas, be-gedung, be-perintah |
+| ui-sprite-ruangan | Gambar isi ruangan lantai dari dalam: meja, penghuni, tamu, bendera, jendela, dan fasad lantai lain | ui-sprite-kota |
+| ui-parts-khusus | Komponen khusus tampilan: tombol lift, item Butuh kamu, papan nama gedung, baris gedung HP, tab bawah, catatan Ubah | ui-parts-dasar |
+| ui-kota | Layar Kota (laptop dan HP): angka ringkas, kanvas kota dengan papan nama, peta kecil, Perbesar/Perkecil, dan daftar gedung di HP | ui-parts-khusus, ui-sprite-kota |
+| ui-kota-audit | Layar Kota: periksa dengan konteks bersih terhadap desain yang disetujui lalu perbaiki selisihnya | ui-kota |
+| ui-gedung-ruang | Bagian dalam gedung: remah dan Esc, judul lantai, Lift 12 lantai, kartu penghuni/tamu, popover, dan tempat ruangan | ui-parts-khusus, ui-sprite-ruangan |
+| ui-gedung-laci | Panel samping gedung: kepala, Butuh kamu gedung ini, angka dan meter, Kendali run, tautan, Hapus, dan jendela Hentikan/Hapus | ui-parts-khusus |
+| ui-gedung-audit | Layar Gedung: susun bagian dalam dan panel samping jadi satu layar, periksa terhadap desain yang disetujui, perbaiki selisihnya | ui-gedung-ruang, ui-gedung-laci |
+| ui-butuh-kamu | Layar Butuh kamu (laci dari bilah atas di laptop, tab penuh di HP): izin, keputusan, persetujuan desain, dan yang kedaluwarsa | ui-parts-khusus |
+| ui-detail-gedung | Layar Detail gedung: angka run, item per fase, pemanggilan agent, kejadian, sesi lain (laptop dan HP tanpa geser) | ui-parts-khusus |
+| ui-laporan-energi | Layar Laporan energi: 4 angka run, fase boros, dan token per lantai | ui-parts-khusus |
+| ui-pengaturan-akses | Layar Pengaturan (ambang energi, batas run, notifikasi HP) dan layar Akses ditolak | ui-parts-khusus |
+| fe-fondasi-app | Kerangka aplikasi tampilan: rute, ambil data lewat kontrak, kabar langsung, notifikasi, dan layar Akses ditolak saat 403 | be-live, ui-parts-dasar |
+| fe-render-dasar | Mesin gambar kota: proyeksi isometrik, kamera geser dan perbesar, deteksi klik, atlas gambar, dan penghenti animasi | ui-sprite-kota |
+| fe-render-kota | Gambar kota di layar: daratan sekali gambar, gedung dan tanda masalahnya, peta kecil yang menandai gedung butuh kamu | fe-render-dasar, ui-sprite-kota |
+| fe-render-ruangan | Gambar ruangan lantai: meja, penghuni yang sibuk, tamu yang datang, bendera, dan fasad lantai lain | fe-render-dasar, ui-sprite-ruangan |
+| fe-butuh-kamu | Menjawab izin, keputusan, dan persetujuan desain dari laptop dan HP, dengan notifikasi HP | fe-fondasi-app, be-waiting-jawab, ui-parts-khusus, ui-butuh-kamu |
+| fe-kendali-run | Mulai run dengan saran perintah, antre, hentikan, dan lanjutkan di terminal dari dalam gedung | fe-fondasi-app, be-run-kendali, be-perintah, ui-gedung-audit |
+| fe-kota | Layar Kota hidup: kota dari data nyata, geser/perbesar yang diingat, peta kecil, daftar HP, dan masuk gedung | fe-render-kota, fe-butuh-kamu, ui-kota-audit, be-kota-ringkas |
+| fe-gedung | Layar Gedung hidup: masuk ke lantai, Lift, penghuni dan tamu, jawab dan kendali run di panel, Esc berlapis kembali ke kota | fe-render-ruangan, fe-butuh-kamu, fe-kendali-run, ui-gedung-audit, be-gedung |
+| fe-detail-energi | Layar Detail gedung dan Laporan energi hidup dengan angka dari server | fe-fondasi-app, be-detail, be-energi-laporan, ui-detail-gedung, ui-laporan-energi |
+| fe-pengaturan-akses | Layar Pengaturan dan Akses ditolak yang sungguhan, menggantikan halaman jalur tipis | fe-butuh-kamu, be-pengaturan-push, be-energi-meter, ui-pengaturan-akses |
 | cp-daftar-tailscale | Isi daftar login Tailscale milikmu di laptop supaya HP bisa membuka Crew Control | fe-pengaturan-akses |
-| fe-pembersihan-klien-lama | Tampilan lama dan tes lamanya dihapus setelah semua layar baru berfungsi | tracer, fe-kota, fe-gedung, fe-detail-energi, fe-pengaturan-akses |
-| be-pembersihan-rute-lama | Rute server yang hanya dipakai tampilan lama dihapus dan keamanan gaya halaman diperketat | tracer, fe-pembersihan-klien-lama, be-perakitan |
+| fe-pembersihan-klien-lama | Tampilan lama dan tes lamanya dihapus setelah semua layar baru berfungsi | fe-kota, fe-gedung, fe-detail-energi, fe-pengaturan-akses |
+| be-pembersihan-rute-lama | Rute server yang hanya dipakai tampilan lama dihapus dan keamanan gaya halaman diperketat | fe-pembersihan-klien-lama, be-perakitan |
 | qa-kota-gedung | Uji ujung ke ujung: kota, gedung, lantai, penghuni, tamu, aktivitas hidup, laptop dan HP | fe-kota, fe-gedung, fe-detail-energi, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
 | qa-tunggu-kendali | Uji ujung ke ujung: jawab izin/keputusan/desain, notifikasi, mulai-antre-hentikan run, satu lokasi data | fe-kota, fe-gedung, fe-detail-energi, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama, cp-daftar-tailscale |
 | qa-energi-detail | Uji ujung ke ujung: meter energi, laporan fase, detail gedung, angka sama dengan sumbernya | fe-kota, fe-gedung, fe-detail-energi, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
@@ -77,6 +76,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | kontrak-tunggu-kendali | Kontrak data kotak tunggu, perintah, mulai run, dan kode galat baru (skema bersama) | node --import tsx --test test/contract-tunggu-kendali.test.ts test/contract.test.ts: 14 lulus 0 gagal; tsc bersih; docs/bukti/kontrak-tunggu-kendali/bukti.json. Self-check: LULUS |
 | skema-db | Tempat menyimpan data baru: tipe gedung, nomor petak, penghuni, tamu, data bolong, antrean run | node --import tsx --test test/store-kota.test.ts test/store.test.ts: 19 lulus 0 gagal; arsip-lengkap.test.ts lulus; docs/bukti/skema-db/bukti.json. Self-check: LULUS |
 | token-impor | Warna, huruf, dan gaya dasar dari desain yang disetujui dipasang di tampilan baru | tokens.css identik docs/design-tokens.css (verify lulus); fonts.css + base.css + font lokal di client/public/font. Self-check: LULUS |
+| tracer | Jalur tipis ujung ke ujung: halaman Pengaturan di tampilan baru membaca batas run dan ambang energi dari server dan database | settings-api.test.ts 2 lulus 0 gagal; tsc client bersih; vite build berhasil; server port 47911: curl /pengaturan -> index.html #root, curl /api/settings -> Settings JSON (2040000, 20, maxRuns 1). Self-check: LULUS |
 
 ## Ide / nanti (diparkir, belum dikerjakan)
 

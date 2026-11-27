@@ -275,7 +275,7 @@
       "finishedAt": "2026-11-27T18:24:51.175Z"
     },
     {
-      "status": "todo",
+      "status": "done",
       "needs": [
         "kerangka-klien",
         "kontrak-tunggu-kendali",
@@ -312,7 +312,11 @@
       ],
       "done": "GET /api/settings (plugin Fastify di src/routes/settings.ts, respons lewat ok(reply, Settings)) membaca settings dari SQLite; server menyajikan client/dist; client/src/app/api.ts mem-parse respons dengan skema @contract; rute /pengaturan menampilkan ambang cache read, porsi orkestrator, dan batas run. Tes API lulus dan vite build berhasil.",
       "verify": "node --import tsx --test test/settings-api.test.ts && npx tsc --noEmit -p client && npx vite build client --logLevel error",
-      "notes": "Tracer: halaman ini dibuang dan diganti container Pengaturan sungguhan di item fe-pengaturan-akses."
+      "notes": "Tracer: halaman ini dibuang dan diganti container Pengaturan sungguhan di item fe-pengaturan-akses.",
+      "attempts": 1,
+      "startedAt": "2026-11-27T18:27:09.481Z",
+      "evidence": "settings-api.test.ts 2 lulus 0 gagal; tsc client bersih; vite build berhasil; server port 47911: curl /pengaturan -> index.html #root, curl /api/settings -> Settings JSON (2040000, 20, maxRuns 1). Self-check: LULUS",
+      "finishedAt": "2026-11-27T18:29:28.366Z"
     },
     {
       "status": "todo",
@@ -2400,7 +2404,7 @@
       "origin": "asli"
     }
   ],
-  "updatedAt": "2026-11-27T18:27:04.662Z",
+  "updatedAt": "2026-11-27T18:29:28.369Z",
   "milestones": [
     {
       "id": "fondasi",
