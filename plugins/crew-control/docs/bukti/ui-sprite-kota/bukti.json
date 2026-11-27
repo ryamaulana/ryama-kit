@@ -1,0 +1,4 @@
+{ "item": "ui-sprite-kota", "entries": [
+  { "kind": "image", "path": "docs/bukti/ui-sprite-kota/kota-dasar-2x.png", "caption": "Daratan kota diam siang 4000x2640 dengan 64 kavling kosong dan pemandangan pudar tanpa garis tinta" },
+  { "kind": "image", "path": "docs/bukti/ui-sprite-kota/atlas-2x.png", "caption": "Atlas gedung per status, jendela kuning dan merah, asap boros, bendera, tamu, papan, dan petak" }
+]}
