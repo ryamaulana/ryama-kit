@@ -1,0 +1,1 @@
+{ "passed": 18, "failed": 0, "skipped": 0, "command": "node --import tsx --test test/energy-meter.test.ts test/settings-energi.test.ts test/settings-api.test.ts", "files": ["test/energy-meter.test.ts", "test/settings-energi.test.ts", "test/settings-api.test.ts"] }

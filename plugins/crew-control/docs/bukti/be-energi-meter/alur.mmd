@@ -1,0 +1,16 @@
+flowchart TD
+  S[sessions run] -->|sum cacheRead| CR[cache read]
+  S -->|countTokens| ST[token sesi]
+  A[agent_activity run] -->|countTokens| AT[token agent]
+  A -->|per itemKey| IT[token per item]
+  I[items status done + batch/aktivitas run] --> N[item selesai]
+  CR --> R1["cache read per item = CR / N"]
+  N --> R1
+  ST --> R2["porsi orkestrator = (ST - AT) x 100 / ST"]
+  AT --> R2
+  IT --> R3["porsi kerja ulang = token item perbaikan / token item"]
+  R1 --> SS{"status per rasio: <= ambang hemat, <= 1,2x normal, lebih boros"}
+  R2 --> SS
+  SS --> M["Meter.status = terburuk; N = 0 -> tanpa_data"]
+  P["PUT /api/settings/energy (strict)"] --> DB[(settings energy.*)]
+  DB --> SS
