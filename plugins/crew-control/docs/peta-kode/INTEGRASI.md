@@ -9,12 +9,13 @@
 - Tidak terdeteksi: API cloud/SDK pihak ketiga lain, webhook masuk dari layanan luar.
 
 ## Penyimpanan
-- SQLite lewat `node:sqlite`, WAL: file `CREW_DB` (default `data/crew.db`); skema `src/store/migrations.ts`, query `src/store/queries*.ts`, arsip `src/store/archive.ts`. File lain di `data/`: `demo.db`, `real-test.db`, `server.log`, `vapid.json` (semua di-gitignore).
+- SQLite lewat `node:sqlite`, WAL, migrasi `PRAGMA user_version` (`src/store/migrations.ts`): file `CREW_DB` (default `data/crew.db`); skema `src/store/migrations.ts`, query `src/store/queries*.ts`, arsip `src/store/archive.ts`. File lain di `data/`: `demo.db`, `real-test.db`, `server.log`, `vapid.json` (semua di-gitignore).
 - Transkrip sesi Claude dibaca dari `~/.claude/projects` (`src/transcripts.ts`, `transcriptRoot`).
 - Definisi tim dibaca dari `CREW_TEAM_DIRS` (default folder induk `plugins/`): `src/teams/catalog.ts`, `agent-md.ts`, cadangan `src/teams/fullstack.fallback.json`.
 - Cache: tidak terdeteksi.
 
 ## Auth dan keamanan jaringan
+- Klien (`client/src/app/api.ts`) memanggil `/api/*` same-origin lewat `fetch`, mem-parse respons dengan skema `@contract`; di dev lewat proxy Vite. Rute REST terbaru: `GET /api/settings` (`src/routes/settings.ts`).
 - Tanpa login aplikasi. Perlindungan: bind host (tolak `0.0.0.0`/`::`, `src/main.ts:30`), daftar login Tailscale (`CREW_TAILSCALE_USERS`), allowlist host/origin, batas laju, CSP (`installNetworkSecurity` di `src/security.ts`).
 
 ## Logging
@@ -26,4 +27,4 @@
 ## Env var (semua opsional, divalidasi zod di `src/main.ts:15-28`; contoh di `.env.example`)
 `CREW_PORT`, `CREW_HOST`, `CREW_WORK_ROOT`, `CREW_DB`, `CREW_DEFAULT_MODEL`, `CREW_MAX_RUNS` (1-3), `CREW_CLAUDE_BIN`, `CREW_TEAM_DIRS`, `CREW_ALLOWED_HOSTS`, `CREW_ALLOWED_ORIGINS`, `CREW_TAILSCALE_USERS`, `CREW_VAPID_SUBJECT`. Hanya e2e: `E2E_PORT`, `E2E_ROOT`, `E2E_NO_BUILD`. File `.env` ADA (tidak dibaca).
 
-_Dianalisis: 2026-11-25_
+_Dianalisis: 2026-11-28_

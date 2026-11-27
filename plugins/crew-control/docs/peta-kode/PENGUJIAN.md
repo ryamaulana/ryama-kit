@@ -1,46 +1,57 @@
-# PENGUJIAN
+# PENGUJIAN (area `client`, `src/contract`, `src/store`, `src/routes`)
 
 ## Runner dan perintah
-- Unit/integrasi: `node:test` bawaan Node + `node:assert/strict`, dijalankan lewat tsx. Tanpa framework tambahan.
+- Unit/integrasi: `node:test` + `node:assert/strict` lewat tsx. Tanpa framework tambahan.
 - Semua: `npm test` (= `node --import tsx --test test/*.test.ts`).
-- Satu file: `node --import tsx --test test/policy.test.ts`.
-- Satu tes berdasarkan nama: tambah `--test-name-pattern="<teks>"`.
-- Coverage: tidak ada skrip. Bisa ad hoc dengan `node --experimental-test-coverage --import tsx --test test/*.test.ts` (tidak dikonfigurasi di repo).
-- Typecheck (termasuk file tes, `tsconfig.json` mencakup `test`): `npm run typecheck`.
-- E2E: Playwright terpisah di `tests/` (paket sendiri `tests/package.json`, config `tests/playwright.config.ts`, `workers: 1`, timeout 45 dtk, viewport 1440x900). Spec di `tests/e2e/*.spec.ts` (12 file, mis. `f2-run.spec.ts`, `fase3.spec.ts`). Config memulai server uji `tests/e2e/server.ts` (build web dulu kecuali `E2E_NO_BUILD=1`), port `E2E_PORT` (default 4791), data di `E2E_ROOT`.
+- Satu file: `node --import tsx --test test/store-kota.test.ts`.
+- Satu tes: tambah `--test-name-pattern="<teks>"`.
+- Coverage: tidak ada skrip; ad hoc `node --experimental-test-coverage --import tsx --test test/*.test.ts`.
+- Typecheck (termasuk tes dan klien): `npm run typecheck`.
+- E2E: Playwright di `tests/` (paket sendiri, `tests/playwright.config.ts`), spec `tests/e2e/*.spec.ts`, server uji `tests/e2e/server.ts`. Tidak ikut `npm test`. Spec yang ada menyasar UI `web/`, bukan `client/`.
 
-## Lokasi dan nama
-- Tes unit/integrasi: `test/<topik>.test.ts` (datar, ~58 file), nama kebab-case Indonesia/Inggris campur (`test/kit-health-api.test.ts`, `test/jeda-panjang.test.ts`). Akhiran `-api`, `-web` menandai target (API server vs logika `web/src/app/lib`).
-- Pembantu: `test/helpers.ts` (`waitFor`, `tmpProject`, `setupHarness`), `test/fake-claude.mjs` (proses `claude` tiruan), fixture di `test/fixtures/` (`bukti/`, `limits/`).
-- Hasil Playwright (`test-results/`, `tests/test-results/`) bukan sumber.
+## Lokasi dan nama per area
+| Area | Tes | Catatan |
+|---|---|---|
+| `src/contract/*` | `test/contract.test.ts`, `test/contract-tunggu-kendali.test.ts`, `test/contract-kota-energi.test.ts` | `import * as C from '../src/contract/index.js'`, uji `safeParse` sukses/gagal |
+| `src/store/*` | `test/store.test.ts`, `test/store-kota.test.ts`, `test/store-replay.test.ts`, `test/archive-run-web.test.ts` | Store nyata, `:memory:` atau berkas SQLite sementara |
+| `src/routes/settings.ts` | `test/settings-api.test.ts` | `createApp(...)` lalu `app.inject` |
+| `client/` | Tidak terdeteksi | Tanpa tes komponen, tanpa tes untuk `client/src/app/api.ts`; hanya diperiksa `tsc -p client` dan build |
 
-## Contoh struktur nyata
-Logika murni (`test/answers.test.ts`): impor fungsi dari `../web/src/app/lib/answers.js`, satu `test()` per perilaku, nama tes berupa kalimat Indonesia, `assert.deepEqual` pada hasil.
+Nama: `test/<topik>.test.ts` datar; akhiran `-api` = lewat server Fastify. Pembantu: `test/helpers.ts` (`tmpProject`, `FAKE`, `waitFor`, `setupHarness`), `test/fake-claude.mjs`.
 
-Seam Harness (`test/harness.test.ts`):
+## Contoh nyata
+Kontrak (`test/contract-tunggu-kendali.test.ts`): satu `test()` per skema, daftar `ok`/`bad` berisi objek, loop `assert.ok(C.X.safeParse(b).success, JSON.stringify(b))`; kasus gagal mencakup field ekstra (strict), batas panjang, dan kind asing.
+
+Route (`test/settings-api.test.ts`):
 ```ts
-test('run biasa: ...', async (t) => {
-  const h = await setupHarness(); t.after(h.close);
-  const { dir } = tmpProject();
-  const r = h.harness.startRun({ projectDir: dir, prompt: 'tes [ok]' });
-  await waitFor(() => terminal(h.run(r.id).status), 8000, 'run selesai');
-  assert.equal(h.run(r.id).status, 'done');
-});
+function setup() {
+  const { root } = tmpProject('x');
+  const store = new Store(':memory:');
+  const harness = new Harness({ store, hookBaseUrl: 'http://127.0.0.1:1', bin: process.execPath, binArgs: [FAKE], maxRuns: 2 });
+  const app = createApp({ store, harness, workRoot: root, maxRuns: 2 });
+  return { store, app, close: () => { harness.shutdown(); return app.close(); } };
+}
+const r = await t.app.inject({ method: 'GET', url: '/api/settings' });
+assert.equal(r.statusCode, 200);
+assert.deepEqual(r.json(), { ... });
 ```
-Pola: siapkan lewat helper, daftarkan pembersihan dengan `t.after`, tunggu kondisi dengan `waitFor` (polling 25 ms), bukan `sleep` tetap.
+Route baru: salin `setup()` ini, panggil `t.close()` di akhir tiap tes.
+
+Store/migrasi (`test/store-kota.test.ts`): buat berkas di `os.tmpdir()` lewat `mkdtempSync`, tulis data dengan `Store`, mundurkan skema lewat `DatabaseSync` (`DROP TABLE`, `PRAGMA user_version = 4`), buka ulang `Store`, assert data utuh. Pola ini dipakai untuk migrasi baru di `src/store/migrations.ts`.
+
+Kepala tiap file tes: `// Seam: <yang diuji>. Menangkap: ... Terlewat: ...`.
 
 ## Mocking
-- Tidak memakai `mock.*` dari node:test (tidak ditemukan). Pengganti: proses `claude` tiruan `test/fake-claude.mjs`, dikendalikan lewat penanda di prompt (`[ok]`, `[tanya]`), disuntik via `HarnessOptions.bin/binArgs`.
-- Database: `new Store(':memory:')` asli, jangan di-mock.
-- Hook server: server HTTP kecil asli di `setupHarness` (`test/helpers.ts`).
-- Filesystem: folder sementara `fs.mkdtempSync` lewat `tmpProject()`; jangan menulis ke folder repo.
-- Jangan memanggil `claude` asli atau jaringan di tes unit.
+- Tidak memakai `mock.*` node:test. Pengganti `claude`: `test/fake-claude.mjs` via `Harness({ bin, binArgs })`.
+- DB: jangan di-mock; pakai `new Store(':memory:')` atau berkas sementara.
+- Filesystem: folder sementara (`tmpProject`, `mkdtempSync`); jangan tulis ke repo.
+- Tanpa jaringan nyata; `hookBaseUrl` diarahkan ke `127.0.0.1:1`.
 
-## Cakupan
-- Unit/integrasi: luas, hampir tiap modul `src/` punya tes (`policy`, `store`, `harness`, `conductor`, `evidence`, `desktop`, `security`, `notifier`, `teams`, `kit-health`, `contract`), plus logika web (`web-lib`, `answers`, `breakpoint`).
-- Tes API: lewat server Fastify (`*-api.test.ts`, `server.test.ts`).
-- E2E UI: Playwright di `tests/e2e/`; tidak ikut `npm test`, harus dijalankan terpisah dari folder `tests/`.
-- Tes komponen React (render DOM): Tidak terdeteksi; tes `*-web` menguji fungsi murni.
+## Cakupan dan celah
+- Kontrak, store, dan `GET /api/settings`: tercakup.
+- Klien `client/`: tanpa tes (api.ts, routes, `PengaturanTracer.tsx`); tes mutlak perlu runner DOM baru, belum ada.
+- Respons error `ApiFailure` di `client/src/app/api.ts` tidak diuji.
+- Tes route belum ada untuk fallback statis `client/dist`.
 - Coverage terukur: Tidak terdeteksi.
 
-_Dianalisis: 2026-11-25_
+_Dianalisis: 2026-11-28_
