@@ -1,0 +1,4 @@
+{ "item": "be-keamanan-akses", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-keamanan-akses/alur.mmd", "caption": "Alur keputusan akses: peer, Host, CSRF, daftar login Tailscale, batas laju, dan cek bind saat start." },
+  { "kind": "tests", "path": "docs/bukti/be-keamanan-akses/tes.json", "caption": "Tes keamanan akses dan server lulus semua (38 lulus, 0 gagal) setelah tiga tes lama diselaraskan." }
+]}

@@ -1,0 +1,21 @@
+flowchart TD
+  A[Permintaan masuk] --> B{Peer loopback atau Tailscale?}
+  B -- tidak --> X1[403 forbidden_peer]
+  B -- ya --> C{Host: localhost/loopback, *.ts.net, atau nama tepat CREW_ALLOWED_HOSTS?}
+  C -- tidak --> X2[403 forbidden_host - DNS rebinding]
+  C -- ya --> D{Sec-Fetch-Site = cross-site?}
+  D -- ya --> X3[403 forbidden_origin]
+  D -- tidak --> E{Non-GET?}
+  E -- ya --> F{Origin ada dan beda dari Host?}
+  F -- ya --> X3
+  F -- tidak --> G{Content-Type application/json?}
+  G -- tidak --> X4[415 unsupported_media_type]
+  G -- ya --> H
+  E -- tidak --> H{CREW_TAILSCALE_USERS kosong dan Host bukan loopback?}
+  H -- ya --> X2b[403 forbidden_host - butuh daftar login]
+  H -- tidak --> I{Daftar diisi: peer loopback + login terdaftar, atau Host loopback?}
+  I -- tidak --> X5[403 forbidden_user]
+  I -- ya --> J{Batas laju non-GET per login/alamat; kunci tak aktif dibuang tiap jendela}
+  J -- lewat --> X6[429 rate_limited]
+  J -- ok --> K[Rute]
+  S[Start: CREW_HOST 0.0.0.0 / :: / kosong] --> X7[exposureError: server tidak jalan]

@@ -44,10 +44,10 @@ test('CREW_TAILSCALE_USERS: Host *.ts.net wajib Tailscale-User-Login yang terdaf
   assert.equal(post.json().error.code, 'forbidden_user');
 });
 
-test('tanpa CREW_TAILSCALE_USERS: Host *.ts.net tidak butuh header', async (t) => {
+test('tanpa CREW_TAILSCALE_USERS: Host *.ts.net ditolak (be-keamanan-akses)', async (t) => {
   const s = setup(); t.after(s.close);
   const r = await s.app.inject({ method: 'GET', url: '/api/health', headers: { host: TS_HOST }, remoteAddress: '100.101.102.103' });
-  assert.equal(r.statusCode, 200);
+  assert.equal(r.statusCode, 403);
 });
 
 test('CSP bagian 10 pada respons berkas tampilan', async (t) => {
