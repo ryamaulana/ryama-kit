@@ -1,0 +1,14 @@
+flowchart LR
+  Q["GET /api/buildings/:id/energy?run=&compare="] --> V{"query valid?"}
+  V -- tidak --> E400["400 invalid_request"]
+  V -- ya --> P{"gedung ada?"}
+  P -- tidak --> E404["404 not_found"]
+  P -- ya --> L["readLaporan: stat backlog.json"]
+  L -- "tidak ada berkas" --> NB["hasBacklog false"]
+  L -- "mtime sama" --> C["pakai cache"]
+  L -- "mtime baru" --> CLI["node backlog.js laporan --json"]
+  CLI -- gagal --> E422["422 report_unavailable"]
+  CLI -- ok --> C
+  C --> R["report: meter run, prev, fase, lantai"]
+  NB --> R
+  R --> OUT["200 EnergyReport"]
