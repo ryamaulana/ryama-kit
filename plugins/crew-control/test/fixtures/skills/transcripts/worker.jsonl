@@ -1,0 +1,4 @@
+{"type":"user","message":{"role":"user","content":"ITEM x1 kerjakan"}}
+{"type":"user","message":{"role":"user","content":"Base\n# Alpha Rules\n\nAlways do alpha things first.\n"}}
+{"type":"user","message":{"role":"user","content":"Gamma opening line \"quoted\" here.\n"}}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"selesai"}]}}
