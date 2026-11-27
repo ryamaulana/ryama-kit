@@ -660,7 +660,7 @@
       "finishedAt": "2026-11-27T18:57:27.654Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer"
       ],
@@ -691,7 +691,9 @@
       "done": "catalog() membaca commands/*.md (description, argument-hint) dari CREW_TEAM_DIRS tanpa perintah khusus terminal; check(prompt) menolak /clear /mcp /resume /compact dengan pesan \"/clear hanya bisa dipakai di terminal.\" (kode terminal_only_command); nextFor(project) membentuk \"Lanjut backlog\" dari team.json + milestone pertama yang belum selesai; GET /api/commands.",
       "verify": "node --import tsx --test test/commands.test.ts test/teams.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-27T19:02:50.009Z"
+      "startedAt": "2026-11-27T19:02:50.009Z",
+      "evidence": "node --import tsx --test test/commands.test.ts test/teams.test.ts: 10 lulus 0 gagal; tsc bersih; Self-check: LULUS",
+      "finishedAt": "2026-11-27T19:06:37.671Z"
     },
     {
       "status": "todo",
@@ -806,7 +808,7 @@
       "verify": "node --import tsx --test test/pencatatan-skill-pesan.test.ts test/harness.test.ts test/desktop.test.ts"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "be-energi-meter",
@@ -845,7 +847,9 @@
       "done": "GET /api/city: totals (menunggu + terlama, bekerja, boros, antre, kedaluwarsa terpisah), BuildingSummary per gedung (lampu aktif/diam/mati >= 7 hari, nama kembar ditambah induk, plot, gagal, data bolong, meter); DELETE /api/buildings/:id menyembunyikan (409 run_active); startHeartbeat/recordStartupGap menandai rentang bolong run desktop yang terbuka. Tes tiap aturan masalah UX 6.1.",
       "verify": "node --import tsx --test test/city-ringkas.test.ts test/gaps.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-27T19:02:50.119Z"
+      "startedAt": "2026-11-27T19:02:50.119Z",
+      "evidence": "node --import tsx --test test/city-ringkas.test.ts test/gaps.test.ts: 9 lulus 0 gagal; tsc bersih; Self-check: LULUS",
+      "finishedAt": "2026-11-27T19:06:37.671Z"
     },
     {
       "status": "todo",
@@ -2475,7 +2479,7 @@
       "title": "Notifikasi HP tidak membocorkan isi pesan: push hanya berisi judul, nama gedung, dan jenis",
       "type": "be",
       "agent": "be",
-      "status": "running",
+      "status": "done",
       "needs": [
         "be-pengaturan-push"
       ],
@@ -2499,7 +2503,9 @@
       "fixOf": "be-pengaturan-push",
       "verify": "node --import tsx --test test/notifier.test.ts test/push-test-route.test.ts",
       "attempts": 2,
-      "startedAt": "2026-11-27T19:02:49.895Z"
+      "startedAt": "2026-11-27T19:02:49.895Z",
+      "evidence": "node --import tsx --test test/notifier.test.ts test/push-test-route.test.ts: 9 lulus 0 gagal; tsc bersih; Self-check: LULUS",
+      "finishedAt": "2026-11-27T19:06:37.671Z"
     },
     {
       "id": "keputusan-kontrak-phaseenergy",
@@ -2523,7 +2529,7 @@
       "origin": "ditambah"
     }
   ],
-  "updatedAt": "2026-11-27T19:02:50.123Z",
+  "updatedAt": "2026-11-27T19:06:37.674Z",
   "milestones": [
     {
       "id": "fondasi",

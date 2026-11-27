@@ -2,20 +2,13 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 18/62 selesai** · berjalan 3 · siap 4 · menunggu 37 · gagal 0
-
-## Berjalan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| be-perintah | be | Saran perintah plugin saat mengetik "/" dan penolakan perintah khusus terminal | be | high/m |
-| be-kota-ringkas | be | Daftar semua gedung di kota dengan lampu, tanda masalah, meter, dan hapus dari kota | be | high/m |
-| be-notifier-isi-aman | be | Notifikasi HP tidak membocorkan isi pesan: push hanya berisi judul, nama gedung, dan jenis | be | urgent/s |
+**Progres: 21/62 selesai** · berjalan 0 · siap 5 · menunggu 36 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
+| be-run-kendali | be | Mulai, antre, dan hentikan run dari gedung dengan aturan izin yang sama seperti sebelumnya | be | high/m |
 | be-live | be | Tampilan ikut berubah dalam <= 3 detik lewat satu aliran kabar global | be | high/s |
 | ui-sprite-kota | ui | Gambar kota air isometrik: daratan, jalan, kanal, gedung, jendela, bendera, dan peta kecil (satu waktu tetap, pemandangan diam) | ui-designer (sonnet) | high/l |
 | ui-parts-dasar | ui | Komponen dasar tampilan: tombol, lencana, meter energi 3 bata, papan angka, pilihan, kotak perintah, jendela konfirmasi | ui-designer (sonnet) | high/m |
@@ -25,12 +18,11 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| be-run-kendali | Mulai, antre, dan hentikan run dari gedung dengan aturan izin yang sama seperti sebelumnya | be-perintah |
 | be-pencatatan-gedung | Gedung muncul sendiri untuk tiap folder sesi Claude Code, dengan tipe, nomor petak, dan pemanggilan agent yang tercatat per item | be-run-kendali |
 | be-pencatatan-skill-pesan | Skill yang dimuat atau dipanggil dan permintaan izin/keputusan tercatat lengkap dengan lantai peminta | be-pencatatan-gedung |
-| be-gedung | Isi satu gedung: lantai per agent dengan status, penghuni, tamu, fase berjalan, dan tombol Mulai/Hapus beserta alasannya | be-kota-ringkas, be-perintah, be-run-kendali, be-pencatatan-gedung |
+| be-gedung | Isi satu gedung: lantai per agent dengan status, penghuni, tamu, fase berjalan, dan tombol Mulai/Hapus beserta alasannya | be-run-kendali, be-pencatatan-gedung |
 | be-detail | Detail gedung: sesi, pemanggilan agent, item per fase, kejadian, dan angka yang sama dengan sumbernya | be-gedung |
-| be-perakitan | Semua bagian server dirakit: rute baru terpasang, penanda data bolong menyala, tampilan baru disajikan | be-pencatatan-skill-pesan, be-detail, be-live, be-run-kendali, be-kota-ringkas, be-gedung, be-perintah, be-notifier-isi-aman |
+| be-perakitan | Semua bagian server dirakit: rute baru terpasang, penanda data bolong menyala, tampilan baru disajikan | be-pencatatan-skill-pesan, be-detail, be-live, be-run-kendali, be-gedung |
 | ui-sprite-ruangan | Gambar isi ruangan lantai dari dalam: meja, penghuni, tamu, bendera, jendela, dan fasad lantai lain | ui-sprite-kota |
 | ui-parts-khusus | Komponen khusus tampilan: tombol lift, item Butuh kamu, papan nama gedung, baris gedung HP, tab bawah, catatan Ubah | ui-parts-dasar |
 | ui-kota | Layar Kota (laptop dan HP): angka ringkas, kanvas kota dengan papan nama, peta kecil, Perbesar/Perkecil, dan daftar gedung di HP | ui-parts-khusus, ui-sprite-kota |
@@ -47,8 +39,8 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | fe-render-kota | Gambar kota di layar: daratan sekali gambar, gedung dan tanda masalahnya, peta kecil yang menandai gedung butuh kamu | fe-render-dasar, ui-sprite-kota |
 | fe-render-ruangan | Gambar ruangan lantai: meja, penghuni yang sibuk, tamu yang datang, bendera, dan fasad lantai lain | fe-render-dasar, ui-sprite-ruangan |
 | fe-butuh-kamu | Menjawab izin, keputusan, dan persetujuan desain dari laptop dan HP, dengan notifikasi HP | fe-fondasi-app, ui-parts-khusus, ui-butuh-kamu |
-| fe-kendali-run | Mulai run dengan saran perintah, antre, hentikan, dan lanjutkan di terminal dari dalam gedung | fe-fondasi-app, be-run-kendali, be-perintah, ui-gedung-audit |
-| fe-kota | Layar Kota hidup: kota dari data nyata, geser/perbesar yang diingat, peta kecil, daftar HP, dan masuk gedung | fe-render-kota, fe-butuh-kamu, ui-kota-audit, be-kota-ringkas |
+| fe-kendali-run | Mulai run dengan saran perintah, antre, hentikan, dan lanjutkan di terminal dari dalam gedung | fe-fondasi-app, be-run-kendali, ui-gedung-audit |
+| fe-kota | Layar Kota hidup: kota dari data nyata, geser/perbesar yang diingat, peta kecil, daftar HP, dan masuk gedung | fe-render-kota, fe-butuh-kamu, ui-kota-audit |
 | fe-gedung | Layar Gedung hidup: masuk ke lantai, Lift, penghuni dan tamu, jawab dan kendali run di panel, Esc berlapis kembali ke kota | fe-render-ruangan, fe-butuh-kamu, fe-kendali-run, ui-gedung-audit, be-gedung |
 | fe-detail-energi | Layar Detail gedung dan Laporan energi hidup dengan angka dari server | fe-fondasi-app, be-detail, ui-detail-gedung, ui-laporan-energi |
 | fe-pengaturan-akses | Layar Pengaturan dan Akses ditolak yang sungguhan, menggantikan halaman jalur tipis | fe-butuh-kamu, ui-pengaturan-akses |
@@ -84,7 +76,10 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | be-energi-meter | Meter energi hemat/normal/boros dan ambang yang bisa diubah di Pengaturan | energy-meter+settings-energi+settings-api tests: 18 lulus 0 gagal; tsc bersih; Self-check: LULUS; docs/bukti/be-energi-meter/bukti.json |
 | be-energi-laporan | Laporan energi per fase dan per lantai dengan angka yang sama persis dengan laporan backlog | node --import tsx --test test/energy-laporan.test.ts: 7 lulus 0 gagal; tsc bersih; Self-check: LULUS; docs/bukti/be-energi-laporan/bukti.json |
 | be-pengaturan-push | Notifikasi HP: tombol uji kirim dan penolakan alamat langganan yang tidak aman | push-test-route+notifier+push-pwa+webpush tests: 21 lulus 0 gagal; tsc bersih; Self-check: LULUS; docs/bukti/be-pengaturan-push/bukti.json |
+| be-perintah | Saran perintah plugin saat mengetik "/" dan penolakan perintah khusus terminal | node --import tsx --test test/commands.test.ts test/teams.test.ts: 10 lulus 0 gagal; tsc bersih; Self-check: LULUS |
+| be-kota-ringkas | Daftar semua gedung di kota dengan lampu, tanda masalah, meter, dan hapus dari kota | node --import tsx --test test/city-ringkas.test.ts test/gaps.test.ts: 9 lulus 0 gagal; tsc bersih; Self-check: LULUS |
 | perbaikan-seed-v5 | Perbaiki data contoh demo agar sesuai skema versi 5 | seed path bukti diganti ke docs/bukti/arah-b-lengkapi; test/seed.test.ts lulus 1 gagal 0; typecheck bersih; Self-check: LULUS |
+| be-notifier-isi-aman | Notifikasi HP tidak membocorkan isi pesan: push hanya berisi judul, nama gedung, dan jenis | node --import tsx --test test/notifier.test.ts test/push-test-route.test.ts: 9 lulus 0 gagal; tsc bersih; Self-check: LULUS |
 
 ## Ide / nanti (diparkir, belum dikerjakan)
 

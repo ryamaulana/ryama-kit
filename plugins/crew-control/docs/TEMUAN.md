@@ -46,3 +46,10 @@
 - 2026-11-27 | be-pengaturan-push | pushRoutes belum didaftarkan di src/server.ts dan sender belum diteruskan dari main.ts | sedang
 - 2026-11-27 | be-pengaturan-push | ERROR_STATUS.no_subscription di src/contract/errors.ts bernilai 404, kontrak API 409 | rendah
 - 2026-11-27 | be-pengaturan-push | push notifier lama memakai isi teks pesan sebagai body, bisa bocor ke layar kunci HP | sedang keamanan
+- 2026-11-27 | be-notifier-isi-aman | src/notifier/webpush.ts tidak dibaca/diubah; tidak ada indikasi isi bocor | rendah
+- 2026-11-27 | be-perintah | Kontrak CommandSuggestion di src/contract/commands.ts beda dari ARCHITECTURE §6 {name,plugin,description,argumentHint,example}; catalog() belum divalidasi zod, perlu keputusan architect | sedang
+- 2026-11-27 | be-perintah | commandsRoutes belum didaftarkan di server.ts (be-perakitan) | sedang
+- 2026-11-27 | be-perintah | Template kind backlog tidak ada di fullstack.fallback.json, Lanjut backlog kosong untuk fullstack-dev | sedang
+- 2026-11-27 | be-kota-ringkas | cityRoutes, recordStartupGap lalu startHeartbeat belum disambung di server.ts (be-perakitan) | sedang
+- 2026-11-27 | be-kota-ringkas | SessionStart di desktop.ts belum memanggil unhideProject, F1 gedung muncul lagi belum terpenuhi di jalur nyata | sedang
+- 2026-11-27 | be-kota-ringkas | GET /api/buildings/:id (410 building_hidden) belum ada | rendah
