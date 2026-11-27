@@ -2,16 +2,21 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 8/60 selesai** · berjalan 0 · siap 11 · menunggu 41 · gagal 0
+**Progres: 8/60 selesai** · berjalan 3 · siap 8 · menunggu 41 · gagal 0
+
+## Berjalan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
+| be-keamanan-akses | be | Akses hanya dari laptop sendiri atau HP dengan login Tailscale terdaftar; situs lain tidak bisa mengirim aksi | be (opus) | high/m |
+| be-skills | be | Penghuni tetap dan tamu tiap lantai: hanya skill yang terbukti termuat yang tercatat | be | high/m |
+| perbaikan-seed-v5 | be | Perbaiki data contoh demo agar sesuai skema versi 5 | be | urgent/s |
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| perbaikan-seed-v5 | be | Perbaiki data contoh demo agar sesuai skema versi 5 | be | urgent/s |
 | be-lokasi-data | be | Satu lokasi data untuk semua cara menyalakan server, dan tes otomatis dilarang menyentuh data asli | be | high/m |
-| be-keamanan-akses | be | Akses hanya dari laptop sendiri atau HP dengan login Tailscale terdaftar; situs lain tidak bisa mengirim aksi | be (opus) | high/m |
-| be-skills | be | Penghuni tetap dan tamu tiap lantai: hanya skill yang terbukti termuat yang tercatat | be | high/m |
 | be-waiting-daftar | be | Daftar hal yang butuh kamu dari semua gedung: izin, keputusan, persetujuan desain, dan yang kedaluwarsa | be | high/m |
 | be-energi-meter | be | Meter energi hemat/normal/boros dan ambang yang bisa diubah di Pengaturan | be (opus) | high/m |
 | be-pengaturan-push | be | Notifikasi HP: tombol uji kirim dan penolakan alamat langganan yang tidak aman | be | high/s |

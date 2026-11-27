@@ -355,7 +355,7 @@
       "verify": "node --import tsx --test test/paths.test.ts"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer"
       ],
@@ -382,7 +382,9 @@
       ],
       "done": "*.ts.net tanpa CREW_TAILSCALE_USERS ditolak; Host allowlist nama tepat; Origin harus sama dengan Host; Sec-Fetch-Site cross-site ditolak; non-GET wajib application/json; limiter membersihkan kunci tak aktif; bind 0.0.0.0 ditolak. Tes menutup tiap baris tabel ancaman jaringan dan CSRF.",
       "verify": "node --import tsx --test test/security-akses.test.ts test/security.test.ts test/security-low.test.ts",
-      "notes": "Opus: keputusan izin akses berisiko tinggi. CSP style-src ditutup di be-pembersihan-rute-lama, bukan di sini."
+      "notes": "Opus: keputusan izin akses berisiko tinggi. CSP style-src ditutup di be-pembersihan-rute-lama, bukan di sini.",
+      "attempts": 1,
+      "startedAt": "2026-11-27T18:34:06.984Z"
     },
     {
       "status": "todo",
@@ -416,7 +418,7 @@
       "verify": "node --import tsx --test test/security-hook.test.ts test/desktop.test.ts test/desktop-guard.test.ts"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer"
       ],
@@ -448,7 +450,9 @@
         "test/fixtures/skills"
       ],
       "done": "observe(event), residentsOf(buildingId), guestsNow(buildingId): skill di daftar skills: file agent dicari (plugin lalu ~/.claude/skills), terbukti termuat bila teks pembuka SKILL.md ada di transkrip pemanggilan; skill terdaftar tapi tidak termuat tidak tercatat; tamu dari alat Skill muncul di lantai agent pemanggil (atau lobi) dan pergi saat pemanggilan berakhir; jumlah termuat/dipanggil per gedung benar. Tes dengan transkrip fixture.",
-      "verify": "node --import tsx --test test/skills.test.ts"
+      "verify": "node --import tsx --test test/skills.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-27T18:34:07.046Z"
     },
     {
       "status": "todo",
@@ -2408,7 +2412,7 @@
       "title": "Perbaiki data contoh demo agar sesuai skema versi 5",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [],
       "context": [],
@@ -2422,10 +2426,12 @@
         "test/seed.test.ts"
       ],
       "fixOf": "skema-db",
-      "verify": "node --import tsx --test test/seed.test.ts"
+      "verify": "node --import tsx --test test/seed.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-27T18:34:06.918Z"
     }
   ],
-  "updatedAt": "2026-11-27T18:30:46.352Z",
+  "updatedAt": "2026-11-27T18:34:07.048Z",
   "milestones": [
     {
       "id": "fondasi",
