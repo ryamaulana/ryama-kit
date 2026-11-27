@@ -1,0 +1,4 @@
+{ "item": "be-run-kendali", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-run-kendali/alur.mmd", "caption": "Alur mulai, antre, mulai otomatis, dan hentikan run dari gedung" },
+  { "kind": "tests", "path": "docs/bukti/be-run-kendali/tes.json", "caption": "Tes antre, batal, stop, dan perintah terminal ditolak lulus" }
+]}

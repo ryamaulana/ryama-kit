@@ -1,0 +1,14 @@
+flowchart TD
+  A[POST /api/buildings/:id/runs] --> B{StartRun valid? gedung ada, tidak hidden}
+  B -- tidak --> E1[400 / 404 / 410]
+  B -- ya --> C{commands.check: perintah terminal?}
+  C -- ya --> E2[400 terminal_only_command]
+  C -- tidak --> D[resolveProject di CREW_WORK_ROOT]
+  D --> F{Conductor.admit}
+  F -- project_busy --> E3[409 project_busy]
+  F -- kapasitas ada --> G[Harness.startRun tanpa shell] --> R201[201 run + resumeCommand]
+  F -- capacity penuh --> Q[run_queue FIFO] --> R202[202 queued]
+  X[sesi claude selesai] --> H[drain: antre terdepan yang muat] --> G
+  S[POST /api/buildings/:id/stop] --> T{ada pemilik di StopRegistry?}
+  T -- ya --> U[tandai berhenti, hook berikut continue:false]
+  T -- tidak --> V[Harness.stop: bunuh pohon proses]
