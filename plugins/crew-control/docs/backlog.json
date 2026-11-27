@@ -660,7 +660,7 @@
       "finishedAt": "2026-11-27T18:57:27.654Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer"
       ],
@@ -689,7 +689,9 @@
         "test/commands.test.ts"
       ],
       "done": "catalog() membaca commands/*.md (description, argument-hint) dari CREW_TEAM_DIRS tanpa perintah khusus terminal; check(prompt) menolak /clear /mcp /resume /compact dengan pesan \"/clear hanya bisa dipakai di terminal.\" (kode terminal_only_command); nextFor(project) membentuk \"Lanjut backlog\" dari team.json + milestone pertama yang belum selesai; GET /api/commands.",
-      "verify": "node --import tsx --test test/commands.test.ts test/teams.test.ts"
+      "verify": "node --import tsx --test test/commands.test.ts test/teams.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-27T19:02:50.009Z"
     },
     {
       "status": "todo",
@@ -804,7 +806,7 @@
       "verify": "node --import tsx --test test/pencatatan-skill-pesan.test.ts test/harness.test.ts test/desktop.test.ts"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "be-energi-meter",
@@ -841,7 +843,9 @@
         "test/gaps.test.ts"
       ],
       "done": "GET /api/city: totals (menunggu + terlama, bekerja, boros, antre, kedaluwarsa terpisah), BuildingSummary per gedung (lampu aktif/diam/mati >= 7 hari, nama kembar ditambah induk, plot, gagal, data bolong, meter); DELETE /api/buildings/:id menyembunyikan (409 run_active); startHeartbeat/recordStartupGap menandai rentang bolong run desktop yang terbuka. Tes tiap aturan masalah UX 6.1.",
-      "verify": "node --import tsx --test test/city-ringkas.test.ts test/gaps.test.ts"
+      "verify": "node --import tsx --test test/city-ringkas.test.ts test/gaps.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-27T19:02:50.119Z"
     },
     {
       "status": "todo",
@@ -2471,7 +2475,7 @@
       "title": "Notifikasi HP tidak membocorkan isi pesan: push hanya berisi judul, nama gedung, dan jenis",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "running",
       "needs": [
         "be-pengaturan-push"
       ],
@@ -2493,7 +2497,9 @@
         "test/notifier.test.ts"
       ],
       "fixOf": "be-pengaturan-push",
-      "verify": "node --import tsx --test test/notifier.test.ts test/push-test-route.test.ts"
+      "verify": "node --import tsx --test test/notifier.test.ts test/push-test-route.test.ts",
+      "attempts": 2,
+      "startedAt": "2026-11-27T19:02:49.895Z"
     },
     {
       "id": "keputusan-kontrak-phaseenergy",
@@ -2517,7 +2523,7 @@
       "origin": "ditambah"
     }
   ],
-  "updatedAt": "2026-11-27T19:01:01.290Z",
+  "updatedAt": "2026-11-27T19:02:50.123Z",
   "milestones": [
     {
       "id": "fondasi",

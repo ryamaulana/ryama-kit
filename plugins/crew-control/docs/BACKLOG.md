@@ -2,15 +2,20 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 18/62 selesai** · berjalan 0 · siap 7 · menunggu 37 · gagal 0
+**Progres: 18/62 selesai** · berjalan 3 · siap 4 · menunggu 37 · gagal 0
+
+## Berjalan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
+| be-perintah | be | Saran perintah plugin saat mengetik "/" dan penolakan perintah khusus terminal | be | high/m |
+| be-kota-ringkas | be | Daftar semua gedung di kota dengan lampu, tanda masalah, meter, dan hapus dari kota | be | high/m |
+| be-notifier-isi-aman | be | Notifikasi HP tidak membocorkan isi pesan: push hanya berisi judul, nama gedung, dan jenis | be | urgent/s |
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| be-notifier-isi-aman | be | Notifikasi HP tidak membocorkan isi pesan: push hanya berisi judul, nama gedung, dan jenis | be | urgent/s |
-| be-perintah | be | Saran perintah plugin saat mengetik "/" dan penolakan perintah khusus terminal | be | high/m |
-| be-kota-ringkas | be | Daftar semua gedung di kota dengan lampu, tanda masalah, meter, dan hapus dari kota | be | high/m |
 | be-live | be | Tampilan ikut berubah dalam <= 3 detik lewat satu aliran kabar global | be | high/s |
 | ui-sprite-kota | ui | Gambar kota air isometrik: daratan, jalan, kanal, gedung, jendela, bendera, dan peta kecil (satu waktu tetap, pemandangan diam) | ui-designer (sonnet) | high/l |
 | ui-parts-dasar | ui | Komponen dasar tampilan: tombol, lencana, meter energi 3 bata, papan angka, pilihan, kotak perintah, jendela konfirmasi | ui-designer (sonnet) | high/m |
