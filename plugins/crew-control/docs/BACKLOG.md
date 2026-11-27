@@ -2,15 +2,7 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 0/59 selesai** · berjalan 3 · siap 2 · menunggu 54 · gagal 0
-
-## Berjalan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| pra-gerbang-desain | be | Persetujuan desain dari HP: judul pertanyaan "Gerbang desain" dan path ekspor di perintah gerbang 1 dan gerbang 2 | be | high/s |
-| pra-laporan-json | be | Laporan metrik fase bisa keluar sebagai angka mentah (backlog.js laporan --json) supaya laporan energi sama persis | be | high/s |
-| kerangka-klien | fe | Kerangka tampilan baru (folder client) dan cara menjalankan di laptop: satu perintah untuk dev dan build | fe | high/m |
+**Progres: 3/59 selesai** · berjalan 0 · siap 3 · menunggu 53 · gagal 0
 
 ## Siap dikerjakan
 
@@ -18,22 +10,22 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 |---|---|---|---|---|
 | kontrak-kota-energi | be | Kontrak data kota, gedung, energi, pengaturan, dan aliran langsung (skema bersama server dan tampilan) | be | high/m |
 | skema-db | be | Tempat menyimpan data baru: tipe gedung, nomor petak, penghuni, tamu, data bolong, antrean run | be | high/m |
+| token-impor | ui | Warna, huruf, dan gaya dasar dari desain yang disetujui dipasang di tampilan baru | ui-designer (sonnet) | high/s |
 
 ## Menunggu dependensi
 
 | ID | Judul | Menunggu |
 |---|---|---|
 | kontrak-tunggu-kendali | Kontrak data kotak tunggu, perintah, mulai run, dan kode galat baru (skema bersama) | kontrak-kota-energi |
-| token-impor | Warna, huruf, dan gaya dasar dari desain yang disetujui dipasang di tampilan baru | kerangka-klien |
-| tracer | Jalur tipis ujung ke ujung: halaman Pengaturan di tampilan baru membaca batas run dan ambang energi dari server dan database | kerangka-klien, kontrak-tunggu-kendali, skema-db, token-impor |
+| tracer | Jalur tipis ujung ke ujung: halaman Pengaturan di tampilan baru membaca batas run dan ambang energi dari server dan database | kontrak-tunggu-kendali, skema-db, token-impor |
 | be-lokasi-data | Satu lokasi data untuk semua cara menyalakan server, dan tes otomatis dilarang menyentuh data asli | tracer |
 | be-keamanan-akses | Akses hanya dari laptop sendiri atau HP dengan login Tailscale terdaftar; situs lain tidak bisa mengirim aksi | tracer |
 | be-keamanan-hook | Hook Claude Code hanya diterima dari laptop sendiri dan dibatasi per sesi | tracer, be-keamanan-akses |
 | be-skills | Penghuni tetap dan tamu tiap lantai: hanya skill yang terbukti termuat yang tercatat | tracer |
-| be-waiting-daftar | Daftar hal yang butuh kamu dari semua gedung: izin, keputusan, persetujuan desain, dan yang kedaluwarsa | tracer, pra-gerbang-desain |
+| be-waiting-daftar | Daftar hal yang butuh kamu dari semua gedung: izin, keputusan, persetujuan desain, dan yang kedaluwarsa | tracer |
 | be-waiting-jawab | Menjawab izin, keputusan, dan persetujuan desain dari laptop atau HP, termasuk gambar desainnya, dengan aman | tracer, be-waiting-daftar |
 | be-energi-meter | Meter energi hemat/normal/boros dan ambang yang bisa diubah di Pengaturan | tracer |
-| be-energi-laporan | Laporan energi per fase dan per lantai dengan angka yang sama persis dengan laporan backlog | tracer, be-energi-meter, pra-laporan-json |
+| be-energi-laporan | Laporan energi per fase dan per lantai dengan angka yang sama persis dengan laporan backlog | tracer, be-energi-meter |
 | be-pengaturan-push | Notifikasi HP: tombol uji kirim dan penolakan alamat langganan yang tidak aman | tracer |
 | be-perintah | Saran perintah plugin saat mengetik "/" dan penolakan perintah khusus terminal | tracer |
 | be-run-kendali | Mulai, antre, dan hentikan run dari gedung dengan aturan izin yang sama seperti sebelumnya | tracer, be-perintah |
@@ -77,6 +69,14 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | review-kode-semua | Tinjau kualitas kode seluruh pekerjaan build | fe-kota, fe-gedung, fe-detail-energi, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
 | sec-keamanan | Pemeriksaan keamanan atas semua permukaan bertanda [SEC] | fe-kota, fe-gedung, fe-detail-energi, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama, cp-daftar-tailscale |
 | qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | qa-kota-gedung, qa-tunggu-kendali, qa-energi-detail, kritik-ui-semua, review-kode-semua, sec-keamanan |
+
+## Selesai
+
+| ID | Judul | Bukti |
+|---|---|---|
+| pra-gerbang-desain | Persetujuan desain dari HP: judul pertanyaan "Gerbang desain" dan path ekspor di perintah gerbang 1 dan gerbang 2 | grep verifikasi lulus; lofi.md dan ui-direction.md berjudul Gerbang desain dengan baris Ekspor: docs/desain/ekspor/<folder>/. Self-check: LULUS |
+| pra-laporan-json | Laporan metrik fase bisa keluar sebagai angka mentah (backlog.js laporan --json) supaya laporan energi sama persis | laporan --json valid (velocity, fase, mutu); teks lama tidak berubah; SKILL.md diperbarui. Self-check: LULUS |
+| kerangka-klien | Kerangka tampilan baru (folder client) dan cara menjalankan di laptop: satu perintah untuk dev dan build | npx tsc --noEmit -p client && npx vite build client lulus; client/dist berisi index.html + assets. Self-check: LULUS |
 
 ## Ide / nanti (diparkir, belum dikerjakan)
 
