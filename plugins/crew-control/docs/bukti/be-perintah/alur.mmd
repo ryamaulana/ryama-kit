@@ -1,0 +1,6 @@
+flowchart LR
+  A[CREW_TEAM_DIRS/plugin/commands/*.md] -->|catalog| B[GET /api/commands]
+  P[prompt] -->|check| C{/clear /mcp /resume /compact?}
+  C -->|ya| D[terminal_only_command]
+  C -->|tidak| E[Conductor.start]
+  T[team.json template + backlog] -->|nextFor| F[Lanjut backlog milestone pertama belum done]
