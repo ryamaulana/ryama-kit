@@ -1,0 +1,1 @@
+{ "item": "be-live", "entries": [{ "kind": "mermaid", "path": "docs/bukti/be-live/alur.mmd", "caption": "Alur event Store digabung 250 ms menjadi satu aliran SSE global." }, { "kind": "tests", "path": "docs/bukti/be-live/tes.json", "caption": "Lima tes aliran live lulus dengan Store :memory:." }]}

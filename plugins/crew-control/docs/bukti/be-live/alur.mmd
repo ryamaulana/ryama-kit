@@ -1,0 +1,5 @@
+flowchart LR
+  S[Store event run/message/tool/status/activity] --> H[createLiveHub: kumpulkan buildingIds, waiting, city]
+  H -- tiap 250 ms --> R[GET /api/live SSE]
+  R -->|hello lalu changed, ping 25 dtk| K[Klien]
+  K -. putus .-> R
