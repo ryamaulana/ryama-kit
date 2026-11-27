@@ -153,7 +153,7 @@
       "finishedAt": "2026-11-27T18:24:51.175Z"
     },
     {
-      "status": "todo",
+      "status": "done",
       "needs": [
         "kontrak-kota-energi"
       ],
@@ -190,7 +190,11 @@
         "test/contract-tunggu-kendali.test.ts"
       ],
       "done": "Skema WaitingItem/WaitingList/AnswerWaiting (union strict), CommandSuggestion, StartRun (prompt 1..8000, model), RunBrief + resumeCommand, kolom agent/design di pesan; kode galat baru (building_hidden, run_active, already_answered, expired, not_expired, rule_not_allowed, terminal_only_command, project_busy, already_started, no_active_run, no_subscription, report_unavailable, too_many_streams, file_too_large, not_png) dengan status HTTP di ERROR_STATUS; barrel index.ts mengekspor semua skema kontrak (lama dan baru). Tes kontrak lama tetap hijau.",
-      "verify": "node --import tsx --test test/contract-tunggu-kendali.test.ts test/contract.test.ts"
+      "verify": "node --import tsx --test test/contract-tunggu-kendali.test.ts test/contract.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-27T18:25:01.181Z",
+      "evidence": "node --import tsx --test test/contract-tunggu-kendali.test.ts test/contract.test.ts: 14 lulus 0 gagal; tsc bersih; docs/bukti/kontrak-tunggu-kendali/bukti.json. Self-check: LULUS",
+      "finishedAt": "2026-11-27T18:27:04.660Z"
     },
     {
       "status": "done",
@@ -2396,7 +2400,7 @@
       "origin": "asli"
     }
   ],
-  "updatedAt": "2026-11-27T18:24:51.176Z",
+  "updatedAt": "2026-11-27T18:27:04.662Z",
   "milestones": [
     {
       "id": "fondasi",

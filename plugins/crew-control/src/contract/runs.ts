@@ -25,6 +25,10 @@ export type Run = z.infer<typeof Run>;
 export const StartRunResponse = Run.extend({ projectId: z.string() });
 export type StartRunResponse = z.infer<typeof StartRunResponse>;
 
+// POST /api/buildings/:id/runs (ARCHITECTURE 6). Respons memakai RunBrief (city.ts), termasuk resumeCommand.
+export const StartRun = z.object({ prompt: z.string().trim().min(1).max(8000), model: ModelId.optional() }).strict();
+export type StartRun = z.infer<typeof StartRun>;
+
 export const StartRunRequest = z.object({
   project: z.string().min(1).max(500), // path absolut: folder kerja atau folder di bawahnya (kedalaman bebas)
   prompt: z.string().trim().min(1).max(20000),

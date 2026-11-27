@@ -15,3 +15,6 @@
 - 2026-11-27 | skema-db | upsertMessage dan upsertActivity belum mengisi kolom agent/design/transcript_path/agent_type | sedang
 - 2026-11-27 | skema-db | migrations.ts ditandai path sensitif keamanan; SQL berparameter, dicakup item sec fase Pengujian | rendah
 - 2026-11-27 | token-impor | fonts.css dan base.css belum diimpor oleh client/src/main.tsx | sedang
+- 2026-11-27 | kontrak-tunggu-kendali | ARCHITECTURE bagian 6.1 belum mencantumkan 11 kode galat baru (total 44); tugas architect | rendah
+- 2026-11-27 | kontrak-tunggu-kendali | Bentuk CommandSuggestion (name, description, argumentHint, terminalOnly) ditentukan agent; ARCHITECTURE tidak merinci | rendah
+- 2026-11-27 | kontrak-tunggu-kendali | test/contract.test.ts diubah di luar files (hitungan kode galat 33 -> 44) atas izin orkestrator | rendah

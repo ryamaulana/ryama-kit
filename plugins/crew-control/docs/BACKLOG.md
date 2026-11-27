@@ -2,19 +2,18 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 6/59 selesai** · berjalan 0 · siap 1 · menunggu 52 · gagal 0
+**Progres: 7/59 selesai** · berjalan 0 · siap 1 · menunggu 51 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| kontrak-tunggu-kendali | be | Kontrak data kotak tunggu, perintah, mulai run, dan kode galat baru (skema bersama) | be | high/m |
+| tracer | tracer | Jalur tipis ujung ke ujung: halaman Pengaturan di tampilan baru membaca batas run dan ambang energi dari server dan database | fe | urgent/m |
 
 ## Menunggu dependensi
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| tracer | Jalur tipis ujung ke ujung: halaman Pengaturan di tampilan baru membaca batas run dan ambang energi dari server dan database | kontrak-tunggu-kendali |
 | be-lokasi-data | Satu lokasi data untuk semua cara menyalakan server, dan tes otomatis dilarang menyentuh data asli | tracer |
 | be-keamanan-akses | Akses hanya dari laptop sendiri atau HP dengan login Tailscale terdaftar; situs lain tidak bisa mengirim aksi | tracer |
 | be-keamanan-hook | Hook Claude Code hanya diterima dari laptop sendiri dan dibatasi per sesi | tracer, be-keamanan-akses |
@@ -75,6 +74,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | pra-laporan-json | Laporan metrik fase bisa keluar sebagai angka mentah (backlog.js laporan --json) supaya laporan energi sama persis | laporan --json valid (velocity, fase, mutu); teks lama tidak berubah; SKILL.md diperbarui. Self-check: LULUS |
 | kerangka-klien | Kerangka tampilan baru (folder client) dan cara menjalankan di laptop: satu perintah untuk dev dan build | npx tsc --noEmit -p client && npx vite build client lulus; client/dist berisi index.html + assets. Self-check: LULUS |
 | kontrak-kota-energi | Kontrak data kota, gedung, energi, pengaturan, dan aliran langsung (skema bersama server dan tampilan) | node --import tsx --test test/contract-kota-energi.test.ts: 11 lulus 0 gagal; docs/bukti/kontrak-kota-energi/bukti.json. Self-check: LULUS |
+| kontrak-tunggu-kendali | Kontrak data kotak tunggu, perintah, mulai run, dan kode galat baru (skema bersama) | node --import tsx --test test/contract-tunggu-kendali.test.ts test/contract.test.ts: 14 lulus 0 gagal; tsc bersih; docs/bukti/kontrak-tunggu-kendali/bukti.json. Self-check: LULUS |
 | skema-db | Tempat menyimpan data baru: tipe gedung, nomor petak, penghuni, tamu, data bolong, antrean run | node --import tsx --test test/store-kota.test.ts test/store.test.ts: 19 lulus 0 gagal; arsip-lengkap.test.ts lulus; docs/bukti/skema-db/bukti.json. Self-check: LULUS |
 | token-impor | Warna, huruf, dan gaya dasar dari desain yang disetujui dipasang di tampilan baru | tokens.css identik docs/design-tokens.css (verify lulus); fonts.css + base.css + font lokal di client/public/font. Self-check: LULUS |
 

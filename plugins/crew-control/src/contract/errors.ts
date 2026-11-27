@@ -13,6 +13,8 @@ export const ERROR_STATUS = {
   run_not_active: 409, run_read_only: 409, run_active: 409, invalid_transition: 409, desktop_no_prompt: 409, already_answered: 409,
   wrong_kind: 400, invalid_answer: 400, rule_not_allowed: 400, milestone_not_ready: 409, no_backlog: 409,
   item_not_in_milestone: 400, file_not_allowed: 403, push_endpoint_rejected: 400, rate_limited: 429,
+  building_hidden: 410, expired: 410, not_expired: 409, terminal_only_command: 400, already_started: 409, no_active_run: 409,
+  no_subscription: 404, report_unavailable: 404, too_many_streams: 429, file_too_large: 413, not_png: 415,
   forbidden_user: 403, forbidden_peer: 403, forbidden_hook: 403, unsupported_media_type: 415, internal_error: 500,
 } as const;
 export type ErrorCode = keyof typeof ERROR_STATUS;

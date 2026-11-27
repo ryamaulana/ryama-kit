@@ -1,0 +1,8 @@
+flowchart LR
+  A[POST waiting answer] --> B{AnswerWaiting}
+  B -->|izin| C[allow/deny/always]
+  B -->|keputusan| D[answers]
+  B -->|desain| E[setuju / ubah+note]
+  F[POST buildings runs] --> G{StartRun} -->|201| H[RunBrief + resumeCommand]
+  G -->|202| I[Queued]
+  G -->|400/409/410| J[terminal_only_command / project_busy / building_hidden]

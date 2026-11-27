@@ -38,6 +38,8 @@ export const Message = z.object({
   sentOnResume: z.boolean(), // owner: dikirim saat Lanjut ("terkirim saat lanjut")
   // system "Aturan disimpan": ruleId untuk Batalkan (DELETE /api/projects/:id/rules/:ruleId).
   ref: z.object({ itemId: z.string().optional(), milestoneId: z.string().optional(), batchId: z.string().optional(), ruleId: z.string().optional() }).strict().nullable().optional(),
+  agent: z.string().nullable().optional(), // agent peminta; null = orkestrator/lobi
+  design: z.object({ dir: z.string(), gate: z.enum(['lofi', 'hifi']).nullable() }).strict().nullable().optional(), // gerbang desain
 });
 export type Message = z.infer<typeof Message>;
 

@@ -1,0 +1,1 @@
+{"passed":13,"failed":1,"command":"node --import tsx --test test/contract-tunggu-kendali.test.ts test/contract.test.ts","files":["test/contract-tunggu-kendali.test.ts","test/contract.test.ts"]}

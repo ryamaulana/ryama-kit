@@ -1,0 +1,1 @@
+{"item":"kontrak-tunggu-kendali","entries":[{"kind":"mermaid","path":"docs/bukti/kontrak-tunggu-kendali/alur.mmd","caption":"Alur jawab kotak tunggu dan mulai run beserta kode galatnya."},{"kind":"tests","path":"docs/bukti/kontrak-tunggu-kendali/tes.json","caption":"Tes kontrak baru lulus; satu tes lama gagal hanya karena hitungan kode galat 33 menjadi 44."}]}
