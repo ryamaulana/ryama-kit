@@ -1,0 +1,16 @@
+flowchart TD
+  A[POST answer] --> B{item ada dan jenis cocok?}
+  B -- tidak --> E1[404 / 400 wrong_kind]
+  B -- ya --> C{kedaluwarsa?}
+  C -- ya --> E2[410 expired]
+  C -- tidak --> D{sudah dijawab?}
+  D -- ya --> E3[409 already_answered]
+  D -- tidak --> F{always dan canAlways=false?}
+  F -- ya --> E4[400 rule_not_allowed]
+  F -- tidak --> G[terjemah ke AnswerRequest]
+  G --> H{run milik desktop?}
+  H -- ya --> I[DesktopSessions.answer]
+  H -- tidak --> J[Harness.answer]
+  I --> K[200 sent]
+  J --> K
+  L[GET images n] --> M[n dari daftar server] --> N[realpath di docs/desain/ekspor] --> O[ukuran 413] --> P[magic PNG 415] --> Q[200 image/png nosniff]
