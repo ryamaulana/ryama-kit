@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { Message, MessageV2, Run, Tokens } from './contract/index.js';
+import { defaultDbPath, samePath } from './paths.js';
 import { Store } from './store/index.js';
 import { projectId } from './projects.js';
 import { recordSessionUsage } from './transcripts.js';
@@ -116,7 +117,9 @@ export function seedDemo(file: string, opts: { transcriptRoot?: string } = {}): 
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const s = seedDemo(path.join(ROOT, 'data', 'demo.db'));
+  const target = process.env.CREW_DB ? path.resolve(process.env.CREW_DB) : path.join(ROOT, 'data', 'demo.db');
+  if (samePath(target, defaultDbPath())) { console.error('seed menolak menimpa DB asli; pakai CREW_DB lain.'); process.exit(1); }
+  const s = seedDemo(target);
   console.log(`demo.db siap: ${s.listProjects().length} proyek, ${s.listRuns(undefined, 1000).length} run (${DEMO_LABEL}).`);
   s.close();
 }

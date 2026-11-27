@@ -28,3 +28,4 @@
 - 2026-11-27 | be-skills | teks pembuka = baris isi pertama SKILL.md maks 80 karakter; baris generik bisa positif palsu | rendah
 - 2026-11-27 | be-skills | ledger skill hanya di memori, hilang saat restart (tidak ada tabel di ARCHITECTURE) | rendah
 - 2026-11-27 | be-skills | pemetaan hook ke SkillEvent (PreToolUse/PostToolUse Skill, SubagentStop) belum ada di server | sedang
+- 2026-11-27 | be-lokasi-data | README.md dan .env.example masih menyebut lokasi lama (data/server.log, CREW_DB tanpa CREW_DATA_HOME) | rendah

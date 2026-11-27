@@ -9,6 +9,9 @@ import { createApp } from './server.js';
 import { exposureError } from './security.js';
 import { Store } from './store/index.js';
 import { startNotifier } from './notifier/index.js';
+import fs from 'node:fs';
+import { dataHome, dbPath } from './paths.js';
+import { migrateLegacyDb } from './migrasi-data-lama.js';
 import { createWebPushSender, loadVapid } from './notifier/webpush.js';
 
 const list = (s?: string) => (s ?? '').split(',').map((x) => x.trim()).filter(Boolean);
@@ -16,7 +19,8 @@ const env = z.object({
   CREW_PORT: z.coerce.number().int().min(1).max(65535).default(4780),
   CREW_HOST: z.string().default('127.0.0.1'),
   CREW_WORK_ROOT: z.string().default('D:\\01_Workspace'),
-  CREW_DB: z.string().default('data/crew.db'),
+  CREW_DB: z.string().optional(),
+  CREW_DATA_HOME: z.string().optional(),
   CREW_DEFAULT_MODEL: ModelId.default('sonnet'),
   CREW_MAX_RUNS: z.coerce.number().int().min(1).max(3).default(1),
   CREW_CLAUDE_BIN: z.string().default('claude'),
@@ -38,7 +42,10 @@ if (exposed) {
   process.exit(1);
 }
 
-const store = new Store(path.resolve(env.CREW_DB));
+const DB = dbPath(process.env);
+fs.mkdirSync(path.dirname(DB), { recursive: true });
+if (!env.CREW_DB && migrateLegacyDb(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'crew.db'), DB)) console.log(`data/crew.db lama disalin ke ${DB}.`);
+const store = new Store(DB);
 const stale = store.getSetting('demo_label') ? 0 : store.markDisconnected(); // data contoh (npm run seed) tidak diubah saat server mulai
 if (stale) console.log(`${stale} run dari sesi server sebelumnya ditandai Terputus.`);
 const harness = new Harness({
@@ -46,7 +53,7 @@ const harness = new Harness({
 });
 new FreeFlow({ harness });
 if (!store.getSetting('demo_label')) harness.restoreLimitPaused();
-const vapid = loadVapid(path.resolve(path.dirname(env.CREW_DB), 'vapid.json'));
+const vapid = loadVapid(path.join(path.dirname(DB), 'vapid.json'));
 const notifier = store.getSetting('demo_label') ? null : startNotifier(store, createWebPushSender(vapid, env.CREW_VAPID_SUBJECT));
 const app = createApp({
   pushPublicKey: vapid.publicKey,

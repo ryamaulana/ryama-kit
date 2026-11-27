@@ -1,0 +1,10 @@
+flowchart TD
+  A[main.ts / seed.ts / start-server.cjs] --> B{CREW_DB diisi?}
+  B -- ya --> C[pakai CREW_DB]
+  B -- tidak --> D[CREW_DATA_HOME atau ~/.claude/crew-control/crew.db]
+  D --> E{DB baru kosong dan data/crew.db ada?}
+  E -- ya --> F[salin sekali]
+  E -- tidak --> G[buka DB]
+  F --> G
+  H[tests/e2e/server.ts] --> I{port 4780 atau CREW_DB = DB bawaan?}
+  I -- ya --> J[tolak jalan]

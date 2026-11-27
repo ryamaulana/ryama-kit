@@ -319,7 +319,7 @@
       "finishedAt": "2026-11-27T18:29:28.366Z"
     },
     {
-      "status": "todo",
+      "status": "done",
       "needs": [
         "tracer"
       ],
@@ -352,7 +352,11 @@
         "test/paths.test.ts"
       ],
       "done": "dataHome/dbPath satu sumber (~/.claude/crew-control/, CREW_DATA_HOME dan CREW_DB menimpa) dipakai main.ts, seed.ts, dan start-server.cjs; data/crew.db lama disalin sekali bila DB baru kosong; tests/e2e/server.ts menolak jalan bila CREW_DB = DB bawaan atau port 4780.",
-      "verify": "node --import tsx --test test/paths.test.ts"
+      "verify": "node --import tsx --test test/paths.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-27T18:43:27.427Z",
+      "evidence": "node --import tsx --test test/paths.test.ts test/seed.test.ts = 5 lulus 0 gagal; tsc bersih; node --check hooks/start-server.cjs ok; Self-check: LULUS; docs/bukti/be-lokasi-data/bukti.json",
+      "finishedAt": "2026-11-27T18:45:31.110Z"
     },
     {
       "status": "done",
@@ -2437,7 +2441,7 @@
       "finishedAt": "2026-11-27T18:41:35.193Z"
     }
   ],
-  "updatedAt": "2026-11-27T18:41:35.194Z",
+  "updatedAt": "2026-11-27T18:45:31.114Z",
   "milestones": [
     {
       "id": "fondasi",

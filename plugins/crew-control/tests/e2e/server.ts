@@ -9,10 +9,13 @@ import { Harness } from '../../src/harness/index.js';
 import { createApp } from '../../src/server.js';
 import { projectId } from '../../src/projects.js';
 import { Store } from '../../src/store/index.js';
+import { e2eGuardError } from '../../src/paths.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..', '..');
 const port = Number(process.env.E2E_PORT ?? 4791);
+const unsafe = e2eGuardError(process.env, port);
+if (unsafe) { console.error(unsafe); process.exit(1); }
 const work = process.env.E2E_ROOT ?? path.join(os.tmpdir(), 'crew-e2e-root');
 const db = path.join(os.tmpdir(), 'crew-e2e.db');
 for (const f of [db, `${db}-wal`, `${db}-shm`]) fs.rmSync(f, { force: true });
