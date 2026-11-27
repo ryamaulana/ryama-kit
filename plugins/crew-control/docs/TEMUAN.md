@@ -53,3 +53,10 @@
 - 2026-11-27 | be-kota-ringkas | cityRoutes, recordStartupGap lalu startHeartbeat belum disambung di server.ts (be-perakitan) | sedang
 - 2026-11-27 | be-kota-ringkas | SessionStart di desktop.ts belum memanggil unhideProject, F1 gedung muncul lagi belum terpenuhi di jalur nyata | sedang
 - 2026-11-27 | be-kota-ringkas | GET /api/buildings/:id (410 building_hidden) belum ada | rendah
+- 2026-11-27 | be-run-kendali | Store tanpa baca antre per id: setelah restart id antre yang sudah dimulai terbaca 404 bukan 409 already_started; perlu getter di src/store/kota.ts | rendah
+- 2026-11-27 | be-run-kendali | Conductor.submit menolak gedung yang sudah punya antrean dengan 409 project_busy, tidak disebut kontrak | rendah
+- 2026-11-27 | be-run-kendali | controlRoutes dan Conductor workRoot belum disambung di server.ts (be-perakitan) | sedang
+- 2026-11-27 | be-live | liveRoutes belum didaftarkan di server.ts; batas 10 aliran dihitung di route, /api/live belum ada di regex hook security.ts (be-perakitan) | sedang
+- 2026-11-27 | be-live | Agent sempat salah menulis bukti ke folder utama lalu menghapusnya | rendah
+- 2026-11-27 | ui-sprite-kota | Token --outline dan --text bernilai sama #22303A, peran piksel tamu tercatat outline | rendah
+- 2026-11-27 | ui-sprite-kota | Petak 13-64 dipilih menurut kedekatan; gedung 2x2 bisa saling menutupi atau papan nama bertabrakan, perlu cek di renderer | sedang

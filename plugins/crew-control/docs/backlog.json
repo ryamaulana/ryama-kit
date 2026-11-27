@@ -696,7 +696,7 @@
       "finishedAt": "2026-11-27T19:06:37.671Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "be-perintah"
@@ -733,7 +733,9 @@
       "verify": "node --import tsx --test test/antre-run.test.ts test/stop-run.test.ts test/conductor.test.ts",
       "notes": "[SEC]. Seam stop: item be-pencatatan-gedung memasang registry stop ke desktop.ts.",
       "attempts": 1,
-      "startedAt": "2026-11-27T19:07:19.978Z"
+      "startedAt": "2026-11-27T19:07:19.978Z",
+      "evidence": "node --import tsx --test test/antre-run.test.ts test/stop-run.test.ts test/conductor.test.ts: 22 lulus 0 gagal; tsc bersih; Self-check: LULUS",
+      "finishedAt": "2026-11-27T19:15:38.082Z"
     },
     {
       "status": "todo",
@@ -925,7 +927,7 @@
       "verify": "node --import tsx --test test/city-detail.test.ts"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer"
       ],
@@ -955,7 +957,9 @@
       "done": "GET /api/live (SSE): hello {serverStartedAt}, changed {buildingIds, waiting, city} digabung tiap 250 ms dari event Store, komentar detak 25 dtk, maks 10 aliran per klien (429 too_many_streams), aliran ditutup bersih saat klien putus. Tes dengan Store :memory:.",
       "verify": "node --import tsx --test test/live.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-27T19:07:20.075Z"
+      "startedAt": "2026-11-27T19:07:20.075Z",
+      "evidence": "node --import tsx --test test/live.test.ts: 5 lulus 0 gagal; tsc bersih; Self-check: LULUS",
+      "finishedAt": "2026-11-27T19:15:38.082Z"
     },
     {
       "status": "todo",
@@ -1009,7 +1013,7 @@
       "verify": "node --import tsx --test test/perakitan.test.ts test/server.test.ts"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "token-impor"
@@ -1050,7 +1054,9 @@
       "verify": "npm run sprites && node -e \"const f=require('fs');for(const n of ['kota-dasar-2x.png','kota-peta.json','atlas-2x.png','atlas.json'])if(!f.existsSync('client/public/sprites/'+n))process.exit(1)\"",
       "notes": "Besar karena porting skrip arah B yang sudah disetujui; tidak dipecah lagi: satu seam (generator kota). Siklus waktu dan gerak pemandangan sengaja di luar item ini (item lanjutan diparkir).",
       "attempts": 1,
-      "startedAt": "2026-11-27T19:07:20.183Z"
+      "startedAt": "2026-11-27T19:07:20.183Z",
+      "evidence": "npm run sprites + cek 4 berkas: LULUS (daratan 4000x2640, petak 64, atlas 552x432 18 frame 15 peran); Self-check: LULUS",
+      "finishedAt": "2026-11-27T19:15:38.082Z"
     },
     {
       "status": "todo",
@@ -2535,7 +2541,7 @@
       "origin": "ditambah"
     }
   ],
-  "updatedAt": "2026-11-27T19:07:20.187Z",
+  "updatedAt": "2026-11-27T19:15:38.083Z",
   "milestones": [
     {
       "id": "fondasi",
