@@ -1,0 +1,4 @@
+{ "item": "be-waiting-jawab", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-waiting-jawab/alur.mmd", "caption": "Alur menjawab izin, keputusan, desain dan penjagaan gambar desain." },
+  { "kind": "tests", "path": "docs/bukti/be-waiting-jawab/tes.json", "caption": "7 tes jawab dan gambar desain lulus." }
+]}
