@@ -95,7 +95,7 @@ export function seedDemo(file: string, opts: { transcriptRoot?: string } = {}): 
   s.saveBatch({ id: 'b-cc-1', runId: ccRun.id, milestoneId: `ms-${cc.id}-server`, number: 1, sessionId: 'demo-cc', itemKeys: ['server-4'], commitHash: null, commitError: null, startedAt: at(22), endedAt: null, tokens: tk(300, 12_000, 600_000, 41_700) });
   sess(ccRun, 'demo-cc', 'batch', 22, null, tk(300, 12_000, 600_000, 41_700), 'b-cc-1');
   s.saveActivity({ id: 'demo-act-cc-be', runId: ccRun.id, sessionId: 'demo-cc', agent: 'be', inTeam: true, itemKey: 'server-4', round: 1, status: 'running', startedAt: at(10), endedAt: null, modelUsed: 'sonnet', toolCount: 5, files: [], tokens: tk(50, 2000, 100_000, 8000) });
-  const ev = 'docs/mockups/arah-b/bukti-contoh';
+  const ev = 'docs/bukti/arah-b-lengkapi';
   const evDir = path.join(ROOT, ev);
   for (const f of fs.existsSync(evDir) ? fs.readdirSync(evDir).filter((x) => x.endsWith('.png')).sort() : []) {
     const rel = `${ev}/${f}`;
