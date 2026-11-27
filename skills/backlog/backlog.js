@@ -516,6 +516,17 @@ switch (cmd) {
       return { fase: m.id || '-', jenis: m.kind || '-', item: xs.length, total: union(xs), rata: xs.length ? sum(xs) / xs.length : 0, rentang: span(xs), par: union(xs) ? sum(xs) / union(xs) : 0, maks: maxPar(xs), tambahan: add, ulang: all.filter((i) => (i.attempts || 1) > 1).length, parkir: all.filter((i) => i.status === 'parked').length };
     }).filter((r) => r.item || r.tambahan || r.parkir);
     const tot = union(its), agen = sum(its), allLive = db.items.filter((i) => inMs(i, msL) && i.status !== 'rejected');
+    const depth = (() => { const b = byId(db); const d = (i, n = 1) => { const p = b[i.fixOf]; return p && p.fixOf ? d(p, n + 1) : n; }; return Math.max(0, ...allLive.filter((i) => i.fixOf).map((i) => d(i))); })();
+    if (flags.json) {
+      const bf = allLive.filter((i) => ['be', 'fe'].includes(i.agent));
+      console.log(JSON.stringify({
+        velocity: { item: its.length, rata: its.length ? agen / its.length : 0, total: tot, rentang: span(its), paralel: tot ? agen / tot : 0, maks: maxPar(its), waktuAgent: agen },
+        fase: rows,
+        mutu: { originTerisi: allLive.filter((i) => i.origin).length, itemAktif: allLive.length, beFeDenganVerify: bf.filter((i) => i.verify).length, beFe: bf.length, denganFiles: allLive.filter((i) => (i.files || []).length).length,
+          diulang: allLive.filter((i) => (i.attempts || 1) > 1).length, gagalTerbuka: allLive.filter((i) => i.status === 'failed').length, diparkir: allLive.filter((i) => i.status === 'parked').length,
+          ditolak: db.items.filter((i) => inMs(i, msL) && i.status === 'rejected').length, rantaiPerbaikan: depth },
+      }, null, 2)); break;
+    }
     const out = [];
     out.push('## Performance Metrics (format STATE.md GSD)', '', '**Velocity:**',
       `- Total item selesai (GSD: plans completed): ${its.length}`,
