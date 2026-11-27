@@ -1,0 +1,5 @@
+flowchart LR
+  E[Event pesan/status] --> F[fire: dedupe kunci]
+  F --> P[payload: title=Butuh kamu + gedung, body=gedung + jenis]
+  P --> S[PushSender]
+  T[teks pesan / alasan] -.tidak masuk.-> P
