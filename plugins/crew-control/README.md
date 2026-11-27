@@ -6,15 +6,21 @@ Dashboard lokal untuk menjalankan dan memantau tim agent Claude Code. Berjalan d
 
 Node.js >= 22.13, npm 10, Git, Claude Code CLI >= 2.1.314 (sudah login), plugin `fullstack-dev` dan `ui-designer-kit` terpasang. Tailscale hanya bila ingin membuka dari HP.
 
-## 1. Pasang dan jalankan di laptop
+## 1. Run locally
+
+Alat: Node >= 22.13 (lihat `.nvmrc`), npm 10+, CLI `claude` di PATH (atau `CREW_CLAUDE_BIN`), Windows; Tailscale hanya untuk HP.
 
 ```
 npm ci
-npm run build
-npm start
+npm run sprites
+npm run dev        # server 127.0.0.1:4780 (watch) + Vite 127.0.0.1:5173
 ```
 
-Buka http://127.0.0.1:4780/. Database dibuat otomatis di `data/crew.db`. Port 4777 milik Flow Viewer; Crew Control memakai 4780.
+Untuk dev, isi `CREW_ALLOWED_ORIGINS=http://127.0.0.1:5173` di `.env`. Vite meneruskan `/api` dan `/hook` ke 4780.
+
+Produksi lokal: `npm run build` (menulis `client/dist`) lalu `npm start`, buka http://127.0.0.1:4780/. Database dibuat otomatis; data ada di `CREW_DATA_HOME` (bawaan `~/.claude/crew-control/`). Port 4777 milik Flow Viewer.
+
+Tes: `npm test`, `npm run typecheck`. Data contoh: `npm run seed`, lalu `CREW_DB=data/demo.db npm start`.
 
 ## 2. Isi `.env`
 

@@ -5,12 +5,13 @@
   "type": "module",
   "description": "Crew Control: server irisan tipis (harness claude, SSE, Chat)",
   "scripts": {
-    "dev": "concurrently -k -n server,web \"node --env-file-if-exists=.env --import tsx --watch src/main.ts\" \"vite web\"",
-    "build": "vite build web",
+    "dev": "concurrently -k -n server,client \"node --env-file-if-exists=.env --import tsx --watch src/main.ts\" \"vite client\"",
+    "build": "vite build client",
     "start": "node --env-file-if-exists=.env --import tsx src/main.ts",
     "seed": "node --import tsx src/seed.ts",
     "test": "node --import tsx --test test/*.test.ts",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p web"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p client && tsc --noEmit -p web",
+    "sprites": "node scripts/sprites/index.cjs"
   },
   "dependencies": {
     "@fastify/static": "10.1.10",
@@ -36,5 +37,8 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "6.4.5"
+  },
+  "engines": {
+    "node": ">=22.13"
   }
 }
