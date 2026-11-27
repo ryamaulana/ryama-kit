@@ -1,0 +1,3 @@
+{ "item": "ui-sprite-ruangan", "entries": [
+  { "kind": "image", "path": "client/public/sprites/atlas-5x.png", "caption": "Atlas isi ruangan 5x: perabot, 5 pose penghuni (diam dan sibuk), tamu, bendera, jendela laut, fasad lantai kuning/merah/mati." }
+]}
