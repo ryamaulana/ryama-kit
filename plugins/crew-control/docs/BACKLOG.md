@@ -2,15 +2,20 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 15/60 selesai** · berjalan 0 · siap 8 · menunggu 37 · gagal 0
+**Progres: 15/60 selesai** · berjalan 3 · siap 5 · menunggu 37 · gagal 0
 
-## Siap dikerjakan
+## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | be-waiting-jawab | be | Menjawab izin, keputusan, dan persetujuan desain dari laptop atau HP, termasuk gambar desainnya, dengan aman | be | high/m |
 | be-energi-laporan | be | Laporan energi per fase dan per lantai dengan angka yang sama persis dengan laporan backlog | be | high/m |
 | be-pengaturan-push | be | Notifikasi HP: tombol uji kirim dan penolakan alamat langganan yang tidak aman | be | high/s |
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
 | be-perintah | be | Saran perintah plugin saat mengetik "/" dan penolakan perintah khusus terminal | be | high/m |
 | be-kota-ringkas | be | Daftar semua gedung di kota dengan lampu, tanda masalah, meter, dan hapus dari kota | be | high/m |
 | be-live | be | Tampilan ikut berubah dalam <= 3 detik lewat satu aliran kabar global | be | high/s |

@@ -506,7 +506,7 @@
       "finishedAt": "2026-11-27T18:51:41.003Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "be-waiting-daftar"
@@ -539,7 +539,9 @@
       ],
       "done": "answer menyalurkan ke Harness.answer atau DesktopSessions.answer (<= 3 dtk di tes); 409 already_answered, 410 expired, 400 rule_not_allowed bila always untuk kategori berisiko; Setuju/Ubah+catatan diterjemahkan ke jawaban pertanyaan yang sama; gambar hanya PNG ber-magic-bytes <= 10 MB di dalam realpath <gedung>/docs/desain/ekspor/, indeks n dari server, header image/png + nosniff. Tes traversal (.., symlink, nama dari klien) ditolak.",
       "verify": "node --import tsx --test test/waiting-jawab.test.ts",
-      "notes": "[SEC]. Diperiksa cyber di fase Pengujian."
+      "notes": "[SEC]. Diperiksa cyber di fase Pengujian.",
+      "attempts": 1,
+      "startedAt": "2026-11-27T18:52:24.541Z"
     },
     {
       "status": "done",
@@ -581,7 +583,7 @@
       "finishedAt": "2026-11-27T18:51:41.003Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "be-energi-meter",
@@ -613,10 +615,12 @@
         "test/energy-laporan.test.ts"
       ],
       "done": "GET /api/buildings/:id/energy?run=&compare= memuat angka dari backlog.js laporan --json (cache per mtime backlog.json), token per fase dan per lantai (terbesar ditandai), porsi orkestrator dan kerja ulang, run pembanding, patokan GSD null; tanpa backlog -> hasBacklog false; CLI gagal -> 422 report_unavailable. Tes: angka sama dengan keluaran CLI pada fixture.",
-      "verify": "node --import tsx --test test/energy-laporan.test.ts"
+      "verify": "node --import tsx --test test/energy-laporan.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-27T18:52:24.669Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer"
       ],
@@ -645,7 +649,9 @@
         "test/push-test-route.test.ts"
       ],
       "done": "POST /api/push/test mengirim satu notifikasi uji (202) atau 409 no_subscription; endpoint langganan selain https: ditolak 400; push hanya berisi judul + nama gedung + jenis; tes lama push dan notifier tetap hijau.",
-      "verify": "node --import tsx --test test/push-test-route.test.ts test/notifier.test.ts test/push-pwa.test.ts test/webpush.test.ts"
+      "verify": "node --import tsx --test test/push-test-route.test.ts test/notifier.test.ts test/push-pwa.test.ts test/webpush.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-27T18:52:24.796Z"
     },
     {
       "status": "todo",
@@ -2453,7 +2459,7 @@
       "finishedAt": "2026-11-27T18:41:35.193Z"
     }
   ],
-  "updatedAt": "2026-11-27T18:51:41.007Z",
+  "updatedAt": "2026-11-27T18:52:24.801Z",
   "milestones": [
     {
       "id": "fondasi",
