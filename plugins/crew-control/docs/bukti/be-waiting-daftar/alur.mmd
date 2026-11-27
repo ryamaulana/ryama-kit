@@ -1,0 +1,13 @@
+flowchart TD
+  H[Pesan Harness] --> S[(Store messages)]
+  D[Pesan DesktopSessions] --> S
+  S --> V{visibility}
+  V -->|pending + run hidup| M[menunggu]
+  V -->|pending + run mati / dibatalkan sistem| E[kedaluwarsa]
+  V -->|dijawab / dijawab di terminal / ditutup| X[disembunyikan]
+  M --> C{classify}
+  E --> C
+  C -->|permission| I[izin]
+  C -->|Gerbang desain + Ekspor di dalam proyek| G[desain]
+  C -->|pertanyaan lain| K[keputusan]
+  E -->|POST dismiss| X
