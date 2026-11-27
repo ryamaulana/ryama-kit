@@ -1,0 +1,9 @@
+flowchart LR
+  E1[skill-call] --> V[kunjungan tamu: lantai agent atau lobi]
+  E2[skill-done] --> X[tamu pergi]
+  E3[agent-stop] --> X
+  E3 --> A[baca file agent: skills]
+  A --> F[cari SKILL.md: plugin lalu home]
+  F --> P{teks pembuka ada di transkrip?}
+  P -- ya --> R[penghuni +1 termuat]
+  P -- tidak --> N[tidak dicatat]
