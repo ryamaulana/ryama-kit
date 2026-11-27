@@ -32,7 +32,8 @@ test('pesan pending memicu sekali; disimpan ulang tidak mengirim lagi; payload s
   store.saveMessage(msg('a1', 'agent', null)); store.saveMessage(msg('o1', 'owner', 'sent')); store.saveMessage(msg('s1', 'system', null));
   await n.idle();
   assert.equal(sent.length, 4);
-  assert.deepEqual(sent[0], { title: 'Butuh kamu · Toko', body: 'Pilih warna?', url: '/proyek/p1?m=m-question', tag: 'msg:m-question', resolve: false });
+  for (const p of sent) assert.ok(!JSON.stringify(p).includes('Pilih warna?'), 'teks pesan bocor');
+  assert.deepEqual(sent[0], { title: 'Butuh kamu · Toko', body: 'Toko · Pertanyaan', url: '/proyek/p1?m=m-question', tag: 'msg:m-question', resolve: false });
   n.stop();
 });
 
@@ -58,7 +59,8 @@ test('status run: ready_review/failed/disconnected/limit_paused memicu; done/run
   store.saveRun(run('disconnected', 'Putus'));
   store.saveRun(run('limit_paused', 'Batas'));
   await n.idle();
-  assert.deepEqual(sent.map((p) => p.body), ['Run ready_review', 'Gagal tes', 'Putus', 'Batas']);
+  assert.deepEqual(sent.map((p) => p.body), ['Toko · Siap ditinjau', 'Toko · Gagal', 'Toko · Terputus', 'Toko · Batas tercapai']);
+  for (const p of sent) assert.ok(!/Gagal tes|"Putus"|"Batas"/.test(JSON.stringify(p)), 'alasan bocor');
   assert.equal(sent[0].url, '/proyek/p1');
   n.stop();
 });
