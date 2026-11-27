@@ -16,7 +16,11 @@ export const defaultRoot = () => path.join(os.homedir(), '.claude', 'projects');
 const SESSION_ID = /^[A-Za-z0-9][A-Za-z0-9-]{0,99}$/;
 const zero = (): Tokens => ({ input: 0, output: 0, cacheRead: 0, cacheWrite: 0 });
 const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
-export const itemOf = (s: unknown): string | null => /\bITEM\s+([a-z0-9][a-z0-9-]*)/.exec(String(s ?? ''))?.[1] ?? null;
+// "ITEM <id>" di prompt, atau worktree `.wt/<id>/` yang disebut prompt; selain itu null = "tanpa item".
+export const itemOf = (s: unknown): string | null => {
+  const t = String(s ?? '');
+  return /\bITEM\s+([a-z0-9][a-z0-9-]*)/.exec(t)?.[1] ?? /[\\/]\.wt[\\/]([a-z0-9][a-z0-9-]*)[\\/]/.exec(t)?.[1] ?? null;
+};
 
 interface Turn { u: Record<string, unknown>; model: string; t: string }
 interface FileState {

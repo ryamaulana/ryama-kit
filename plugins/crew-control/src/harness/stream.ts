@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { ToolEvent } from '../contract/index.js';
 import type { ActivityRow } from '../store/types.js';
+import { itemOf } from '../transcripts.js';
 
 export const QuestionsInput = z.object({
   questions: z.array(z.object({
@@ -49,7 +50,7 @@ export function createActivityTracker(o: { runId: string; sessionId: string; tea
     const agent = String(subagentType ?? 'general-purpose').split(':').pop()!; // "fullstack-dev:be" -> "be"
     const round = (rounds.get(agent) ?? 0) + 1;
     rounds.set(agent, round);
-    const item = typeof prompt === 'string' ? /^\s*ITEM\s+(\S+)/.exec(prompt)?.[1] ?? null : null;
+    const item = itemOf(prompt);
     const a: ActivityRow = {
       id, runId: o.runId, sessionId: o.sessionId, agent, inTeam: o.teamAgents?.includes(agent) ?? false, itemKey: item, round,
       status: 'running', startedAt: nowIso(), endedAt: null, modelUsed: null, toolCount: 0, files: [], tokens: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
