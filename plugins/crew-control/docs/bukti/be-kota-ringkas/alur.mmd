@@ -1,0 +1,10 @@
+flowchart LR
+  P[projects tanpa hidden_at] --> S[summarize per gedung]
+  R[runs + agent_activity] --> S
+  W[waiting.list] --> S
+  G[run_gaps] --> S
+  E[runEnergy meter] --> S
+  S --> C[GET /api/city: totals + BuildingSummary]
+  D[DELETE /api/buildings/:id] -->|run aktif| X[409 run_active]
+  D -->|aman| H[hidden_at diisi, 204]
+  HB[startHeartbeat 30 dtk] --> RG[recordStartupGap: run desktop terbuka -> run_gaps]

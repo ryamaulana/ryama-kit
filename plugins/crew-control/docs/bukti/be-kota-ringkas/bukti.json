@@ -1,0 +1,1 @@
+{"item":"be-kota-ringkas","entries":[{"kind":"mermaid","path":"docs/bukti/be-kota-ringkas/alur.mmd","caption":"Alur data GET /api/city, hapus dari kota, dan data bolong."},{"kind":"tests","path":"docs/bukti/be-kota-ringkas/tes.json","caption":"9 tes ringkasan kota dan data bolong lulus."}]}

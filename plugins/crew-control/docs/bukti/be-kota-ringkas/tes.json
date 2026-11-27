@@ -1,0 +1,1 @@
+{"passed":9,"failed":0,"command":"node --import tsx --test test/city-ringkas.test.ts test/gaps.test.ts","files":["test/city-ringkas.test.ts","test/gaps.test.ts"]}
