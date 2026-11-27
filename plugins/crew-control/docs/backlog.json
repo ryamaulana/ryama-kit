@@ -109,7 +109,7 @@
       "finishedAt": "2026-11-27T18:20:18.456Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F1",
@@ -146,7 +146,9 @@
         "test/contract-kota-energi.test.ts"
       ],
       "done": "Skema zod strict untuk City, BuildingSummary, Floor, Meter, RunBrief, Building, BuildingDetail, EnergyReport, Settings, LiveEvent persis bagian 6; konstanta TERMINAL_ONLY_COMMANDS, ENERGY_DEFAULTS (2040000, 20), WASTE_FACTOR 1.2, INACTIVE_DAYS 7, FLOOR_STATUS_LABEL. Tes: contoh sah lolos, contoh dengan kolom asing atau batas dilanggar ditolak.",
-      "verify": "node --import tsx --test test/contract-kota-energi.test.ts"
+      "verify": "node --import tsx --test test/contract-kota-energi.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-27T18:20:31.746Z"
     },
     {
       "status": "todo",
@@ -189,7 +191,7 @@
       "verify": "node --import tsx --test test/contract-tunggu-kendali.test.ts test/contract.test.ts"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F1",
@@ -220,10 +222,12 @@
       ],
       "done": "Migrasi aditif sesuai bagian 5 (projects kind/plot UNIQUE/hidden_at; messages agent/design; agent_activity transcript_path/agent_type; tabel residents, guest_visits, run_gaps, run_queue; kunci settings energi dan heartbeat) dan method Store untuk tiap tabel baru (nomor petak bebas terkecil, sembunyikan/munculkan gedung, tambah muatan skill, kunjungan tamu mulai/selesai, rentang bolong, antre FIFO). DB lama lolos migrasi tanpa kehilangan data.",
       "verify": "node --import tsx --test test/store-kota.test.ts test/store.test.ts",
-      "notes": "Method yang dibutuhkan modul lain tetapi belum ada: modul itu menambah berkas query sendiri di foldernya, bukan mengubah src/store/index.ts."
+      "notes": "Method yang dibutuhkan modul lain tetapi belum ada: modul itu menambah berkas query sendiri di foldernya, bukan mengubah src/store/index.ts.",
+      "attempts": 1,
+      "startedAt": "2026-11-27T18:20:31.845Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "kerangka-klien"
       ],
@@ -256,7 +260,9 @@
         "client/public/font"
       ],
       "done": "tokens.css identik dengan docs/design-tokens.css; Tiny5 dan Rubik di-host di client/public/font dengan @font-face (tanpa CDN); base.css memuat reset, fokus cincin tinta 3 px + celah pasir 2 px, teks tajam, image-rendering pixelated untuk kanvas. Tanpa nilai warna di luar token.",
-      "verify": "node -e \"const f=require('fs');if(f.readFileSync('docs/design-tokens.css','utf8')!==f.readFileSync('client/src/ui/styles/tokens.css','utf8'))process.exit(1)\""
+      "verify": "node -e \"const f=require('fs');if(f.readFileSync('docs/design-tokens.css','utf8')!==f.readFileSync('client/src/ui/styles/tokens.css','utf8'))process.exit(1)\"",
+      "attempts": 1,
+      "startedAt": "2026-11-27T18:20:31.938Z"
     },
     {
       "status": "todo",
@@ -2384,7 +2390,7 @@
       "origin": "asli"
     }
   ],
-  "updatedAt": "2026-11-27T18:20:18.459Z",
+  "updatedAt": "2026-11-27T18:20:31.941Z",
   "milestones": [
     {
       "id": "fondasi",
