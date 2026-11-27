@@ -2,15 +2,20 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 24/62 selesai** · berjalan 0 · siap 5 · menunggu 33 · gagal 0
+**Progres: 24/62 selesai** · berjalan 3 · siap 2 · menunggu 33 · gagal 0
 
-## Siap dikerjakan
+## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | be-pencatatan-gedung | be | Gedung muncul sendiri untuk tiap folder sesi Claude Code, dengan tipe, nomor petak, dan pemanggilan agent yang tercatat per item | be | high/m |
 | ui-sprite-ruangan | ui | Gambar isi ruangan lantai dari dalam: meja, penghuni, tamu, bendera, jendela, dan fasad lantai lain | ui-designer (sonnet) | high/m |
 | ui-parts-dasar | ui | Komponen dasar tampilan: tombol, lencana, meter energi 3 bata, papan angka, pilihan, kotak perintah, jendela konfirmasi | ui-designer (sonnet) | high/m |
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
 | fe-render-dasar | fe | Mesin gambar kota: proyeksi isometrik, kamera geser dan perbesar, deteksi klik, atlas gambar, dan penghenti animasi | fe | high/m |
 | keputusan-kontrak-phaseenergy | keputusan | Keputusan arsitek: kolom laporan energi per fase (waktu total, rata-rata per item, paralel, tambahan, ulang, porsi orkestrator/kerja ulang) sesuai UX 6.4 | architect | mid/s |
 
