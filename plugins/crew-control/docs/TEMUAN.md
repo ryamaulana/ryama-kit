@@ -60,3 +60,10 @@
 - 2026-11-27 | be-live | Agent sempat salah menulis bukti ke folder utama lalu menghapusnya | rendah
 - 2026-11-27 | ui-sprite-kota | Token --outline dan --text bernilai sama #22303A, peran piksel tamu tercatat outline | rendah
 - 2026-11-27 | ui-sprite-kota | Petak 13-64 dipilih menurut kedekatan; gedung 2x2 bisa saling menutupi atau papan nama bertabrakan, perlu cek di renderer | sedang
+- 2026-11-27 | be-pencatatan-gedung | SubagentStart asli Claude Code mungkin tanpa prompt, item bisa null saat start; perlu uji payload nyata | sedang
+- 2026-11-27 | be-pencatatan-gedung | transcript_path dan agent_type belum tersimpan: perlu item kecil tambah transcriptPath/agentType di ActivityRow (src/store/types.ts) dan upsertActivity/toActivity (src/store/queries3.ts), lalu desktop.ts subagentStart mengisi | sedang
+- 2026-11-27 | be-pencatatan-gedung | server.ts ~baris 90 new DesktopSessions harus meneruskan stops: conductor.stops (be-perakitan) | sedang
+- 2026-11-27 | ui-sprite-ruangan | Gerak sibuk kecil (3 px), renderer perlu bergantian sibuk-1/sibuk-2 sekitar 400 ms | rendah
+- 2026-11-27 | ui-parts-dasar | Page Komponen (semua varian state berdampingan) belum ada, perlu item yang merender komponen | sedang
+- 2026-11-27 | ui-parts-dasar | Sudut tangga 4 px 9-slice belum dibuat | rendah
+- 2026-11-27 | ui-parts-dasar | tokens.css di client/src/ui/styles salinan design-tokens.css, jaga sinkron | rendah

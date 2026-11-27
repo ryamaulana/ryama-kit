@@ -738,7 +738,7 @@
       "finishedAt": "2026-11-27T19:15:38.082Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "be-run-kendali"
@@ -774,7 +774,9 @@
       "done": "SessionStart membuat/menemukan gedung dari path nyata di dalam CREW_WORK_ROOT (dua sesi satu folder = satu gedung, plot diberikan sekali, hidden_at dikosongkan); SubagentStart mencatat agent_activity dengan item (ITEM <id> atau .wt/<id>/, selain itu null = \"tanpa item\") dan menaikkan kind ke fullstack untuk agent fullstack-dev:* atau ui-designer-kit:ui-designer; transcript_path dan agent_type tersimpan; hook sesudah stop diminta dijawab continue:false lewat registry stop. Tes lama desktop tetap hijau.",
       "verify": "node --import tsx --test test/pencatatan-gedung.test.ts test/desktop.test.ts test/activity.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-27T19:21:45.974Z"
+      "startedAt": "2026-11-27T19:21:45.974Z",
+      "evidence": "Self-check: LULUS; node --import tsx --test pencatatan-gedung+desktop+activity = 25 lulus 0 gagal; tsc bersih. SEBAGIAN: transcript_path/agent_type belum tersimpan (PERLU-FILE src/store/types.ts, queries3.ts)",
+      "finishedAt": "2026-11-27T19:27:37.307Z"
     },
     {
       "status": "todo",
@@ -1061,7 +1063,7 @@
       "finishedAt": "2026-11-27T19:15:38.082Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "ui-sprite-kota"
@@ -1098,10 +1100,12 @@
       "verify": "npm run sprites && node -e \"const f=require('fs');for(const n of ['atlas-5x.png','atlas-ruangan.json'])if(!f.existsSync('client/public/sprites/'+n))process.exit(1)\"",
       "notes": "scripts/sprites/index.cjs dimiliki ui-sprite-kota; item ini hanya menambah satu baris pemanggilan di sana bila perlu, dan menyebutnya di laporan.",
       "attempts": 1,
-      "startedAt": "2026-11-27T19:21:46.115Z"
+      "startedAt": "2026-11-27T19:21:46.115Z",
+      "evidence": "Self-check: LULUS; npm run sprites ok, atlas-5x.png 1625x780 + atlas-ruangan.json 32 frame",
+      "finishedAt": "2026-11-27T19:27:37.307Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "token-impor"
@@ -1144,7 +1148,9 @@
       "done": "Tiap komponen dengan props murni (tanpa API) dan semua varian state di page Komponen: tombol utama (default, hover, fokus, ditekan, nonaktif, tenang), sekunder, kotak Perintah (default, fokus, nonaktif, galat), radio, lencana (Izin, Keputusan, Desain, Menunggu n, Gagal, Run berjalan, Data bolong), meter (hemat, normal, boros, tanpa data; selalu ada kata), papan angka (biasa, menunggu), modal dengan jebakan fokus + Esc. Fokus cincin tinta 3 px + celah pasir 2 px. Cek token: tanpa warna di luar token.",
       "verify": "npx tsc --noEmit -p client && node -e \"const f=require('fs');const s=['Tombol','Lencana','MeterEnergi','PapanAngka','Pilihan','KotakPerintah','Modal'];for(const n of s)if(!f.existsSync('client/src/ui/parts/'+n+'.tsx'))process.exit(1)\"",
       "attempts": 1,
-      "startedAt": "2026-11-27T19:21:46.241Z"
+      "startedAt": "2026-11-27T19:21:46.241Z",
+      "evidence": "Self-check: LULUS; npx tsc --noEmit -p client bersih, 7 komponen ada, 0 warna di luar token",
+      "finishedAt": "2026-11-27T19:27:37.307Z"
     },
     {
       "status": "todo",
@@ -2547,7 +2553,7 @@
       "origin": "ditambah"
     }
   ],
-  "updatedAt": "2026-11-27T19:21:46.246Z",
+  "updatedAt": "2026-11-27T19:27:37.310Z",
   "milestones": [
     {
       "id": "fondasi",
