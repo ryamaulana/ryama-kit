@@ -393,7 +393,7 @@
       "finishedAt": "2026-11-27T18:41:35.193Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "be-keamanan-akses"
@@ -423,7 +423,9 @@
       "done": "Rute /hook/desktop dan /hook/:token dipindah ke plugin src/routes/hook.ts; diterima hanya bila peer loopback, Host loopback, tanpa header Tailscale-User-Login, dan X-Crew-Hook: 1; batas laju per session_id; batas tahanan izin serentak tetap. Tes: tiap syarat dilanggar -> 403/429, hook sah tetap 200.",
       "verify": "node --import tsx --test test/security-hook.test.ts test/desktop.test.ts test/desktop-guard.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-27T18:46:06.092Z"
+      "startedAt": "2026-11-27T18:46:06.092Z",
+      "evidence": "security-hook+desktop+desktop-guard tests: 21 lulus 0 gagal; tsc bersih; Self-check: LULUS",
+      "finishedAt": "2026-11-27T18:51:41.003Z"
     },
     {
       "status": "done",
@@ -465,7 +467,7 @@
       "finishedAt": "2026-11-27T18:41:35.193Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "pra-gerbang-desain"
@@ -499,7 +501,9 @@
       "done": "GET /api/waiting?building= menggabungkan pesan Harness dan DesktopSessions, mengklasifikasi izin/keputusan/desain (judul \"Gerbang desain\" + baris Ekspor), menyertakan lantai peminta, memindahkan ke expired bila sesi mati, menyembunyikan yang sudah dijawab di terminal; POST /api/waiting/:id/dismiss (409 not_expired). Pertanyaan tanpa konvensi tetap tampil sebagai keputusan.",
       "verify": "node --import tsx --test test/waiting-daftar.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-27T18:46:06.149Z"
+      "startedAt": "2026-11-27T18:46:06.149Z",
+      "evidence": "node --import tsx --test test/waiting-daftar.test.ts: 4 lulus 0 gagal; Self-check: LULUS; docs/bukti/be-waiting-daftar/bukti.json",
+      "finishedAt": "2026-11-27T18:51:41.003Z"
     },
     {
       "status": "todo",
@@ -538,7 +542,7 @@
       "notes": "[SEC]. Diperiksa cyber di fase Pengujian."
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer"
       ],
@@ -572,7 +576,9 @@
       "verify": "node --import tsx --test test/energy-meter.test.ts test/settings-energi.test.ts test/settings-api.test.ts",
       "notes": "Opus: perhitungan yang menentukan status yang dibaca pemilik.",
       "attempts": 1,
-      "startedAt": "2026-11-27T18:46:06.202Z"
+      "startedAt": "2026-11-27T18:46:06.202Z",
+      "evidence": "energy-meter+settings-energi+settings-api tests: 18 lulus 0 gagal; tsc bersih; Self-check: LULUS; docs/bukti/be-energi-meter/bukti.json",
+      "finishedAt": "2026-11-27T18:51:41.003Z"
     },
     {
       "status": "todo",
@@ -2447,7 +2453,7 @@
       "finishedAt": "2026-11-27T18:41:35.193Z"
     }
   ],
-  "updatedAt": "2026-11-27T18:46:06.204Z",
+  "updatedAt": "2026-11-27T18:51:41.007Z",
   "milestones": [
     {
       "id": "fondasi",

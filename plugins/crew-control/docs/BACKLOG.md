@@ -2,22 +2,17 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 12/60 selesai** · berjalan 3 · siap 5 · menunggu 40 · gagal 0
-
-## Berjalan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| be-keamanan-hook | be | Hook Claude Code hanya diterima dari laptop sendiri dan dibatasi per sesi | be | high/m |
-| be-waiting-daftar | be | Daftar hal yang butuh kamu dari semua gedung: izin, keputusan, persetujuan desain, dan yang kedaluwarsa | be | high/m |
-| be-energi-meter | be | Meter energi hemat/normal/boros dan ambang yang bisa diubah di Pengaturan | be (opus) | high/m |
+**Progres: 15/60 selesai** · berjalan 0 · siap 8 · menunggu 37 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
+| be-waiting-jawab | be | Menjawab izin, keputusan, dan persetujuan desain dari laptop atau HP, termasuk gambar desainnya, dengan aman | be | high/m |
+| be-energi-laporan | be | Laporan energi per fase dan per lantai dengan angka yang sama persis dengan laporan backlog | be | high/m |
 | be-pengaturan-push | be | Notifikasi HP: tombol uji kirim dan penolakan alamat langganan yang tidak aman | be | high/s |
 | be-perintah | be | Saran perintah plugin saat mengetik "/" dan penolakan perintah khusus terminal | be | high/m |
+| be-kota-ringkas | be | Daftar semua gedung di kota dengan lampu, tanda masalah, meter, dan hapus dari kota | be | high/m |
 | be-live | be | Tampilan ikut berubah dalam <= 3 detik lewat satu aliran kabar global | be | high/s |
 | ui-sprite-kota | ui | Gambar kota air isometrik: daratan, jalan, kanal, gedung, jendela, bendera, dan peta kecil (satu waktu tetap, pemandangan diam) | ui-designer (sonnet) | high/l |
 | ui-parts-dasar | ui | Komponen dasar tampilan: tombol, lencana, meter energi 3 bata, papan angka, pilihan, kotak perintah, jendela konfirmasi | ui-designer (sonnet) | high/m |
@@ -26,15 +21,12 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| be-waiting-jawab | Menjawab izin, keputusan, dan persetujuan desain dari laptop atau HP, termasuk gambar desainnya, dengan aman | be-waiting-daftar |
-| be-energi-laporan | Laporan energi per fase dan per lantai dengan angka yang sama persis dengan laporan backlog | be-energi-meter |
 | be-run-kendali | Mulai, antre, dan hentikan run dari gedung dengan aturan izin yang sama seperti sebelumnya | be-perintah |
 | be-pencatatan-gedung | Gedung muncul sendiri untuk tiap folder sesi Claude Code, dengan tipe, nomor petak, dan pemanggilan agent yang tercatat per item | be-run-kendali |
-| be-pencatatan-skill-pesan | Skill yang dimuat atau dipanggil dan permintaan izin/keputusan tercatat lengkap dengan lantai peminta | be-pencatatan-gedung, be-waiting-daftar |
-| be-kota-ringkas | Daftar semua gedung di kota dengan lampu, tanda masalah, meter, dan hapus dari kota | be-energi-meter, be-waiting-daftar |
+| be-pencatatan-skill-pesan | Skill yang dimuat atau dipanggil dan permintaan izin/keputusan tercatat lengkap dengan lantai peminta | be-pencatatan-gedung |
 | be-gedung | Isi satu gedung: lantai per agent dengan status, penghuni, tamu, fase berjalan, dan tombol Mulai/Hapus beserta alasannya | be-kota-ringkas, be-perintah, be-run-kendali, be-pencatatan-gedung |
 | be-detail | Detail gedung: sesi, pemanggilan agent, item per fase, kejadian, dan angka yang sama dengan sumbernya | be-gedung, be-energi-laporan |
-| be-perakitan | Semua bagian server dirakit: rute baru terpasang, penanda data bolong menyala, tampilan baru disajikan | be-keamanan-hook, be-waiting-jawab, be-energi-laporan, be-pengaturan-push, be-pencatatan-skill-pesan, be-detail, be-live, be-run-kendali, be-kota-ringkas, be-gedung, be-perintah |
+| be-perakitan | Semua bagian server dirakit: rute baru terpasang, penanda data bolong menyala, tampilan baru disajikan | be-waiting-jawab, be-energi-laporan, be-pengaturan-push, be-pencatatan-skill-pesan, be-detail, be-live, be-run-kendali, be-kota-ringkas, be-gedung, be-perintah |
 | ui-sprite-ruangan | Gambar isi ruangan lantai dari dalam: meja, penghuni, tamu, bendera, jendela, dan fasad lantai lain | ui-sprite-kota |
 | ui-parts-khusus | Komponen khusus tampilan: tombol lift, item Butuh kamu, papan nama gedung, baris gedung HP, tab bawah, catatan Ubah | ui-parts-dasar |
 | ui-kota | Layar Kota (laptop dan HP): angka ringkas, kanvas kota dengan papan nama, peta kecil, Perbesar/Perkecil, dan daftar gedung di HP | ui-parts-khusus, ui-sprite-kota |
@@ -55,7 +47,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | fe-kota | Layar Kota hidup: kota dari data nyata, geser/perbesar yang diingat, peta kecil, daftar HP, dan masuk gedung | fe-render-kota, fe-butuh-kamu, ui-kota-audit, be-kota-ringkas |
 | fe-gedung | Layar Gedung hidup: masuk ke lantai, Lift, penghuni dan tamu, jawab dan kendali run di panel, Esc berlapis kembali ke kota | fe-render-ruangan, fe-butuh-kamu, fe-kendali-run, ui-gedung-audit, be-gedung |
 | fe-detail-energi | Layar Detail gedung dan Laporan energi hidup dengan angka dari server | fe-fondasi-app, be-detail, be-energi-laporan, ui-detail-gedung, ui-laporan-energi |
-| fe-pengaturan-akses | Layar Pengaturan dan Akses ditolak yang sungguhan, menggantikan halaman jalur tipis | fe-butuh-kamu, be-pengaturan-push, be-energi-meter, ui-pengaturan-akses |
+| fe-pengaturan-akses | Layar Pengaturan dan Akses ditolak yang sungguhan, menggantikan halaman jalur tipis | fe-butuh-kamu, be-pengaturan-push, ui-pengaturan-akses |
 | cp-daftar-tailscale | Isi daftar login Tailscale milikmu di laptop supaya HP bisa membuka Crew Control | fe-pengaturan-akses |
 | fe-pembersihan-klien-lama | Tampilan lama dan tes lamanya dihapus setelah semua layar baru berfungsi | fe-kota, fe-gedung, fe-detail-energi, fe-pengaturan-akses |
 | be-pembersihan-rute-lama | Rute server yang hanya dipakai tampilan lama dihapus dan keamanan gaya halaman diperketat | fe-pembersihan-klien-lama, be-perakitan |
@@ -81,7 +73,10 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | tracer | Jalur tipis ujung ke ujung: halaman Pengaturan di tampilan baru membaca batas run dan ambang energi dari server dan database | settings-api.test.ts 2 lulus 0 gagal; tsc client bersih; vite build berhasil; server port 47911: curl /pengaturan -> index.html #root, curl /api/settings -> Settings JSON (2040000, 20, maxRuns 1). Self-check: LULUS |
 | be-lokasi-data | Satu lokasi data untuk semua cara menyalakan server, dan tes otomatis dilarang menyentuh data asli | node --import tsx --test test/paths.test.ts test/seed.test.ts = 5 lulus 0 gagal; tsc bersih; node --check hooks/start-server.cjs ok; Self-check: LULUS; docs/bukti/be-lokasi-data/bukti.json |
 | be-keamanan-akses | Akses hanya dari laptop sendiri atau HP dengan login Tailscale terdaftar; situs lain tidak bisa mengirim aksi | verify 19 lulus 0 gagal; test/server.test.ts 19 lulus 0 gagal; 3 baris tes lama diperbarui dengan persetujuan pemilik (security.test.ts:47-50, security-low.test.ts:27, server.test.ts:74); Self-check: LULUS |
+| be-keamanan-hook | Hook Claude Code hanya diterima dari laptop sendiri dan dibatasi per sesi | security-hook+desktop+desktop-guard tests: 21 lulus 0 gagal; tsc bersih; Self-check: LULUS |
 | be-skills | Penghuni tetap dan tamu tiap lantai: hanya skill yang terbukti termuat yang tercatat | node --import tsx --test test/skills.test.ts: 4 lulus 0 gagal; tsc 0 galat; Self-check: LULUS |
+| be-waiting-daftar | Daftar hal yang butuh kamu dari semua gedung: izin, keputusan, persetujuan desain, dan yang kedaluwarsa | node --import tsx --test test/waiting-daftar.test.ts: 4 lulus 0 gagal; Self-check: LULUS; docs/bukti/be-waiting-daftar/bukti.json |
+| be-energi-meter | Meter energi hemat/normal/boros dan ambang yang bisa diubah di Pengaturan | energy-meter+settings-energi+settings-api tests: 18 lulus 0 gagal; tsc bersih; Self-check: LULUS; docs/bukti/be-energi-meter/bukti.json |
 | perbaikan-seed-v5 | Perbaiki data contoh demo agar sesuai skema versi 5 | seed path bukti diganti ke docs/bukti/arah-b-lengkapi; test/seed.test.ts lulus 1 gagal 0; typecheck bersih; Self-check: LULUS |
 
 ## Ide / nanti (diparkir, belum dikerjakan)

@@ -29,3 +29,10 @@
 - 2026-11-27 | be-skills | ledger skill hanya di memori, hilang saat restart (tidak ada tabel di ARCHITECTURE) | rendah
 - 2026-11-27 | be-skills | pemetaan hook ke SkillEvent (PreToolUse/PostToolUse Skill, SubagentStop) belum ada di server | sedang
 - 2026-11-27 | be-lokasi-data | README.md dan .env.example masih menyebut lokasi lama (data/server.log, CREW_DB tanpa CREW_DATA_HOME) | rendah
+- 2026-11-27 | be-keamanan-hook | test/desktop-guard.test.ts bergantung pada batas total global per menit, jadi batas itu dipertahankan di samping batas per sesi | rendah
+- 2026-11-27 | be-keamanan-hook | docs/bukti/be-keamanan-hook/bukti.json belum dibuat (di luar daftar File) | rendah
+- 2026-11-27 | be-waiting-daftar | waitingRoutes belum didaftarkan di src/server.ts (app.register(waitingRoutes, { store })), rute belum aktif di server jalan | sedang
+- 2026-11-27 | be-waiting-daftar | Message.design ada di kontrak tetapi tidak ada penulis di src/ | rendah
+- 2026-11-27 | be-waiting-daftar | status dismissed disimpan di settings key waiting.dismissed (maks 500 id) dan pemindaian dibatasi 500 run terbaru | rendah
+- 2026-11-27 | be-energi-meter | parse() di src/server.ts tidak diekspor, validasi disalin di src/routes/settings.ts | rendah
+- 2026-11-27 | be-energi-meter | countTokens tidak menghitung cacheRead, totalTokens meter tanpa cache read; pastikan sesuai maksud F5 token run | sedang
