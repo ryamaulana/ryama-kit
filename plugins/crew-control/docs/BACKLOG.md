@@ -2,22 +2,19 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 3/59 selesai** · berjalan 3 · siap 0 · menunggu 53 · gagal 0
+**Progres: 6/59 selesai** · berjalan 0 · siap 1 · menunggu 52 · gagal 0
 
-## Berjalan
+## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| kontrak-kota-energi | be | Kontrak data kota, gedung, energi, pengaturan, dan aliran langsung (skema bersama server dan tampilan) | be | high/m |
-| skema-db | be | Tempat menyimpan data baru: tipe gedung, nomor petak, penghuni, tamu, data bolong, antrean run | be | high/m |
-| token-impor | ui | Warna, huruf, dan gaya dasar dari desain yang disetujui dipasang di tampilan baru | ui-designer (sonnet) | high/s |
+| kontrak-tunggu-kendali | be | Kontrak data kotak tunggu, perintah, mulai run, dan kode galat baru (skema bersama) | be | high/m |
 
 ## Menunggu dependensi
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| kontrak-tunggu-kendali | Kontrak data kotak tunggu, perintah, mulai run, dan kode galat baru (skema bersama) | kontrak-kota-energi |
-| tracer | Jalur tipis ujung ke ujung: halaman Pengaturan di tampilan baru membaca batas run dan ambang energi dari server dan database | kontrak-tunggu-kendali, skema-db, token-impor |
+| tracer | Jalur tipis ujung ke ujung: halaman Pengaturan di tampilan baru membaca batas run dan ambang energi dari server dan database | kontrak-tunggu-kendali |
 | be-lokasi-data | Satu lokasi data untuk semua cara menyalakan server, dan tes otomatis dilarang menyentuh data asli | tracer |
 | be-keamanan-akses | Akses hanya dari laptop sendiri atau HP dengan login Tailscale terdaftar; situs lain tidak bisa mengirim aksi | tracer |
 | be-keamanan-hook | Hook Claude Code hanya diterima dari laptop sendiri dan dibatasi per sesi | tracer, be-keamanan-akses |
@@ -36,9 +33,9 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | be-detail | Detail gedung: sesi, pemanggilan agent, item per fase, kejadian, dan angka yang sama dengan sumbernya | tracer, be-gedung, be-energi-laporan |
 | be-live | Tampilan ikut berubah dalam <= 3 detik lewat satu aliran kabar global | tracer |
 | be-perakitan | Semua bagian server dirakit: rute baru terpasang, penanda data bolong menyala, tampilan baru disajikan | tracer, be-lokasi-data, be-keamanan-hook, be-waiting-jawab, be-energi-laporan, be-pengaturan-push, be-pencatatan-skill-pesan, be-detail, be-live, be-run-kendali, be-kota-ringkas, be-gedung, be-perintah |
-| ui-sprite-kota | Gambar kota air isometrik: daratan, jalan, kanal, gedung, jendela, bendera, dan peta kecil (satu waktu tetap, pemandangan diam) | tracer, token-impor |
+| ui-sprite-kota | Gambar kota air isometrik: daratan, jalan, kanal, gedung, jendela, bendera, dan peta kecil (satu waktu tetap, pemandangan diam) | tracer |
 | ui-sprite-ruangan | Gambar isi ruangan lantai dari dalam: meja, penghuni, tamu, bendera, jendela, dan fasad lantai lain | tracer, ui-sprite-kota |
-| ui-parts-dasar | Komponen dasar tampilan: tombol, lencana, meter energi 3 bata, papan angka, pilihan, kotak perintah, jendela konfirmasi | tracer, token-impor |
+| ui-parts-dasar | Komponen dasar tampilan: tombol, lencana, meter energi 3 bata, papan angka, pilihan, kotak perintah, jendela konfirmasi | tracer |
 | ui-parts-khusus | Komponen khusus tampilan: tombol lift, item Butuh kamu, papan nama gedung, baris gedung HP, tab bawah, catatan Ubah | tracer, ui-parts-dasar |
 | ui-kota | Layar Kota (laptop dan HP): angka ringkas, kanvas kota dengan papan nama, peta kecil, Perbesar/Perkecil, dan daftar gedung di HP | tracer, ui-parts-khusus, ui-sprite-kota |
 | ui-kota-audit | Layar Kota: periksa dengan konteks bersih terhadap desain yang disetujui lalu perbaiki selisihnya | tracer, ui-kota |
@@ -77,6 +74,9 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | pra-gerbang-desain | Persetujuan desain dari HP: judul pertanyaan "Gerbang desain" dan path ekspor di perintah gerbang 1 dan gerbang 2 | grep verifikasi lulus; lofi.md dan ui-direction.md berjudul Gerbang desain dengan baris Ekspor: docs/desain/ekspor/<folder>/. Self-check: LULUS |
 | pra-laporan-json | Laporan metrik fase bisa keluar sebagai angka mentah (backlog.js laporan --json) supaya laporan energi sama persis | laporan --json valid (velocity, fase, mutu); teks lama tidak berubah; SKILL.md diperbarui. Self-check: LULUS |
 | kerangka-klien | Kerangka tampilan baru (folder client) dan cara menjalankan di laptop: satu perintah untuk dev dan build | npx tsc --noEmit -p client && npx vite build client lulus; client/dist berisi index.html + assets. Self-check: LULUS |
+| kontrak-kota-energi | Kontrak data kota, gedung, energi, pengaturan, dan aliran langsung (skema bersama server dan tampilan) | node --import tsx --test test/contract-kota-energi.test.ts: 11 lulus 0 gagal; docs/bukti/kontrak-kota-energi/bukti.json. Self-check: LULUS |
+| skema-db | Tempat menyimpan data baru: tipe gedung, nomor petak, penghuni, tamu, data bolong, antrean run | node --import tsx --test test/store-kota.test.ts test/store.test.ts: 19 lulus 0 gagal; arsip-lengkap.test.ts lulus; docs/bukti/skema-db/bukti.json. Self-check: LULUS |
+| token-impor | Warna, huruf, dan gaya dasar dari desain yang disetujui dipasang di tampilan baru | tokens.css identik docs/design-tokens.css (verify lulus); fonts.css + base.css + font lokal di client/public/font. Self-check: LULUS |
 
 ## Ide / nanti (diparkir, belum dikerjakan)
 

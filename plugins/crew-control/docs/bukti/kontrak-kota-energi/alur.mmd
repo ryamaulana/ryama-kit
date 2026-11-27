@@ -1,0 +1,7 @@
+flowchart LR
+  common[common.ts] --> energy[energy.ts: Meter, PhaseEnergy]
+  energy --> city[city.ts: RunBrief, Floor, BuildingSummary, City, Building, BuildingDetail, EnergyReport]
+  settings[settings.ts] --> index
+  live[live.ts: LiveEvent] --> index
+  constants[constants.ts] --> index
+  city --> index[server + klien @contract]

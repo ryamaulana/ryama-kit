@@ -1,0 +1,4 @@
+{ "item": "skema-db", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/skema-db/skema.mmd", "caption": "Struktur kolom dan tabel baru migrasi v5" },
+  { "kind": "tests", "path": "docs/bukti/skema-db/tes.json", "caption": "Tes store dan store-kota lulus" }
+]}

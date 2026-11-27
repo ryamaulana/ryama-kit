@@ -15,3 +15,9 @@ export interface ActivityRow { id: string; runId: string; sessionId: string; age
 export interface RuleRow { id: string; projectId: string; tool: string; pattern: string | null; createdFrom: string | null; createdAt: string; revokedAt: string | null }
 export interface PushSubRow { endpoint: string; keys: Record<string, string>; label: string; createdAt: string; lastOkAt: string | null; failures: number }
 export interface NotificationRow { key: string; runId: string; kind: string; sentAt: string; resolvedAt: string | null }
+/** Kolom kota pada projects (ARCHITECTURE 5); dibaca/ditulis lewat src/store/kota.ts. */
+export interface ProjectCity { kind: 'fullstack' | 'lobi'; plot: number | null; hiddenAt: string | null }
+export interface ResidentRow { projectId: string; agent: string; skill: string; loadCount: number; lastLoadedAt: string | null }
+export interface GuestVisitRow { id: string; projectId: string; activityId: string | null; agent: string; skill: string; startedAt: string; endedAt: string | null }
+export interface RunGapRow { id: string; projectId: string; runId: string | null; fromAt: string; toAt: string }
+export interface RunQueueRow { id: string; projectId: string; prompt: string; model: string | null; createdAt: string; startedRunId: string | null; cancelledAt: string | null }

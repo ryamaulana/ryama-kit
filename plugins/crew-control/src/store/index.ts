@@ -9,6 +9,8 @@ import { migrate } from './migrations.js';
 import * as q from './queries.js';
 import * as q2 from './queries2.js';
 import * as q3 from './queries3.js';
+import * as k from './kota.js';
+import type { GuestVisitRow, ProjectCity, ResidentRow, RunGapRow, RunQueueRow } from './types.js';
 import { archiveTokens, selectRunMeta, type RunArchive } from './archive.js';
 import type { ActivityRow, BatchRow, EvidenceRow, ItemRow, NotificationRow, PushSubRow, RuleRow, MilestoneRow, ProjectRow, RunMeta, SessionRow } from './types.js';
 export type * from './types.js';
@@ -75,6 +77,32 @@ export class Store {
   listBatches(runId: string): BatchRow[] { return q2.selectBatches(this.db, runId); }
   saveItem(i: ItemRow): void { q2.upsertItem(this.db, i); }
   listItems(projectId: string): ItemRow[] { return q2.selectItems(this.db, projectId); }
+
+  // Kota (ARCHITECTURE 5)
+  projectCity(id: string): ProjectCity | undefined { return k.selectCity(this.db, id); }
+  /** Nomor petak bebas terkecil; tetap sekali diberikan, walau gedung disembunyikan. */
+  assignPlot(projectId: string): number | undefined { return k.assignPlot(this.db, projectId); }
+  hideProject(id: string, at = new Date().toISOString()): void { k.hideProject(this.db, id, at); }
+  unhideProject(id: string): void { k.unhideProject(this.db, id); }
+  markFullstack(id: string): void { k.markFullstack(this.db, id); }
+  addResidentLoad(projectId: string, agent: string, skill: string, at = new Date().toISOString()): void { k.addResidentLoad(this.db, projectId, agent, skill, at); }
+  listResidents(projectId: string): ResidentRow[] { return k.selectResidents(this.db, projectId); }
+  startGuestVisit(v: Omit<GuestVisitRow, 'endedAt'>): void { k.startVisit(this.db, v); }
+  endGuestVisit(id: string, at = new Date().toISOString()): boolean { return k.endVisit(this.db, id, at); }
+  listGuestVisits(projectId: string, openOnly = false): GuestVisitRow[] { return k.selectVisits(this.db, projectId, openOnly); }
+  addRunGap(g: RunGapRow): void { k.insertGap(this.db, g); }
+  listRunGaps(projectId: string): RunGapRow[] { return k.selectGaps(this.db, projectId); }
+  enqueueRun(q: Pick<RunQueueRow, 'id' | 'projectId' | 'prompt' | 'model' | 'createdAt'>): void { k.enqueue(this.db, q); }
+  /** Antrean menunggu, terlama dulu (FIFO). */
+  listQueuedRuns(projectId?: string): RunQueueRow[] { return k.selectWaiting(this.db, projectId); }
+  markQueuedStarted(id: string, runId: string): boolean { return k.markQueueStarted(this.db, id, runId); }
+  cancelQueuedRun(id: string, at = new Date().toISOString()): boolean { return k.cancelQueued(this.db, id, at); }
+  getEnergyThresholds(): { cacheReadPerItem: number; orchestratorShare: number } {
+    const n = (key: string, d: number) => { const raw = this.getSetting(key); const v = Number(raw); return raw !== undefined && Number.isFinite(v) ? v : d; };
+    return { cacheReadPerItem: n('energy.cache_read_per_item', 2040000), orchestratorShare: n('energy.orchestrator_share', 20) };
+  }
+  setHeartbeat(at = new Date().toISOString()): void { this.setSetting('server.heartbeat_at', at); }
+  getHeartbeat(): string | undefined { return this.getSetting('server.heartbeat_at'); }
 
   saveMessage(m: Message | MessageV2): void {
     q.upsertMessage(this.db, m);

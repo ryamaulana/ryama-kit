@@ -1,0 +1,12 @@
+erDiagram
+  projects ||--o{ residents : "project_id"
+  projects ||--o{ guest_visits : "project_id"
+  projects ||--o{ run_gaps : "project_id"
+  projects ||--o{ run_queue : "project_id"
+  projects { text kind "lobi|fullstack" int plot "UNIQUE" text hidden_at }
+  messages { text agent text design }
+  agent_activity { text transcript_path text agent_type }
+  residents { text agent text skill int load_count }
+  guest_visits { text activity_id text ended_at }
+  run_gaps { text from_at text to_at }
+  run_queue { text prompt text started_run_id text cancelled_at }

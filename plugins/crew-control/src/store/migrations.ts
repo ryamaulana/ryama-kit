@@ -75,4 +75,31 @@ export function migrate(db: DatabaseSync): void {
       COMMIT;
     `);
   }
+  if (v < 5) {
+    // Aditif (ARCHITECTURE 5): kolom baru berisi bawaan untuk baris lama; plot UNIQUE lewat indeks (SQLite tak bisa ADD COLUMN UNIQUE).
+    // Kolom ditambah hanya bila belum ada (aman diulang, mis. DB yang sebagian termigrasi).
+    const addCol = (t: string, c: string, def: string) => {
+      if (!(db.prepare(`PRAGMA table_info(${t})`).all() as { name: string }[]).some((x) => x.name === c)) db.exec(`ALTER TABLE ${t} ADD COLUMN ${c} ${def}`);
+    };
+    addCol('projects', 'kind', "TEXT NOT NULL DEFAULT 'lobi'");
+    addCol('projects', 'plot', 'INTEGER');
+    addCol('projects', 'hidden_at', 'TEXT');
+    addCol('messages', 'agent', 'TEXT');
+    addCol('messages', 'design', 'TEXT');
+    addCol('agent_activity', 'transcript_path', 'TEXT');
+    addCol('agent_activity', 'agent_type', 'TEXT');
+    db.exec(`
+      BEGIN;
+      CREATE UNIQUE INDEX IF NOT EXISTS projects_plot ON projects(plot);
+      CREATE TABLE IF NOT EXISTS residents (project_id TEXT NOT NULL, agent TEXT NOT NULL, skill TEXT NOT NULL, load_count INTEGER NOT NULL DEFAULT 0, last_loaded_at TEXT, PRIMARY KEY (project_id, agent, skill));
+      CREATE TABLE IF NOT EXISTS guest_visits (id TEXT PRIMARY KEY, project_id TEXT NOT NULL, activity_id TEXT, agent TEXT NOT NULL, skill TEXT NOT NULL, started_at TEXT NOT NULL, ended_at TEXT);
+      CREATE INDEX IF NOT EXISTS guest_visits_project ON guest_visits(project_id, started_at);
+      CREATE TABLE IF NOT EXISTS run_gaps (id TEXT PRIMARY KEY, project_id TEXT NOT NULL, run_id TEXT, from_at TEXT NOT NULL, to_at TEXT NOT NULL);
+      CREATE INDEX IF NOT EXISTS run_gaps_project ON run_gaps(project_id, from_at);
+      CREATE TABLE IF NOT EXISTS run_queue (id TEXT PRIMARY KEY, project_id TEXT NOT NULL, prompt TEXT NOT NULL, model TEXT, created_at TEXT NOT NULL, started_run_id TEXT, cancelled_at TEXT);
+      CREATE INDEX IF NOT EXISTS run_queue_project ON run_queue(project_id, created_at);
+      PRAGMA user_version = 5;
+      COMMIT;
+    `);
+  }
 }
