@@ -1,0 +1,6 @@
+flowchart TD
+  A[POST /api/push/test] --> B{badan kosong?}
+  B -- tidak --> X[400]
+  B -- ya --> C{ada langganan hidup?}
+  C -- tidak --> Y[409 no_subscription]
+  C -- ya --> D[kirim judul + nama gedung ke tiap langganan] --> Z[202]

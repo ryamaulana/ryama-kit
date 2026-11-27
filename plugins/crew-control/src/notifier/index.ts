@@ -13,26 +13,30 @@ const PENDING_KINDS = new Set(['question', 'permission', 'milestone', 'decision'
 const RUN_TRIGGERS = new Set(['ready_review', 'failed', 'disconnected', 'limit_paused']);
 const cut = (s: string, n = 120) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
 
+/** Kirim ke semua langganan hidup; kembalikan jumlah yang dicoba. Galat mengubah failures (404/410 = mati). */
+export async function deliver(store: Store, sender: PushSender, payload: PushPayload): Promise<number> {
+  let tried = 0;
+  for (const sub of store.listPushSubs()) {
+    if (sub.failures >= DEAD) continue;
+    tried++;
+    let timer: NodeJS.Timeout | undefined;
+    try {
+      await Promise.race([
+        sender.send(sub, payload),
+        new Promise((_, rej) => { timer = setTimeout(() => rej(new Error('timeout')), SEND_TIMEOUT_MS); }),
+      ]);
+      if (sub.failures) store.savePushSub({ ...sub, failures: 0, lastOkAt: new Date().toISOString() });
+    } catch (err) {
+      const code = (err as { statusCode?: number }).statusCode;
+      store.savePushSub({ ...sub, failures: code === 404 || code === 410 ? DEAD : sub.failures + 1 });
+    } finally { clearTimeout(timer); }
+  }
+  return tried;
+}
+
 export function startNotifier(store: Store, sender: PushSender): { stop(): void; idle(): Promise<void> } {
   const rounds = new Map<string, number>(); // runId -> reviewRound terakhir dari event milestone
-  const tasks = new Set<Promise<void>>();
-
-  async function deliver(payload: PushPayload): Promise<void> {
-    for (const sub of store.listPushSubs()) {
-      if (sub.failures >= DEAD) continue;
-      let timer: NodeJS.Timeout | undefined;
-      try {
-        await Promise.race([
-          sender.send(sub, payload),
-          new Promise((_, rej) => { timer = setTimeout(() => rej(new Error('timeout')), SEND_TIMEOUT_MS); }),
-        ]);
-        if (sub.failures) store.savePushSub({ ...sub, failures: 0, lastOkAt: new Date().toISOString() });
-      } catch (err) {
-        const code = (err as { statusCode?: number }).statusCode;
-        store.savePushSub({ ...sub, failures: code === 404 || code === 410 ? DEAD : sub.failures + 1 });
-      } finally { clearTimeout(timer); }
-    }
-  }
+  const tasks = new Set<Promise<unknown>>();
 
   function payload(runId: string, key: string, body: string, msgId: string | null, resolve: boolean): PushPayload {
     const projectName = store.getRun(runId)?.projectName ?? '';
@@ -42,18 +46,18 @@ export function startNotifier(store: Store, sender: PushSender): { stop(): void;
       url: `/proyek/${encodeURIComponent(pid)}` + (msgId ? `?m=${encodeURIComponent(msgId)}` : ''),
     };
   }
-  function track(p: Promise<void>): void { tasks.add(p); void p.finally(() => tasks.delete(p)); }
+  function track(p: Promise<unknown>): void { tasks.add(p); void p.finally(() => tasks.delete(p)); }
 
   /** Catat kunci; kirim hanya bila baru. */
   function fire(e: RunEvent, key: string, kind: string, body: string, msgId: string | null): void {
     if (!store.saveNotification({ key, runId: e.runId, kind, sentAt: e.at, resolvedAt: null })) return;
-    track(deliver(payload(e.runId, key, body, msgId, false)));
+    track(deliver(store, sender, payload(e.runId, key, body, msgId, false)));
   }
   function resolveKey(e: RunEvent, key: string, msgId: string): void {
     const n = store.getNotification(key);
     if (!n || n.resolvedAt) return;
     store.saveNotification({ ...n, resolvedAt: e.at });
-    track(deliver(payload(e.runId, key, 'Sudah dijawab', msgId, true)));
+    track(deliver(store, sender, payload(e.runId, key, 'Sudah dijawab', msgId, true)));
   }
 
   const off = store.subscribeAll((e) => {
