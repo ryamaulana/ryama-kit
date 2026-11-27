@@ -1,0 +1,4 @@
+{ "item": "be-energi-meter", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-energi-meter/alur.mmd", "caption": "Alur rumus meter energi dari sesi, aktivitas, dan item sampai status terburuk, dengan ambang dari Pengaturan." },
+  { "kind": "tests", "path": "docs/bukti/be-energi-meter/tes.json", "caption": "Tes meter energi (batas ambang, 1,2x, tanpa item) dan PUT ambang energi lulus." }
+]}
