@@ -1,0 +1,4 @@
+{ "item": "be-energi-laporan", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-energi-laporan/alur.mmd", "caption": "Alur GET energy dari validasi sampai EnergyReport, termasuk cache laporan dan galat." },
+  { "kind": "tests", "path": "docs/bukti/be-energi-laporan/tes.json", "caption": "Tujuh tes laporan energi lulus, angka fase dicocokkan dengan keluaran CLI." }
+]}
