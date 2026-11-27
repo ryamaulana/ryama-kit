@@ -2,15 +2,20 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 21/62 selesai** · berjalan 0 · siap 5 · menunggu 36 · gagal 0
+**Progres: 21/62 selesai** · berjalan 3 · siap 2 · menunggu 36 · gagal 0
 
-## Siap dikerjakan
+## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | be-run-kendali | be | Mulai, antre, dan hentikan run dari gedung dengan aturan izin yang sama seperti sebelumnya | be | high/m |
 | be-live | be | Tampilan ikut berubah dalam <= 3 detik lewat satu aliran kabar global | be | high/s |
 | ui-sprite-kota | ui | Gambar kota air isometrik: daratan, jalan, kanal, gedung, jendela, bendera, dan peta kecil (satu waktu tetap, pemandangan diam) | ui-designer (sonnet) | high/l |
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
 | ui-parts-dasar | ui | Komponen dasar tampilan: tombol, lencana, meter energi 3 bata, papan angka, pilihan, kotak perintah, jendela konfirmasi | ui-designer (sonnet) | high/m |
 | keputusan-kontrak-phaseenergy | keputusan | Keputusan arsitek: kolom laporan energi per fase (waktu total, rata-rata per item, paralel, tambahan, ulang, porsi orkestrator/kerja ulang) sesuai UX 6.4 | architect | mid/s |
 

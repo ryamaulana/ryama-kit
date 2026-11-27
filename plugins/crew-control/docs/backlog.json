@@ -696,7 +696,7 @@
       "finishedAt": "2026-11-27T19:06:37.671Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "be-perintah"
@@ -731,7 +731,9 @@
       ],
       "done": "POST /api/buildings/:id/runs (201 dengan resumeCommand \"claude --resume <id>\", 202 antre FIFO bila CREW_MAX_RUNS penuh, mulai otomatis saat slot kosong, DELETE /api/queue/:id); prompt diteruskan sebagai satu argumen tanpa shell, folder dari id gedung di dalam CREW_WORK_ROOT; stop: run Crew Control mati langsung, sesi terminal ditandai berhenti lewat registry src/conductor/stop.ts (dipakai desktop.ts); aturan policy.ts sama untuk run dari HP. Tes antre, batalkan, stop, perintah terminal ditolak.",
       "verify": "node --import tsx --test test/antre-run.test.ts test/stop-run.test.ts test/conductor.test.ts",
-      "notes": "[SEC]. Seam stop: item be-pencatatan-gedung memasang registry stop ke desktop.ts."
+      "notes": "[SEC]. Seam stop: item be-pencatatan-gedung memasang registry stop ke desktop.ts.",
+      "attempts": 1,
+      "startedAt": "2026-11-27T19:07:19.978Z"
     },
     {
       "status": "todo",
@@ -923,7 +925,7 @@
       "verify": "node --import tsx --test test/city-detail.test.ts"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer"
       ],
@@ -951,7 +953,9 @@
         "test/live.test.ts"
       ],
       "done": "GET /api/live (SSE): hello {serverStartedAt}, changed {buildingIds, waiting, city} digabung tiap 250 ms dari event Store, komentar detak 25 dtk, maks 10 aliran per klien (429 too_many_streams), aliran ditutup bersih saat klien putus. Tes dengan Store :memory:.",
-      "verify": "node --import tsx --test test/live.test.ts"
+      "verify": "node --import tsx --test test/live.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-27T19:07:20.075Z"
     },
     {
       "status": "todo",
@@ -1005,7 +1009,7 @@
       "verify": "node --import tsx --test test/perakitan.test.ts test/server.test.ts"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "token-impor"
@@ -1044,7 +1048,9 @@
       ],
       "done": "`npm run sprites` menghasilkan kota-dasar-2x.png (daratan diam siang = warna asli token, pemandangan pudar tanpa garis tinta, tanpa waktu lain), kota-peta.json (64 petak berurutan + ukuran daratan), atlas-2x.png + atlas.json (gedung per status: lampu aktif/diam/mati, jendela kuning/merah, asap boros, bendera, papan) dengan peran warna disimpan di atlas.json. Warna hanya dari docs/design-tokens.css.",
       "verify": "npm run sprites && node -e \"const f=require('fs');for(const n of ['kota-dasar-2x.png','kota-peta.json','atlas-2x.png','atlas.json'])if(!f.existsSync('client/public/sprites/'+n))process.exit(1)\"",
-      "notes": "Besar karena porting skrip arah B yang sudah disetujui; tidak dipecah lagi: satu seam (generator kota). Siklus waktu dan gerak pemandangan sengaja di luar item ini (item lanjutan diparkir)."
+      "notes": "Besar karena porting skrip arah B yang sudah disetujui; tidak dipecah lagi: satu seam (generator kota). Siklus waktu dan gerak pemandangan sengaja di luar item ini (item lanjutan diparkir).",
+      "attempts": 1,
+      "startedAt": "2026-11-27T19:07:20.183Z"
     },
     {
       "status": "todo",
@@ -2529,7 +2535,7 @@
       "origin": "ditambah"
     }
   ],
-  "updatedAt": "2026-11-27T19:06:37.674Z",
+  "updatedAt": "2026-11-27T19:07:20.187Z",
   "milestones": [
     {
       "id": "fondasi",
