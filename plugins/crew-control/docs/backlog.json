@@ -1876,7 +1876,7 @@
       "finishedAt": "2026-11-28T12:08:47.890Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "fe-fondasi-app",
@@ -1913,10 +1913,12 @@
         "test/client-kendali-run.test.ts"
       ],
       "done": "Kotak Perintah terisi commandDraft; mengetik \"/\" menampilkan saran dari /api/commands; Mulai (201 -> tampilkan \"claude --resume <id>\" + Salin; 202 -> \"Antre: n dari m run berjalan\" + Batalkan); 400 terminal_only_command menampilkan pesan server; Hentikan lewat modal, \"Belum berhenti. Coba lagi.\" bila > 5 dtk; Mulai dan Hapus nonaktif dengan alasan dari canStart/canDelete.",
-      "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-kendali-run.test.ts"
+      "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-kendali-run.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-28T12:09:06.504Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "fe-render-kota",
@@ -1958,7 +1960,9 @@
         "test/client-kota.test.ts"
       ],
       "done": "Kota mengambil /api/city dan memperbaruinya saat live (gedung baru <= 5 dtk); klik gedung/baris = navigate /gedung/:id (lantai peminta lewat tanda); kamera disimpan di sessionStorage per kunjungan dan localStorage terakhir, dipulihkan saat kembali dengan fokus ke tombol gedung tadi; Perbesar/Perkecil dan peta kecil; HP memakai daftar urut-hp + pita; tab Butuh kamu membuka laci; kanvas berhenti saat tab tersembunyi.",
-      "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-kota.test.ts"
+      "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-kota.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-28T12:09:06.632Z"
     },
     {
       "status": "todo",
@@ -2005,7 +2009,7 @@
       "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-gedung.test.ts"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "fe-fondasi-app",
@@ -2043,7 +2047,9 @@
         "test/client-detail-energi.test.ts"
       ],
       "done": "Kedua layar membaca endpoint masing-masing, pilihan run/pembanding/fase memperbarui query, fase terboros jadi bawaan, lantai di laporan membuka Detail tersaring, backlogError dan 422 report_unavailable menampilkan keadaan galat/kosong, tanpa geser horizontal di 375.",
-      "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-detail-energi.test.ts"
+      "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-detail-energi.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-28T12:09:06.777Z"
     },
     {
       "status": "todo",
@@ -2849,7 +2855,7 @@
       "finishedAt": "2026-11-28T11:32:30.260Z"
     }
   ],
-  "updatedAt": "2026-11-28T12:08:47.893Z",
+  "updatedAt": "2026-11-28T12:09:06.781Z",
   "milestones": [
     {
       "id": "fondasi",

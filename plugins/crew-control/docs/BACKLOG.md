@@ -2,15 +2,20 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 53/69 selesai** · berjalan 0 · siap 4 · menunggu 12 · gagal 0
+**Progres: 53/69 selesai** · berjalan 3 · siap 1 · menunggu 12 · gagal 0
 
-## Siap dikerjakan
+## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | fe-kendali-run | fe | Mulai run dengan saran perintah, antre, hentikan, dan lanjutkan di terminal dari dalam gedung | fe | high/m |
 | fe-kota | fe | Layar Kota hidup: kota dari data nyata, geser/perbesar yang diingat, peta kecil, daftar HP, dan masuk gedung | fe | high/m |
 | fe-detail-energi | fe | Layar Detail gedung dan Laporan energi hidup dengan angka dari server | fe | high/m |
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
 | fe-pengaturan-akses | fe | Layar Pengaturan dan Akses ditolak yang sungguhan, menggantikan halaman jalur tipis | fe | high/m |
 
 ## Menunggu dependensi
