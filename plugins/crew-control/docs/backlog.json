@@ -2593,7 +2593,7 @@
       "title": "Keputusan arsitek: kolom laporan energi per fase (waktu total, rata-rata per item, paralel, tambahan, ulang, porsi orkestrator/kerja ulang) sesuai UX 6.4",
       "type": "keputusan",
       "agent": "architect",
-      "status": "todo",
+      "status": "done",
       "needs": [],
       "criteria": [
         "F5"
@@ -2607,10 +2607,14 @@
       "size": "s",
       "done": "ARCHITECTURE.md bagian kontrak API memuat keputusan: kolom PhaseEnergy ditambah atau UX 6.4 disesuaikan; item be/contract turunan dibuat bila perlu.",
       "milestone": "backend",
-      "origin": "ditambah"
+      "origin": "ditambah",
+      "attempts": 1,
+      "startedAt": "2026-11-28T11:06:14.708Z",
+      "evidence": "Keputusan PhaseEnergy ditulis di docs/ARCHITECTURE.md bagian 6 (baris 132); git diff --stat 1 file; Self-check: LULUS",
+      "finishedAt": "2026-11-28T11:07:26.961Z"
     }
   ],
-  "updatedAt": "2026-11-28T11:05:30.330Z",
+  "updatedAt": "2026-11-28T11:07:26.963Z",
   "milestones": [
     {
       "id": "fondasi",

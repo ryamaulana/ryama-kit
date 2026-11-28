@@ -112,3 +112,4 @@
 - 2026-11-28 | ui-laporan-energi | DESIGN.md hanya satu baris untuk Laporan energi, tanpa rancangan layar terperinci | rendah
 - 2026-11-28 | ui-laporan-energi | ui-critic disarankan untuk layar Laporan energi (layar baru, hierarki baru) | rendah
 - 2026-11-28 | ui-pengaturan-akses | LOFI bilang toast Tersimpan; dibuat baris status karena tidak ada komponen toast di parts | rendah
+- 2026-11-28 | keputusan-kontrak-phaseenergy | Item turunan perlu: contract (PhaseEnergy di src/contract/energy.ts + tes skema), be (isi kolom di src/energy/report.ts + pembagi cache read per item, TEMUAN baris 45), fe (kolom tabel per fase, null jadi —) | sedang
