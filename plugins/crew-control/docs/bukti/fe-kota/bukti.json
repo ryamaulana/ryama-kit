@@ -1,0 +1,1 @@
+{ "item": "fe-kota", "entries": [ { "kind": "tests", "path": "docs/bukti/fe-kota/tes.json", "caption": "Tes logika Kota (pemetaan data, simpanan kamera, peta kecil, posisi papan) lulus 7 dari 7 dan typecheck bersih." } ] }
