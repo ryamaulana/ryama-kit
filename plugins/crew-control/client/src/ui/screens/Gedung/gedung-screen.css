@@ -1,0 +1,48 @@
+/* Layar Gedung (ui-gedung-audit): laptop = bilah + kanvas (remah, Lift, ruangan) + laci 420 yang bergulir sendiri;
+   di bawah 1024 = satu kolom: kepala 56, laci dengan ruangan + Lift disisipkan, tab bawah. Hanya var(--...) dari tokens.css. */
+.gedung { min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); }
+
+/* Bilah atas laptop (pola Kota; judul = nama gedung, remah sudah "Kota › gedung") */
+.gedung__bilah { display: flex; align-items: center; gap: var(--space-16); min-height: var(--topbar-h); padding: 0 var(--space-24); background: var(--surface); border-bottom: var(--stroke) solid var(--outline); }
+.gedung__merek { padding: var(--space-4); font: var(--text-24)/var(--lh-tight) var(--font-display); color: var(--text); background: none; border: 0; }
+.gedung__judul { padding-left: var(--space-16); border-left: var(--stroke) solid var(--border); font: var(--weight-bold) var(--text-16)/var(--lh-body) var(--font-body); }
+.gedung__status { margin-left: auto; font: var(--text-14)/var(--lh-body) var(--font-body); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.gedung__status--putus { color: var(--fail); font-weight: var(--weight-bold); }
+.gedung__jumlah { display: inline-block; margin-left: var(--space-8); padding: 0 var(--space-8); font: var(--weight-bold) var(--text-12)/var(--lh-body) var(--font-body); background: var(--wait); color: var(--on-wait); }
+.gedung__putus { padding: var(--space-8) var(--space-24); font: var(--weight-bold) var(--text-14)/var(--lh-body) var(--font-body); color: var(--fail); background: var(--fail-tint); border-bottom: var(--stroke) solid var(--outline); }
+
+/* Badan: kanvas setinggi layar, laci bergulir sendiri */
+.gedung__badan { display: flex; flex: 1; min-height: 0; height: calc(100dvh - var(--topbar-h)); }
+.gedung__badan > .laci { flex: none; overflow-y: auto; }
+.gedung__kanvas { flex: 1; min-width: 0; overflow-y: auto; display: grid; grid-template-columns: var(--lift-w) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--space-8); row-gap: var(--space-24); align-content: start; padding: var(--space-24) var(--space-8) var(--space-48) var(--space-24); background: var(--sky); }
+.gedung__kepala { grid-column: 1; grid-row: 1; position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--space-12); width: max-content; max-width: calc(var(--lift-w) * 2); }
+.gedung__kiri { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; gap: var(--space-24); }
+.gedung__ruang { grid-column: 2; grid-row: 1 / span 2; }
+
+/* Label fasad di bawah ruangan: tombol pindah lantai, lampu berarti sama dengan Lift */
+.gedung-fasad { position: absolute; transform: translate(-50%, -50%); }
+.gedung-fasad__tombol { display: inline-flex; align-items: center; gap: var(--space-8); min-height: var(--space-24); padding: 0 var(--space-8); white-space: nowrap; background: var(--surface); color: var(--text); font: var(--weight-medium) var(--text-12)/var(--lh-body) var(--font-body); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
+.gedung-fasad__tombol:hover { background: var(--surface-sunk); }
+.gedung-fasad__tombol:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
+.gedung-fasad .lift__lampu { width: var(--space-12); height: var(--space-12); border: 1px solid var(--outline); }
+
+/* Satu kolom (< 1024) */
+.gedung--hp .gedung__kepala-hp { display: flex; align-items: center; gap: var(--space-16); min-height: var(--tabbar-h); padding: 0 var(--space-16); background: var(--surface); border-bottom: var(--stroke) solid var(--outline); }
+.gedung__kembali { display: inline-flex; align-items: center; gap: var(--space-4); min-height: 44px; min-width: 44px; padding: 0; background: none; border: 0; color: var(--text); font: var(--weight-medium) var(--text-14)/var(--lh-body) var(--font-body); text-decoration: underline; text-underline-offset: 3px; }
+.gedung__kembali:hover { color: var(--action); }
+.gedung__panah { border: 5px solid transparent; border-right-color: currentColor; border-left-width: 0; }
+.gedung__nama-hp { min-width: 0; font: var(--text-24)/var(--lh-tight) var(--font-display); overflow-wrap: anywhere; }
+.gedung--hp .gedung__putus { padding: var(--space-8) var(--space-16); }
+.gedung__isi-hp { flex: 1; }
+.gedung--hp .laci { width: 100%; border-left: 0; padding: var(--space-16); }
+/* Nama gedung sudah di kepala 56; Keluar (Esc) tidak ada di HP. */
+.gedung--hp .laci-kepala__baris { display: none; }
+.gedung-sisip { display: flex; flex-direction: column; gap: var(--space-16); }
+/* Ruangan dipotong ke lantai: satuan gambar 60-620 (langit di atas dan fasad di bawah tidak tampil di HP). -8% lebar = 60 satuan dari 760. */
+.gedung-sisip__ruang { aspect-ratio: 76 / 56; overflow: hidden; border: var(--stroke) solid var(--outline); background: var(--sky); }
+.gedung-sisip__ruang > .ruang { margin-top: -8%; }
+.gedung--hp .gedung-lift, .gedung--hp .kartu-penghuni { width: 100%; }
+.gedung--hp .kartu-penghuni__label { display: flex; }
+.gedung .tab-bawah__tab { padding: 0 var(--space-4); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) { .gedung-fasad__tombol { transition: none; } }

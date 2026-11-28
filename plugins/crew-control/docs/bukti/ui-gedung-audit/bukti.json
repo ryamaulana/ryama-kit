@@ -1,0 +1,6 @@
+{ "item": "ui-gedung-audit", "entries": [
+  { "kind": "image", "path": "docs/bukti/ui-gedung-audit/audit-1440.png", "caption": "Gedung 1440: bilah atas, remah dan judul lantai, Lift 12 lantai dan kartu penghuni di kiri, ruangan dengan popover orang dan dua label fasad, laci 420 bergulir sendiri." },
+  { "kind": "image", "path": "docs/bukti/ui-gedung-audit/audit-375.png", "caption": "Gedung 375 satu kolom: kepala Kota dan nama, Butuh kamu, ruangan dipotong ke lantai, kartu penghuni dengan label orang, Lift 12 lantai tanpa geser, angka, Kendali run, tab bawah." },
+  { "kind": "image", "path": "docs/bukti/ui-gedung-audit/gedung-meja-1440.png", "caption": "Gedung 1440 dengan popover meja lantai: agent, status, item, durasi, dan Lihat pemanggilan." },
+  { "kind": "image", "path": "docs/bukti/ui-gedung-audit/gedung-lobi-1440.png", "caption": "Gedung lobi saja: tanpa Lift, ruangan lobi dan laci." }
+]}
