@@ -1,0 +1,191 @@
+[
+  {
+    "viewport": {
+      "w": 375,
+      "h": 812
+    },
+    "counts": {
+      "high": 0,
+      "medium": 2,
+      "low": 3
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        14,
+        16,
+        20,
+        24,
+        32
+      ],
+      "keluargaHuruf": [
+        "Rubik",
+        "Tiny5",
+        "ui-monospace"
+      ],
+      "nilaiSpasi": 10,
+      "spasiDiLuarSkalaPersen": 2,
+      "radius": [
+        2
+      ],
+      "bayangan": 3,
+      "warnaTeks": 7,
+      "tombolSolidDiLayarPertama": 2,
+      "elemenTerkuat": [
+        "span.papan__nilai \"18,4 jt\"",
+        "span.papan__nilai \"7 / 12\"",
+        "span.papan__nilai \"1 j 24 mnt\""
+      ],
+      "tepiKiriTerbanyak": [
+        "34px(50)",
+        "16px(9)",
+        "30px(9)",
+        "206px(6)",
+        "88px(4)",
+        "98px(4)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 5,
+      "jumlahSvg": 0,
+      "warnaAksen": 4,
+      "grupKartuSeragam": 3,
+      "jumlahKartuSeragam": 11,
+      "kandidatFokus": [
+        "span.papan__nilai \"18,4 jt\"",
+        "span.papan__nilai \"7 / 12\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 100,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "warna-aksen",
+        "detail": "4 kelompok warna jenuh (aksen + status); idealnya 1 aksen ditambah warna status"
+      },
+      {
+        "sev": "medium",
+        "rule": "keluarga-huruf",
+        "detail": "3 keluarga huruf (Rubik | Tiny5 | ui-monospace); maksimal 2"
+      },
+      {
+        "sev": "low",
+        "rule": "kartu-seragam",
+        "detail": "3 grup kartu identik (11 kartu); pastikan ada hierarki, bukan template (antislop-ui: Copy-Paste Feature Cards)"
+      },
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: span.papan__nilai \"18,4 jt\" vs span.papan__nilai \"7 / 12\""
+      },
+      {
+        "sev": "low",
+        "rule": "blok-warna",
+        "detail": "100% layar pertama tertutup warna jenuh; pastikan disengaja dan tercatat di DESIGN.md"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "counts": {
+      "high": 0,
+      "medium": 3,
+      "low": 3
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        14,
+        16,
+        20,
+        24,
+        32
+      ],
+      "keluargaHuruf": [
+        "Tiny5",
+        "Rubik",
+        "ui-monospace"
+      ],
+      "nilaiSpasi": 8,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [
+        2
+      ],
+      "bayangan": 3,
+      "warnaTeks": 6,
+      "tombolSolidDiLayarPertama": 4,
+      "elemenTerkuat": [
+        "span.papan__nilai \"18,4 jt\"",
+        "span.papan__nilai \"7 / 12\"",
+        "span.papan__nilai \"1 j 24 mnt\""
+      ],
+      "tepiKiriTerbanyak": [
+        "122px(14)",
+        "106px(13)",
+        "104px(7)",
+        "322px(7)",
+        "438px(7)",
+        "586px(7)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 5,
+      "jumlahSvg": 0,
+      "warnaAksen": 4,
+      "grupKartuSeragam": 2,
+      "jumlahKartuSeragam": 8,
+      "kandidatFokus": [
+        "span.papan__nilai \"18,4 jt\"",
+        "span.papan__nilai \"7 / 12\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 100,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "titik-fokus",
+        "detail": "4 tombol/tautan berlatar solid di layar pertama; terlalu banyak yang berebut perhatian (biasanya 1-2 aksi utama)"
+      },
+      {
+        "sev": "medium",
+        "rule": "warna-aksen",
+        "detail": "4 kelompok warna jenuh (aksen + status); idealnya 1 aksen ditambah warna status"
+      },
+      {
+        "sev": "medium",
+        "rule": "keluarga-huruf",
+        "detail": "3 keluarga huruf (Tiny5 | Rubik | ui-monospace); maksimal 2"
+      },
+      {
+        "sev": "low",
+        "rule": "kartu-seragam",
+        "detail": "2 grup kartu identik (8 kartu); pastikan ada hierarki, bukan template (antislop-ui: Copy-Paste Feature Cards)"
+      },
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: span.papan__nilai \"18,4 jt\" vs span.papan__nilai \"7 / 12\""
+      },
+      {
+        "sev": "low",
+        "rule": "blok-warna",
+        "detail": "100% layar pertama tertutup warna jenuh; pastikan disengaja dan tercatat di DESIGN.md"
+      }
+    ]
+  }
+]

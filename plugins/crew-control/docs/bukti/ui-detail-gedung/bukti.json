@@ -1,0 +1,6 @@
+{ "item": "ui-detail-gedung", "entries": [
+  { "kind": "image", "path": "docs/bukti/ui-detail-gedung/detail-1440.png", "caption": "Detail gedung di 1440 px: kepala, 5 angka, Butuh kamu, backlog per fase, pemanggilan agent, kejadian, sesi lain" },
+  { "kind": "image", "path": "docs/bukti/ui-detail-gedung/detail-375.png", "caption": "Detail gedung di 375 px: angka 2 kolom, tabel menjadi blok bertumpuk tanpa geser" },
+  { "kind": "image", "path": "docs/bukti/ui-detail-gedung/kosong-1440.png", "caption": "Keadaan kosong: tanpa backlog dan tanpa kejadian" },
+  { "kind": "image", "path": "docs/bukti/ui-detail-gedung/galat-1440.png", "caption": "Keadaan galat per bagian dengan Coba lagi, bagian lain tetap tampil" }
+]}
