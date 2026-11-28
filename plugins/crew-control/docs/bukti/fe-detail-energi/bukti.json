@@ -1,0 +1,4 @@
+{ "item": "fe-detail-energi", "entries": [
+  { "kind": "tests", "path": "docs/bukti/fe-detail-energi/tes.json", "caption": "Tipe lolos dan 7 tes pemetaan Detail gedung dan Laporan energi lulus." },
+  { "kind": "summary", "path": "docs/bukti/fe-detail-energi/ringkasan.md", "caption": "Ringkasan cakupan dan alasan screenshot belum ada." }
+]}
