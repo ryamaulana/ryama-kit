@@ -124,3 +124,12 @@
 - 2026-11-28 | fe-render-dasar | Zoom bulat 2..6 dan bentuk HitBuilding adalah asumsi agent, perlu konfirmasi | rendah
 - 2026-11-28 | fe-latar-ruangan-token | renderer ruangan belum ada di client/src dan pratinjau memakai PNG opaque, tepi kotak masih tampak di pratinjau | sedang
 2026-11-28 | gelombang frontend-1 | npm test: 5 tes backend gagal (store, run-detail-api x2, tim-data, desktop-guard): AgentActivity kini membawa agentType/transcriptPath null, tes lama mengharapkan tanpa kolom; src tidak berubah oleh gelombang ini (kontrak sudah di SERAH-TERIMA, keputusan architect) | sedang
+- 2026-11-28 | fe-butuh-kamu | ButuhKamuContainer belum terpasang di routes.tsx (ganti Menyusul judul=Butuh kamu), screenshot dan bukti.json belum ada | sedang
+- 2026-11-28 | fe-butuh-kamu | ButuhKamuScreen hanya satu pertanyaan per keputusan, tanpa multi-select dan isian Lainnya; perlu item ui-designer | sedang
+- 2026-11-28 | fe-butuh-kamu | usePush memanggil fetch langsung ke /api/push/subscriptions, api.ts belum punya fungsi push | rendah
+- 2026-11-28 | fe-butuh-kamu | tautan /tunggu#id belum menggulir ke item, ItemButuhKamu tanpa anchor id | rendah
+- 2026-11-28 | fe-render-ruangan | createRoom belum dilihat mata, posisi perabot perkiraan dari gedung-1440.png; perlu ui-critic/qa saat layar jadi | sedang
+- 2026-11-28 | fe-render-ruangan | Tipe Frame di atlas.ts tanpa field kain | rendah
+- 2026-11-28 | fe-render-ruangan | Fasad lantai menunggu digambar mati bukan kuning, perlu konfirmasi ui-designer | rendah
+- 2026-11-28 | fe-render-kota | Penempatan bendera dan asap gedung lobi (LOBI_RAISE) dugaan, belum dicocokkan dengan kota-1440.png; perlu ui-critic | sedang
+- 2026-11-28 | fe-render-kota | Jendela merah selalu di lantai dasar karena BuildingSummary tak memuat lantai gagal | rendah

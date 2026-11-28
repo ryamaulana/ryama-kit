@@ -1748,7 +1748,7 @@
       "finishedAt": "2026-11-28T11:58:59.058Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "fe-render-dasar",
@@ -1783,10 +1783,12 @@
       "done": "createScene(canvas,{atlas,map}) -> {setBuildings, setCamera, onHit, destroy}: daratan dipra-render ke kanvas luar layar sekali, hanya lapisan dinamis digambar ulang; gedung di petak sesuai plot (64 petak, sisanya hanya di daftar); lampu, jendela merah, bendera berangka, asap boros dari BuildingSummary; peta kecil dari daratan diperkecil dengan penanda butuh kamu termasuk di luar layar dan klik = pindah kamera (fungsi layout diuji). Pemandangan diam dan tidak bisa diklik.",
       "verify": "npx tsc --noEmit -p client && node --import tsx --test test/render-kota.test.ts",
       "attempts": 2,
-      "startedAt": "2026-11-28T12:04:01.481Z"
+      "startedAt": "2026-11-28T12:04:01.481Z",
+      "evidence": "Self-check: LULUS; npx tsc --noEmit -p client bersih; node --import tsx --test test/render-kota.test.ts 7 pass 0 fail; docs/bukti/fe-render-kota/bukti.json; tanpa screenshot karena kanvas belum dipasang",
+      "finishedAt": "2026-11-28T12:08:47.890Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "fe-render-dasar",
@@ -1820,10 +1822,12 @@
       "done": "createRoom(canvas, atlas) -> {setFloor(floorView), onHit(cb)}: penghuni digambar per Floor.residents, sibuk 2 frame hanya saat lantai bekerja, tamu muncul di pintu lift, bendera goyang 3 detik saat item baru; tanpa animasi saat tab tersembunyi atau reduced-motion (pose diam); hit-test penghuni/tamu/meja lantai (fungsi layout diuji).",
       "verify": "npx tsc --noEmit -p client && node --import tsx --test test/render-ruangan.test.ts",
       "attempts": 2,
-      "startedAt": "2026-11-28T12:04:01.644Z"
+      "startedAt": "2026-11-28T12:04:01.644Z",
+      "evidence": "Self-check: LULUS; npx tsc --noEmit -p client && node --import tsx --test test/render-ruangan.test.ts 8 pass 0 fail; docs/bukti/fe-render-ruangan/bukti.json; tanpa screenshot karena belum ada layar",
+      "finishedAt": "2026-11-28T12:08:47.890Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "fe-fondasi-app",
@@ -1867,7 +1871,9 @@
       "done": "Container mengambil /api/waiting (diambil ulang saat live), menjawab lewat mutasi (izin Izinkan/Tolak, keputusan radio + Kirim, desain Setuju/Ubah+catatan), menangani 409 already_answered (hilang dari daftar), 410 expired, galat \"Belum terkirim. Coba lagi.\"; PNG dari /api/waiting/:id/images/:n; usePush mengaktifkan/mematikan langganan. Tes lib jawab (pemetaan pilihan ke payload strict).",
       "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-butuh-kamu.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-28T12:04:01.810Z"
+      "startedAt": "2026-11-28T12:04:01.810Z",
+      "evidence": "Self-check: LULUS; npx tsc --noEmit -p client bersih; node --import tsx --test test/client-butuh-kamu.test.ts 5 pass 0 fail; screenshot belum ada karena rute /tunggu belum dipasang",
+      "finishedAt": "2026-11-28T12:08:47.890Z"
     },
     {
       "status": "todo",
@@ -2843,7 +2849,7 @@
       "finishedAt": "2026-11-28T11:32:30.260Z"
     }
   ],
-  "updatedAt": "2026-11-28T12:04:01.815Z",
+  "updatedAt": "2026-11-28T12:08:47.893Z",
   "milestones": [
     {
       "id": "fondasi",
