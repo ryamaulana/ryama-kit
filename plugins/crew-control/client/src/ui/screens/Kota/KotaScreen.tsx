@@ -62,7 +62,7 @@ export function KotaScreen({ keadaan = 'siap', angka, gedung, sambungan, perbesa
   const status = `${sambungan.terputus ? 'Terputus' : 'Terhubung'} · data ${sambungan.jam}`;
 
   const papanAngka = siap && (
-    <div className="kota__angka">
+    <div className={`kota__angka${angka.boros > 0 ? ' kota__angka--boros' : ''}`}>
       <PapanAngka label="Menunggu kamu" nilai={angka.menunggu} keterangan={angka.terlama && `terlama ${angka.terlama}`} menunggu={angka.menunggu > 0} />
       <PapanAngka label="Gedung bekerja" nilai={angka.bekerja} keterangan={`dari ${angka.total} gedung`} />
       <PapanAngka label="Gedung boros" nilai={angka.boros} keterangan={angka.boros === 1 ? angka.borosNama : undefined} />

@@ -1,0 +1,4 @@
+{ "item": "ui-kota-audit", "entries": [
+  { "kind": "image", "path": "docs/bukti/ui-kota-audit/audit-1440.png", "caption": "Kota 1440 sesudah audit: Menunggu kamu 48 dengan terlama sebaris, label papan 14, angka boros berry, legenda tidak lagi menutup papan skripsi-nlp." },
+  { "kind": "image", "path": "docs/bukti/ui-kota-audit/audit-375.png", "caption": "Kota 375 sesudah audit: angka 2x2 sesuai hi-fi, teks baris lampu mati lolos kontras, tanpa geser horizontal." }
+]}
