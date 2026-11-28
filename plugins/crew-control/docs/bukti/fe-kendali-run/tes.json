@@ -1,0 +1,1 @@
+{ "passed": 5, "failed": 0, "command": "npx tsc --noEmit -p client && node --import tsx --test test/client-kendali-run.test.ts", "files": ["test/client-kendali-run.test.ts"] }

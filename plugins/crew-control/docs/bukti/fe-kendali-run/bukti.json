@@ -1,0 +1,4 @@
+{ "item": "fe-kendali-run", "entries": [
+  { "kind": "tests", "path": "docs/bukti/fe-kendali-run/tes.json", "caption": "Typecheck klien bersih dan 5 tes logika Kendali run lulus." },
+  { "kind": "summary", "path": "docs/bukti/fe-kendali-run/ringkasan.md", "caption": "Ringkasan pengkabelan dan alasan tanpa screenshot." }
+]}
