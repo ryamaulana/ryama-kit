@@ -1,0 +1,7 @@
+{ "item": "ui-laporan-energi", "entries": [
+  { "kind": "image", "path": "docs/bukti/ui-laporan-energi/laporan-1440.png", "caption": "Laporan energi di 1440 px: 4 angka run dengan baseline, per fase dengan fase terboros terpilih, per lantai dengan lantai terbesar ditandai" },
+  { "kind": "image", "path": "docs/bukti/ui-laporan-energi/laporan-375.png", "caption": "Laporan energi di 375 px: angka 2 x 2, fase menjadi blok bertumpuk, batang lantai di bawah nama, tanpa geser horizontal" },
+  { "kind": "image", "path": "docs/bukti/ui-laporan-energi/kosong-1440.png", "caption": "Keadaan kosong: run tanpa backlog, pesan dan token per sesi" },
+  { "kind": "image", "path": "docs/bukti/ui-laporan-energi/galat-1440.png", "caption": "Keadaan galat: Tidak bisa menghitung laporan dengan Coba lagi" },
+  { "kind": "image", "path": "docs/bukti/ui-laporan-energi/memuat-1440.png", "caption": "Keadaan memuat: angka tanda strip dan kerangka" }
+]}

@@ -1,0 +1,174 @@
+[
+  {
+    "viewport": {
+      "w": 375,
+      "h": 812
+    },
+    "counts": {
+      "high": 0,
+      "medium": 1,
+      "low": 3
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        14,
+        16,
+        20,
+        24,
+        32
+      ],
+      "keluargaHuruf": [
+        "Rubik",
+        "Tiny5"
+      ],
+      "nilaiSpasi": 10,
+      "spasiDiLuarSkalaPersen": 3,
+      "radius": [
+        2
+      ],
+      "bayangan": 3,
+      "warnaTeks": 7,
+      "tombolSolidDiLayarPertama": 0,
+      "elemenTerkuat": [
+        "span.papan__nilai \"2,9 jt\"",
+        "span.papan__nilai \"24%\"",
+        "span.papan__nilai \"9%\""
+      ],
+      "tepiKiriTerbanyak": [
+        "34px(32)",
+        "30px(12)",
+        "16px(10)",
+        "154px(6)",
+        "206px(6)",
+        "218px(4)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 5,
+      "jumlahSvg": 0,
+      "warnaAksen": 4,
+      "grupKartuSeragam": 7,
+      "jumlahKartuSeragam": 22,
+      "kandidatFokus": [
+        "span.papan__nilai \"2,9 jt\"",
+        "span.papan__nilai \"24%\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 100,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "warna-aksen",
+        "detail": "4 kelompok warna jenuh (aksen + status); idealnya 1 aksen ditambah warna status"
+      },
+      {
+        "sev": "low",
+        "rule": "kartu-seragam",
+        "detail": "7 grup kartu identik (22 kartu); pastikan ada hierarki, bukan template (antislop-ui: Copy-Paste Feature Cards)"
+      },
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: span.papan__nilai \"2,9 jt\" vs span.papan__nilai \"24%\""
+      },
+      {
+        "sev": "low",
+        "rule": "blok-warna",
+        "detail": "100% layar pertama tertutup warna jenuh; pastikan disengaja dan tercatat di DESIGN.md"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "counts": {
+      "high": 0,
+      "medium": 1,
+      "low": 3
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        14,
+        16,
+        20,
+        24,
+        32
+      ],
+      "keluargaHuruf": [
+        "Tiny5",
+        "Rubik"
+      ],
+      "nilaiSpasi": 8,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [
+        2
+      ],
+      "bayangan": 3,
+      "warnaTeks": 7,
+      "tombolSolidDiLayarPertama": 2,
+      "elemenTerkuat": [
+        "span.papan__nilai \"2,9 jt\"",
+        "span.papan__nilai \"24%\"",
+        "span.papan__nilai \"9%\""
+      ],
+      "tepiKiriTerbanyak": [
+        "122px(9)",
+        "104px(7)",
+        "1198px(6)",
+        "118px(5)",
+        "362px(5)",
+        "470px(5)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 5,
+      "jumlahSvg": 0,
+      "warnaAksen": 4,
+      "grupKartuSeragam": 5,
+      "jumlahKartuSeragam": 15,
+      "kandidatFokus": [
+        "span.papan__nilai \"2,9 jt\"",
+        "span.papan__nilai \"24%\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 100,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "warna-aksen",
+        "detail": "4 kelompok warna jenuh (aksen + status); idealnya 1 aksen ditambah warna status"
+      },
+      {
+        "sev": "low",
+        "rule": "kartu-seragam",
+        "detail": "5 grup kartu identik (15 kartu); pastikan ada hierarki, bukan template (antislop-ui: Copy-Paste Feature Cards)"
+      },
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: span.papan__nilai \"2,9 jt\" vs span.papan__nilai \"24%\""
+      },
+      {
+        "sev": "low",
+        "rule": "blok-warna",
+        "detail": "100% layar pertama tertutup warna jenuh; pastikan disengaja dan tercatat di DESIGN.md"
+      }
+    ]
+  }
+]
