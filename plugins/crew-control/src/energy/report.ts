@@ -36,23 +36,35 @@ export function report(store: Store, projectId: string, q: { run?: string; compa
   const byAgent = new Map<string, Map<string, number>>(); // fase -> agent -> token
   if (backlog.hasBacklog && arc) {
     const { laporan } = backlog;
-    const tok = new Map<string, number>(), cache = new Map<string, number>();
+    const tok = new Map<string, number>(), cache = new Map<string, number>(), rework = new Map<string, number>();
+    const reworkKeys = new Set(arc.items.filter((i) => i.origin === 'perbaikan' || i.fixOf).map((i) => i.itemKey));
+    // Item selesai milik run ini per fase (aturan sama dengan meter.ts runEnergy).
+    const batchIds = new Set(arc.batches.map((b) => b.id));
+    const inRun = new Set([...arc.batches.flatMap((b) => b.result?.done ?? []), ...arc.activities.flatMap((a) => (a.itemKey ? [a.itemKey] : []))]);
+    const doneIn = new Map<string, number>();
+    for (const i of arc.items) {
+      const ph = laporan.itemPhase[i.itemKey];
+      if (ph && i.status === 'done' && ((i.doneBatchId && batchIds.has(i.doneBatchId)) || inRun.has(i.itemKey))) doneIn.set(ph, (doneIn.get(ph) ?? 0) + 1);
+    }
     for (const a of arc.activities) {
       const ph = a.itemKey ? laporan.itemPhase[a.itemKey] : undefined;
       if (!ph) continue;
       tok.set(ph, (tok.get(ph) ?? 0) + countTokens(a.tokens));
       cache.set(ph, (cache.get(ph) ?? 0) + a.tokens.cacheRead);
+      if (a.itemKey && reworkKeys.has(a.itemKey)) rework.set(ph, (rework.get(ph) ?? 0) + countTokens(a.tokens));
       const m = byAgent.get(ph) ?? new Map<string, number>();
       m.set(a.agent, (m.get(a.agent) ?? 0) + countTokens(a.tokens));
       byAgent.set(ph, m);
     }
     for (const f of laporan.fase) {
       if (!tok.has(f.fase)) continue;
-      // shortcut: pembagi = item selesai fase menurut laporan (semua run); fase yang dikerjakan di beberapa run memberi nilai lebih kecil.
+      const n = doneIn.get(f.fase) ?? 0, tokens = tok.get(f.fase)!;
       phases.push({
-        phaseId: f.fase, name: laporan.names[f.fase] ?? f.fase, tokens: tok.get(f.fase)!,
-        cacheReadPerItem: f.item > 0 ? cache.get(f.fase)! / f.item : null,
-        status: f.item > 0 ? statusOf(cache.get(f.fase)!, f.item, t.cacheReadPerItem) : 'tanpa_data',
+        phaseId: f.fase, name: laporan.names[f.fase] ?? f.fase, tokens,
+        cacheReadPerItem: n > 0 ? cache.get(f.fase)! / n : null,
+        status: n > 0 ? statusOf(cache.get(f.fase)!, n, t.cacheReadPerItem) : 'tanpa_data',
+        orchestratorShare: null, reworkShare: tokens > 0 ? ((rework.get(f.fase) ?? 0) * 100) / tokens : null,
+        items: f.item, durationMs: f.total, avgPerItemMs: f.rata, parallel: f.par > 0 ? f.par : null, added: f.tambahan, retried: f.ulang,
       });
     }
   }

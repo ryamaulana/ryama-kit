@@ -1,0 +1,4 @@
+{ "item": "be-phaseenergy-kolom", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-phaseenergy-kolom/alur.mmd", "caption": "Alur pengisian kolom PhaseEnergy dari laporan backlog dan arsip run." },
+  { "kind": "tests", "path": "docs/bukti/be-phaseenergy-kolom/tes.json", "caption": "Tes laporan energi lulus, termasuk kolom baru dan cache read per item non-null." }
+]}

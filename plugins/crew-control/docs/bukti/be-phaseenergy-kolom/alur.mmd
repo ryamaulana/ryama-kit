@@ -1,0 +1,6 @@
+flowchart LR
+  L[backlog.js laporan: item,total,rata,par,tambahan,ulang] --> R[report.ts]
+  A[runArchive: aktivitas, item, batch] --> R
+  R -->|pembagi: item selesai fase pada run itu| C[cacheReadPerItem]
+  R -->|token perbaikan / token fase| W[reworkShare]
+  R --> P[PhaseEnergy 13 kolom, orchestratorShare null]

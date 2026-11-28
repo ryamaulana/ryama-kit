@@ -2645,7 +2645,7 @@
       "finishedAt": "2026-11-28T11:39:18.965Z"
     },
     {
-      "status": "todo",
+      "status": "done",
       "needs": [
         "contract-phaseenergy"
       ],
@@ -2672,7 +2672,11 @@
         "src/energy/backlog-laporan.ts",
         "test/energy-laporan.test.ts"
       ],
-      "verify": "node --import tsx --test test/energy-laporan.test.ts"
+      "verify": "node --import tsx --test test/energy-laporan.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-28T11:39:32.170Z",
+      "evidence": "node --import tsx --test test/energy-laporan.test.ts: 8 lulus 0 gagal; tsc tanpa galat di report.ts; bukti docs/bukti/be-phaseenergy-kolom/bukti.json; Self-check: LULUS",
+      "finishedAt": "2026-11-28T11:40:43.931Z"
     },
     {
       "status": "done",
@@ -2820,7 +2824,7 @@
       "finishedAt": "2026-11-28T11:32:30.260Z"
     }
   ],
-  "updatedAt": "2026-11-28T11:39:18.969Z",
+  "updatedAt": "2026-11-28T11:40:43.933Z",
   "milestones": [
     {
       "id": "fondasi",

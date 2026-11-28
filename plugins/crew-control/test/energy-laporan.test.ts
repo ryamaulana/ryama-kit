@@ -84,6 +84,25 @@ test('angka fase sama dengan keluaran backlog.js laporan --json; token per fase 
   assert.deepEqual(body.floors, { phaseId: 'm1', rows: [{ agent: 'fe', tokens: 300, share: 75, top: true }, { agent: 'be', tokens: 100, share: 25, top: false }] });
 });
 
+test('kolom PhaseEnergy lengkap dari laporan; cache read per item hanya item selesai pada run itu', async () => {
+  const dir = tmpProject();
+  const cli = JSON.parse(execFileSync('node', [CLI, 'laporan', '--json', '--file', path.join(dir, cfg.file)], { encoding: 'utf8' }));
+  const a = await app(seed(dir));
+  const [m1, m2] = (await get(a, '/api/buildings/P1/energy')).body.phases;
+  const f = cli.fase;
+  assert.deepEqual([m1.items, m1.durationMs, m1.avgPerItemMs, m1.added, m1.retried], [f[0].item, f[0].total, f[0].rata, f[0].tambahan, f[0].ulang]);
+  assert.equal(m1.parallel, f[0].par > 0 ? f[0].par : null);
+  assert.ok(f[0].par > 0 && f[0].total > 0);
+  assert.equal(m1.orchestratorShare, null);
+  assert.equal(m1.reworkShare, 25); // a perbaikan 100 dari 400 token
+  assert.equal(m2.reworkShare, 0);
+  assert.equal(m2.cacheReadPerItem, 100);
+  // R2 hanya mengerjakan item a (fase m1): pembagi 1, bukan 2 item laporan
+  const r2 = (await get(a, '/api/buildings/P1/energy?run=R2')).body.phases;
+  assert.equal(r2.length, 1);
+  assert.equal(r2[0].cacheReadPerItem, 500);
+});
+
 test('angka run: meter, porsi orkestrator, kerja ulang, total token, patokan GSD null, sesi', async () => {
   const { body } = await get(await app(seed(tmpProject())), '/api/buildings/P1/energy');
   assert.equal(body.meter.status, 'boros');

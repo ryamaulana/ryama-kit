@@ -116,3 +116,4 @@
 - 2026-11-28 | be-transkrip-unhide | Kontrak zod AgentActivity (src/contract/messages.ts, strict) belum memuat transcriptPath dan agentType; perlu item kontrak bila dikirim ke klien | sedang
 - 2026-11-28 | be-tes-backlog-worktree | Worktree baru tidak membawa node_modules; orkestrator perlu menautkan | sedang
 - 2026-11-28 | be-tes-backlog-worktree | kitRoots() rapuh untuk worktree bila ~/.claude/skills/backlog menaut ke repo lain | rendah
+- 2026-11-28 | be-phaseenergy-kolom | Komentar header test/energy-laporan.test.ts (Terlewat: pembagi fase di beberapa run) usang | rendah
