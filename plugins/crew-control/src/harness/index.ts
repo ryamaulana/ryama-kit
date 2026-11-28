@@ -12,9 +12,54 @@ import { QuestionsInput, clip, createActivityTracker, nowIso, summarize } from '
 import type { RunMeta } from '../store/types.js';
 import { recordSessionUsage } from '../transcripts.js';
 import { liveStatus } from '../conductor/status.js';
+import fs from 'node:fs';
+import os from 'node:os';
+import { classify } from '../waiting/classify.js';
+import { skillName } from '../skills/loader.js';
+import type { Skills } from '../skills/index.js';
 import { LIMIT_DEFAULTS, detectLimit, killTree as killTreeOf, type ResolvedOptions } from './limits.js';
 
 export { HarnessError, type HarnessOptions } from './session.js';
+
+/** Cari berkas definisi agent `plugin:agent` (proyek lalu rumah); null bila tidak ditemukan. Agent plugin: pasang `agentFileOf` sendiri. */
+export type AgentFileOf = (agentType: string, projectDir: string) => string | null;
+const defaultAgentFile: AgentFileOf = (t, dir) => {
+  const n = skillName(t);
+  if (!n) return null;
+  return [path.join(dir, '.claude', 'agents', `${n}.md`), path.join(os.homedir(), '.claude', 'agents', `${n}.md`)].find((f) => fs.existsSync(f)) ?? null;
+};
+
+/** Hook Skill/SubagentStop -> ledger skills (dipakai Harness dan DesktopSessions). callId = agent_id hook (null = orkestrator/lobi). */
+export function observeSkills(skills: Skills | undefined, c: { buildingId: string; projectDir: string; transcript: string | null; agentFileOf?: AgentFileOf }, b: any): void {
+  if (!skills || !b) return;
+  const ev = b.hook_event_name, at = nowIso();
+  const useId = typeof b.tool_use_id === 'string' ? b.tool_use_id : null;
+  if (b.tool_name === 'Skill' && useId) {
+    if (ev === 'PreToolUse' && typeof b.tool_input?.skill === 'string') {
+      skills.observe({ type: 'skill-call', buildingId: c.buildingId, skill: b.tool_input.skill, callId: typeof b.agent_id === 'string' ? b.agent_id : null, useId, at });
+    } else if (ev === 'PostToolUse') skills.observe({ type: 'skill-done', buildingId: c.buildingId, useId });
+  } else if (ev === 'SubagentStop' && typeof b.agent_id === 'string' && /^[\w-]+$/.test(b.agent_id)) {
+    const t = typeof b.transcript_path === 'string' && b.transcript_path.endsWith('.jsonl') ? b.transcript_path : c.transcript;
+    if (!t || !t.endsWith('.jsonl')) { skills.observe({ type: 'agent-stop', buildingId: c.buildingId, callId: b.agent_id, agentFile: '', transcriptPath: '', at }); return; }
+    const tr = path.join(path.dirname(t), path.basename(t, '.jsonl'), 'subagents', `agent-${b.agent_id}.jsonl`);
+    const file = typeof b.agent_type === 'string' ? (c.agentFileOf ?? defaultAgentFile)(b.agent_type, c.projectDir) : null;
+    skills.observe({ type: 'agent-stop', buildingId: c.buildingId, callId: b.agent_id, agentFile: file ?? '', transcriptPath: tr, at });
+  }
+}
+
+/** Isi agent peminta dan design {dir,gate} (dari klasifikasi waiting) pada pesan izin/keputusan baru. */
+export function withAsker(m: Message, projectDir: string, agent: string | null): Message {
+  const out: Message = { ...m, agent };
+  const q = m.questions?.[0];
+  if (q && classify(m, projectDir, 'dashboard')?.kind === 'desain') {
+    const line = /^\s*Ekspor:\s*(\S.*?)\s*$/im.exec(`${q.question}
+${q.header ?? ''}
+${m.text}`);
+    const gate = /hi-?fi/i.test(`${q.header ?? ''} ${q.question}`) ? 'hifi' : /lo-?fi/i.test(`${q.header ?? ''} ${q.question}`) ? 'lofi' : null;
+    if (line) out.design = { dir: line[1], gate };
+  }
+  return out;
+}
 
 export class Harness {
   /** Pengamat giliran (FreeFlow): activity = ada kemajuan/pesan baru, result = giliran selesai, end = proses berhenti. */
@@ -25,6 +70,10 @@ export class Harness {
   onSessionDone?: (run: Run) => boolean;
   /** Run limit_paused jalan lagi: prompt = sesi BARU dengan prompt itu (BacklogFlow mengulang batch), null = --resume sesi lama. */
   limitRestart?: (run: Run) => string | null;
+  /** Ledger skill (dipasang server); null/undefined = tidak mencatat. */
+  skills?: Skills;
+  agentFileOf?: AgentFileOf;
+  private toolAgent = new Map<string, string>(); // tool_use_id -> agent pemanggil (untuk menandai peminta izin)
   private live = new Map<string, Live>();
   private byKey = new Map<string, Live>();
   private byToken = new Map<string, Live>();
@@ -86,7 +135,7 @@ export class Harness {
     if (!resumeId) run = { ...run, sessionId: crypto.randomUUID() };
     const token = crypto.randomBytes(16).toString('hex');
     const settings = {
-      hooks: { PreToolUse: [{ matcher: '*', hooks: [{ type: 'http', url: `${this.o.hookBaseUrl}/hook/${token}`, timeout: 3600 }] }] },
+      hooks: (() => { const h = [{ type: 'http', url: `${this.o.hookBaseUrl}/hook/${token}`, timeout: 3600 }]; return { PreToolUse: [{ matcher: '*', hooks: h }], PostToolUse: [{ matcher: 'Skill', hooks: h }], SubagentStop: [{ hooks: h }] }; })(),
     };
     const args = [
       ...this.o.binArgs,
@@ -379,6 +428,7 @@ export class Harness {
   async hook(token: string, body: any): Promise<Record<string, unknown>> {
     const l = this.byToken.get(token);
     if (!l) return {};
+    observeSkills(this.skills, { buildingId: projectId(l.run.project), projectDir: l.run.project, transcript: null, agentFileOf: this.agentFileOf }, body);
     if (body?.hook_event_name === 'PreToolUse') {
       while (l.paused && !l.stopRequested && !l.exited && !l.detaching) await new Promise<void>((r) => l.waiters.push(r));
       if (l.stopRequested || l.detaching) {
@@ -422,7 +472,7 @@ export class Harness {
     try { m = JSON.parse(line); } catch { return; }
     l.limit ??= detectLimit(m) ?? undefined;
     const t = l.tracker.feed(m); // langkah alat (orkestrator + subagent) dan status agent
-    for (const s of t.tools) this.store.addTool(l.run.id, s);
+    for (const s of t.tools) { this.store.addTool(l.run.id, s); if (s.toolUseId && s.agent) this.toolAgent.set(s.toolUseId, s.agent); }
     for (const a of t.activities) this.store.saveActivity(a);
     switch (m.type) {
       case 'system':
@@ -477,13 +527,18 @@ export class Harness {
       this.reply(l, m.request_id, { behavior: 'allow', updatedInput: input });
       return;
     }
-    const msg: Message = {
+    const msg = withAsker({
       ...this.newMessage(l.run.id, 'permission', `Izin untuk ${tool}`),
       state: 'pending', tool: { name: tool, summary: summarize(input), why: d.why },
-    };
+    }, l.run.project, this.askerOf(req));
     l.pending.set(msg.id, { requestId: m.request_id, input });
     this.store.saveMessage(msg);
     this.sync(l);
+  }
+
+  private askerOf(req: any): string | null {
+    const a = typeof req.tool_use_id === 'string' ? this.toolAgent.get(req.tool_use_id) : undefined;
+    return a && a !== 'orkestrator' ? a : null;
   }
 
   /** claude membatalkan permintaan (mis. dijawab di tempat lain): First-wins, tampil sebagai dibatalkan. */
