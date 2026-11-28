@@ -100,3 +100,9 @@
 - [rendah] Tab bawah HP (parts-khusus.css) berjarak, hi-fi segmen rapat.
 - [rendah] Lencana jumlah tombol "Butuh kamu" tanpa kotak kecil seperti hi-fi.
 - [rendah] docs/KOMPONEN.md tidak ada.
+- 2026-11-28 | ui-gedung-laci | Radio Pilihan tampil kotak siku, bukan cincin tangga seperti hi-fi (parts.css) | rendah
+- 2026-11-28 | ui-gedung-laci | Baris Lanjutkan di terminal membungkus Salin bila id sesi panjang | rendah
+- 2026-11-28 | ui-gedung-laci | State galat Laci tidak punya h1; induk perlu menyediakan | rendah
+- 2026-11-28 | ui-butuh-kamu | Label TabBawah Butuh kamu · N memanjang/membungkus di 375 pada komponen bersama | rendah
+- 2026-11-28 | ui-butuh-kamu | Bayangan laci Butuh kamu butuh token bayangan cermin (hi-fi -8 8) | rendah
+- 2026-11-28 | ui-detail-gedung | Rancangan layar Detail gedung belum ditulis ke DESIGN.md (paket mengunci file) | rendah
