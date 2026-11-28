@@ -1,0 +1,76 @@
+/* Laporan energi (ui-laporan-energi). Memakai kerangka halaman .dtl dari detail.css; di sini hanya yang khusus laporan. Hanya var(--...) dari tokens.css. */
+.lpr__meter { display: inline-flex; align-items: center; gap: var(--space-8); min-height: 44px; padding: 0 var(--space-4); }
+.lpr__meter-label { font: var(--text-14)/var(--lh-body) var(--font-body); color: var(--text-muted); }
+
+/* 4 angka run: satu baris di laptop */
+.lpr__angka { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-16); }
+.lpr__angka > .papan, .lpr__gsd { display: flex; min-width: 0; }
+.lpr__gsd > .papan { flex: 1; min-width: 0; }
+.lpr__angka .papan__nilai { overflow-wrap: anywhere; }
+
+/* Tabel per fase: 12 kolom di laptop, bisa digulir di dalam bingkainya pada lebar sedang */
+.lpr-gulir { overflow-x: auto; }
+.lpr-fase { min-width: 1040px; }
+.lpr-fase th, .lpr-fase td { padding: var(--space-12) var(--space-12); vertical-align: middle; }
+.lpr-fase thead th { white-space: nowrap; }
+.lpr-fase__n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lpr-fase__baris--pilih th, .lpr-fase__baris--pilih td { background: var(--surface-sunk); font-weight: var(--weight-bold); }
+.lpr-fase__baris--pilih th:first-child { box-shadow: inset 4px 0 0 var(--outline); }
+.lpr-fase__tombol { padding: var(--space-8) 0; min-height: 32px; background: none; border: 0; text-align: left; font: inherit; color: var(--text); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.lpr-fase__tombol:hover { color: var(--action); text-decoration-color: currentColor; }
+.lpr-fase__jalan { display: block; font-size: var(--text-12); font-weight: var(--weight-regular); color: var(--text); }
+.lpr-fase .meter { white-space: nowrap; }
+.lpr-fase__baris--pilih .lpr-fase__jalan { font-weight: var(--weight-regular); }
+
+/* Per lantai: batang bata. Lebar isi diatur lewat el.style di PerLantai.tsx. */
+.lpr-lantai { margin: 0; padding: var(--space-8) var(--space-16); list-style: none; background: var(--surface); border: var(--stroke) solid var(--outline); font: var(--text-14)/var(--lh-body) var(--font-body); }
+.lpr-lantai__baris { display: grid; grid-template-columns: 200px minmax(0, 1fr) 120px; align-items: center; gap: var(--space-16); }
+.lpr-lantai__nama { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-8); min-height: 40px; padding: 0; background: none; border: 0; text-align: left; font: inherit; color: var(--text); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.lpr-lantai__nama:hover { color: var(--action); text-decoration-color: currentColor; }
+.lpr-lantai__baris--besar .lpr-lantai__nama { font-weight: var(--weight-bold); }
+.lpr-lantai__tanda { padding: 0 var(--space-8); background: var(--surface-sunk); border: 1px solid var(--outline); font: var(--weight-bold) var(--text-12)/var(--lh-body) var(--font-body); }
+.lpr-lantai__jalur { display: block; height: 16px; background: var(--surface-sunk); border: 1px solid var(--border); }
+.lpr-lantai__isi { display: block; height: 100%; background: var(--text-muted); }
+.lpr-lantai__baris--besar .lpr-lantai__isi { background: var(--text); }
+.lpr-lantai__baris--boros .lpr-lantai__isi { background: var(--energy-boros); }
+.lpr-lantai__baris--boros .lpr-lantai__tanda { color: var(--energy-boros); border-color: var(--energy-boros); }
+.lpr-lantai__angka { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Kosong dan galat: satu pesan di tengah */
+.lpr-tengah { display: flex; flex-direction: column; align-items: center; gap: var(--space-16); padding: var(--space-64) var(--space-16); text-align: center; font: var(--text-16)/var(--lh-body) var(--font-body); }
+.lpr-tengah p { max-width: 56ch; text-wrap: balance; }
+.lpr-sesi { align-self: stretch; max-width: 480px; margin: 0 auto; width: 100%; text-align: left; }
+
+.lpr-fase__tombol:focus-visible, .lpr-lantai__nama:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .lpr__angka { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* HP 375: angka 2 x 2, fase jadi blok bertumpuk (nama + status, lalu rasio, lalu waktu), lantai: nama di atas batang */
+@media (max-width: 767px) {
+  .lpr__angka { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); }
+  .lpr__angka .papan { padding: var(--space-12); }
+  .lpr-gulir { overflow: visible; }
+  .lpr-fase { min-width: 0; }
+  .lpr-fase__baris { column-gap: var(--space-12); }
+  .lpr-fase__baris::after { content: ""; order: 3; flex-basis: 100%; height: 0; }
+  .lpr-fase__baris th, .lpr-fase__baris td { padding: 0; }
+  .lpr-fase__nama { order: 1; flex: 1 1 0; min-width: 0; }
+  .lpr-fase__status { order: 2; margin-left: auto; }
+  .lpr-fase__n { order: 4; display: block; color: var(--text-muted); font-size: var(--text-14); }
+  .lpr-fase__n::before { content: attr(data-l) " "; }
+  .lpr-fase__jalan { display: inline; font-size: var(--text-14); }
+  .lpr-fase__jalan::before { content: "· "; margin-left: var(--space-4); }
+  .lpr-fase__baris--pilih { background: var(--surface-sunk); box-shadow: inset 4px 0 0 var(--outline); }
+  .lpr-fase__baris--pilih th, .lpr-fase__baris--pilih td { background: none; }
+  .lpr-fase__baris--pilih th:first-child { box-shadow: none; }
+  .lpr-fase__baris--pilih .lpr-fase__n { color: var(--text); font-weight: var(--weight-regular); }
+  .lpr-fase__tombol { min-height: 44px; display: inline-flex; align-items: center; }
+  .lpr-lantai { padding: var(--space-8) var(--space-12); }
+  .lpr-lantai__baris { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-12); padding: var(--space-4) 0 var(--space-8); }
+  .lpr-lantai__nama { min-height: 44px; }
+  .lpr-lantai__jalur { grid-column: 1 / -1; grid-row: 2; }
+  .lpr-lantai__angka { grid-column: 2; grid-row: 1; }
+  .lpr-tengah { padding: var(--space-48) var(--space-8); }
+}
