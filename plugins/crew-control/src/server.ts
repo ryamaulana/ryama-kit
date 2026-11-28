@@ -26,8 +26,8 @@ import { installNetworkSecurity, isAllowedHost, isAllowedOrigin, isAllowedPeer }
 import type { Store } from './store/index.js';
 import { DEAD } from './notifier/index.js';
 import { isAllowedPushEndpoint } from './notifier/webpush.js';
-import { settingsRoutes } from './routes/settings.js';
-import { hookRoutes } from './routes/hook.js';
+import { registerRoutes } from './routes/index.js';
+import type { PushSender } from './notifier/index.js';
 
 export interface AppOptions {
   store: Store;
@@ -48,6 +48,8 @@ export interface AppOptions {
   transcriptRoot?: string;
   /** Kunci publik VAPID untuk klien; kosong = Web Push mati. */
   pushPublicKey?: string;
+  /** Pengirim push untuk POST /api/push/test; kosong = rute menjawab 409 no_subscription/tak terkirim. */
+  pushSender?: PushSender | null;
   /** Batas hook sesi desktop: kejadian per menit total (default 600) dan per session_id (default 120) dan PermissionRequest tertahan serentak (default 32). */
   desktopHookLimits?: { perMinute?: number; perSession?: number; maxHolds?: number };
 }
@@ -133,8 +135,10 @@ export function createApp(o: AppOptions): FastifyInstance {
 
   // ---- API ----
   app.get('/api/health', async () => ({ ok: true }));
-  void app.register(hookRoutes, { harness, desktop, perMinute: o.desktopHookLimits?.perMinute, perSession: o.desktopHookLimits?.perSession });
-  void app.register(settingsRoutes, { store, maxRuns: o.maxRuns, pushPublicKey: o.pushPublicKey });
+  registerRoutes(app, {
+    store, harness, desktop, conductor, catalog, workRoot: o.workRoot, defaultModel: o.defaultModel, maxRuns: o.maxRuns,
+    teamDirs: o.teamDirs ?? [], backlogCfg, pushPublicKey: o.pushPublicKey, sender: o.pushSender, desktopHookLimits: o.desktopHookLimits,
+  });
 
   const defaultModel = o.defaultModel ?? 'sonnet';
   const defBatch = o.defaultBatchSize ?? 5;

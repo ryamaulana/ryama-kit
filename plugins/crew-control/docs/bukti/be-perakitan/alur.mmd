@@ -1,0 +1,8 @@
+flowchart LR
+  main[main.ts] -->|pushSender, store, harness| createApp
+  createApp --> registerRoutes[routes/index.ts]
+  registerRoutes --> R1[city, buildings, detail, energy]
+  registerRoutes --> R2[waiting, waiting-jawab]
+  registerRoutes --> R3[commands, control, settings]
+  registerRoutes --> R4[push, live, hook]
+  main -->|recordStartupGap lalu startHeartbeat| gaps[gaps.ts]
