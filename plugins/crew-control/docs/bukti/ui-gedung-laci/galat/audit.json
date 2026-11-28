@@ -1,0 +1,128 @@
+[
+  {
+    "viewport": {
+      "w": 375,
+      "h": 812
+    },
+    "counts": {
+      "high": 0,
+      "medium": 1,
+      "low": 1
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        14
+      ],
+      "keluargaHuruf": [
+        "Rubik"
+      ],
+      "nilaiSpasi": 4,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [],
+      "bayangan": 1,
+      "warnaTeks": 2,
+      "tombolSolidDiLayarPertama": 1,
+      "elemenTerkuat": [
+        "button.px \"Coba lagi\"",
+        "p.kotak__galat \"Tidak bisa memuat gedung.\""
+      ],
+      "tepiKiriTerbanyak": [
+        "24px(2)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 0,
+      "jumlahSvg": 0,
+      "warnaAksen": 1,
+      "grupKartuSeragam": 0,
+      "jumlahKartuSeragam": 0,
+      "kandidatFokus": [
+        "button.px \"Coba lagi\"",
+        "p.kotak__galat \"Tidak bisa memuat gedung.\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 100,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "heading",
+        "detail": "ada 0 elemen h1 (seharusnya 1)"
+      },
+      {
+        "sev": "low",
+        "rule": "blok-warna",
+        "detail": "100% layar pertama tertutup warna jenuh; pastikan disengaja dan tercatat di DESIGN.md"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "counts": {
+      "high": 0,
+      "medium": 1,
+      "low": 1
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        14
+      ],
+      "keluargaHuruf": [
+        "Rubik"
+      ],
+      "nilaiSpasi": 4,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [],
+      "bayangan": 1,
+      "warnaTeks": 2,
+      "tombolSolidDiLayarPertama": 1,
+      "elemenTerkuat": [
+        "button.px \"Coba lagi\"",
+        "p.kotak__galat \"Tidak bisa memuat gedung.\""
+      ],
+      "tepiKiriTerbanyak": [
+        "1046px(2)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 0,
+      "jumlahSvg": 0,
+      "warnaAksen": 1,
+      "grupKartuSeragam": 0,
+      "jumlahKartuSeragam": 0,
+      "kandidatFokus": [
+        "button.px \"Coba lagi\"",
+        "p.kotak__galat \"Tidak bisa memuat gedung.\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 100,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "heading",
+        "detail": "ada 0 elemen h1 (seharusnya 1)"
+      },
+      {
+        "sev": "low",
+        "rule": "blok-warna",
+        "detail": "100% layar pertama tertutup warna jenuh; pastikan disengaja dan tercatat di DESIGN.md"
+      }
+    ]
+  }
+]

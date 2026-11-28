@@ -1,0 +1,128 @@
+[
+  {
+    "viewport": {
+      "w": 375,
+      "h": 812
+    },
+    "counts": {
+      "high": 0,
+      "medium": 1,
+      "low": 0
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        14,
+        16,
+        24
+      ],
+      "keluargaHuruf": [
+        "Tiny5",
+        "Rubik"
+      ],
+      "nilaiSpasi": 5,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [],
+      "bayangan": 3,
+      "warnaTeks": 3,
+      "tombolSolidDiLayarPertama": 2,
+      "elemenTerkuat": [
+        "h2#_r_0_ \"Hentikan run di ryama-kit?\"",
+        "button.px \"Hentikan run\"",
+        "button.px \"Batal\""
+      ],
+      "tepiKiriTerbanyak": [
+        "42px(4)",
+        "178px(1)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 4,
+      "jumlahSvg": 0,
+      "warnaAksen": 1,
+      "grupKartuSeragam": 0,
+      "jumlahKartuSeragam": 0,
+      "kandidatFokus": [
+        "h2#_r_0_ \"Hentikan run di ryama-kit?\"",
+        "button.px \"Hentikan run\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 3,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "heading",
+        "detail": "ada 0 elemen h1 (seharusnya 1)"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "counts": {
+      "high": 0,
+      "medium": 1,
+      "low": 0
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        14,
+        16,
+        24
+      ],
+      "keluargaHuruf": [
+        "Tiny5",
+        "Rubik"
+      ],
+      "nilaiSpasi": 5,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [],
+      "bayangan": 3,
+      "warnaTeks": 3,
+      "tombolSolidDiLayarPertama": 2,
+      "elemenTerkuat": [
+        "h2#_r_0_ \"Hentikan run di ryama-kit?\"",
+        "button.px \"Hentikan run\"",
+        "button.px \"Batal\""
+      ],
+      "tepiKiriTerbanyak": [
+        "506px(4)",
+        "642px(1)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 4,
+      "jumlahSvg": 0,
+      "warnaAksen": 1,
+      "grupKartuSeragam": 0,
+      "jumlahKartuSeragam": 0,
+      "kandidatFokus": [
+        "h2#_r_0_ \"Hentikan run di ryama-kit?\"",
+        "button.px \"Hentikan run\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 1,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "heading",
+        "detail": "ada 0 elemen h1 (seharusnya 1)"
+      }
+    ]
+  }
+]

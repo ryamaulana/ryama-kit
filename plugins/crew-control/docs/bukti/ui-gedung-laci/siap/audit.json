@@ -1,0 +1,218 @@
+[
+  {
+    "viewport": {
+      "w": 375,
+      "h": 812
+    },
+    "counts": {
+      "high": 0,
+      "medium": 4,
+      "low": 4
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        14,
+        20,
+        32
+      ],
+      "keluargaHuruf": [
+        "Tiny5",
+        "ui-monospace",
+        "Rubik"
+      ],
+      "nilaiSpasi": 7,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [
+        2
+      ],
+      "bayangan": 2,
+      "warnaTeks": 5,
+      "tombolSolidDiLayarPertama": 5,
+      "elemenTerkuat": [
+        "h2#laci-butuh \"Butuh kamu di gedung ini2\"",
+        "h2#laci-kendali \"Kendali run\"",
+        "h1.laci-kepala__nama \"ryama-kit\""
+      ],
+      "tepiKiriTerbanyak": [
+        "24px(13)",
+        "42px(13)",
+        "70px(3)",
+        "144px(2)",
+        "208px(2)",
+        "210px(2)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 5,
+      "jumlahSvg": 0,
+      "warnaAksen": 3,
+      "grupKartuSeragam": 2,
+      "jumlahKartuSeragam": 7,
+      "kandidatFokus": [
+        "h2#laci-butuh \"Butuh kamu di gedung ini2\"",
+        "h1.laci-kepala__nama \"ryama-kit\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 100,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "kontras",
+        "detail": "rasio 4.40:1, butuh 4.5:1 (teks 14px)",
+        "at": "button.px \"Kirim\""
+      },
+      {
+        "sev": "medium",
+        "rule": "kontras",
+        "detail": "rasio 4.40:1, butuh 4.5:1 (teks 14px)",
+        "at": "button.px \"Mulai\""
+      },
+      {
+        "sev": "medium",
+        "rule": "titik-fokus",
+        "detail": "5 tombol/tautan berlatar solid di layar pertama; terlalu banyak yang berebut perhatian (biasanya 1-2 aksi utama)"
+      },
+      {
+        "sev": "medium",
+        "rule": "keluarga-huruf",
+        "detail": "3 keluarga huruf (Tiny5 | ui-monospace | Rubik); maksimal 2"
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "label tombol tidak menyebut aksi: \"Kirim\"",
+        "at": "button.px \"Kirim\""
+      },
+      {
+        "sev": "low",
+        "rule": "kartu-seragam",
+        "detail": "2 grup kartu identik (7 kartu); pastikan ada hierarki, bukan template (antislop-ui: Copy-Paste Feature Cards)"
+      },
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: h2#laci-butuh \"Butuh kamu di gedung ini2\" vs h1.laci-kepala__nama \"ryama-kit\""
+      },
+      {
+        "sev": "low",
+        "rule": "blok-warna",
+        "detail": "100% layar pertama tertutup warna jenuh; pastikan disengaja dan tercatat di DESIGN.md"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "counts": {
+      "high": 0,
+      "medium": 4,
+      "low": 4
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        14,
+        20,
+        32
+      ],
+      "keluargaHuruf": [
+        "Tiny5",
+        "Rubik",
+        "ui-monospace"
+      ],
+      "nilaiSpasi": 6,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [
+        2
+      ],
+      "bayangan": 2,
+      "warnaTeks": 5,
+      "tombolSolidDiLayarPertama": 7,
+      "elemenTerkuat": [
+        "h2#laci-butuh \"Butuh kamu di gedung ini2\"",
+        "h2#laci-kendali \"Kendali run\"",
+        "h1.laci-kepala__nama \"ryama-kit\""
+      ],
+      "tepiKiriTerbanyak": [
+        "1064px(13)",
+        "1046px(12)",
+        "1254px(3)",
+        "1092px(2)",
+        "1166px(2)",
+        "1252px(2)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 5,
+      "jumlahSvg": 0,
+      "warnaAksen": 3,
+      "grupKartuSeragam": 2,
+      "jumlahKartuSeragam": 7,
+      "kandidatFokus": [
+        "h2#laci-butuh \"Butuh kamu di gedung ini2\"",
+        "h1.laci-kepala__nama \"ryama-kit\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 100,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "kontras",
+        "detail": "rasio 4.40:1, butuh 4.5:1 (teks 14px)",
+        "at": "button.px \"Kirim\""
+      },
+      {
+        "sev": "medium",
+        "rule": "kontras",
+        "detail": "rasio 4.40:1, butuh 4.5:1 (teks 14px)",
+        "at": "button.px \"Mulai\""
+      },
+      {
+        "sev": "medium",
+        "rule": "titik-fokus",
+        "detail": "7 tombol/tautan berlatar solid di layar pertama; terlalu banyak yang berebut perhatian (biasanya 1-2 aksi utama)"
+      },
+      {
+        "sev": "medium",
+        "rule": "keluarga-huruf",
+        "detail": "3 keluarga huruf (Tiny5 | Rubik | ui-monospace); maksimal 2"
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "label tombol tidak menyebut aksi: \"Kirim\"",
+        "at": "button.px \"Kirim\""
+      },
+      {
+        "sev": "low",
+        "rule": "kartu-seragam",
+        "detail": "2 grup kartu identik (7 kartu); pastikan ada hierarki, bukan template (antislop-ui: Copy-Paste Feature Cards)"
+      },
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: h2#laci-butuh \"Butuh kamu di gedung ini2\" vs h1.laci-kepala__nama \"ryama-kit\""
+      },
+      {
+        "sev": "low",
+        "rule": "blok-warna",
+        "detail": "100% layar pertama tertutup warna jenuh; pastikan disengaja dan tercatat di DESIGN.md"
+      }
+    ]
+  }
+]

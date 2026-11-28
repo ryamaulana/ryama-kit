@@ -1,0 +1,60 @@
+/* Laci gedung (ui-gedung-laci). Hanya var(--...) dari tokens.css. Lebar diatur induk: 420 px di laptop, penuh di HP. */
+.laci { display: flex; flex-direction: column; gap: var(--space-24); width: 100%; padding: var(--space-24); background: var(--surface); color: var(--text); font: var(--text-14)/var(--lh-body) var(--font-body); }
+@media (min-width: 720px) { .laci { width: var(--drawer-w); border-left: var(--stroke) solid var(--outline); } }
+.laci a.tombol { display: inline-flex; align-items: center; text-decoration: none; }
+.laci-judul { display: flex; align-items: center; gap: var(--space-8); margin-bottom: var(--space-12); font: var(--weight-bold) var(--text-20)/var(--lh-tight) var(--font-body); }
+.laci-hitung { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; padding: 0 var(--space-4); background: var(--wait); color: var(--on-wait); font: var(--weight-bold) var(--text-14)/var(--lh-body) var(--font-body); }
+.laci-kosong { color: var(--text-muted); }
+.laci-bagian { display: block; }
+
+/* Kepala */
+.laci-kepala { display: flex; flex-direction: column; gap: var(--space-8); }
+.laci-kepala__baris { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-12); }
+.laci-kepala__nama { font: var(--weight-regular) var(--text-32)/var(--lh-tight) var(--font-display); overflow-wrap: anywhere; }
+.laci-kepala__path { font: var(--text-12)/var(--lh-body) var(--font-code); color: var(--text-muted); overflow-wrap: anywhere; }
+.laci-kepala__status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); }
+.laci-kepala__kata { padding: 0 var(--space-8); min-height: 24px; display: inline-flex; align-items: center; font: var(--weight-bold) var(--text-12)/var(--lh-body) var(--font-body); border: 1px solid var(--outline); }
+.laci-kepala__ket { color: var(--text-muted); }
+.laci-kepala__aksi { display: flex; flex-wrap: wrap; gap: var(--space-12); margin-top: var(--space-4); }
+.laci__caret { display: inline-block; margin-left: var(--space-4); border: 4px solid transparent; border-top-color: currentColor; border-bottom-width: 0; vertical-align: middle; transition: transform var(--dur-micro) var(--ease-out); }
+.laci__caret--buka { transform: rotate(180deg); }
+
+/* Butuh kamu */
+.laci-butuh__daftar { display: flex; flex-direction: column; gap: var(--space-16); }
+
+/* Angka + meter */
+.laci-angka { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+.laci-angka .papan { min-width: 0; }
+.laci-meter { display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-8); padding: var(--space-12) var(--space-16); background: var(--surface); color: var(--text); text-decoration: none; border: 1px solid var(--outline); }
+.laci-meter:hover { background: var(--surface-sunk); }
+.laci-meter:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
+.laci-meter__baris { display: flex; align-items: center; gap: var(--space-8); }
+.laci-meter__label { font: var(--weight-medium) var(--text-12)/var(--lh-body) var(--font-body); color: var(--text-muted); }
+.laci-meter__rinci { font: var(--text-12)/var(--lh-body) var(--font-body); color: var(--text-muted); }
+
+/* Kendali run */
+.laci-kendali__isi { position: relative; }
+.laci-saran { position: absolute; z-index: 5; left: 0; right: 0; margin-top: var(--space-4); padding: 0; list-style: none; background: var(--surface); border: var(--stroke) solid var(--outline); box-shadow: var(--shadow-2); }
+.laci-saran__item { display: flex; flex-direction: column; padding: var(--space-8) var(--space-12); min-height: 44px; cursor: pointer; font: var(--text-12)/var(--lh-body) var(--font-body); color: var(--text-muted); }
+.laci-saran__item b { font: var(--weight-medium) var(--text-14)/var(--lh-body) var(--font-code); color: var(--text); }
+.laci-saran__item--aktif { background: var(--outline); color: var(--surface); }
+.laci-saran__item--aktif b { color: var(--surface); }
+.laci-kendali__aksi { margin-top: var(--space-12); }
+.laci-antre { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); margin-top: var(--space-12); color: var(--text); }
+.laci-resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8) var(--space-12); margin-top: var(--space-16); color: var(--text-muted); }
+.laci-resume code { font: var(--text-12)/var(--lh-body) var(--font-code); color: var(--text); overflow-wrap: anywhere; }
+
+/* Tautan + menu */
+.laci-tautan { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+.laci-menu { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); }
+.laci-menu__label, .laci-menu__bantu { font: var(--text-12)/var(--lh-body) var(--font-body); color: var(--text-muted); }
+
+/* Bahaya: hanya di modal */
+.tombol.laci-bahaya { background: var(--fail); color: var(--on-action); border-color: var(--outline); }
+.tombol.laci-bahaya:hover:not(:disabled) { background: var(--outline); }
+.tombol.laci-bahaya:disabled { background: var(--surface-sunk); color: var(--text-muted); border-color: var(--text-muted); }
+
+@media (prefers-reduced-motion: reduce) { .laci__caret { transition: none; } }
+
+/* Target sentuh HP 44 px */
+@media (max-width: 719px) { .modal .tombol, .laci .tombol, .laci a.tombol, .laci .kotak__isi { min-height: 44px; } }

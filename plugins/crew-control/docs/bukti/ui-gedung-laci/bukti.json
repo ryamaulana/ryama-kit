@@ -1,0 +1,8 @@
+{ "item": "ui-gedung-laci", "entries": [
+  { "kind": "image", "path": "docs/bukti/ui-gedung-laci/siap/audit-1440.png", "caption": "Laci 420 px keadaan siap (run berjalan, 2 item Butuh kamu) di 1440" },
+  { "kind": "image", "path": "docs/bukti/ui-gedung-laci/siap/audit-375.png", "caption": "Urutan 375: kepala, Butuh kamu, ruangan/Lift (sisipan), angka dan meter, Kendali run, tautan" },
+  { "kind": "image", "path": "docs/bukti/ui-gedung-laci/kosong/audit-1440.png", "caption": "Keadaan kosong: run diam, tanpa item, saran perintah terbuka" },
+  { "kind": "image", "path": "docs/bukti/ui-gedung-laci/hentikan/audit-1440.png", "caption": "Modal Hentikan dengan galat Belum berhenti. Coba lagi." },
+  { "kind": "image", "path": "docs/bukti/ui-gedung-laci/hapus/audit-1440.png", "caption": "Modal Hapus dari kota" },
+  { "kind": "image", "path": "docs/bukti/ui-gedung-laci/galat/audit-1440.png", "caption": "Keadaan galat: Tidak bisa memuat gedung dengan Coba lagi" }
+]}
