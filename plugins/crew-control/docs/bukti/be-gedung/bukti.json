@@ -1,0 +1,4 @@
+{ "item": "be-gedung", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-gedung/alur.mmd", "caption": "Alur GET /api/buildings/:id dari validasi sampai firstFloor" },
+  { "kind": "tests", "path": "docs/bukti/be-gedung/tes.json", "caption": "8 tes gedung lulus, termasuk tiga agent paralel = tiga lantai bekerja" }
+]}
