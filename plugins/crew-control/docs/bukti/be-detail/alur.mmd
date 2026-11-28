@@ -1,0 +1,10 @@
+flowchart LR
+  Q[GET /api/buildings/:id/detail?run&agent&phase] --> V[DetailQuery strict]
+  V --> S[(Store: run, sesi, aktivitas, event, gap, kunjungan tamu)]
+  V --> B[docs/backlog.json: fase, item selesai/total, kerja ulang]
+  S --> M[runEnergy: token run, cache read per item]
+  S --> W[waiting]
+  B --> P[phases / backlogError]
+  M --> R[BuildingDetail.parse]
+  P --> R
+  W --> R

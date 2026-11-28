@@ -1,0 +1,4 @@
+{ "item": "be-detail", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-detail/alur.mmd", "caption": "Alur detail gedung dari Store dan backlog.json ke BuildingDetail" },
+  { "kind": "tests", "path": "docs/bukti/be-detail/tes.json", "caption": "Empat tes detail gedung lulus" }
+]}
