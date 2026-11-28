@@ -2,15 +2,20 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 35/62 selesai** · berjalan 0 · siap 8 · menunggu 19 · gagal 0
+**Progres: 35/62 selesai** · berjalan 3 · siap 5 · menunggu 19 · gagal 0
 
-## Siap dikerjakan
+## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | ui-gedung-laci | ui | Panel samping gedung: kepala, Butuh kamu gedung ini, angka dan meter, Kendali run, tautan, Hapus, dan jendela Hentikan/Hapus | ui-designer (sonnet) | high/m |
 | ui-butuh-kamu | ui | Layar Butuh kamu (laci dari bilah atas di laptop, tab penuh di HP): izin, keputusan, persetujuan desain, dan yang kedaluwarsa | ui-designer (sonnet) | high/m |
 | ui-detail-gedung | ui | Layar Detail gedung: angka run, item per fase, pemanggilan agent, kejadian, sesi lain (laptop dan HP tanpa geser) | ui-designer (sonnet) | high/m |
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
 | ui-laporan-energi | ui | Layar Laporan energi: 4 angka run, fase boros, dan token per lantai | ui-designer (sonnet) | high/m |
 | ui-pengaturan-akses | ui | Layar Pengaturan (ambang energi, batas run, notifikasi HP) dan layar Akses ditolak | ui-designer (sonnet) | high/m |
 | fe-fondasi-app | fe | Kerangka aplikasi tampilan: rute, ambil data lewat kontrak, kabar langsung, notifikasi, dan layar Akses ditolak saat 403 | fe | high/m |

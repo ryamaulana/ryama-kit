@@ -1361,7 +1361,7 @@
       "finishedAt": "2026-11-28T10:40:25.410Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "ui-parts-khusus"
@@ -1409,8 +1409,8 @@
         "client/src/ui/screens/Gedung/laci.css"
       ],
       "done": "Laci 420 px dan urutan 375 sesuai hi-fi: kepala (nama, path, status run, Hentikan, Lainnya > Hapus dari kota nonaktif + alasan saat run berjalan), Butuh kamu gedung ini, 4 angka 2x2 + meter, Kendali run (kotak Perintah, saran \"/\", Mulai, \"Lanjutkan di terminal: claude --resume <id>\" + Salin, keadaan antre dan \"Belum berhenti. Coba lagi.\"), tautan Detail gedung dan Laporan energi, modal Hentikan dan Hapus; keadaan siap, kosong, galat.",
-      "attempts": 1,
-      "startedAt": "2026-11-28T10:43:58.950Z",
+      "attempts": 2,
+      "startedAt": "2026-11-28T10:52:32.666Z",
       "lastFailure": "Kode komponen selesai tapi tidak ada preview/screenshot/audit: daftar File tidak mencakup halaman preview, route, atau docs/bukti/ui-gedung-laci, dan komponen belum dipasang di layar mana pun. Butuh: izinkan berkas preview + docs/bukti/ui-gedung-laci di item ini (atau item audit terpisah), lalu jalankan audit 375/1440 dan antislop. Jangan tulis ulang komponen; lanjutkan dari kode yang ada."
     },
     {
@@ -1451,7 +1451,7 @@
       "done": "GedungScreen.tsx menyusun Remah, Lift, KanvasRuangan, KartuPenghuni, dan Laci untuk laptop dan 375 (Lift 12 lantai terlihat semua tanpa geser); audit ringan ui-craft (--lang id) tanpa temuan tinggi; selisih dari hi-fi diperbaiki atau dicatat."
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "ui-parts-khusus"
@@ -1494,10 +1494,12 @@
         "client/src/ui/screens/ButuhKamu/contoh.ts",
         "client/src/ui/screens/ButuhKamu/butuh-kamu.css"
       ],
-      "done": "ButuhKamuScreen sesuai hi-fi 1440 (laci 420 di atas kota yang diam) dan 375 (tab penuh): judul + lencana jumlah + filter gedung, baris Nyalakan notifikasi bisa ditutup, item izin, keputusan (radio + Kirim nonaktif sampai terpilih), desain (PNG, Perbesar layar penuh, Setuju/Ubah + catatan), Kedaluwarsa redup dengan Tutup; hanya item teratas yang memakai tombol berisi; keadaan kosong dan galat."
+      "done": "ButuhKamuScreen sesuai hi-fi 1440 (laci 420 di atas kota yang diam) dan 375 (tab penuh): judul + lencana jumlah + filter gedung, baris Nyalakan notifikasi bisa ditutup, item izin, keputusan (radio + Kirim nonaktif sampai terpilih), desain (PNG, Perbesar layar penuh, Setuju/Ubah + catatan), Kedaluwarsa redup dengan Tutup; hanya item teratas yang memakai tombol berisi; keadaan kosong dan galat.",
+      "attempts": 1,
+      "startedAt": "2026-11-28T10:52:32.794Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "ui-parts-khusus"
@@ -1541,7 +1543,9 @@
         "client/src/ui/screens/DetailGedung/contoh.ts",
         "client/src/ui/screens/DetailGedung/detail.css"
       ],
-      "done": "Halaman penuh di atas pasir dengan tabel dalam bingkai pixel sesuai urutan UX 6.3: kepala + pilih run + meter, 5 angka, Butuh kamu, backlog per fase (gagal disorot), pemanggilan agent (gagal di atas; 375 blok bertumpuk), kejadian, sesi lain; keadaan kosong (tanpa backlog) dan galat."
+      "done": "Halaman penuh di atas pasir dengan tabel dalam bingkai pixel sesuai urutan UX 6.3: kepala + pilih run + meter, 5 angka, Butuh kamu, backlog per fase (gagal disorot), pemanggilan agent (gagal di atas; 375 blok bertumpuk), kejadian, sesi lain; keadaan kosong (tanpa backlog) dan galat.",
+      "attempts": 1,
+      "startedAt": "2026-11-28T10:52:32.923Z"
     },
     {
       "status": "todo",
@@ -2588,7 +2592,7 @@
       "origin": "ditambah"
     }
   ],
-  "updatedAt": "2026-11-28T10:50:29.970Z",
+  "updatedAt": "2026-11-28T10:52:32.926Z",
   "milestones": [
     {
       "id": "fondasi",
