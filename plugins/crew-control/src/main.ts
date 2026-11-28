@@ -12,6 +12,7 @@ import { startNotifier } from './notifier/index.js';
 import fs from 'node:fs';
 import { dataHome, dbPath } from './paths.js';
 import { migrateLegacyDb } from './migrasi-data-lama.js';
+import { recordStartupGap, startHeartbeat } from './gaps.js';
 import { createWebPushSender, loadVapid } from './notifier/webpush.js';
 
 const list = (s?: string) => (s ?? '').split(',').map((x) => x.trim()).filter(Boolean);
@@ -54,16 +55,19 @@ const harness = new Harness({
 new FreeFlow({ harness });
 if (!store.getSetting('demo_label')) harness.restoreLimitPaused();
 const vapid = loadVapid(path.join(path.dirname(DB), 'vapid.json'));
-const notifier = store.getSetting('demo_label') ? null : startNotifier(store, createWebPushSender(vapid, env.CREW_VAPID_SUBJECT));
+const pushSender = createWebPushSender(vapid, env.CREW_VAPID_SUBJECT);
+const notifier = store.getSetting('demo_label') ? null : startNotifier(store, pushSender);
 const app = createApp({
-  pushPublicKey: vapid.publicKey,
+  pushPublicKey: vapid.publicKey, pushSender,
   store, harness, workRoot: env.CREW_WORK_ROOT, maxRuns: env.CREW_MAX_RUNS, defaultModel: env.CREW_DEFAULT_MODEL,
   distDir: path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'client', 'dist'),
   teamDirs: list(env.CREW_TEAM_DIRS).length ? list(env.CREW_TEAM_DIRS) : [path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')],
   allowedHosts: list(env.CREW_ALLOWED_HOSTS), allowedOrigins: list(env.CREW_ALLOWED_ORIGINS), tailscaleUsers: list(env.CREW_TAILSCALE_USERS),
 });
 
+let stopBeat = () => {};
 const stopAll = async () => {
+  stopBeat();
   notifier?.stop();
   harness.shutdown();
   await new Promise((r) => setTimeout(r, 500)); // beri waktu status Terputus tertulis
@@ -74,5 +78,6 @@ const stopAll = async () => {
 process.on('SIGINT', stopAll);
 process.on('SIGTERM', stopAll);
 
+if (!store.getSetting('demo_label')) { recordStartupGap(store); stopBeat = startHeartbeat(store); } // data contoh tidak diubah
 await app.listen({ port: env.CREW_PORT, host: env.CREW_HOST });
 console.log(`Crew Control server: http://${env.CREW_HOST}:${env.CREW_PORT} (folder kerja: ${env.CREW_WORK_ROOT}, maks ${env.CREW_MAX_RUNS} run)`);
