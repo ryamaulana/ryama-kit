@@ -30,7 +30,7 @@
 /* Papan angka */
 .papan { display: inline-flex; flex-direction: column; gap: var(--space-4); min-width: 152px; padding: var(--space-12) var(--space-16); background: var(--surface); color: var(--text); border: 1px solid var(--outline); }
 .papan--menunggu { border: var(--stroke) solid var(--outline); box-shadow: var(--shadow-2); }
-.papan__label { font: var(--weight-medium) var(--text-12)/var(--lh-body) var(--font-body); color: var(--text-muted); }
+.papan__label { font: var(--weight-medium) var(--text-14)/var(--lh-body) var(--font-body); color: var(--text-muted); }
 .papan__nilai { font: var(--text-32)/var(--lh-tight) var(--font-display); font-variant-numeric: tabular-nums; }
 .papan--menunggu .papan__nilai, .papan--menunggu .papan__ket { color: var(--wait); }
 .papan__ket { font: var(--weight-medium) var(--text-12)/var(--lh-body) var(--font-body); color: var(--text-muted); }
