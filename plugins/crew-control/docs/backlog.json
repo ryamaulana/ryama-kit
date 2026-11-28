@@ -1416,7 +1416,7 @@
       "finishedAt": "2026-11-28T10:58:26.926Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "ui-gedung-ruang",
@@ -1452,7 +1452,9 @@
       ],
       "done": "GedungScreen.tsx menyusun Remah, Lift, KanvasRuangan, KartuPenghuni, dan Laci untuk laptop dan 375 (Lift 12 lantai terlihat semua tanpa geser); audit ringan ui-craft (--lang id) tanpa temuan tinggi; selisih dari hi-fi diperbaiki atau dicatat.",
       "attempts": 1,
-      "startedAt": "2026-11-28T10:59:29.034Z"
+      "startedAt": "2026-11-28T10:59:29.034Z",
+      "evidence": "tsc -p client lulus; audit 375+1440: 0 tinggi 0 token luar VERDICT LULUS; klik-tes Playwright tanpa galat konsol; docs/bukti/ui-gedung-audit/bukti.json; Self-check: LULUS",
+      "finishedAt": "2026-11-28T11:05:30.328Z"
     },
     {
       "status": "done",
@@ -1556,7 +1558,7 @@
       "finishedAt": "2026-11-28T10:58:26.926Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "ui-parts-khusus"
@@ -1601,10 +1603,12 @@
       ],
       "done": "Layar sesuai UX 6.4: pilih run + pembanding, 4 angka dengan baseline (ambang, run sebelumnya, patokan GSD \"—\"), per fase (status, 3 rasio, token, item/waktu/rata-rata/paralel/tambahan/ulang), per lantai fase terpilih (terbesar ditandai), tombol ke Pengaturan; porsi kerja ulang tanpa warna; keadaan kosong dan galat; 375 tanpa geser horizontal.",
       "attempts": 1,
-      "startedAt": "2026-11-28T10:59:29.193Z"
+      "startedAt": "2026-11-28T10:59:29.193Z",
+      "evidence": "tsc -p client bersih; audit 375+1440: 0 tinggi 1 sedang 0 token luar VERDICT LULUS; docs/bukti/ui-laporan-energi/bukti.json; Self-check: LULUS",
+      "finishedAt": "2026-11-28T11:05:30.328Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "ui-parts-khusus"
@@ -1654,7 +1658,9 @@
       ],
       "done": "Pengaturan satu kolom 560: ambang cache read per item, ambang porsi orkestrator, Kembalikan bawaan, batas run bersamaan hanya baca (\"Diatur lewat CREW_MAX_RUNS\"), notifikasi HP (nyala/mati, Kirim tes), Simpan, keadaan galat; Akses ditolak = pesan sistem tanpa navigasi di daratan kosong; 1440 dan 375.",
       "attempts": 1,
-      "startedAt": "2026-11-28T10:59:29.335Z"
+      "startedAt": "2026-11-28T10:59:29.335Z",
+      "evidence": "tsc -p client bersih; audit 1440+375 pengaturan/galat/akses ditolak: 0 tinggi 0 token luar VERDICT LULUS; docs/bukti/ui-pengaturan-akses/bukti.json; Self-check: LULUS",
+      "finishedAt": "2026-11-28T11:05:30.328Z"
     },
     {
       "status": "todo",
@@ -2604,7 +2610,7 @@
       "origin": "ditambah"
     }
   ],
-  "updatedAt": "2026-11-28T10:59:29.339Z",
+  "updatedAt": "2026-11-28T11:05:30.330Z",
   "milestones": [
     {
       "id": "fondasi",

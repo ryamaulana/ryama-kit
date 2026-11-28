@@ -106,3 +106,9 @@
 - 2026-11-28 | ui-butuh-kamu | Label TabBawah Butuh kamu · N memanjang/membungkus di 375 pada komponen bersama | rendah
 - 2026-11-28 | ui-butuh-kamu | Bayangan laci Butuh kamu butuh token bayangan cermin (hi-fi -8 8) | rendah
 - 2026-11-28 | ui-detail-gedung | Rancangan layar Detail gedung belum ditulis ke DESIGN.md (paket mengunci file) | rendah
+- 2026-11-28 | ui-gedung-audit | Warna latar gambar ruangan (#E1D9BF) bukan token; kanvas memakai --sky sehingga tepi kotak terlihat | sedang
+- 2026-11-28 | ui-gedung-audit | Kontras teks tombol tenang Kirim/Mulai 4.40:1 di parts/Tombol | rendah
+- 2026-11-28 | ui-gedung-audit | Popover meja belum punya garis penghubung ke bendera seperti hi-fi | rendah
+- 2026-11-28 | ui-laporan-energi | DESIGN.md hanya satu baris untuk Laporan energi, tanpa rancangan layar terperinci | rendah
+- 2026-11-28 | ui-laporan-energi | ui-critic disarankan untuk layar Laporan energi (layar baru, hierarki baru) | rendah
+- 2026-11-28 | ui-pengaturan-akses | LOFI bilang toast Tersimpan; dibuat baris status karena tidak ada komponen toast di parts | rendah
