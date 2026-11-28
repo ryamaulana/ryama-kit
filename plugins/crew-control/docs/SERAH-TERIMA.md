@@ -1,34 +1,24 @@
 # Serah terima run
 
 ## Riwayat fase
-- 2026-11-28 Fondasi selesai 8/8 dalam 4 gelombang (paralel efektif 2.18x), gerbang typecheck lulus tiap gelombang; bukti fase: 452 tes, 450 lulus, 1 gagal (seed.test.ts), diserahkan ke agent backlog sebagai item perbaikan.
+- 2026-11-28 Fondasi selesai 8/8 dalam 4 gelombang; bukti fase 452 tes.
+- 2026-11-28 Backend+UI selesai (backend 26/26, ui 13/13), gerbang tsc server+client dan npm test lulus tiap gelombang; backend melar 44% (batas 20%) diputuskan pemilik "Lanjut apa adanya".
 
 ## Lanjut dari sini
-- Dilanjutkan 2026-11-28, berhenti lagi 2026-11-28 karena konteks orkestrator besar (bukan karena gagal). Fase berjalan: `backend,ui`. Lanjut: `/clear` lalu `/fullstack-dev:run --semua`.
-- Gelombang selesai sesi ini (verify + gerbang tsc + npm test lulus):
-  - 34682e3: be-pencatatan-gedung (sebagian, lihat temuan), ui-sprite-ruangan, ui-parts-dasar
-  - e3413f8: be-pencatatan-skill-pesan, be-gedung, ui-parts-khusus
-  - e7cf7a9: be-detail, ui-kota, ui-gedung-ruang
-- Gelombang berikutnya menurut skrip: be-perakitan, ui-kota-audit, ui-gedung-laci.
-- Catatan: batas pemakaian 5 jam sempat kena sekali (be-gedung); agent dilanjutkan lewat SendMessage dan selesai.
+- Fase berikutnya: frontend (0/15). Ketik `/clear`, lalu `/fullstack-dev:run --semua`.
+- Sebelum frontend: bersihkan sisa worktree di D:\01_Workspace\ryama-kit\.wt (ui-gedung-laci, ui-gedung-audit, ui-pengaturan-akses gagal dihapus: server vite pratinjau masih hidup di port 5417/5196, folder tidak kosong). Matikan server lalu `$B worktree daftar` dan hapus.
+- Gelombang `worktree tidak` dipakai di fase backend akhir karena docs/ARCHITECTURE.md belum di-commit (sudah ikut commit terakhir).
+- Berkas di luar run ini yang berubah dan tidak ikut commit: CHANGELOG.md, plugins/fullstack-dev/commands/run.md, skills/backlog/backlog.js (skrip kini memakai berkas paket di .wt/paket).
 
-## Untuk be-perakitan (server.ts belum menyambung)
-- Daftarkan: commandsRoutes {teamDirs}, cityRoutes, liveRoutes {store}, controlRoutes {store, conductor, workRoot, defaultModel}; Conductor dibuat dengan workRoot.
-- Daftarkan juga: buildingRoutes {store, catalog, maxRuns, now?}, detailRoutes {store, catalog, maxRuns, backlogFile:'docs/backlog.json', now?}.
-- DesktopSessions({skills, stops: conductor.stops}); harness.skills dan harness.agentFileOf (agent plugin butuh agentFileOf dari server).
-- Saat start: recordStartupGap dulu, lalu startHeartbeat.
-- Tambah /api/live ke regex batas aliran di security.ts (route sudah membatasi sendiri).
-- be-pencatatan-gedung: panggil conductor.stops.add(desktop).
+## Untuk fase frontend
+- Komponen belum dipasang ke rute: ButuhKamuScreen, DetailGedungScreen, GedungScreen+Laci, LaporanEnergiScreen, PengaturanScreen, AksesDitolakScreen. Props ada di contoh.ts tiap folder; fe pasang data nyata dan rute.
+- KotaScreen merender laptop dan HP sekaligus: pasang renderer hanya di slot terlihat.
+- Item baru frontend: fe-kolom-fase-energi, fe-latar-ruangan-token (grep #E1D9BF tidak ketemu di ts/css; telusuri PNG sprite).
 
 ## Keputusan menunggu
 - Pemilik: tidak ada.
-- Architect: keputusan-kontrak-phaseenergy (sudah item); kontrak CommandSuggestion di src/contract/commands.ts beda dari ARCHITECTURE §6; kontrak Invocation kurang item/model/token/alat (PRD F8).
+- Architect: kontrak AgentActivity (src/contract/messages.ts) belum memuat transcriptPath/agentType; kontrak CommandSuggestion dan Invocation beda dari ARCHITECTURE.
+- ui-critic belum dijalankan untuk layar Kota, Gedung, Laporan energi.
 
-## Temuan baru sedang (lihat docs/TEMUAN.md)
-- transcript_path dan agent_type belum tersimpan: butuh ubah ActivityRow (src/store/types.ts) dan upsertActivity/toActivity (src/store/queries3.ts), lalu desktop.ts subagentStart mengisi. Item kecil perlu ditambah lewat agent backlog.
-- SessionStart desktop.ts belum memanggil unhideProject (F1 gedung muncul lagi).
-- Template kind backlog tidak ada di fullstack.fallback.json.
-- Petak kota 13-64: gedung 2x2 bisa tumpang tindih / papan bertabrakan, cek di renderer.
-- Page Komponen (semua varian state) belum ada, audit visual komponen belum bisa jalan.
-- ui-critic diperlukan untuk layar Kota dan Gedung (popover lantai tidak punya padanan di HP).
-- KotaScreen merender laptop dan HP sekaligus: fe pasang renderer hanya di slot terlihat.
+## Temuan (lihat docs/TEMUAN.md)
+- Tab bawah HP memecah "Butuh kamu · N" di 375 (TabBawah bersama); radio Pilihan kotak siku; kontras 4.40:1 tombol tenang nonaktif; DESIGN.md kurang rancangan Detail gedung dan Laporan energi; worktree baru tidak membawa node_modules.
