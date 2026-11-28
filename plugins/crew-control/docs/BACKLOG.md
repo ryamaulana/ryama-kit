@@ -2,15 +2,20 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 33/62 selesai** · berjalan 0 · siap 10 · menunggu 19 · gagal 0
+**Progres: 33/62 selesai** · berjalan 3 · siap 7 · menunggu 19 · gagal 0
 
-## Siap dikerjakan
+## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | be-perakitan | be | Semua bagian server dirakit: rute baru terpasang, penanda data bolong menyala, tampilan baru disajikan | be | high/m |
 | ui-kota-audit | ui | Layar Kota: periksa dengan konteks bersih terhadap desain yang disetujui lalu perbaiki selisihnya | ui-designer | high/s |
 | ui-gedung-laci | ui | Panel samping gedung: kepala, Butuh kamu gedung ini, angka dan meter, Kendali run, tautan, Hapus, dan jendela Hentikan/Hapus | ui-designer (sonnet) | high/m |
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
 | ui-butuh-kamu | ui | Layar Butuh kamu (laci dari bilah atas di laptop, tab penuh di HP): izin, keputusan, persetujuan desain, dan yang kedaluwarsa | ui-designer (sonnet) | high/m |
 | ui-detail-gedung | ui | Layar Detail gedung: angka run, item per fase, pemanggilan agent, kejadian, sesi lain (laptop dan HP tanpa geser) | ui-designer (sonnet) | high/m |
 | ui-laporan-energi | ui | Layar Laporan energi: 4 angka run, fase boros, dan token per lantai | ui-designer (sonnet) | high/m |

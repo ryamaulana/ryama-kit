@@ -978,7 +978,7 @@
       "finishedAt": "2026-11-27T19:15:38.082Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "be-lokasi-data",
@@ -1026,7 +1026,9 @@
         "test/perakitan.test.ts"
       ],
       "done": "src/routes/index.ts memasang semua plugin rute (city, buildings, detail, energy, waiting, waiting-jawab, commands, control, settings, push, live, hook) dengan dependensinya: waitingRoutes {store}, waitingJawabRoutes {store, harness, desktop}, energyRoutes {store, backlog: backlogCfg}, pushRoutes dengan sender dari main.ts; main.ts memulai heartbeat dan recordStartupGap; test/perakitan.test.ts memanggil setiap baris tabel kontrak API bagian 6 pada app penuh dengan Store :memory: dan memvalidasi respons dengan skema @contract, termasuk GET waiting, POST jawab, GET energy, POST /api/push/test (bukan 404).",
-      "verify": "node --import tsx --test test/perakitan.test.ts test/server.test.ts"
+      "verify": "node --import tsx --test test/perakitan.test.ts test/server.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-28T10:43:58.837Z"
     },
     {
       "status": "done",
@@ -1263,7 +1265,7 @@
       "finishedAt": "2026-11-28T10:40:25.410Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "ui-kota"
@@ -1297,7 +1299,9 @@
         "client/src/ui/screens/Kota",
         "client/src/ui/styles/parts.css"
       ],
-      "done": "Audit ringan ui-craft (--lang id) dan cek token tanpa temuan tinggi; layar dibandingkan dengan hi-fi kota 1440 dan 375: selisih diperbaiki atau dicatat satu baris di laporan; tanpa geser horizontal di 375."
+      "done": "Audit ringan ui-craft (--lang id) dan cek token tanpa temuan tinggi; layar dibandingkan dengan hi-fi kota 1440 dan 375: selisih diperbaiki atau dicatat satu baris di laporan; tanpa geser horizontal di 375.",
+      "attempts": 1,
+      "startedAt": "2026-11-28T10:43:58.893Z"
     },
     {
       "status": "done",
@@ -1353,7 +1357,7 @@
       "finishedAt": "2026-11-28T10:40:25.410Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "ui-parts-khusus"
@@ -1400,7 +1404,9 @@
         "client/src/ui/screens/Gedung/ModalHapus.tsx",
         "client/src/ui/screens/Gedung/laci.css"
       ],
-      "done": "Laci 420 px dan urutan 375 sesuai hi-fi: kepala (nama, path, status run, Hentikan, Lainnya > Hapus dari kota nonaktif + alasan saat run berjalan), Butuh kamu gedung ini, 4 angka 2x2 + meter, Kendali run (kotak Perintah, saran \"/\", Mulai, \"Lanjutkan di terminal: claude --resume <id>\" + Salin, keadaan antre dan \"Belum berhenti. Coba lagi.\"), tautan Detail gedung dan Laporan energi, modal Hentikan dan Hapus; keadaan siap, kosong, galat."
+      "done": "Laci 420 px dan urutan 375 sesuai hi-fi: kepala (nama, path, status run, Hentikan, Lainnya > Hapus dari kota nonaktif + alasan saat run berjalan), Butuh kamu gedung ini, 4 angka 2x2 + meter, Kendali run (kotak Perintah, saran \"/\", Mulai, \"Lanjutkan di terminal: claude --resume <id>\" + Salin, keadaan antre dan \"Belum berhenti. Coba lagi.\"), tautan Detail gedung dan Laporan energi, modal Hentikan dan Hapus; keadaan siap, kosong, galat.",
+      "attempts": 1,
+      "startedAt": "2026-11-28T10:43:58.950Z"
     },
     {
       "status": "todo",
@@ -2577,7 +2583,7 @@
       "origin": "ditambah"
     }
   ],
-  "updatedAt": "2026-11-28T10:40:25.411Z",
+  "updatedAt": "2026-11-28T10:43:58.952Z",
   "milestones": [
     {
       "id": "fondasi",
