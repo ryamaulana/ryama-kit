@@ -1,0 +1,1 @@
+{"passed":12,"failed":0,"command":"npx tsc --noEmit -p client && node --import tsx --test test/render-dasar.test.ts","files":["test/render-dasar.test.ts"]}
