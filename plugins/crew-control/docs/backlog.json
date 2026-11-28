@@ -908,7 +908,7 @@
       "finishedAt": "2026-11-28T10:31:06.169Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "be-gedung",
@@ -936,7 +936,9 @@
         "test/city-detail.test.ts"
       ],
       "done": "GET /api/buildings/:id/detail?run=&agent=&phase= memuat runs (maks 50), numbers (token run, cache read per item, item selesai/total, durasi, kerja ulang, total token gedung, token run sebelumnya), waiting, phases dari backlog.json (backlogError tidak_ada/rusak), invocations (gagal di atas, tersaring agent+fase), events (maks 50), otherSessions, gaps. Tes: angka sama dengan backlog.json dan laporan pada fixture.",
-      "verify": "node --import tsx --test test/city-detail.test.ts"
+      "verify": "node --import tsx --test test/city-detail.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-28T10:32:21.033Z"
     },
     {
       "status": "done",
@@ -1207,7 +1209,7 @@
       "finishedAt": "2026-11-28T10:31:06.169Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "ui-parts-khusus",
@@ -1252,7 +1254,9 @@
         "client/src/ui/screens/Kota/contoh.ts",
         "client/src/ui/screens/Kota/kota.css"
       ],
-      "done": "KotaScreen (props murni, data contoh di contoh.ts) di 1440 dan 375 sesuai hi-fi kota: bilah atas, 4 papan angka (Menunggu kamu + terlama, Gedung bekerja, Gedung boros, Run antre disembunyikan bila 0), slot kanvas untuk renderer + lapisan DOM tombol gedung yang bisa difokus, peta kecil + Perbesar/Perkecil (keterangan perbesaran), legenda; 375: pita kota, 4 angka 2x2, daftar urut, baris pertama terlihat di 375x667, tab bawah. Keadaan kosong dan galat (banner Terputus) sesuai LOFI."
+      "done": "KotaScreen (props murni, data contoh di contoh.ts) di 1440 dan 375 sesuai hi-fi kota: bilah atas, 4 papan angka (Menunggu kamu + terlama, Gedung bekerja, Gedung boros, Run antre disembunyikan bila 0), slot kanvas untuk renderer + lapisan DOM tombol gedung yang bisa difokus, peta kecil + Perbesar/Perkecil (keterangan perbesaran), legenda; 375: pita kota, 4 angka 2x2, daftar urut, baris pertama terlihat di 375x667, tab bawah. Keadaan kosong dan galat (banner Terputus) sesuai LOFI.",
+      "attempts": 1,
+      "startedAt": "2026-11-28T10:32:21.180Z"
     },
     {
       "status": "todo",
@@ -1292,7 +1296,7 @@
       "done": "Audit ringan ui-craft (--lang id) dan cek token tanpa temuan tinggi; layar dibandingkan dengan hi-fi kota 1440 dan 375: selisih diperbaiki atau dicatat satu baris di laporan; tanpa geser horizontal di 375."
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "ui-parts-khusus",
@@ -1338,7 +1342,9 @@
         "client/src/ui/screens/Gedung/contoh.ts",
         "client/src/ui/screens/Gedung/gedung.css"
       ],
-      "done": "Komponen props murni dengan data contoh: Lift 216 px (12 lantai, lobi di bawah; nomor, nama, status berkata, item; masalah bergaris tebal; terpilih gelap; satu kolom tanpa geser di 375), KanvasRuangan (slot kanvas + lapisan tombol hit yang bisa difokus), popover lantai (agent, status, item, durasi, tautan Lihat pemanggilan) dan popover orang (skill + termuat/dipanggil N kali), kartu \"Penghuni (n) dan tamu (n)\", remah \"Kota > gedung\" + bantuan Esc; gedung lobi tanpa Lift."
+      "done": "Komponen props murni dengan data contoh: Lift 216 px (12 lantai, lobi di bawah; nomor, nama, status berkata, item; masalah bergaris tebal; terpilih gelap; satu kolom tanpa geser di 375), KanvasRuangan (slot kanvas + lapisan tombol hit yang bisa difokus), popover lantai (agent, status, item, durasi, tautan Lihat pemanggilan) dan popover orang (skill + termuat/dipanggil N kali), kartu \"Penghuni (n) dan tamu (n)\", remah \"Kota > gedung\" + bantuan Esc; gedung lobi tanpa Lift.",
+      "attempts": 1,
+      "startedAt": "2026-11-28T10:32:21.318Z"
     },
     {
       "status": "todo",
@@ -2565,7 +2571,7 @@
       "origin": "ditambah"
     }
   ],
-  "updatedAt": "2026-11-28T10:31:06.174Z",
+  "updatedAt": "2026-11-28T10:32:21.322Z",
   "milestones": [
     {
       "id": "fondasi",

@@ -2,15 +2,20 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 30/62 selesai** · berjalan 0 · siap 11 · menunggu 21 · gagal 0
+**Progres: 30/62 selesai** · berjalan 3 · siap 8 · menunggu 21 · gagal 0
 
-## Siap dikerjakan
+## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | be-detail | be | Detail gedung: sesi, pemanggilan agent, item per fase, kejadian, dan angka yang sama dengan sumbernya | be | high/m |
 | ui-kota | ui | Layar Kota (laptop dan HP): angka ringkas, kanvas kota dengan papan nama, peta kecil, Perbesar/Perkecil, dan daftar gedung di HP | ui-designer | high/m |
 | ui-gedung-ruang | ui | Bagian dalam gedung: remah dan Esc, judul lantai, Lift 12 lantai, kartu penghuni/tamu, popover, dan tempat ruangan | ui-designer | high/m |
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
 | ui-gedung-laci | ui | Panel samping gedung: kepala, Butuh kamu gedung ini, angka dan meter, Kendali run, tautan, Hapus, dan jendela Hentikan/Hapus | ui-designer (sonnet) | high/m |
 | ui-butuh-kamu | ui | Layar Butuh kamu (laci dari bilah atas di laptop, tab penuh di HP): izin, keputusan, persetujuan desain, dan yang kedaluwarsa | ui-designer (sonnet) | high/m |
 | ui-detail-gedung | ui | Layar Detail gedung: angka run, item per fase, pemanggilan agent, kejadian, sesi lain (laptop dan HP tanpa geser) | ui-designer (sonnet) | high/m |
