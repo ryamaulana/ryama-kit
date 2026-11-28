@@ -74,3 +74,13 @@
 - 2026-11-28 | be-gedung | buildingRoutes belum didaftarkan di server.ts, opsi {store,catalog,maxRuns,now?} (be-perakitan) | sedang
 - 2026-11-28 | ui-parts-khusus | Tidak ada halaman/harness untuk melihat komponen di browser, audit visual page Komponen belum bisa jalan | sedang
 - 2026-11-28 | ui-parts-khusus | bukti.json ui-parts-khusus belum ditulis (di luar daftar File) | rendah
+- 2026-11-28 | be-detail | detailRoutes belum didaftarkan di server.ts, opsi {store,catalog,maxRuns,backlogFile,now?} (be-perakitan) | sedang
+- 2026-11-28 | be-detail | Kontrak Invocation kurang item, model, token, alat per pemanggilan padahal PRD F8 memintanya; perlu item perluasan kontrak | sedang
+- 2026-11-28 | be-detail | cacheReadPerItem non-null belum diuji (fixture tanpa baris item) | rendah
+- 2026-11-28 | ui-kota | KotaScreen merender susunan laptop dan HP sekaligus (satu disembunyikan CSS); fe sebaiknya pasang renderer hanya pada slot yang terlihat | sedang
+- 2026-11-28 | ui-kota | docs/KOMPONEN.md belum ada, perlu baris komponen Kota | rendah
+- 2026-11-28 | ui-kota | Penyimpangan hi-fi: angka bendera pakai tinta --text, label papan angka 12 px bukan 14 px | rendah
+- 2026-11-28 | ui-kota | ui-critic diperlukan untuk layar Kota (layar baru) | sedang
+- 2026-11-28 | ui-gedung-ruang | Popover lantai (Lihat pemanggilan) tidak punya padanan di HP (disembunyikan di 375) | sedang
+- 2026-11-28 | ui-gedung-ruang | TombolLift prop lantai bertipe number, lobi butuh L; lebarkan jadi number|string | rendah
+- 2026-11-28 | ui-gedung-ruang | ui-critic diperlukan untuk layar Gedung; cek penempatan popover dan koordinat hit-box terhadap keluaran fe-render-ruangan | sedang
