@@ -84,3 +84,19 @@
 - 2026-11-28 | ui-gedung-ruang | Popover lantai (Lihat pemanggilan) tidak punya padanan di HP (disembunyikan di 375) | sedang
 - 2026-11-28 | ui-gedung-ruang | TombolLift prop lantai bertipe number, lobi butuh L; lebarkan jadi number|string | rendah
 - 2026-11-28 | ui-gedung-ruang | ui-critic diperlukan untuk layar Gedung; cek penempatan popover dan koordinat hit-box terhadap keluaran fe-render-ruangan | sedang
+- 2026-11-28 | be-perakitan | 4 tes backlog (backlog.test.ts, backlog-flow.test.ts) gagal di worktree, 3 tetap gagal tanpa perubahan be-perakitan; kemungkinan backlog.js asli atau path lingkungan | sedang
+- 2026-11-28 | be-perakitan | backlogCfg memakai placeholder {home}/.claude/skills/backlog/backlog.js; energyRoutes tidak diberi home eksplisit | rendah
+- 2026-11-28 | be-perakitan | Rute lama PUT /api/settings (batchSize, server.ts) hidup berdampingan dengan settingsRoutes baru; perlu dipensiunkan | rendah
+- 2026-11-28 | ui-kota-audit | hi-fi tidak konsisten untuk lencana Data bolong (putus-putus di 1440, padat di 375) | rendah
+- 2026-11-28 | ui-kota-audit | Tab bawah HP (parts-khusus.css) masih berjarak, hi-fi menunjukkan segmen rapat | rendah
+- 2026-11-28 | ui-kota-audit | Lencana jumlah di tombol Butuh kamu tidak punya kotak kecil seperti di hi-fi | rendah
+- 2026-11-28 | ui-gedung-laci | docs/KOMPONEN.md tidak ada; indeks komponen belum diperbarui | rendah
+
+## Dari gelombang be-perakitan / ui-kota-audit / ui-gedung-laci (2026-11-28)
+- [sedang] 4 tes backlog (backlog.test.ts, backlog-flow.test.ts) gagal di worktree; di folder utama suite penuh 561/562 lulus. Kemungkinan lingkungan worktree.
+- [rendah] backlogCfg memakai placeholder {home}/.claude/skills/backlog/backlog.js; energyRoutes tanpa home eksplisit.
+- [rendah] Rute lama PUT /api/settings (batchSize, server.ts) berdampingan dengan settingsRoutes baru; pensiunkan.
+- [rendah] Hi-fi tidak konsisten untuk lencana "Data bolong" (putus-putus 1440, padat 375).
+- [rendah] Tab bawah HP (parts-khusus.css) berjarak, hi-fi segmen rapat.
+- [rendah] Lencana jumlah tombol "Butuh kamu" tanpa kotak kecil seperti hi-fi.
+- [rendah] docs/KOMPONEN.md tidak ada.

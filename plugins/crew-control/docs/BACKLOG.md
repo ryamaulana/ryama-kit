@@ -2,20 +2,13 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 33/62 selesai** · berjalan 3 · siap 7 · menunggu 19 · gagal 0
-
-## Berjalan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| be-perakitan | be | Semua bagian server dirakit: rute baru terpasang, penanda data bolong menyala, tampilan baru disajikan | be | high/m |
-| ui-kota-audit | ui | Layar Kota: periksa dengan konteks bersih terhadap desain yang disetujui lalu perbaiki selisihnya | ui-designer | high/s |
-| ui-gedung-laci | ui | Panel samping gedung: kepala, Butuh kamu gedung ini, angka dan meter, Kendali run, tautan, Hapus, dan jendela Hentikan/Hapus | ui-designer (sonnet) | high/m |
+**Progres: 35/62 selesai** · berjalan 0 · siap 8 · menunggu 19 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
+| ui-gedung-laci | ui | Panel samping gedung: kepala, Butuh kamu gedung ini, angka dan meter, Kendali run, tautan, Hapus, dan jendela Hentikan/Hapus | ui-designer (sonnet) | high/m |
 | ui-butuh-kamu | ui | Layar Butuh kamu (laci dari bilah atas di laptop, tab penuh di HP): izin, keputusan, persetujuan desain, dan yang kedaluwarsa | ui-designer (sonnet) | high/m |
 | ui-detail-gedung | ui | Layar Detail gedung: angka run, item per fase, pemanggilan agent, kejadian, sesi lain (laptop dan HP tanpa geser) | ui-designer (sonnet) | high/m |
 | ui-laporan-energi | ui | Layar Laporan energi: 4 angka run, fase boros, dan token per lantai | ui-designer (sonnet) | high/m |
@@ -33,17 +26,17 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | fe-render-ruangan | Gambar ruangan lantai: meja, penghuni yang sibuk, tamu yang datang, bendera, dan fasad lantai lain | fe-render-dasar |
 | fe-butuh-kamu | Menjawab izin, keputusan, dan persetujuan desain dari laptop dan HP, dengan notifikasi HP | fe-fondasi-app, ui-butuh-kamu |
 | fe-kendali-run | Mulai run dengan saran perintah, antre, hentikan, dan lanjutkan di terminal dari dalam gedung | fe-fondasi-app, ui-gedung-audit |
-| fe-kota | Layar Kota hidup: kota dari data nyata, geser/perbesar yang diingat, peta kecil, daftar HP, dan masuk gedung | fe-render-kota, fe-butuh-kamu, ui-kota-audit |
+| fe-kota | Layar Kota hidup: kota dari data nyata, geser/perbesar yang diingat, peta kecil, daftar HP, dan masuk gedung | fe-render-kota, fe-butuh-kamu |
 | fe-gedung | Layar Gedung hidup: masuk ke lantai, Lift, penghuni dan tamu, jawab dan kendali run di panel, Esc berlapis kembali ke kota | fe-render-ruangan, fe-butuh-kamu, fe-kendali-run, ui-gedung-audit |
 | fe-detail-energi | Layar Detail gedung dan Laporan energi hidup dengan angka dari server | fe-fondasi-app, ui-detail-gedung, ui-laporan-energi |
 | fe-pengaturan-akses | Layar Pengaturan dan Akses ditolak yang sungguhan, menggantikan halaman jalur tipis | fe-butuh-kamu, ui-pengaturan-akses |
 | cp-daftar-tailscale | Isi daftar login Tailscale milikmu di laptop supaya HP bisa membuka Crew Control | fe-pengaturan-akses |
 | fe-pembersihan-klien-lama | Tampilan lama dan tes lamanya dihapus setelah semua layar baru berfungsi | fe-kota, fe-gedung, fe-detail-energi, fe-pengaturan-akses |
-| be-pembersihan-rute-lama | Rute server yang hanya dipakai tampilan lama dihapus dan keamanan gaya halaman diperketat | fe-pembersihan-klien-lama, be-perakitan |
+| be-pembersihan-rute-lama | Rute server yang hanya dipakai tampilan lama dihapus dan keamanan gaya halaman diperketat | fe-pembersihan-klien-lama |
 | qa-kota-gedung | Uji ujung ke ujung: kota, gedung, lantai, penghuni, tamu, aktivitas hidup, laptop dan HP | fe-kota, fe-gedung, fe-detail-energi, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
 | qa-tunggu-kendali | Uji ujung ke ujung: jawab izin/keputusan/desain, notifikasi, mulai-antre-hentikan run, satu lokasi data | fe-kota, fe-gedung, fe-detail-energi, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama, cp-daftar-tailscale |
 | qa-energi-detail | Uji ujung ke ujung: meter energi, laporan fase, detail gedung, angka sama dengan sumbernya | fe-kota, fe-gedung, fe-detail-energi, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
-| kritik-ui-semua | Kritik tampilan semua layar dibanding desain yang disetujui | ui-kota-audit, ui-gedung-audit, ui-butuh-kamu, ui-detail-gedung, ui-laporan-energi, ui-pengaturan-akses, fe-kota, fe-gedung, fe-detail-energi, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
+| kritik-ui-semua | Kritik tampilan semua layar dibanding desain yang disetujui | ui-gedung-audit, ui-butuh-kamu, ui-detail-gedung, ui-laporan-energi, ui-pengaturan-akses, fe-kota, fe-gedung, fe-detail-energi, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
 | review-kode-semua | Tinjau kualitas kode seluruh pekerjaan build | fe-kota, fe-gedung, fe-detail-energi, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
 | sec-keamanan | Pemeriksaan keamanan atas semua permukaan bertanda [SEC] | fe-kota, fe-gedung, fe-detail-energi, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama, cp-daftar-tailscale |
 | qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | qa-kota-gedung, qa-tunggu-kendali, qa-energi-detail, kritik-ui-semua, review-kode-semua, sec-keamanan |
@@ -77,11 +70,13 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | be-gedung | Isi satu gedung: lantai per agent dengan status, penghuni, tamu, fase berjalan, dan tombol Mulai/Hapus beserta alasannya | Self-check: LULUS; node --import tsx --test city-gedung = 8 lulus 0 gagal; tsc bersih; bukti.json ada |
 | be-detail | Detail gedung: sesi, pemanggilan agent, item per fase, kejadian, dan angka yang sama dengan sumbernya | Self-check: LULUS; node --import tsx --test city-detail = 4 lulus 0 gagal; tsc bersih; bukti.json ada |
 | be-live | Tampilan ikut berubah dalam <= 3 detik lewat satu aliran kabar global | node --import tsx --test test/live.test.ts: 5 lulus 0 gagal; tsc bersih; Self-check: LULUS |
+| be-perakitan | Semua bagian server dirakit: rute baru terpasang, penanda data bolong menyala, tampilan baru disajikan | node --import tsx --test test/perakitan.test.ts test/server.test.ts: 23 lulus 0 gagal; tsc bersih; Self-check: LULUS |
 | ui-sprite-kota | Gambar kota air isometrik: daratan, jalan, kanal, gedung, jendela, bendera, dan peta kecil (satu waktu tetap, pemandangan diam) | npm run sprites + cek 4 berkas: LULUS (daratan 4000x2640, petak 64, atlas 552x432 18 frame 15 peran); Self-check: LULUS |
 | ui-sprite-ruangan | Gambar isi ruangan lantai dari dalam: meja, penghuni, tamu, bendera, jendela, dan fasad lantai lain | Self-check: LULUS; npm run sprites ok, atlas-5x.png 1625x780 + atlas-ruangan.json 32 frame |
 | ui-parts-dasar | Komponen dasar tampilan: tombol, lencana, meter energi 3 bata, papan angka, pilihan, kotak perintah, jendela konfirmasi | Self-check: LULUS; npx tsc --noEmit -p client bersih, 7 komponen ada, 0 warna di luar token |
 | ui-parts-khusus | Komponen khusus tampilan: tombol lift, item Butuh kamu, papan nama gedung, baris gedung HP, tab bawah, catatan Ubah | Self-check: LULUS; npx tsc --noEmit -p client 0 galat, 7 file ada |
 | ui-kota | Layar Kota (laptop dan HP): angka ringkas, kanvas kota dengan papan nama, peta kecil, Perbesar/Perkecil, dan daftar gedung di HP | Self-check: LULUS; npx tsc --noEmit -p client 0 galat, npx vite build client lulus, screenshot 1440/375 di docs/bukti/ui-kota, 0 galat console |
+| ui-kota-audit | Layar Kota: periksa dengan konteks bersih terhadap desain yang disetujui lalu perbaiki selisihnya | tsc -p client 0 galat; audit ui-craft --lang id: 375 tinggi 0 sedang 2, 1440 tinggi 0 sedang 3, 0 nilai di luar token, tanpa overflow 375; docs/bukti/ui-kota-audit/bukti.json; Self-check: LULUS |
 | ui-gedung-ruang | Bagian dalam gedung: remah dan Esc, judul lantai, Lift 12 lantai, kartu penghuni/tamu, popover, dan tempat ruangan | Self-check: LULUS; npx tsc --noEmit -p client lulus; audit 375 dan 1440: 0 tinggi, 1-2 sedang, 2 rendah; Playwright lift 12 baris 44 px, tanpa scroll horizontal di 375 |
 | perbaikan-seed-v5 | Perbaiki data contoh demo agar sesuai skema versi 5 | seed path bukti diganti ke docs/bukti/arah-b-lengkapi; test/seed.test.ts lulus 1 gagal 0; typecheck bersih; Self-check: LULUS |
 | be-notifier-isi-aman | Notifikasi HP tidak membocorkan isi pesan: push hanya berisi judul, nama gedung, dan jenis | node --import tsx --test test/notifier.test.ts test/push-test-route.test.ts: 9 lulus 0 gagal; tsc bersih; Self-check: LULUS |
