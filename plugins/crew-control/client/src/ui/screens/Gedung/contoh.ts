@@ -53,3 +53,6 @@ export const contohHit: Hit[] = [
   { id: 'o-kontrak-bukti', label: 'kontrak-bukti, penghuni', x: 470, y: 416, w: 50, h: 95 },
   { id: 't-web-design-guidelines', label: 'web-design-guidelines, tamu', x: 575, y: 306, w: 50, h: 95 },
 ];
+
+/** Titik tengah label fasad (lantai 6 lalu 5) di gambar ruangan contoh, laptop saja. */
+export const contohFasad = [{ x: 385, y: 700 }, { x: 440, y: 820 }];
