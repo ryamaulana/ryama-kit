@@ -67,3 +67,10 @@
 - 2026-11-27 | ui-parts-dasar | Page Komponen (semua varian state berdampingan) belum ada, perlu item yang merender komponen | sedang
 - 2026-11-27 | ui-parts-dasar | Sudut tangga 4 px 9-slice belum dibuat | rendah
 - 2026-11-27 | ui-parts-dasar | tokens.css di client/src/ui/styles salinan design-tokens.css, jaga sinkron | rendah
+- 2026-11-28 | be-pencatatan-skill-pesan | server.ts belum memasang skills ke DesktopSessions({skills}) dan harness.skills/agentFileOf (be-perakitan) | sedang
+- 2026-11-28 | be-pencatatan-skill-pesan | agentFileOf hanya cari .claude/agents proyek dan ~/.claude/agents; agent plugin butuh agentFileOf dari server, tanpa itu penghuni tidak bertambah | sedang
+- 2026-11-28 | be-pencatatan-skill-pesan | bukti.json be-pencatatan-skill-pesan belum ditulis (di luar daftar File) | rendah
+- 2026-11-28 | be-pencatatan-skill-pesan | design.dir disimpan relatif proyek; item hilir yang mengharapkan path absolut perlu disesuaikan | rendah
+- 2026-11-28 | be-gedung | buildingRoutes belum didaftarkan di server.ts, opsi {store,catalog,maxRuns,now?} (be-perakitan) | sedang
+- 2026-11-28 | ui-parts-khusus | Tidak ada halaman/harness untuk melihat komponen di browser, audit visual page Komponen belum bisa jalan | sedang
+- 2026-11-28 | ui-parts-khusus | bukti.json ui-parts-khusus belum ditulis (di luar daftar File) | rendah

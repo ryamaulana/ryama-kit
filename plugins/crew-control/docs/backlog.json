@@ -779,7 +779,7 @@
       "finishedAt": "2026-11-27T19:27:37.307Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "be-pencatatan-gedung",
@@ -815,7 +815,9 @@
       "done": "PreToolUse alat Skill memanggil skills.observe (tamu di lantai agent atau lobi); SubagentStop memicu ledger membaca transkrip; pesan permission/question baru menyimpan agent peminta dan design {dir,gate} (dari klasifikasi waiting) di Harness dan DesktopSessions; notifier tetap sekali per pesan. Tes lama harness hijau.",
       "verify": "node --import tsx --test test/pencatatan-skill-pesan.test.ts test/harness.test.ts test/desktop.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-27T19:28:26.155Z"
+      "startedAt": "2026-11-27T19:28:26.155Z",
+      "evidence": "Self-check: LULUS; node --import tsx --test pencatatan-skill-pesan+harness+desktop = 37 lulus 0 gagal; tsc bersih",
+      "finishedAt": "2026-11-28T10:31:06.169Z"
     },
     {
       "status": "done",
@@ -862,7 +864,7 @@
       "finishedAt": "2026-11-27T19:06:37.671Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "be-kota-ringkas",
@@ -901,7 +903,9 @@
       "done": "GET /api/buildings/:id: lantai dari team.json + lobi (urutan tetap, agent baru = lantai baru, \"belum bekerja\"), status diam/bekerja/menunggu/gagal, item per lantai, residents dan guests, phase {name,kind,done,total,wave}, queued, commandDraft, canStart/canDelete dengan alasan, firstFloor (peminta item teratas > gagal > bekerja > lobi); gedung lobi tanpa lantai; 404 not_found, 410 building_hidden. Tes tiga agent paralel = tiga lantai bekerja.",
       "verify": "node --import tsx --test test/city-gedung.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-27T19:28:26.276Z"
+      "startedAt": "2026-11-27T19:28:26.276Z",
+      "evidence": "Self-check: LULUS; node --import tsx --test city-gedung = 8 lulus 0 gagal; tsc bersih; bukti.json ada",
+      "finishedAt": "2026-11-28T10:31:06.169Z"
     },
     {
       "status": "todo",
@@ -1157,7 +1161,7 @@
       "finishedAt": "2026-11-27T19:27:37.307Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "ui-parts-dasar"
@@ -1198,7 +1202,9 @@
       "done": "Varian state sesuai page Komponen: tombol lift (biasa, hover, fokus, terpilih, menunggu, gagal, belum bekerja), item Butuh kamu (izin: default, memuat, galat \"Belum terkirim. Coba lagi.\", kedaluwarsa, sudah dijawab di terminal; keputusan radio + Kirim; desain PNG + Setuju/Ubah), papan nama (bobot mengikuti masalah), baris gedung 375, tab bawah (default, aktif, fokus), catatan Ubah (default, galat). Aturan satu tombol berisi per layar dipegang lewat prop.",
       "verify": "npx tsc --noEmit -p client",
       "attempts": 1,
-      "startedAt": "2026-11-27T19:28:26.408Z"
+      "startedAt": "2026-11-27T19:28:26.408Z",
+      "evidence": "Self-check: LULUS; npx tsc --noEmit -p client 0 galat, 7 file ada",
+      "finishedAt": "2026-11-28T10:31:06.169Z"
     },
     {
       "status": "todo",
@@ -2559,7 +2565,7 @@
       "origin": "ditambah"
     }
   ],
-  "updatedAt": "2026-11-27T19:28:26.413Z",
+  "updatedAt": "2026-11-28T10:31:06.174Z",
   "milestones": [
     {
       "id": "fondasi",
