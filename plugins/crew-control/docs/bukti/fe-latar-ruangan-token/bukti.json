@@ -1,0 +1,4 @@
+{ "item": "fe-latar-ruangan-token", "entries": [
+  { "kind": "image", "path": "docs/bukti/fe-latar-ruangan-token/gedung-1440.png", "caption": "Gedung di 1440 px lewat pratinjau, yang masih menggambar potongan PNG hi-fi opaque sehingga tepi kotak di sana berasal dari PNG, bukan dari kode klien." },
+  { "kind": "image", "path": "docs/bukti/fe-latar-ruangan-token/gedung-375.png", "caption": "Gedung di 375 px lewat pratinjau yang sama." }
+]}
