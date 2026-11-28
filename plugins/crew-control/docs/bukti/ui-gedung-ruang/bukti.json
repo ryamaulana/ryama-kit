@@ -1,0 +1,5 @@
+{ "item": "ui-gedung-ruang", "entries": [
+  { "kind": "image", "path": "docs/bukti/ui-gedung-ruang/gedung-ruang-1440.png", "caption": "Pratinjau 1440: remah dan Esc, judul lantai 7, Lift 12 lantai 216 px, ruangan dengan popover lantai, kartu penghuni dan tamu." },
+  { "kind": "image", "path": "docs/bukti/ui-gedung-ruang/gedung-ruang-375.png", "caption": "Pratinjau 375: ruangan selebar layar, kartu dengan label orang yang diketuk, Lift satu kolom tanpa geser." },
+  { "kind": "image", "path": "docs/bukti/ui-gedung-ruang/gedung-lobi-1440.png", "caption": "Gedung lobi: hanya ruangan lobi, tanpa Lift." }
+]}
