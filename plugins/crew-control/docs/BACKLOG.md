@@ -2,15 +2,20 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 50/69 selesai** · berjalan 0 · siap 5 · menunggu 14 · gagal 0
+**Progres: 50/69 selesai** · berjalan 3 · siap 2 · menunggu 14 · gagal 0
 
-## Siap dikerjakan
+## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | fe-render-kota | fe | Gambar kota di layar: daratan sekali gambar, gedung dan tanda masalahnya, peta kecil yang menandai gedung butuh kamu | fe | high/m |
 | fe-render-ruangan | fe | Gambar ruangan lantai: meja, penghuni yang sibuk, tamu yang datang, bendera, dan fasad lantai lain | fe | high/m |
 | fe-butuh-kamu | fe | Menjawab izin, keputusan, dan persetujuan desain dari laptop dan HP, dengan notifikasi HP | fe | high/m |
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
 | fe-kendali-run | fe | Mulai run dengan saran perintah, antre, hentikan, dan lanjutkan di terminal dari dalam gedung | fe | high/m |
 | fe-detail-energi | fe | Layar Detail gedung dan Laporan energi hidup dengan angka dari server | fe | high/m |
 
