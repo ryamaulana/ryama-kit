@@ -37,7 +37,8 @@
 .lift--terpilih.gedung-lift__st--diam .lift__lampu { border-color: var(--surface); }
 
 /* Ruangan: slot kanvas + lapisan ketuk. left/top = titik tengah kotak; minimal 44 px saat ruangan diperkecil di HP. */
-.ruang { position: relative; width: 100%; }
+/* Latar = token kanvas (--sky) supaya tepi gambar ruangan menyatu; renderer menggambar di atas kanvas transparan. */
+.ruang { position: relative; width: 100%; background: var(--sky); }
 .ruang__kanvas { width: 100%; height: 100%; }
 .ruang__lapis { position: absolute; inset: 0; }
 .ruang__hit { position: absolute; min-width: 44px; min-height: 44px; transform: translate(-50%, -50%); padding: 0; background: transparent; border: var(--stroke) solid transparent; border-radius: var(--radius-none); cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out); }
