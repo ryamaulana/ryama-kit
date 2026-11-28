@@ -1,0 +1,7 @@
+{ "item": "ui-kota", "entries": [
+  { "kind": "image", "path": "docs/bukti/ui-kota/kota-1440.png", "caption": "Layar Kota 1440 dengan data contoh: bilah atas, 4 papan angka, papan nama sebagai tombol di atas kanvas, peta kecil dengan Perbesar/Perkecil, legenda." },
+  { "kind": "image", "path": "docs/bukti/ui-kota/kota-375.png", "caption": "Layar Kota 375 halaman penuh: pita kota, angka 2x2, daftar 12 gedung urut masalah, tab bawah." },
+  { "kind": "image", "path": "docs/bukti/ui-kota/kota-375-lipatan.png", "caption": "Kota 375 x 667 tanpa menggulir: baris pertama daftar (ryama-kit) utuh di atas tab bawah." },
+  { "kind": "image", "path": "docs/bukti/ui-kota/kota-1440-galat-terputus.png", "caption": "Keadaan galat (Tidak bisa memuat kota + Coba lagi) bersama banner Terputus di 1440." },
+  { "kind": "image", "path": "docs/bukti/ui-kota/kota-375-kosong.png", "caption": "Keadaan kosong di 375 dengan teks dari UX 9." }
+]}
