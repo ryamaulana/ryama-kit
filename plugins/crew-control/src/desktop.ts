@@ -7,7 +7,8 @@ import crypto from 'node:crypto';
 import {
   DESKTOP_HOOK_EVENTS, TERMINAL_STATUSES, type AnswerRequest, type DesktopHookBody, type DesktopHookResponse, type Message, type Question, type Run, type ToolEvent,
 } from './contract/index.js';
-import { HarnessError, type Harness } from './harness/index.js';
+import { HarnessError, observeSkills, withAsker, type AgentFileOf, type Harness } from './harness/index.js';
+import type { Skills } from './skills/index.js';
 import { QuestionsInput, clip, nowIso, summarize } from './harness/stream.js';
 import { isInside, projectId } from './projects.js';
 import type { ActivityRow, Store } from './store/index.js';
@@ -44,6 +45,9 @@ export interface DesktopOptions {
   maxHolds?: number;
   /** Pendaftar penghenti run: Conductor.stop menanyai registry ini dulu sebelum Harness. */
   stops?: StopRegistry;
+  /** Ledger skill; tanpa ini skill tidak dicatat. */
+  skills?: Skills;
+  agentFileOf?: AgentFileOf;
 }
 
 export class DesktopSessions {
@@ -85,6 +89,7 @@ export class DesktopSessions {
     if (b.transcript_path) s.transcript = b.transcript_path;
     if (ev === 'SessionStart') this.showBuilding(s);
 
+    observeSkills(this.o.skills, { buildingId: s.pid, projectDir: this.run(s).project, transcript: s.transcript, agentFileOf: this.o.agentFileOf }, b);
     switch (ev) {
       case 'SessionStart': this.live(s); break;
       case 'UserPromptSubmit': {
@@ -320,6 +325,7 @@ export class DesktopSessions {
     } else {
       m = { ...this.msg(s.runId, 'permission', `Izin untuk ${tool}`), state: 'pending', tool: { name: tool, summary: summarize(input), why: 'Aplikasi desktop meminta izin ini.' } };
     }
+    m = withAsker(m, this.run(s).project, b.agent_id ? s.acts.get(b.agent_id)?.agent ?? null : null);
     return new Promise((resolve) => {
       this.holds.set(m.id, { s, input, resolve });
       s.holds.add(m.id);
