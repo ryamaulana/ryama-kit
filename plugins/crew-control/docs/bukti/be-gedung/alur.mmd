@@ -1,0 +1,9 @@
+flowchart TD
+  R[GET /api/buildings/:id] --> A{gedung ada?}
+  A -- tidak --> E404[404 not_found]
+  A -- disembunyikan --> E410[410 building_hidden]
+  A -- ya --> T[tim: team.json + lobi]
+  T --> F[lantai: gagal > menunggu > bekerja > diam / belum bekerja]
+  F --> P[fase berjalan, antre, commandDraft]
+  P --> C[canStart / canDelete + alasan]
+  C --> FF[firstFloor: peminta teratas > gagal > bekerja > lobi]
