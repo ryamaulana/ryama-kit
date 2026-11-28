@@ -1,0 +1,7 @@
+{ "item": "ui-pengaturan-akses", "entries": [
+  { "kind": "image", "path": "docs/bukti/ui-pengaturan-akses/pengaturan-1440.png", "caption": "Pengaturan di 1440: tiga papan satu kolom 560, Simpan sebagai satu-satunya tombol berisi" },
+  { "kind": "image", "path": "docs/bukti/ui-pengaturan-akses/pengaturan-375.png", "caption": "Pengaturan di 375 dengan kepala 56 dan tab bawah" },
+  { "kind": "image", "path": "docs/bukti/ui-pengaturan-akses/pengaturan-galat-375.png", "caption": "Keadaan galat simpan: Belum tersimpan, nilai ketikan tetap" },
+  { "kind": "image", "path": "docs/bukti/ui-pengaturan-akses/akses-ditolak-1440.png", "caption": "Akses ditolak di 1440: papan kata di tiang di atas petak kosong, tanpa navigasi" },
+  { "kind": "image", "path": "docs/bukti/ui-pengaturan-akses/akses-ditolak-375.png", "caption": "Akses ditolak di 375" }
+]}
