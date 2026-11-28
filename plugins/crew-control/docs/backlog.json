@@ -2612,9 +2612,209 @@
       "startedAt": "2026-11-28T11:06:14.708Z",
       "evidence": "Keputusan PhaseEnergy ditulis di docs/ARCHITECTURE.md bagian 6 (baris 132); git diff --stat 1 file; Self-check: LULUS",
       "finishedAt": "2026-11-28T11:07:26.961Z"
+    },
+    {
+      "status": "running",
+      "needs": [
+        "keputusan-kontrak-phaseenergy"
+      ],
+      "criteria": [
+        "F5"
+      ],
+      "context": [
+        "docs/ARCHITECTURE.md#Keputusan PhaseEnergy",
+        "src/contract/energy.ts"
+      ],
+      "id": "contract-phaseenergy",
+      "title": "Kontrak laporan energi per fase memuat kolom perbandingan baru",
+      "type": "be",
+      "agent": "be",
+      "milestone": "backend",
+      "origin": "ditambah",
+      "done": "PhaseEnergy strict berisi phaseId,name,status,tokens,cacheReadPerItem,orchestratorShare,reworkShare,items,durationMs,avgPerItemMs,parallel,added,retried; tes skema lulus (nilai valid, null, kolom asing ditolak)",
+      "value": "high",
+      "size": "s",
+      "files": [
+        "src/contract/energy.ts",
+        "test/contract-kota-energi.test.ts"
+      ],
+      "verify": "node --import tsx --test test/contract-kota-energi.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-28T11:32:34.400Z"
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "contract-phaseenergy"
+      ],
+      "criteria": [
+        "F5"
+      ],
+      "context": [
+        "docs/ARCHITECTURE.md#Keputusan PhaseEnergy",
+        "docs/TEMUAN.md#be-energi-laporan",
+        "src/energy/report.ts",
+        "src/energy/backlog-laporan.ts"
+      ],
+      "id": "be-phaseenergy-kolom",
+      "title": "Laporan energi mengisi kolom per fase dan menghitung cache read per item dengan benar",
+      "type": "be",
+      "agent": "be",
+      "milestone": "backend",
+      "origin": "ditambah",
+      "done": "report.ts mengisi semua kolom PhaseEnergy dari LaporanFase (parallel null bila par 0, reworkShare null bila tokens 0, orchestratorShare null); pembagi cache read per item hanya item fase itu yang selesai pada run yang sama; tes termasuk cacheReadPerItem non-null",
+      "value": "high",
+      "size": "m",
+      "files": [
+        "src/energy/report.ts",
+        "src/energy/backlog-laporan.ts",
+        "test/energy-laporan.test.ts"
+      ],
+      "verify": "node --import tsx --test test/energy-laporan.test.ts"
+    },
+    {
+      "status": "running",
+      "needs": [
+        "be-pencatatan-gedung"
+      ],
+      "criteria": [
+        "F1",
+        "F2"
+      ],
+      "context": [
+        "docs/TEMUAN.md#be-pencatatan-gedung",
+        "docs/TEMUAN.md#be-kota-ringkas",
+        "src/desktop.ts",
+        "src/store/types.ts",
+        "src/store/queries3.ts"
+      ],
+      "id": "be-transkrip-unhide",
+      "title": "Riwayat sesi menyimpan lokasi transkrip dan jenis agent; gedung tersembunyi muncul lagi saat sesi dimulai",
+      "type": "be",
+      "agent": "be",
+      "milestone": "backend",
+      "origin": "ditambah",
+      "done": "ActivityRow punya transcriptPath dan agentType, upsertActivity/toActivity menyimpan dan membacanya, subagentStart mengisinya; SessionStart di desktop.ts memanggil unhideProject; tes untuk keduanya lulus",
+      "value": "mid",
+      "size": "m",
+      "files": [
+        "src/desktop.ts",
+        "src/store/types.ts",
+        "src/store/queries3.ts",
+        "test/pencatatan-gedung.test.ts"
+      ],
+      "verify": "node --import tsx --test test/pencatatan-gedung.test.ts test/desktop.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-28T11:32:34.490Z"
+    },
+    {
+      "status": "running",
+      "needs": [
+        "be-perakitan"
+      ],
+      "criteria": [
+        "F6"
+      ],
+      "context": [
+        "docs/TEMUAN.md#be-perakitan",
+        "test/backlog.test.ts",
+        "test/backlog-flow.test.ts"
+      ],
+      "id": "be-tes-backlog-worktree",
+      "title": "Empat tes backlog lulus juga di folder kerja terpisah",
+      "type": "be",
+      "agent": "be",
+      "milestone": "backend",
+      "origin": "ditambah",
+      "done": "backlog.test.ts dan backlog-flow.test.ts lulus penuh di worktree .wt/<id> (penyebab dicatat di notes: path skrip atau lingkungan); bila akar masalah di backlog.js asli, laporkan tanpa mengubahnya",
+      "value": "mid",
+      "size": "s",
+      "files": [
+        "test/backlog.test.ts",
+        "test/backlog-flow.test.ts"
+      ],
+      "verify": "node --import tsx --test test/backlog.test.ts test/backlog-flow.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-28T11:32:34.593Z"
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "be-phaseenergy-kolom",
+        "fe-detail-energi"
+      ],
+      "criteria": [
+        "F5"
+      ],
+      "context": [
+        "docs/UX.md#6.4",
+        "client/src/ui/screens/LaporanEnergi/LaporanEnergiScreen.tsx",
+        "client/src/app/containers/LaporanEnergiContainer.tsx"
+      ],
+      "id": "fe-kolom-fase-energi",
+      "title": "Tabel per fase di Laporan energi menampilkan kolom baru, nilai kosong tampil —",
+      "type": "fe",
+      "agent": "fe",
+      "milestone": "frontend",
+      "origin": "ditambah",
+      "done": "tabel per fase menampilkan item, durasi, rata-rata per item, paralel, tambahan, ulang, porsi perbaikan, porsi orkestrator; null tampil —; tes lulus",
+      "value": "high",
+      "size": "m",
+      "files": [
+        "client/src/ui/screens/LaporanEnergi/BatangFase.tsx",
+        "client/src/app/containers/LaporanEnergiContainer.tsx",
+        "test/client-laporan-fase.test.ts"
+      ],
+      "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-laporan-fase.test.ts"
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "ui-gedung-audit"
+      ],
+      "criteria": [
+        "F2",
+        "F10"
+      ],
+      "context": [
+        "docs/TEMUAN.md#ui-gedung-audit",
+        "docs/design-tokens.css",
+        "client/src/ui/screens/Gedung/KanvasRuangan.tsx"
+      ],
+      "id": "fe-latar-ruangan-token",
+      "title": "Latar gambar ruangan memakai warna kanvas (token), tepi kotak tidak terlihat",
+      "type": "fe",
+      "agent": "fe",
+      "milestone": "frontend",
+      "origin": "ditambah",
+      "done": "latar ruangan memakai token --sky (atau token setara), tidak ada literal #E1D9BF di kode klien; tepi kotak tidak tampak di tangkapan layar 1440 dan 375",
+      "value": "mid",
+      "size": "s",
+      "files": [
+        "client/src/ui/screens/Gedung/KanvasRuangan.tsx",
+        "client/src/ui/screens/Gedung/gedung.css"
+      ],
+      "verify": "npx tsc --noEmit -p client && ! grep -rniI e1d9bf client/src"
+    },
+    {
+      "id": "checkpoint-melar-backend",
+      "title": "Backend melar 39% (batas 20%): lanjut, potong, atau geser ke fase berikutnya",
+      "type": "keputusan",
+      "agent": "architect",
+      "status": "done",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "high",
+      "size": "m",
+      "checkpoint": "Backend bertambah 4 item dari temuan (kontrak, kolom laporan, riwayat sesi, tes backlog). Lanjut semuanya / Potong item tes backlog / Geser ke fase berikutnya?",
+      "milestone": "backend",
+      "origin": "ditambah",
+      "evidence": "Keputusan pemilik: Lanjut apa adanya",
+      "finishedAt": "2026-11-28T11:32:30.260Z"
     }
   ],
-  "updatedAt": "2026-11-28T11:07:26.963Z",
+  "updatedAt": "2026-11-28T11:32:34.597Z",
   "milestones": [
     {
       "id": "fondasi",
