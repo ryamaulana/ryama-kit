@@ -1,0 +1,60 @@
+@import "./parts.css";
+
+/* Tombol lift */
+.lift { display: grid; grid-template-columns: 24px 12px 1fr; align-items: center; gap: var(--space-8); min-height: 44px; width: 100%; padding: 0 var(--space-12); text-align: left; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-none); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
+.lift__no { font: var(--text-12)/var(--lh-body) var(--font-body); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.lift__lampu { width: 10px; height: 10px; background: var(--lamp); border: 1px solid var(--outline); }
+.lift__teks { display: flex; flex-direction: column; min-width: 0; font: var(--text-12)/var(--lh-body) var(--font-body); color: var(--text-muted); }
+.lift__teks b { font: var(--weight-bold) var(--text-14)/var(--lh-body) var(--font-body); color: var(--text); }
+.lift:hover:not(.lift--terpilih) { background: var(--surface-sunk); }
+.lift:focus-visible { outline: none; box-shadow: var(--focus-shadow); border: var(--stroke) solid var(--outline); }
+.lift--terpilih { background: var(--outline); color: var(--surface); border-color: var(--outline); }
+.lift--terpilih .lift__no, .lift--terpilih .lift__teks, .lift--terpilih .lift__teks b { color: var(--surface); }
+.lift--menunggu { border: var(--stroke) solid var(--outline); }
+.lift--menunggu .lift__lampu { background: var(--wait-fill); }
+.lift--menunggu .lift__teks span { color: var(--wait); font-weight: var(--weight-bold); }
+.lift--gagal { border: var(--stroke) solid var(--outline); }
+.lift--gagal .lift__lampu { background: var(--lamp-fail); }
+.lift--gagal .lift__teks span { color: var(--fail); font-weight: var(--weight-bold); }
+.lift--belum .lift__lampu { background: var(--surface-sunk); border-color: var(--text-muted); }
+
+/* Papan nama gedung */
+.papan-nama { display: inline-flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); padding: var(--space-8) var(--space-12); background: var(--surface); color: var(--text); border: 1px solid var(--outline); }
+.papan-nama--berat { border: var(--stroke) solid var(--outline); box-shadow: var(--shadow-2); }
+.papan-nama__nama { font: var(--weight-bold) var(--text-14)/var(--lh-body) var(--font-body); }
+.papan-nama__status { font: var(--text-12)/var(--lh-body) var(--font-body); color: var(--text-muted); }
+
+/* Baris gedung HP */
+.baris { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "nama status" "lencana meter"; align-items: center; gap: var(--space-8) var(--space-12); width: 100%; min-height: 56px; padding: var(--space-8) var(--space-12); text-align: left; background: var(--surface); color: var(--text); border: 1px solid var(--outline); border-radius: var(--radius-none); cursor: pointer; }
+.baris__nama { grid-area: nama; font: var(--weight-bold) var(--text-14)/var(--lh-body) var(--font-body); }
+.baris__status { grid-area: status; font: var(--text-12)/var(--lh-body) var(--font-body); color: var(--text-muted); }
+.baris__lencana { grid-area: lencana; display: inline-flex; gap: var(--space-8); }
+.baris__meter { grid-area: meter; justify-self: end; }
+.baris--masalah { border: 4px solid var(--outline); }
+.baris:active { background: var(--surface-sunk); }
+.baris:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
+
+/* Tab bawah */
+.tab-bawah { display: flex; gap: var(--space-8); padding: var(--space-8) var(--space-8) calc(var(--space-8) + env(safe-area-inset-bottom)); min-height: 56px; background: var(--bg); border-top: var(--stroke) solid var(--outline); }
+.tab-bawah__tab { flex: 1; min-height: 44px; font: var(--weight-medium) var(--text-14)/var(--lh-body) var(--font-body); background: var(--surface); color: var(--text); border: var(--stroke) solid var(--outline); border-radius: var(--radius-none); cursor: pointer; }
+.tab-bawah__tab--aktif { background: var(--outline); color: var(--surface); }
+.tab-bawah__tab:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
+
+/* Catatan Ubah */
+.catatan textarea { resize: vertical; min-height: 72px; font-family: var(--font-body); }
+
+/* Item Butuh kamu */
+.butuh { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); padding: var(--space-12) var(--space-16); background: var(--surface); color: var(--text); border: var(--stroke) solid var(--outline); box-shadow: var(--shadow-2); }
+.butuh__kepala { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); font: var(--text-12)/var(--lh-body) var(--font-body); }
+.butuh__waktu { color: var(--text-muted); }
+.butuh__lewat { padding: 0 var(--space-8); min-height: 24px; display: inline-flex; align-items: center; font: var(--weight-bold) var(--text-12)/var(--lh-body) var(--font-body); color: var(--text-muted); border: 1px solid var(--text-muted); }
+.butuh__judul { margin: 0; font: var(--weight-medium) var(--text-14)/var(--lh-body) var(--font-body); }
+.butuh__judul--redup { color: var(--text-muted); font-weight: 400; }
+.butuh__kode { align-self: stretch; padding: var(--space-8) var(--space-12); font: var(--text-12)/var(--lh-body) var(--font-code); background: var(--surface-sunk); overflow-wrap: anywhere; }
+.butuh__opsi { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-12); }
+.butuh__gambar { align-self: stretch; width: 100%; height: auto; border: 1px solid var(--outline); }
+.butuh__tautan { font: var(--weight-medium) var(--text-12)/var(--lh-body) var(--font-body); color: var(--action); text-decoration: underline; }
+.butuh__aksi { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+.butuh__info { margin: 0; font: var(--text-12)/var(--lh-body) var(--font-body); color: var(--text-muted); }
+.butuh--lewat { background: var(--surface-sunk); border: 1px solid var(--text-muted); box-shadow: none; }
+.butuh > .catatan { align-self: stretch; }
