@@ -1,0 +1,173 @@
+[
+  {
+    "viewport": {
+      "w": 375,
+      "h": 812
+    },
+    "counts": {
+      "high": 0,
+      "medium": 1,
+      "low": 3
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        14,
+        20,
+        32
+      ],
+      "keluargaHuruf": [
+        "Tiny5",
+        "ui-monospace",
+        "Rubik"
+      ],
+      "nilaiSpasi": 7,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [],
+      "bayangan": 1,
+      "warnaTeks": 5,
+      "tombolSolidDiLayarPertama": 2,
+      "elemenTerkuat": [
+        "h2#laci-butuh \"Butuh kamu di gedung ini\"",
+        "h2#laci-kendali \"Kendali run\"",
+        "h1.laci-kepala__nama \"ryama-kit\""
+      ],
+      "tepiKiriTerbanyak": [
+        "24px(12)",
+        "38px(6)",
+        "42px(6)",
+        "208px(4)",
+        "122px(1)",
+        "166px(1)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 5,
+      "jumlahSvg": 0,
+      "warnaAksen": 2,
+      "grupKartuSeragam": 2,
+      "jumlahKartuSeragam": 7,
+      "kandidatFokus": [
+        "h2#laci-butuh \"Butuh kamu di gedung ini\"",
+        "h2#laci-kendali \"Kendali run\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 100,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "keluarga-huruf",
+        "detail": "3 keluarga huruf (Tiny5 | ui-monospace | Rubik); maksimal 2"
+      },
+      {
+        "sev": "low",
+        "rule": "kartu-seragam",
+        "detail": "2 grup kartu identik (7 kartu); pastikan ada hierarki, bukan template (antislop-ui: Copy-Paste Feature Cards)"
+      },
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: h2#laci-butuh \"Butuh kamu di gedung ini\" vs h2#laci-kendali \"Kendali run\""
+      },
+      {
+        "sev": "low",
+        "rule": "blok-warna",
+        "detail": "100% layar pertama tertutup warna jenuh; pastikan disengaja dan tercatat di DESIGN.md"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "counts": {
+      "high": 0,
+      "medium": 2,
+      "low": 3
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        14,
+        20,
+        32
+      ],
+      "keluargaHuruf": [
+        "Tiny5",
+        "Rubik",
+        "ui-monospace"
+      ],
+      "nilaiSpasi": 6,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [],
+      "bayangan": 1,
+      "warnaTeks": 5,
+      "tombolSolidDiLayarPertama": 6,
+      "elemenTerkuat": [
+        "h2#laci-butuh \"Butuh kamu di gedung ini\"",
+        "h2#laci-kendali \"Kendali run\"",
+        "h1.laci-kepala__nama \"ryama-kit\""
+      ],
+      "tepiKiriTerbanyak": [
+        "1046px(10)",
+        "1060px(6)",
+        "1064px(6)",
+        "1252px(4)",
+        "1106px(1)",
+        "1144px(1)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 5,
+      "jumlahSvg": 0,
+      "warnaAksen": 2,
+      "grupKartuSeragam": 2,
+      "jumlahKartuSeragam": 7,
+      "kandidatFokus": [
+        "h2#laci-butuh \"Butuh kamu di gedung ini\"",
+        "h2#laci-kendali \"Kendali run\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 100,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "titik-fokus",
+        "detail": "6 tombol/tautan berlatar solid di layar pertama; terlalu banyak yang berebut perhatian (biasanya 1-2 aksi utama)"
+      },
+      {
+        "sev": "medium",
+        "rule": "keluarga-huruf",
+        "detail": "3 keluarga huruf (Tiny5 | Rubik | ui-monospace); maksimal 2"
+      },
+      {
+        "sev": "low",
+        "rule": "kartu-seragam",
+        "detail": "2 grup kartu identik (7 kartu); pastikan ada hierarki, bukan template (antislop-ui: Copy-Paste Feature Cards)"
+      },
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: h2#laci-butuh \"Butuh kamu di gedung ini\" vs h2#laci-kendali \"Kendali run\""
+      },
+      {
+        "sev": "low",
+        "rule": "blok-warna",
+        "detail": "100% layar pertama tertutup warna jenuh; pastikan disengaja dan tercatat di DESIGN.md"
+      }
+    ]
+  }
+]
