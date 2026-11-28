@@ -123,3 +123,4 @@
 - 2026-11-28 | fe-fondasi-app | PengaturanTracer memanggil getSettings tanpa react-query; ganti di fe-pengaturan-akses | rendah
 - 2026-11-28 | fe-render-dasar | Zoom bulat 2..6 dan bentuk HitBuilding adalah asumsi agent, perlu konfirmasi | rendah
 - 2026-11-28 | fe-latar-ruangan-token | renderer ruangan belum ada di client/src dan pratinjau memakai PNG opaque, tepi kotak masih tampak di pratinjau | sedang
+2026-11-28 | gelombang frontend-1 | npm test: 5 tes backend gagal (store, run-detail-api x2, tim-data, desktop-guard): AgentActivity kini membawa agentType/transcriptPath null, tes lama mengharapkan tanpa kolom; src tidak berubah oleh gelombang ini (kontrak sudah di SERAH-TERIMA, keputusan architect) | sedang

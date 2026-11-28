@@ -2,13 +2,7 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 49/69 selesai** · berjalan 1 · siap 5 · menunggu 14 · gagal 0
-
-## Berjalan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| fe-latar-ruangan-token | fe | Latar gambar ruangan memakai warna kanvas (token), tepi kotak tidak terlihat | fe | mid/s |
+**Progres: 50/69 selesai** · berjalan 0 · siap 5 · menunggu 14 · gagal 0
 
 ## Siap dikerjakan
 
@@ -91,6 +85,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | be-phaseenergy-kolom | Laporan energi mengisi kolom per fase dan menghitung cache read per item dengan benar | node --import tsx --test test/energy-laporan.test.ts: 8 lulus 0 gagal; tsc tanpa galat di report.ts; bukti docs/bukti/be-phaseenergy-kolom/bukti.json; Self-check: LULUS |
 | be-transkrip-unhide | Riwayat sesi menyimpan lokasi transkrip dan jenis agent; gedung tersembunyi muncul lagi saat sesi dimulai | node --import tsx --test test/pencatatan-gedung.test.ts test/desktop.test.ts: 21 lulus 0 gagal; bukti docs/bukti/be-transkrip-unhide/bukti.json; Self-check: LULUS |
 | be-tes-backlog-worktree | Empat tes backlog lulus juga di folder kerja terpisah | node --import tsx --test test/backlog.test.ts test/backlog-flow.test.ts: 27 lulus 0 gagal; allowedRoots ditambah di dua tes; bukti docs/bukti/be-tes-backlog-worktree/bukti.json; Self-check: LULUS |
+| fe-latar-ruangan-token | Latar gambar ruangan memakai warna kanvas (token), tepi kotak tidak terlihat | Self-check LULUS; tsc client bersih dan grep e1d9bf client/src kosong (dicek ulang orkestrator); .ruang background var(--sky) di gedung.css; screenshot docs/bukti/fe-latar-ruangan-token/gedung-1440.png; tepi kotak masih tampak di pratinjau karena PNG opaque (TEMUAN sedang) |
 | checkpoint-melar-backend | Backend melar 39% (batas 20%): lanjut, potong, atau geser ke fase berikutnya | Keputusan pemilik: Lanjut apa adanya |
 
 ## Ide / nanti (diparkir, belum dikerjakan)

@@ -2786,7 +2786,7 @@
       "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-laporan-fase.test.ts"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "ui-gedung-audit"
       ],
@@ -2815,7 +2815,9 @@
       "verify": "npx tsc --noEmit -p client && ! grep -rniI e1d9bf client/src",
       "attempts": 1,
       "startedAt": "2026-11-28T11:54:18.764Z",
-      "lastFailure": "verify gagal setelah gabung"
+      "lastFailure": "verify gagal setelah gabung",
+      "evidence": "Self-check LULUS; tsc client bersih dan grep e1d9bf client/src kosong (dicek ulang orkestrator); .ruang background var(--sky) di gedung.css; screenshot docs/bukti/fe-latar-ruangan-token/gedung-1440.png; tepi kotak masih tampak di pratinjau karena PNG opaque (TEMUAN sedang)",
+      "finishedAt": "2026-11-28T12:00:10.455Z"
     },
     {
       "id": "checkpoint-melar-backend",
@@ -2835,7 +2837,7 @@
       "finishedAt": "2026-11-28T11:32:30.260Z"
     }
   ],
-  "updatedAt": "2026-11-28T11:58:59.062Z",
+  "updatedAt": "2026-11-28T12:00:10.458Z",
   "milestones": [
     {
       "id": "fondasi",

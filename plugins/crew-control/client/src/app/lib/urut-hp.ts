@@ -1,5 +1,5 @@
 // Urutan daftar gedung di HP (UX 6.1): menunggu (terlama dulu) > gagal > boros > bekerja > diam > mati.
-import type { BuildingSummary } from '@contract';
+import type { BuildingSummary } from '../../../../src/contract/index.js'; // relatif: tsconfig root tidak punya alias @contract
 
 type Baris = Pick<BuildingSummary, 'waiting' | 'oldestWaitingAt' | 'failed' | 'workingFloors' | 'light'> & { meter: { status: string } };
 
