@@ -1,0 +1,138 @@
+[
+  {
+    "viewport": {
+      "w": 375,
+      "h": 812
+    },
+    "counts": {
+      "high": 0,
+      "medium": 0,
+      "low": 2
+    },
+    "stats": {
+      "ukuranHuruf": [
+        14,
+        16,
+        24
+      ],
+      "keluargaHuruf": [
+        "Rubik",
+        "Tiny5"
+      ],
+      "nilaiSpasi": 3,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [],
+      "bayangan": 1,
+      "warnaTeks": 2,
+      "tombolSolidDiLayarPertama": 0,
+      "elemenTerkuat": [
+        "p.akses__merek \"Crew Control\"",
+        "h1.akses__judul \"Akses ditolak\"",
+        "p.akses__teks \"Buka Crew Control di laptop \""
+      ],
+      "tepiKiriTerbanyak": [
+        "58px(1)",
+        "118px(1)",
+        "142px(1)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 2,
+      "jumlahSvg": 1,
+      "warnaAksen": 0,
+      "grupKartuSeragam": 0,
+      "jumlahKartuSeragam": 0,
+      "kandidatFokus": [
+        "p.akses__merek \"Crew Control\"",
+        "h1.akses__judul \"Akses ditolak\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 100,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: p.akses__merek \"Crew Control\" vs h1.akses__judul \"Akses ditolak\""
+      },
+      {
+        "sev": "low",
+        "rule": "blok-warna",
+        "detail": "100% layar pertama tertutup warna jenuh; pastikan disengaja dan tercatat di DESIGN.md"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "counts": {
+      "high": 0,
+      "medium": 0,
+      "low": 2
+    },
+    "stats": {
+      "ukuranHuruf": [
+        14,
+        16,
+        24
+      ],
+      "keluargaHuruf": [
+        "Rubik",
+        "Tiny5"
+      ],
+      "nilaiSpasi": 3,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [],
+      "bayangan": 1,
+      "warnaTeks": 2,
+      "tombolSolidDiLayarPertama": 0,
+      "elemenTerkuat": [
+        "p.akses__merek \"Crew Control\"",
+        "h1.akses__judul \"Akses ditolak\"",
+        "p.akses__teks \"Buka Crew Control di laptop \""
+      ],
+      "tepiKiriTerbanyak": [
+        "544px(1)",
+        "652px(1)",
+        "674px(1)"
+      ],
+      "jumlahGambar": 0,
+      "kataJudulTerpanjang": 2,
+      "jumlahSvg": 1,
+      "warnaAksen": 0,
+      "grupKartuSeragam": 0,
+      "jumlahKartuSeragam": 0,
+      "kandidatFokus": [
+        "p.akses__merek \"Crew Control\"",
+        "h1.akses__judul \"Akses ditolak\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 100,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: p.akses__merek \"Crew Control\" vs h1.akses__judul \"Akses ditolak\""
+      },
+      {
+        "sev": "low",
+        "rule": "blok-warna",
+        "detail": "100% layar pertama tertutup warna jenuh; pastikan disengaja dan tercatat di DESIGN.md"
+      }
+    ]
+  }
+]
