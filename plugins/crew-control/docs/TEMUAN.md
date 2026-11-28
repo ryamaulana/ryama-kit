@@ -117,3 +117,9 @@
 - 2026-11-28 | be-tes-backlog-worktree | Worktree baru tidak membawa node_modules; orkestrator perlu menautkan | sedang
 - 2026-11-28 | be-tes-backlog-worktree | kitRoots() rapuh untuk worktree bila ~/.claude/skills/backlog menaut ke repo lain | rendah
 - 2026-11-28 | be-phaseenergy-kolom | Komentar header test/energy-laporan.test.ts (Terlewat: pembagi fase di beberapa run) usang | rendah
+- 2026-11-28 | fe-fondasi-app | src/notifier/index.ts masih kirim url /proyek/<id>?m=, bukan /tunggu#<id>; payload perlu field id atau url /tunggu#id dari be | tinggi
+- 2026-11-28 | fe-fondasi-app | client/index.html belum memuat link rel=manifest dan main.tsx belum mendaftarkan sw.js | sedang
+- 2026-11-28 | fe-fondasi-app | manifest belum punya ikon | rendah
+- 2026-11-28 | fe-fondasi-app | PengaturanTracer memanggil getSettings tanpa react-query; ganti di fe-pengaturan-akses | rendah
+- 2026-11-28 | fe-render-dasar | Zoom bulat 2..6 dan bentuk HitBuilding adalah asumsi agent, perlu konfirmasi | rendah
+- 2026-11-28 | fe-latar-ruangan-token | renderer ruangan belum ada di client/src dan pratinjau memakai PNG opaque, tepi kotak masih tampak di pratinjau | sedang

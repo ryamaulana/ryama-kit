@@ -2,27 +2,30 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 47/69 selesai** · berjalan 3 · siap 0 · menunggu 19 · gagal 0
+**Progres: 49/69 selesai** · berjalan 1 · siap 5 · menunggu 14 · gagal 0
 
 ## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| fe-fondasi-app | fe | Kerangka aplikasi tampilan: rute, ambil data lewat kontrak, kabar langsung, notifikasi, dan layar Akses ditolak saat 403 | fe | high/m |
-| fe-render-dasar | fe | Mesin gambar kota: proyeksi isometrik, kamera geser dan perbesar, deteksi klik, atlas gambar, dan penghenti animasi | fe | high/m |
 | fe-latar-ruangan-token | fe | Latar gambar ruangan memakai warna kanvas (token), tepi kotak tidak terlihat | fe | mid/s |
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
+| fe-render-kota | fe | Gambar kota di layar: daratan sekali gambar, gedung dan tanda masalahnya, peta kecil yang menandai gedung butuh kamu | fe | high/m |
+| fe-render-ruangan | fe | Gambar ruangan lantai: meja, penghuni yang sibuk, tamu yang datang, bendera, dan fasad lantai lain | fe | high/m |
+| fe-butuh-kamu | fe | Menjawab izin, keputusan, dan persetujuan desain dari laptop dan HP, dengan notifikasi HP | fe | high/m |
+| fe-kendali-run | fe | Mulai run dengan saran perintah, antre, hentikan, dan lanjutkan di terminal dari dalam gedung | fe | high/m |
+| fe-detail-energi | fe | Layar Detail gedung dan Laporan energi hidup dengan angka dari server | fe | high/m |
 
 ## Menunggu dependensi
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| fe-render-kota | Gambar kota di layar: daratan sekali gambar, gedung dan tanda masalahnya, peta kecil yang menandai gedung butuh kamu | fe-render-dasar |
-| fe-render-ruangan | Gambar ruangan lantai: meja, penghuni yang sibuk, tamu yang datang, bendera, dan fasad lantai lain | fe-render-dasar |
-| fe-butuh-kamu | Menjawab izin, keputusan, dan persetujuan desain dari laptop dan HP, dengan notifikasi HP | fe-fondasi-app |
-| fe-kendali-run | Mulai run dengan saran perintah, antre, hentikan, dan lanjutkan di terminal dari dalam gedung | fe-fondasi-app |
 | fe-kota | Layar Kota hidup: kota dari data nyata, geser/perbesar yang diingat, peta kecil, daftar HP, dan masuk gedung | fe-render-kota, fe-butuh-kamu |
 | fe-gedung | Layar Gedung hidup: masuk ke lantai, Lift, penghuni dan tamu, jawab dan kendali run di panel, Esc berlapis kembali ke kota | fe-render-ruangan, fe-butuh-kamu, fe-kendali-run |
-| fe-detail-energi | Layar Detail gedung dan Laporan energi hidup dengan angka dari server | fe-fondasi-app |
 | fe-pengaturan-akses | Layar Pengaturan dan Akses ditolak yang sungguhan, menggantikan halaman jalur tipis | fe-butuh-kamu |
 | cp-daftar-tailscale | Isi daftar login Tailscale milikmu di laptop supaya HP bisa membuka Crew Control | fe-pengaturan-akses |
 | fe-pembersihan-klien-lama | Tampilan lama dan tes lamanya dihapus setelah semua layar baru berfungsi | fe-kota, fe-gedung, fe-detail-energi, fe-pengaturan-akses |
@@ -79,6 +82,8 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | ui-detail-gedung | Layar Detail gedung: angka run, item per fase, pemanggilan agent, kejadian, sesi lain (laptop dan HP tanpa geser) | tsc -p client bersih; run-audit 375+1440 siap/kosong/galat/memuat: 0 tinggi 0 token luar VERDICT LULUS; docs/bukti/ui-detail-gedung/bukti.json; Self-check: LULUS |
 | ui-laporan-energi | Layar Laporan energi: 4 angka run, fase boros, dan token per lantai | tsc -p client bersih; audit 375+1440: 0 tinggi 1 sedang 0 token luar VERDICT LULUS; docs/bukti/ui-laporan-energi/bukti.json; Self-check: LULUS |
 | ui-pengaturan-akses | Layar Pengaturan (ambang energi, batas run, notifikasi HP) dan layar Akses ditolak | tsc -p client bersih; audit 1440+375 pengaturan/galat/akses ditolak: 0 tinggi 0 token luar VERDICT LULUS; docs/bukti/ui-pengaturan-akses/bukti.json; Self-check: LULUS |
+| fe-fondasi-app | Kerangka aplikasi tampilan: rute, ambil data lewat kontrak, kabar langsung, notifikasi, dan layar Akses ditolak saat 403 | Self-check: LULUS; npx tsc --noEmit -p client && node --import tsx --test test/client-lib.test.ts: 6 pass 0 fail; vite build klien sukses; docs/bukti/fe-fondasi-app/bukti.json |
+| fe-render-dasar | Mesin gambar kota: proyeksi isometrik, kamera geser dan perbesar, deteksi klik, atlas gambar, dan penghenti animasi | Self-check: LULUS; npx tsc --noEmit -p client && node --import tsx --test test/render-dasar.test.ts: 12 pass 0 fail; docs/bukti/fe-render-dasar/bukti.json |
 | perbaikan-seed-v5 | Perbaiki data contoh demo agar sesuai skema versi 5 | seed path bukti diganti ke docs/bukti/arah-b-lengkapi; test/seed.test.ts lulus 1 gagal 0; typecheck bersih; Self-check: LULUS |
 | be-notifier-isi-aman | Notifikasi HP tidak membocorkan isi pesan: push hanya berisi judul, nama gedung, dan jenis | node --import tsx --test test/notifier.test.ts test/push-test-route.test.ts: 9 lulus 0 gagal; tsc bersih; Self-check: LULUS |
 | keputusan-kontrak-phaseenergy | Keputusan arsitek: kolom laporan energi per fase (waktu total, rata-rata per item, paralel, tambahan, ulang, porsi orkestrator/kerja ulang) sesuai UX 6.4 | Keputusan PhaseEnergy ditulis di docs/ARCHITECTURE.md bagian 6 (baris 132); git diff --stat 1 file; Self-check: LULUS |

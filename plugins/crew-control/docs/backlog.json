@@ -1663,7 +1663,7 @@
       "finishedAt": "2026-11-28T11:05:30.328Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "be-live",
@@ -1704,10 +1704,12 @@
       "done": "api.ts mem-parse semua respons dengan skema @contract (galat -> {error}); rute /, /gedung/:id (?lantai=), /gedung/:id/detail, /gedung/:id/energi, /tunggu, /pengaturan, akses ditolak saat 403; useLive membuka /api/live dan membatalkan query yang relevan, menandai \"Terputus\"; sw.js membuka /tunggu#<id> saat notifikasi diketuk; lib urut-hp (menunggu terlama > gagal > boros > bekerja > diam > mati) dan format angka (jt, mnt) diuji.",
       "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-lib.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-28T11:54:18.574Z"
+      "startedAt": "2026-11-28T11:54:18.574Z",
+      "evidence": "Self-check: LULUS; npx tsc --noEmit -p client && node --import tsx --test test/client-lib.test.ts: 6 pass 0 fail; vite build klien sukses; docs/bukti/fe-fondasi-app/bukti.json",
+      "finishedAt": "2026-11-28T11:58:59.058Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "ui-sprite-kota"
@@ -1741,7 +1743,9 @@
       "done": "Proyeksi 2:1 ubin 32x16 dengan skala bulat dan imageSmoothingEnabled=false; kamera geser/perbesar dengan batas daratan (fungsi murni, diuji); hit-test petak/gedung; loop rAF berhenti saat document.hidden dan prefers-reduced-motion; pemuat atlas membaca atlas.json.",
       "verify": "npx tsc --noEmit -p client && node --import tsx --test test/render-dasar.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-28T11:54:18.668Z"
+      "startedAt": "2026-11-28T11:54:18.668Z",
+      "evidence": "Self-check: LULUS; npx tsc --noEmit -p client && node --import tsx --test test/render-dasar.test.ts: 12 pass 0 fail; docs/bukti/fe-render-dasar/bukti.json",
+      "finishedAt": "2026-11-28T11:58:59.058Z"
     },
     {
       "status": "todo",
@@ -2810,7 +2814,8 @@
       ],
       "verify": "npx tsc --noEmit -p client && ! grep -rniI e1d9bf client/src",
       "attempts": 1,
-      "startedAt": "2026-11-28T11:54:18.764Z"
+      "startedAt": "2026-11-28T11:54:18.764Z",
+      "lastFailure": "verify gagal setelah gabung"
     },
     {
       "id": "checkpoint-melar-backend",
@@ -2830,7 +2835,7 @@
       "finishedAt": "2026-11-28T11:32:30.260Z"
     }
   ],
-  "updatedAt": "2026-11-28T11:54:18.767Z",
+  "updatedAt": "2026-11-28T11:58:59.062Z",
   "milestones": [
     {
       "id": "fondasi",
