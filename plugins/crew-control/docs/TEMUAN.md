@@ -133,3 +133,15 @@
 - 2026-11-28 | fe-render-ruangan | Fasad lantai menunggu digambar mati bukan kuning, perlu konfirmasi ui-designer | rendah
 - 2026-11-28 | fe-render-kota | Penempatan bendera dan asap gedung lobi (LOBI_RAISE) dugaan, belum dicocokkan dengan kota-1440.png; perlu ui-critic | sedang
 - 2026-11-28 | fe-render-kota | Jendela merah selalu di lantai dasar karena BuildingSummary tak memuat lantai gagal | rendah
+- 2026-11-28 | fe-kendali-run | KendaliRunContainer belum terpasang di rute /gedung/:id; item pemasangan Gedung harus memakai dan kirim alasanHapus | sedang
+- 2026-11-28 | fe-kendali-run | ARCHITECTURE bagian 6 menulis /api/commands {name,plugin,description,argumentHint,example}, kontrak kode CommandSuggestion {name,description,argumentHint,terminalOnly}; awalan / pada name tidak jelas | rendah
+- 2026-11-28 | fe-detail-energi | Rute /gedung/:id/detail dan /energi di routes.tsx masih Menyusul; perlu item pasang rute dan screenshot | sedang
+- 2026-11-28 | fe-detail-energi | Kontrak Invocation hanya agent,skill,startedAt,endedAt: Model, Token, Alat tampil dan status gagal tidak bisa; perlu item contract+be | sedang
+- 2026-11-28 | fe-detail-energi | EnergyQuery tanpa parameter phase; memilih fase selain terboros tampil belum punya token per lantai; perlu keputusan kontrak lalu be | sedang
+- 2026-11-28 | fe-detail-energi | PhaseProgress tanpa jumlah item gagal | rendah
+- 2026-11-28 | fe-detail-energi | EnergyReport tanpa nama gedung; DetailGedungScreen tanpa slot cache read dan penanda filter; perlu ui-designer | rendah
+- 2026-11-28 | fe-kota | KotaContainer belum terpasang di rute /; perlu satu baris Route di routes.tsx | sedang
+- 2026-11-28 | fe-kota | scene.ts selalu menggambar peta kecil sendiri, container menyiasati dengan bagi=1; perlu opsi mematikan | sedang
+- 2026-11-28 | fe-kota | KotaScreen hanya satu onMasuk(id); aksi per jenis tanda UX 6.1 belum bisa dibedakan; perlu ui-designer | sedang
+- 2026-11-28 | fe-kota | PetaKecil DOM tanpa gambar daratan | rendah
+- 2026-11-28 | fe-kota | pita HP tanpa navigasi papan ketik selain tombol baris | rendah
