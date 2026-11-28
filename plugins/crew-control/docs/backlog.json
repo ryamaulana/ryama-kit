@@ -1969,7 +1969,7 @@
       "finishedAt": "2026-11-28T12:14:50.100Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "fe-render-ruangan",
@@ -2010,7 +2010,9 @@
         "test/client-gedung.test.ts"
       ],
       "done": "Gedung dari /api/buildings/:id diperbarui saat live (lantai menyala <= 3 dtk); lantai pertama dari firstFloor, ?lantai= menang dan ganti lantai memakai replace; Esc menutup popover/modal/laci dulu lalu keluar ke kota, remah dan Back juga; klik penghuni/tamu menampilkan nama skill + jumlah; 410 building_hidden kembali ke kota; Hapus dari kota dengan konfirmasi; gedung lobi tanpa Lift.",
-      "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-gedung.test.ts"
+      "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-gedung.test.ts",
+      "attempts": 2,
+      "startedAt": "2026-11-28T12:15:52.061Z"
     },
     {
       "status": "done",
@@ -2058,7 +2060,7 @@
       "finishedAt": "2026-11-28T12:14:50.099Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "fe-butuh-kamu",
@@ -2096,7 +2098,9 @@
         "test/client-pengaturan.test.ts"
       ],
       "done": "Pengaturan menyimpan ambang (PUT /api/settings/energy), Kembalikan bawaan, menampilkan batas run hanya baca, mengaktifkan/mematikan notifikasi dan Kirim tes; galat simpan tampil; AksesDitolak muncul pada 403; folder tracer dihapus dan routes.tsx memakai container baru.",
-      "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-pengaturan.test.ts"
+      "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-pengaturan.test.ts",
+      "attempts": 2,
+      "startedAt": "2026-11-28T12:15:52.195Z"
     },
     {
       "status": "todo",
@@ -2780,7 +2784,7 @@
       "finishedAt": "2026-11-28T11:39:18.965Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "be-phaseenergy-kolom",
         "fe-detail-energi"
@@ -2807,7 +2811,9 @@
         "client/src/app/containers/LaporanEnergiContainer.tsx",
         "test/client-laporan-fase.test.ts"
       ],
-      "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-laporan-fase.test.ts"
+      "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-laporan-fase.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-28T12:15:52.325Z"
     },
     {
       "status": "done",
@@ -2861,7 +2867,7 @@
       "finishedAt": "2026-11-28T11:32:30.260Z"
     }
   ],
-  "updatedAt": "2026-11-28T12:14:50.103Z",
+  "updatedAt": "2026-11-28T12:15:52.329Z",
   "milestones": [
     {
       "id": "fondasi",
