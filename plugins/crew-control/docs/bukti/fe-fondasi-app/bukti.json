@@ -1,0 +1,4 @@
+{ "item": "fe-fondasi-app", "entries": [
+  { "kind": "tests", "path": "docs/bukti/fe-fondasi-app/tes.json", "caption": "Typecheck klien bersih dan 6 tes urut-hp serta format lulus." },
+  { "kind": "summary", "path": "docs/bukti/fe-fondasi-app/ringkas.md", "caption": "Ringkasan kerangka rute, API, kabar langsung, dan service worker." }
+]}

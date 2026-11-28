@@ -1,0 +1,9 @@
+{
+  "name": "Crew Control",
+  "short_name": "Crew Control",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4E4C4",
+  "theme_color": "#F4E4C4"
+}
