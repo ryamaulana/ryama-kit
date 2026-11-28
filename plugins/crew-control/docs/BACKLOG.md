@@ -2,15 +2,7 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 43/69 selesai** · berjalan 3 · siap 3 · menunggu 20 · gagal 0
-
-## Berjalan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| contract-phaseenergy | be | Kontrak laporan energi per fase memuat kolom perbandingan baru | be | high/s |
-| be-transkrip-unhide | be | Riwayat sesi menyimpan lokasi transkrip dan jenis agent; gedung tersembunyi muncul lagi saat sesi dimulai | be | mid/m |
-| be-tes-backlog-worktree | be | Empat tes backlog lulus juga di folder kerja terpisah | be | mid/s |
+**Progres: 46/69 selesai** · berjalan 0 · siap 4 · menunggu 19 · gagal 0
 
 ## Siap dikerjakan
 
@@ -18,6 +10,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 |---|---|---|---|---|
 | fe-fondasi-app | fe | Kerangka aplikasi tampilan: rute, ambil data lewat kontrak, kabar langsung, notifikasi, dan layar Akses ditolak saat 403 | fe | high/m |
 | fe-render-dasar | fe | Mesin gambar kota: proyeksi isometrik, kamera geser dan perbesar, deteksi klik, atlas gambar, dan penghenti animasi | fe | high/m |
+| be-phaseenergy-kolom | be | Laporan energi mengisi kolom per fase dan menghitung cache read per item dengan benar | be | high/m |
 | fe-latar-ruangan-token | fe | Latar gambar ruangan memakai warna kanvas (token), tepi kotak tidak terlihat | fe | mid/s |
 
 ## Menunggu dependensi
@@ -42,7 +35,6 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | review-kode-semua | Tinjau kualitas kode seluruh pekerjaan build | fe-kota, fe-gedung, fe-detail-energi, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
 | sec-keamanan | Pemeriksaan keamanan atas semua permukaan bertanda [SEC] | fe-kota, fe-gedung, fe-detail-energi, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama, cp-daftar-tailscale |
 | qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | qa-kota-gedung, qa-tunggu-kendali, qa-energi-detail, kritik-ui-semua, review-kode-semua, sec-keamanan |
-| be-phaseenergy-kolom | Laporan energi mengisi kolom per fase dan menghitung cache read per item dengan benar | contract-phaseenergy |
 | fe-kolom-fase-energi | Tabel per fase di Laporan energi menampilkan kolom baru, nilai kosong tampil — | be-phaseenergy-kolom, fe-detail-energi |
 
 ## Selesai
@@ -91,6 +83,9 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | perbaikan-seed-v5 | Perbaiki data contoh demo agar sesuai skema versi 5 | seed path bukti diganti ke docs/bukti/arah-b-lengkapi; test/seed.test.ts lulus 1 gagal 0; typecheck bersih; Self-check: LULUS |
 | be-notifier-isi-aman | Notifikasi HP tidak membocorkan isi pesan: push hanya berisi judul, nama gedung, dan jenis | node --import tsx --test test/notifier.test.ts test/push-test-route.test.ts: 9 lulus 0 gagal; tsc bersih; Self-check: LULUS |
 | keputusan-kontrak-phaseenergy | Keputusan arsitek: kolom laporan energi per fase (waktu total, rata-rata per item, paralel, tambahan, ulang, porsi orkestrator/kerja ulang) sesuai UX 6.4 | Keputusan PhaseEnergy ditulis di docs/ARCHITECTURE.md bagian 6 (baris 132); git diff --stat 1 file; Self-check: LULUS |
+| contract-phaseenergy | Kontrak laporan energi per fase memuat kolom perbandingan baru | node --import tsx --test test/contract-kota-energi.test.ts: 12 lulus 0 gagal (merah dulu 2 gagal); bukti docs/bukti/contract-phaseenergy/bukti.json; Self-check: LULUS |
+| be-transkrip-unhide | Riwayat sesi menyimpan lokasi transkrip dan jenis agent; gedung tersembunyi muncul lagi saat sesi dimulai | node --import tsx --test test/pencatatan-gedung.test.ts test/desktop.test.ts: 21 lulus 0 gagal; bukti docs/bukti/be-transkrip-unhide/bukti.json; Self-check: LULUS |
+| be-tes-backlog-worktree | Empat tes backlog lulus juga di folder kerja terpisah | node --import tsx --test test/backlog.test.ts test/backlog-flow.test.ts: 27 lulus 0 gagal; allowedRoots ditambah di dua tes; bukti docs/bukti/be-tes-backlog-worktree/bukti.json; Self-check: LULUS |
 | checkpoint-melar-backend | Backend melar 39% (batas 20%): lanjut, potong, atau geser ke fase berikutnya | Keputusan pemilik: Lanjut apa adanya |
 
 ## Ide / nanti (diparkir, belum dikerjakan)

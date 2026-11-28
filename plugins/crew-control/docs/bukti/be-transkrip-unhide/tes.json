@@ -1,0 +1,1 @@
+{"passed":21,"failed":0,"command":"node --import tsx --test test/pencatatan-gedung.test.ts test/desktop.test.ts","files":["test/pencatatan-gedung.test.ts","test/desktop.test.ts"]}

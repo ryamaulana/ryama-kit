@@ -1,0 +1,4 @@
+{ "item": "be-transkrip-unhide", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-transkrip-unhide/alur.mmd", "caption": "Alur penyimpanan transkrip/jenis agent dan unhide saat SessionStart" },
+  { "kind": "tests", "path": "docs/bukti/be-transkrip-unhide/tes.json", "caption": "21 tes lulus termasuk dua tes baru" }
+]}

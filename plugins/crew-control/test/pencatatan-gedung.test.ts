@@ -68,3 +68,22 @@ test('stop lewat registry: hook berikutnya dijawab continue:false', async () => 
   assert.equal(s.stops.stop(run.id)!.status, 'stopped');
   assert.deepEqual(await s.hook({ session_id: 'k1', hook_event_name: 'PostToolUse', tool_name: 'Bash' }), { continue: false, stopReason: 'Dihentikan dari Crew Control' });
 });
+
+test('SubagentStart menyimpan transcriptPath dan agentType (dibaca ulang dari store); tanpa keduanya null', async () => {
+  const s = setup();
+  await s.hook({ session_id: 't1', hook_event_name: 'SessionStart', cwd: s.dir });
+  await s.hook({ session_id: 't1', hook_event_name: 'SubagentStart', agent_id: 'y1', agent_type: 'fullstack-dev:be', transcript_path: '/tmp/t1.jsonl', prompt: 'ITEM be-x [be]' });
+  await s.hook({ session_id: 't1', hook_event_name: 'SubagentStart', agent_id: 'y2' });
+  const acts = s.store.listActivities(s.store.listRuns()[0]!.id);
+  assert.deepEqual(acts.map((a) => [a.agent, a.agentType, a.transcriptPath]), [['be', 'fullstack-dev:be', '/tmp/t1.jsonl'], ['general-purpose', null, '/tmp/t1.jsonl']]);
+});
+
+test('SessionStart sesi baru pada gedung tersembunyi memunculkannya lagi', async () => {
+  const s = setup();
+  await s.hook({ session_id: 'h1', hook_event_name: 'SessionStart', cwd: s.dir });
+  const id = projectId(s.dir);
+  s.store.hideProject(id, '2026-11-01T00:00:00Z');
+  assert.notEqual(s.store.projectCity(id)!.hiddenAt, null);
+  await s.hook({ session_id: 'h2', hook_event_name: 'SessionStart', cwd: s.dir });
+  assert.equal(s.store.projectCity(id)!.hiddenAt, null);
+});

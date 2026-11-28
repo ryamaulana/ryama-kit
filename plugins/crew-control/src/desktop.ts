@@ -275,7 +275,7 @@ export class DesktopSessions {
     s.rounds.set(agent, round);
     const a: ActivityRow = {
       id: `agent-${id}`, runId: s.runId, sessionId: s.sessionId, agent, inTeam: s.teamAgents?.includes(agent) ?? false, itemKey: itemOf(b.prompt), round,
-      status: 'running', startedAt: nowIso(), endedAt: null, modelUsed: null, toolCount: 0, files: [], tokens: { ...ZERO },
+      status: 'running', startedAt: nowIso(), endedAt: null, modelUsed: null, toolCount: 0, files: [], tokens: { ...ZERO }, transcriptPath: b.transcript_path ?? s.transcript ?? null, agentType: b.agent_type ?? null,
     };
     s.acts.set(id, a);
     this.o.store.saveActivity(a);

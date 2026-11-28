@@ -1,0 +1,4 @@
+{ "item": "contract-phaseenergy", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/contract-phaseenergy/alur.mmd", "caption": "Alur kolom PhaseEnergy dari laporan backlog sampai tabel per fase." },
+  { "kind": "tests", "path": "docs/bukti/contract-phaseenergy/tes.json", "caption": "Tes skema kontrak energi lulus, termasuk PhaseEnergy baru." }
+]}

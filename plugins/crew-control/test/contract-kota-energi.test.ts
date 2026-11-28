@@ -11,7 +11,8 @@ const floor = { agent: 'be', label: 'Backend', order: 1, status: 'bekerja', item
 const summary = { id: 'p1', name: 'a', displayName: 'A', path: '/a', kind: 'fullstack', plot: 1, light: 'aktif', waiting: 0, oldestWaitingAt: null, failed: false, gap: false, workingFloors: 1, meter, runStatus: 'running', lastActivityAt: null };
 const building = { ...summary, floors: [floor], run, phase: { name: 'f', kind: 'build', done: 1, total: 2, wave: null }, queued: null, commandDraft: '', canStart: { ok: true, reason: null }, canDelete: { ok: false, reason: 'run aktif' }, firstFloor: 'be' };
 const num = { value: 1, prev: null, threshold: 2, gsd: null };
-const energy = { run, compareRun: null, runs: [run], hasBacklog: true, meter, numbers: { cacheReadPerItem: num, orchestratorShare: num, reworkShare: num, totalTokens: num }, phases: [{ phaseId: 'f', name: 'F', tokens: 1, cacheReadPerItem: null, status: 'tanpa_data' }], floors: { phaseId: 'f', rows: [{ agent: 'be', tokens: 1, share: 0.5, top: true }] }, sessions: [{ id: 's1', tokens: 1 }] };
+const phase = { phaseId: 'f', name: 'F', status: 'tanpa_data', tokens: 1, cacheReadPerItem: null, orchestratorShare: null, reworkShare: null, items: 2, durationMs: 1000, avgPerItemMs: 500, parallel: null, added: 0, retried: 1 };
+const energy = { run, compareRun: null, runs: [run], hasBacklog: true, meter, numbers: { cacheReadPerItem: num, orchestratorShare: num, reworkShare: num, totalTokens: num }, phases: [phase], floors: { phaseId: 'f', rows: [{ agent: 'be', tokens: 1, share: 0.5, top: true }] }, sessions: [{ id: 's1', tokens: 1 }] };
 const detail = { building, runs: [run], run, numbers: { runTokens: 1, cacheReadPerItem: null, itemsDone: 1, itemsTotal: 2, durationMs: null, reworkItems: 0, buildingTokens: 9, prevRunTokens: null }, waiting: [], phases: null, backlogError: 'tidak_ada', invocations: [], events: [], otherSessions: [], gaps: [] };
 const city = { totals: { waiting: 0, oldestWaitingAt: null, working: 1, wasteful: 0, queued: 0, expired: 0 }, buildings: [summary], plotCount: 4, generatedAt: 'z' };
 const settings = { energy: { cacheReadPerItem: 2040000, orchestratorShare: 20 }, defaults: { cacheReadPerItem: 2040000, orchestratorShare: 20 }, maxRuns: { value: 3, editable: false, source: 'CREW_MAX_RUNS' }, pushPublicKey: null };
@@ -53,4 +54,14 @@ test('konstanta sesuai arsitektur', () => {
   assert.equal(INACTIVE_DAYS, 7);
   assert.deepEqual(Object.keys(FLOOR_STATUS_LABEL).sort(), ['bekerja', 'belum_bekerja', 'diam', 'gagal', 'menunggu']);
   assert.ok((TERMINAL_ONLY_COMMANDS as readonly string[]).includes('/clear'));
+});
+test('PhaseEnergy: kolom perbandingan, null, dan kolom asing/kurang', () => {
+  const ok = (p: object) => EnergyReport.safeParse({ ...energy, phases: [p] }).success;
+  assert.ok(ok(phase));
+  assert.ok(ok({ ...phase, cacheReadPerItem: 5, reworkShare: 0.25, parallel: 3 }));
+  assert.equal(ok({ ...phase, asing: 1 }), false);
+  assert.equal(ok({ ...phase, orchestratorShare: 0.2 }), false);
+  assert.equal(ok({ ...phase, items: 1.5 }), false);
+  const { retried, ...kurang } = phase;
+  assert.equal(ok(kurang), false);
 });

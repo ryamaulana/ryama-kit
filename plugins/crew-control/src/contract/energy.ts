@@ -8,7 +8,10 @@ export type Meter = z.infer<typeof Meter>;
 
 const Num = z.object({ value: z.number().nullable(), prev: z.number().nullable(), threshold: z.number().nullable(), gsd: z.null() }).strict();
 export const PhaseEnergy = z.object({
-  phaseId: z.string(), name: z.string(), tokens: z.number(), cacheReadPerItem: z.number().nullable(), status: MeterStatus,
+  phaseId: z.string(), name: z.string(), status: MeterStatus, tokens: z.number(), cacheReadPerItem: z.number().nullable(),
+  orchestratorShare: z.null(), // v1: selalu null (lihat ARCHITECTURE "Keputusan PhaseEnergy")
+  reworkShare: z.number().nullable(), items: z.number().int(), durationMs: z.number(), avgPerItemMs: z.number(),
+  parallel: z.number().nullable(), added: z.number().int(), retried: z.number().int(),
 }).strict();
 
 // RunBrief ada di city.ts; diteruskan sebagai parameter agar tidak ada impor melingkar.

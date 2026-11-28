@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { createBacklogPort } from '../src/backlog/index.js';
 import { Conductor, type ConductorError } from '../src/conductor/index.js';
@@ -45,7 +46,7 @@ async function setup(o: { batchSize?: number; template?: string; commit?: (dir: 
     fs.writeFileSync(file, JSON.stringify(db));
   };
   // sessionActive sama dengan server.ts: tulis saat sesi proyek berjalan diantrekan
-  const port = createBacklogPort({ exec, sessionActive: (d) => !!h.harness.activeRunId(d) });
+  const port = createBacklogPort({ allowedRoots: [path.join(os.homedir(), '.claude', 'skills', 'backlog')], exec, sessionActive: (d) => !!h.harness.activeRunId(d) });
   const flow = new BacklogFlow({ store: h.store, harness: h.harness, conductor, port, config: () => cfg, template: () => 'template' in o ? o.template : TEMPLATE, batchSize: () => o.batchSize ?? 5, commit: o.commit });
   const prompts: string[] = [];
   const startSession = h.harness.startSession.bind(h.harness);

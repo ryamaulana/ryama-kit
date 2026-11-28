@@ -21,12 +21,12 @@ export const selectEvidence = (db: DatabaseSync, projectId: string, itemKey?: st
 
 export function upsertActivity(db: DatabaseSync, a: ActivityRow): void {
   db.prepare(
-    `INSERT INTO agent_activity (id, run_id, session_id, agent, in_team, item_key, round, status, started_at, ended_at, model_used, tool_count, files, tok_input, tok_output, tok_cache_read, tok_cache_write) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+    `INSERT INTO agent_activity (id, run_id, session_id, agent, in_team, item_key, round, status, started_at, ended_at, model_used, tool_count, files, tok_input, tok_output, tok_cache_read, tok_cache_write, transcript_path, agent_type) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
      ON CONFLICT(id) DO UPDATE SET item_key = excluded.item_key, round = excluded.round, status = excluded.status, ended_at = excluded.ended_at, model_used = excluded.model_used, tool_count = excluded.tool_count, files = excluded.files,
-       tok_input = excluded.tok_input, tok_output = excluded.tok_output, tok_cache_read = excluded.tok_cache_read, tok_cache_write = excluded.tok_cache_write`,
-  ).run(a.id, a.runId, a.sessionId, a.agent, a.inTeam ? 1 : 0, a.itemKey, a.round, a.status, a.startedAt, a.endedAt, a.modelUsed, a.toolCount, JSON.stringify(a.files), ...tv(a.tokens));
+       tok_input = excluded.tok_input, tok_output = excluded.tok_output, tok_cache_read = excluded.tok_cache_read, tok_cache_write = excluded.tok_cache_write, transcript_path = excluded.transcript_path, agent_type = excluded.agent_type`,
+  ).run(a.id, a.runId, a.sessionId, a.agent, a.inTeam ? 1 : 0, a.itemKey, a.round, a.status, a.startedAt, a.endedAt, a.modelUsed, a.toolCount, JSON.stringify(a.files), ...tv(a.tokens), a.transcriptPath ?? null, a.agentType ?? null);
 }
-const toActivity = (r: Row): ActivityRow => ({ id: r.id, runId: r.run_id, sessionId: r.session_id, agent: r.agent, inTeam: !!r.in_team, itemKey: r.item_key, round: r.round, status: r.status, startedAt: r.started_at, endedAt: r.ended_at, modelUsed: r.model_used, toolCount: r.tool_count, files: JSON.parse(r.files), tokens: { input: r.tok_input, output: r.tok_output, cacheRead: r.tok_cache_read, cacheWrite: r.tok_cache_write } });
+const toActivity = (r: Row): ActivityRow => ({ id: r.id, runId: r.run_id, sessionId: r.session_id, agent: r.agent, inTeam: !!r.in_team, itemKey: r.item_key, round: r.round, status: r.status, startedAt: r.started_at, endedAt: r.ended_at, modelUsed: r.model_used, toolCount: r.tool_count, files: JSON.parse(r.files), tokens: { input: r.tok_input, output: r.tok_output, cacheRead: r.tok_cache_read, cacheWrite: r.tok_cache_write }, transcriptPath: r.transcript_path ?? null, agentType: r.agent_type ?? null });
 export const selectActivities = (db: DatabaseSync, runId: string) => (db.prepare('SELECT * FROM agent_activity WHERE run_id = ? ORDER BY started_at, rowid').all(runId) as Row[]).map(toActivity);
 
 export function upsertRule(db: DatabaseSync, r: RuleRow): void {

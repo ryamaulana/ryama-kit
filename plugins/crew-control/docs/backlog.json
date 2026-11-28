@@ -2614,7 +2614,7 @@
       "finishedAt": "2026-11-28T11:07:26.961Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "keputusan-kontrak-phaseenergy"
       ],
@@ -2640,7 +2640,9 @@
       ],
       "verify": "node --import tsx --test test/contract-kota-energi.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-28T11:32:34.400Z"
+      "startedAt": "2026-11-28T11:32:34.400Z",
+      "evidence": "node --import tsx --test test/contract-kota-energi.test.ts: 12 lulus 0 gagal (merah dulu 2 gagal); bukti docs/bukti/contract-phaseenergy/bukti.json; Self-check: LULUS",
+      "finishedAt": "2026-11-28T11:39:18.965Z"
     },
     {
       "status": "todo",
@@ -2673,7 +2675,7 @@
       "verify": "node --import tsx --test test/energy-laporan.test.ts"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "be-pencatatan-gedung"
       ],
@@ -2705,10 +2707,12 @@
       ],
       "verify": "node --import tsx --test test/pencatatan-gedung.test.ts test/desktop.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-28T11:32:34.490Z"
+      "startedAt": "2026-11-28T11:32:34.490Z",
+      "evidence": "node --import tsx --test test/pencatatan-gedung.test.ts test/desktop.test.ts: 21 lulus 0 gagal; bukti docs/bukti/be-transkrip-unhide/bukti.json; Self-check: LULUS",
+      "finishedAt": "2026-11-28T11:39:18.965Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "be-perakitan"
       ],
@@ -2735,7 +2739,9 @@
       ],
       "verify": "node --import tsx --test test/backlog.test.ts test/backlog-flow.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-28T11:32:34.593Z"
+      "startedAt": "2026-11-28T11:32:34.593Z",
+      "evidence": "node --import tsx --test test/backlog.test.ts test/backlog-flow.test.ts: 27 lulus 0 gagal; allowedRoots ditambah di dua tes; bukti docs/bukti/be-tes-backlog-worktree/bukti.json; Self-check: LULUS",
+      "finishedAt": "2026-11-28T11:39:18.965Z"
     },
     {
       "status": "todo",
@@ -2814,7 +2820,7 @@
       "finishedAt": "2026-11-28T11:32:30.260Z"
     }
   ],
-  "updatedAt": "2026-11-28T11:32:34.597Z",
+  "updatedAt": "2026-11-28T11:39:18.969Z",
   "milestones": [
     {
       "id": "fondasi",

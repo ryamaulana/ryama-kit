@@ -1,0 +1,5 @@
+flowchart LR
+  H[SubagentStart hook] -->|transcript_path, agent_type| A[ActivityRow]
+  A --> U[upsertActivity: kolom transcript_path, agent_type]
+  U --> T[toActivity membaca ulang]
+  S[SessionStart] --> B[showBuilding] --> N{hiddenAt?} -->|ya| X[unhideProject]

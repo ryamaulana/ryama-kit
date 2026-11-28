@@ -97,7 +97,7 @@ test('apply [SEC]: skrip hanya dari folder plugin (~/.claude/skills, ~/.claude/p
 
 const REAL = path.join(os.homedir(), '.claude/skills/backlog/backlog.js');
 test('terpadu: backlog.js asli menambah item ber-milestone, snapshot membacanya', { skip: !fs.existsSync(REAL) }, () => {
-  const dir = tmp(), port = createBacklogPort();
+  const dir = tmp(), port = createBacklogPort({ allowedRoots: [path.join(os.homedir(), '.claude', 'skills', 'backlog')] });
   const real = { file: 'docs/backlog.json', cli: ['node', '{home}/.claude/skills/backlog/backlog.js'] };
   write(dir, { version: 1, project: 'T', milestones: [{ id: 'm1', name: 'M', kind: 'UI' }], items: [] });
   port.apply(dir, real, [{ op: 'add', id: 'n1', title: 'Baru', milestone: 'm1', origin: 'ditambah' }]);
