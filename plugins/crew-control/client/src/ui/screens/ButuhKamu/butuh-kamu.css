@@ -1,0 +1,56 @@
+/* Butuh kamu: laci 420 di laptop (>= 720), tab penuh di HP. Hanya token. */
+@import "../../styles/parts-khusus.css";
+
+.butuhk { display: flex; flex-direction: column; background: var(--surface); color: var(--text); }
+.butuhk__kepala { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-16) var(--space-24); }
+.butuhk__judul { margin: 0; font: var(--text-24)/var(--lh-tight) var(--font-display); }
+.butuhk__jumlah { padding: 0 var(--space-8); font: var(--weight-bold) var(--text-12)/var(--lh-body) var(--font-body); background: var(--wait); color: var(--on-wait); border: 1px solid var(--outline); }
+.butuhk__tutup { margin-left: auto; }
+.butuhk__isi { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-8) var(--space-24) var(--space-24); }
+.butuhk__saring { display: flex; align-items: center; gap: var(--space-8); }
+.butuhk__label { font: var(--text-14)/var(--lh-body) var(--font-body); color: var(--text-muted); }
+.butuhk__pilih { min-height: 44px; font-family: var(--font-body); font-weight: var(--weight-medium); }
+.butuhk__daftar { display: flex; flex-direction: column; gap: var(--space-24); margin: 0; padding: 0; list-style: none; }
+.butuhk__daftar > li > .butuh { width: 100%; box-sizing: border-box; }
+.butuhk__sub { margin: 0 0 var(--space-12); font: var(--weight-bold) var(--text-14)/var(--lh-body) var(--font-body); color: var(--text-muted); }
+.butuhk__lewat { margin-top: var(--space-8); }
+.butuhk__kerangka { height: 120px; background: var(--surface-sunk); border: 1px solid var(--border); }
+.butuhk__pesan { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-16); margin: 0; padding: var(--space-24); font: var(--text-16)/var(--lh-body) var(--font-body); background: var(--surface); border: var(--stroke) solid var(--outline); box-shadow: var(--shadow-2); }
+.butuhk__pesan p { margin: 0; }
+.butuhk__tab { display: none; }
+
+/* Baris notifikasi (HP) */
+.notif { display: none; flex-direction: column; gap: var(--space-8); padding: var(--space-12) var(--space-16); background: var(--surface); border: var(--stroke) solid var(--outline); }
+.notif__teks { margin: 0; font: var(--text-14)/var(--lh-body) var(--font-body); }
+.notif__aksi { display: flex; align-items: center; gap: var(--space-16); }
+.notif__tutup { min-height: 44px; padding: 0 var(--space-12); font: var(--weight-bold) var(--text-14)/var(--lh-body) var(--font-body); color: var(--text); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.notif__tutup:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
+
+/* Modal gambar layar penuh */
+.modal:has(.modal-gambar) { width: min(96vw, var(--content-max)); max-height: 96dvh; overflow: auto; }
+.modal-gambar { display: block; width: 100%; height: auto; border: 1px solid var(--outline); }
+
+/* Laptop: laci menempel kanan di bawah bilah atas; kota tetap di kiri */
+@media (min-width: 720px) {
+  .butuhk { position: fixed; z-index: 10; top: var(--topbar-h); right: 0; bottom: 0; width: var(--drawer-w); box-sizing: border-box; border-left: var(--stroke) solid var(--outline); box-shadow: var(--shadow-3); }
+}
+
+/* HP: tab layar penuh, kepala 56, tab bawah */
+@media (max-width: 719.98px) {
+  .butuhk { min-height: 100dvh; background: var(--bg); }
+  .butuhk__kepala { min-height: var(--tabbar-h); box-sizing: border-box; padding: 0 var(--space-16); background: var(--surface); border-bottom: var(--stroke) solid var(--outline); justify-content: space-between; }
+  .butuhk__tutup { display: none; }
+  .butuhk__isi { padding: var(--space-16); overflow: visible; }
+  .notif { display: flex; }
+  .butuhk__tab { display: block; position: sticky; bottom: 0; }
+}
+
+/* Perintilan: kontras item redup dan Kirim nonaktif, target tautan Perbesar */
+.butuhk .butuh--lewat .butuh__waktu, .butuhk .butuh--lewat .butuh__judul, .butuhk .butuh__lewat, .butuhk .tombol:disabled { color: var(--text); }
+.butuhk .butuh__tautan { display: inline-flex; align-items: center; min-height: 24px; }
+@media (max-width: 719.98px) {
+  .butuhk .tombol { min-height: 44px; }
+  .butuhk .butuh__tautan { min-height: 44px; }
+}
+.butuhk .tab-bawah__tab { white-space: nowrap; padding: 0 var(--space-4); }
+.butuhk .tab-bawah__tab--aktif { flex: 1.3; }

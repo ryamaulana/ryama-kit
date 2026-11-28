@@ -1,0 +1,184 @@
+[
+  {
+    "viewport": {
+      "w": 375,
+      "h": 812
+    },
+    "counts": {
+      "high": 0,
+      "medium": 2,
+      "low": 4
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        14,
+        24
+      ],
+      "keluargaHuruf": [
+        "Tiny5",
+        "Rubik",
+        "ui-monospace"
+      ],
+      "nilaiSpasi": 5,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [
+        2
+      ],
+      "bayangan": 2,
+      "warnaTeks": 6,
+      "tombolSolidDiLayarPertama": 8,
+      "elemenTerkuat": [
+        "button.notif__tutup \"Tutup\"",
+        "h2#judul-lewat \"Kedaluwarsa · 1\"",
+        "h1.butuhk__judul \"Butuh kamu\""
+      ],
+      "tepiKiriTerbanyak": [
+        "34px(23)",
+        "16px(3)",
+        "62px(3)",
+        "136px(3)",
+        "94px(2)",
+        "116px(2)"
+      ],
+      "jumlahGambar": 1,
+      "kataJudulTerpanjang": 3,
+      "jumlahSvg": 0,
+      "warnaAksen": 2,
+      "grupKartuSeragam": 0,
+      "jumlahKartuSeragam": 0,
+      "kandidatFokus": [
+        "button.notif__tutup \"Tutup\"",
+        "h1.butuhk__judul \"Butuh kamu\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 100,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "titik-fokus",
+        "detail": "8 tombol/tautan berlatar solid di layar pertama; terlalu banyak yang berebut perhatian (biasanya 1-2 aksi utama)"
+      },
+      {
+        "sev": "medium",
+        "rule": "keluarga-huruf",
+        "detail": "3 keluarga huruf (Tiny5 | Rubik | ui-monospace); maksimal 2"
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "label tombol tidak menyebut aksi: \"Kirim\"",
+        "at": "button.px \"Kirim\""
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "label tombol tidak menyebut aksi: \"Kirim\"",
+        "at": "button.px \"Kirim\""
+      },
+      {
+        "sev": "low",
+        "rule": "titik-fokus",
+        "detail": "dua kandidat fokus hampir sama kuat di layar pertama: button.notif__tutup \"Tutup\" vs h1.butuhk__judul \"Butuh kamu\""
+      },
+      {
+        "sev": "low",
+        "rule": "blok-warna",
+        "detail": "100% layar pertama tertutup warna jenuh; pastikan disengaja dan tercatat di DESIGN.md"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "counts": {
+      "high": 0,
+      "medium": 2,
+      "low": 2
+    },
+    "stats": {
+      "ukuranHuruf": [
+        12,
+        14,
+        24
+      ],
+      "keluargaHuruf": [
+        "Tiny5",
+        "Rubik",
+        "ui-monospace"
+      ],
+      "nilaiSpasi": 5,
+      "spasiDiLuarSkalaPersen": 0,
+      "radius": [
+        2
+      ],
+      "bayangan": 3,
+      "warnaTeks": 5,
+      "tombolSolidDiLayarPertama": 6,
+      "elemenTerkuat": [
+        "h2#judul-lewat \"Kedaluwarsa · 1\"",
+        "h1.butuhk__judul \"Butuh kamu\"",
+        "span.butuhk__jumlah \"5 menunggu\""
+      ],
+      "tepiKiriTerbanyak": [
+        "1064px(21)",
+        "1046px(3)",
+        "1092px(3)",
+        "1166px(3)",
+        "1124px(2)",
+        "1146px(2)"
+      ],
+      "jumlahGambar": 1,
+      "kataJudulTerpanjang": 3,
+      "jumlahSvg": 0,
+      "warnaAksen": 2,
+      "grupKartuSeragam": 0,
+      "jumlahKartuSeragam": 0,
+      "kandidatFokus": [
+        "h1.butuhk__judul \"Butuh kamu\"",
+        "span.butuhk__jumlah \"5 menunggu\""
+      ],
+      "blokWarnaJenuhLayarPertamaPersen": 3,
+      "token": {
+        "aktif": true,
+        "warnaDiLuar": 0,
+        "radiusDiLuar": 0,
+        "hurufDiLuar": 0,
+        "fontDiLuar": 0
+      }
+    },
+    "issues": [
+      {
+        "sev": "medium",
+        "rule": "titik-fokus",
+        "detail": "6 tombol/tautan berlatar solid di layar pertama; terlalu banyak yang berebut perhatian (biasanya 1-2 aksi utama)"
+      },
+      {
+        "sev": "medium",
+        "rule": "keluarga-huruf",
+        "detail": "3 keluarga huruf (Tiny5 | Rubik | ui-monospace); maksimal 2"
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "label tombol tidak menyebut aksi: \"Kirim\"",
+        "at": "button.px \"Kirim\""
+      },
+      {
+        "sev": "low",
+        "rule": "copy-tombol",
+        "detail": "label tombol tidak menyebut aksi: \"Kirim\"",
+        "at": "button.px \"Kirim\""
+      }
+    ]
+  }
+]
