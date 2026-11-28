@@ -1,0 +1,73 @@
+/* Bagian dalam gedung (ui-gedung-ruang). Hanya var(--...) dari tokens.css. */
+
+/* Remah + Esc */
+.remah { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-4) var(--space-16); font: var(--text-14)/var(--lh-body) var(--font-body); color: var(--text); }
+.remah__daftar { display: flex; align-items: baseline; gap: var(--space-8); padding: 0; list-style: none; }
+.remah__daftar li + li::before { content: "›"; margin-right: var(--space-8); color: var(--text-muted); }
+.remah__daftar li[aria-current] { text-decoration: underline; text-underline-offset: 3px; }
+.remah__kota { min-height: 24px; padding: 0; background: none; border: 0; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.remah__kota:hover { color: var(--action); }
+.remah__esc { font-size: var(--text-12); color: var(--text-muted); }
+
+/* Judul lantai */
+.judul-lantai__nama { font: var(--weight-regular) var(--text-24)/var(--lh-tight) var(--font-display); color: var(--text); }
+.judul-lantai__ket { margin-top: var(--space-8); font: var(--weight-medium) var(--text-14)/var(--lh-body) var(--font-body); color: var(--text-muted); }
+.judul-lantai__ket--menunggu { color: var(--wait); }
+.judul-lantai__ket--gagal { color: var(--fail); }
+
+/* Lift */
+.gedung-lift { width: var(--lift-w); padding: var(--space-8); background: var(--surface); box-shadow: var(--shadow-2); }
+.gedung-lift__judul { padding: var(--space-4) var(--space-4) 0; font: var(--weight-regular) var(--text-24)/var(--lh-tight) var(--font-display); color: var(--text); }
+.gedung-lift__bantu { display: none; padding: var(--space-4) var(--space-4) 0; font: var(--text-12)/var(--lh-body) var(--font-body); color: var(--text-muted); }
+.gedung-lift__naik-turun { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); margin: var(--space-8) var(--space-4) var(--space-12); }
+.gedung-lift__arah { min-height: 32px; font: var(--weight-medium) var(--text-14)/var(--lh-body) var(--font-body); background: var(--bg); color: var(--text); border: var(--stroke) solid var(--outline); border-radius: var(--radius-none); transition: background-color var(--dur-micro) var(--ease-out); }
+.gedung-lift__arah:hover:not(:disabled) { background: var(--surface-sunk); }
+.gedung-lift__arah:disabled { color: var(--text-muted); border-color: var(--text-muted); cursor: not-allowed; }
+.gedung-lift__daftar { display: flex; flex-direction: column; gap: var(--space-4); padding: 0; list-style: none; }
+/* Kolom lebih rapat supaya "pemeriksa-backlog" dan "menunggu kamu · t13" muat satu baris di 216 px. */
+.gedung-lift__daftar .lift { grid-template-columns: var(--space-16) var(--space-12) 1fr; padding: 0 var(--space-4); border-color: transparent; }
+.gedung-lift__daftar .lift--menunggu, .gedung-lift__daftar .lift--gagal { border-color: var(--outline); }
+.gedung-lift__daftar .lift__teks { overflow-wrap: anywhere; }
+/* Lampu mengikuti status, juga saat lantai terpilih (gelap). */
+.gedung-lift__st--diam .lift__lampu { background: var(--window-off); }
+.gedung-lift__st--bekerja .lift__lampu { background: var(--lamp); }
+.gedung-lift__st--menunggu .lift__lampu { background: var(--wait-fill); }
+.gedung-lift__st--gagal .lift__lampu { background: var(--lamp-fail); }
+.gedung-lift__st--belum .lift__lampu { background: var(--surface-sunk); }
+.lift--terpilih.gedung-lift__st--diam .lift__lampu { border-color: var(--surface); }
+
+/* Ruangan: slot kanvas + lapisan ketuk. left/top = titik tengah kotak; minimal 44 px saat ruangan diperkecil di HP. */
+.ruang { position: relative; width: 100%; }
+.ruang__kanvas { width: 100%; height: 100%; }
+.ruang__lapis { position: absolute; inset: 0; }
+.ruang__hit { position: absolute; min-width: 44px; min-height: 44px; transform: translate(-50%, -50%); padding: 0; background: transparent; border: var(--stroke) solid transparent; border-radius: var(--radius-none); cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out); }
+.ruang__hit:hover { border-color: var(--outline); }
+.ruang__hit:focus-visible, .ruang__hit[aria-expanded="true"] { border-color: var(--outline); box-shadow: var(--focus-shadow); }
+
+/* Popover lantai / orang */
+.ruang-pop { position: absolute; z-index: 1; width: max-content; max-width: 280px; padding: var(--space-8) var(--space-12); background: var(--surface); color: var(--text); box-shadow: var(--shadow-2); font: var(--text-12)/var(--lh-body) var(--font-body); }
+.ruang-pop__judul { font: var(--weight-medium) var(--text-14)/var(--lh-body) var(--font-body); }
+.ruang-pop__judul--menunggu { color: var(--wait); }
+.ruang-pop__judul--gagal { color: var(--fail); }
+.ruang-pop__rinci { color: var(--text-muted); }
+.ruang-pop__tautan { min-height: 24px; padding: 0; background: none; border: 0; font: var(--weight-medium) var(--text-14)/var(--lh-body) var(--font-body); color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
+.ruang-pop__tautan:hover { color: var(--action-hover); }
+
+/* Kartu penghuni dan tamu */
+.kartu-penghuni { display: flex; flex-direction: column; gap: var(--space-8); width: var(--lift-w); padding: var(--space-12); background: var(--surface); font: var(--text-12)/var(--lh-body) var(--font-body); color: var(--text); }
+.kartu-penghuni__judul { font: var(--weight-medium) var(--text-14)/var(--lh-body) var(--font-body); }
+.kartu-penghuni__bantu { color: var(--text-muted); }
+.kartu-penghuni__label { display: none; flex-direction: column; padding: var(--space-8) var(--space-12); background: var(--surface-sunk); border: 1px solid var(--outline); }
+.kartu-penghuni__label b { font: var(--weight-medium) var(--text-14)/var(--lh-body) var(--font-body); }
+
+@media (max-width: 767px) {
+  .remah { display: none; }
+  .gedung-lift, .kartu-penghuni { width: 100%; }
+  .gedung-lift { padding: var(--space-12); }
+  .gedung-lift__bantu { display: block; }
+  .gedung-lift__naik-turun { display: none; }
+  .gedung-lift__daftar { margin-top: var(--space-12); }
+  .ruang-pop { display: none; }
+  .kartu-penghuni { padding: var(--space-16); }
+  .kartu-penghuni__label { display: flex; }
+}
