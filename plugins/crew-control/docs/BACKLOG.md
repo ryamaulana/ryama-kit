@@ -2,15 +2,20 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 38/62 selesai** · berjalan 0 · siap 6 · menunggu 18 · gagal 0
+**Progres: 38/62 selesai** · berjalan 3 · siap 3 · menunggu 18 · gagal 0
 
-## Siap dikerjakan
+## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | ui-gedung-audit | ui | Layar Gedung: susun bagian dalam dan panel samping jadi satu layar, periksa terhadap desain yang disetujui, perbaiki selisihnya | ui-designer | high/s |
 | ui-laporan-energi | ui | Layar Laporan energi: 4 angka run, fase boros, dan token per lantai | ui-designer (sonnet) | high/m |
 | ui-pengaturan-akses | ui | Layar Pengaturan (ambang energi, batas run, notifikasi HP) dan layar Akses ditolak | ui-designer (sonnet) | high/m |
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
 | fe-fondasi-app | fe | Kerangka aplikasi tampilan: rute, ambil data lewat kontrak, kabar langsung, notifikasi, dan layar Akses ditolak saat 403 | fe | high/m |
 | fe-render-dasar | fe | Mesin gambar kota: proyeksi isometrik, kamera geser dan perbesar, deteksi klik, atlas gambar, dan penghenti animasi | fe | high/m |
 | keputusan-kontrak-phaseenergy | keputusan | Keputusan arsitek: kolom laporan energi per fase (waktu total, rata-rata per item, paralel, tambahan, ulang, porsi orkestrator/kerja ulang) sesuai UX 6.4 | architect | mid/s |

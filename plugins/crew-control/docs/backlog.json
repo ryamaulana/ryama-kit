@@ -1416,7 +1416,7 @@
       "finishedAt": "2026-11-28T10:58:26.926Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "ui-gedung-ruang",
@@ -1450,7 +1450,9 @@
       "files": [
         "client/src/ui/screens/Gedung"
       ],
-      "done": "GedungScreen.tsx menyusun Remah, Lift, KanvasRuangan, KartuPenghuni, dan Laci untuk laptop dan 375 (Lift 12 lantai terlihat semua tanpa geser); audit ringan ui-craft (--lang id) tanpa temuan tinggi; selisih dari hi-fi diperbaiki atau dicatat."
+      "done": "GedungScreen.tsx menyusun Remah, Lift, KanvasRuangan, KartuPenghuni, dan Laci untuk laptop dan 375 (Lift 12 lantai terlihat semua tanpa geser); audit ringan ui-craft (--lang id) tanpa temuan tinggi; selisih dari hi-fi diperbaiki atau dicatat.",
+      "attempts": 1,
+      "startedAt": "2026-11-28T10:59:29.034Z"
     },
     {
       "status": "done",
@@ -1554,7 +1556,7 @@
       "finishedAt": "2026-11-28T10:58:26.926Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "ui-parts-khusus"
@@ -1597,10 +1599,12 @@
         "client/src/ui/screens/LaporanEnergi/contoh.ts",
         "client/src/ui/screens/LaporanEnergi/laporan.css"
       ],
-      "done": "Layar sesuai UX 6.4: pilih run + pembanding, 4 angka dengan baseline (ambang, run sebelumnya, patokan GSD \"—\"), per fase (status, 3 rasio, token, item/waktu/rata-rata/paralel/tambahan/ulang), per lantai fase terpilih (terbesar ditandai), tombol ke Pengaturan; porsi kerja ulang tanpa warna; keadaan kosong dan galat; 375 tanpa geser horizontal."
+      "done": "Layar sesuai UX 6.4: pilih run + pembanding, 4 angka dengan baseline (ambang, run sebelumnya, patokan GSD \"—\"), per fase (status, 3 rasio, token, item/waktu/rata-rata/paralel/tambahan/ulang), per lantai fase terpilih (terbesar ditandai), tombol ke Pengaturan; porsi kerja ulang tanpa warna; keadaan kosong dan galat; 375 tanpa geser horizontal.",
+      "attempts": 1,
+      "startedAt": "2026-11-28T10:59:29.193Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "ui-parts-khusus"
@@ -1648,7 +1652,9 @@
         "client/src/ui/screens/Pengaturan/contoh.ts",
         "client/src/ui/screens/Pengaturan/pengaturan.css"
       ],
-      "done": "Pengaturan satu kolom 560: ambang cache read per item, ambang porsi orkestrator, Kembalikan bawaan, batas run bersamaan hanya baca (\"Diatur lewat CREW_MAX_RUNS\"), notifikasi HP (nyala/mati, Kirim tes), Simpan, keadaan galat; Akses ditolak = pesan sistem tanpa navigasi di daratan kosong; 1440 dan 375."
+      "done": "Pengaturan satu kolom 560: ambang cache read per item, ambang porsi orkestrator, Kembalikan bawaan, batas run bersamaan hanya baca (\"Diatur lewat CREW_MAX_RUNS\"), notifikasi HP (nyala/mati, Kirim tes), Simpan, keadaan galat; Akses ditolak = pesan sistem tanpa navigasi di daratan kosong; 1440 dan 375.",
+      "attempts": 1,
+      "startedAt": "2026-11-28T10:59:29.335Z"
     },
     {
       "status": "todo",
@@ -2598,7 +2604,7 @@
       "origin": "ditambah"
     }
   ],
-  "updatedAt": "2026-11-28T10:58:26.929Z",
+  "updatedAt": "2026-11-28T10:59:29.339Z",
   "milestones": [
     {
       "id": "fondasi",
