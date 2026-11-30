@@ -2232,7 +2232,7 @@
       "finishedAt": "2026-11-30T13:43:13.959Z"
     },
     {
-      "status": "todo",
+      "status": "failed",
       "needs": [
         "fe-kota",
         "fe-gedung",
@@ -2272,9 +2272,9 @@
       "done": "Spec Playwright (server uji port 4791, DB temporer) membuktikan setiap kriteria F1-F4, F9, F10: gedung muncul <= 5 dtk dan dua sesi satu folder = satu gedung, lampu mati >= 7 hari, hapus dari kota, nama kembar, lantai menyala <= 3 dtk dan 3 paralel, penghuni hanya yang termuat, tamu pergi, masuk/Esc/Back mengembalikan kamera, Esc berlapis, peta kecil, 375 tanpa geser dan Lift 12 lantai; kota 20 gedung >= 30 fps dan animasi berhenti saat tab tersembunyi. Bukti: ringkasan lulus/gagal per kriteria + screenshot 1440 dan 375.",
       "verify": "npm --prefix tests exec playwright test kota-gedung.spec.ts --reporter=line",
       "notes": "e2e dipecah per kelompok kriteria (qa-kota-gedung, qa-tunggu-kendali, qa-energi-detail) sesuai aturan 3 skill backlog (item l dipecah per seam); gabungannya = e2e seluruh kriteria PRD.",
-      "attempts": 1,
-      "startedAt": "2026-11-30T14:45:42.309Z",
-      "lastFailure": "qa jalan penuh, gaps_found: 26 tes, 19 lulus 7 gagal (bug produk), Self-check GAGAL. Perintah: cd tests && npx playwright test kota-gedung.spec.ts. Bukti docs/bukti/qa-kota-gedung/. Isu: (1) be F3 createSkills tidak dipanggil di produksi, penghuni/tamu skill tidak tersambung (src/server.ts:84, src/skills/index.ts); (2) be F4-2 id item dari path worktree baru muncul sesudah agent berhenti (src/desktop.ts wtItem); (3) be+fe F4-4 detail gedung tidak menampilkan item pemanggilan (src/city/detail.ts:52, client/src/app/hooks/useDetail.ts:44); (4) fe tinggi F10-3 clampCamera membuat sebagian gedung tak terlihat di laptop (client/src/render/camera.ts); (5) fe F10-3 peta kecil kosong, useCamera.ts dataPeta tidak mengirim src."
+      "attempts": 2,
+      "startedAt": "2026-11-30T15:14:23.389Z",
+      "lastFailure": "Tidak dijalankan ulang: tanpa perubahan produk hasilnya sama (gaps_found 19/26, 5 isu produk, rincian di kegagalan pertama dan docs/bukti/qa-kota-gedung/). Menunggu item fase Perbaikan, diverifikasi di qa-ulang."
     },
     {
       "status": "todo",
@@ -3140,7 +3140,7 @@
       "verify": "npm run typecheck && node --import tsx --test test/desktop-guard.test.ts"
     }
   ],
-  "updatedAt": "2026-11-30T15:14:21.793Z",
+  "updatedAt": "2026-11-30T15:14:32.739Z",
   "milestones": [
     {
       "id": "fondasi",

@@ -2,14 +2,13 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 67/76 selesai** · berjalan 0 · siap 8 · menunggu 1 · gagal 0
+**Progres: 67/76 selesai** · berjalan 0 · siap 7 · menunggu 1 · gagal 1
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | be-tutup-selalu-setujui | be | Pilihan selalu setujui dimatikan karena aturannya tidak bisa dibatalkan | be | urgent/s |
-| qa-kota-gedung | qa | Uji ujung ke ujung: kota, gedung, lantai, penghuni, tamu, aktivitas hidup, laptop dan HP | qa | high/m |
 | qa-tunggu-kendali | qa | Uji ujung ke ujung: jawab izin/keputusan/desain, notifikasi, mulai-antre-hentikan run, satu lokasi data | qa | high/m |
 | qa-energi-detail | qa | Uji ujung ke ujung: meter energi, laporan fase, detail gedung, angka sama dengan sumbernya | qa | high/m |
 | kritik-ui-semua | review | Kritik tampilan semua layar dibanding desain yang disetujui | ui-critic | high/m |
@@ -22,6 +21,12 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | ID | Judul | Menunggu |
 |---|---|---|
 | qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | qa-kota-gedung, qa-tunggu-kendali, qa-energi-detail, kritik-ui-semua, review-kode-semua, sec-keamanan, be-tutup-selalu-setujui, be-tes-tahanan-goyah |
+
+## Gagal (perlu keputusan)
+
+| ID | Judul | Alasan |
+|---|---|---|
+| qa-kota-gedung | Uji ujung ke ujung: kota, gedung, lantai, penghuni, tamu, aktivitas hidup, laptop dan HP | Tidak dijalankan ulang: tanpa perubahan produk hasilnya sama (gaps_found 19/26, 5 isu produk, rincian di kegagalan pertama dan docs/bukti/qa-kota-gedung/). Menunggu item fase Perbaikan, diverifikasi di qa-ulang. |
 
 ## Selesai
 
