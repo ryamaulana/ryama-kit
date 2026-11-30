@@ -1,0 +1,8 @@
+flowchart LR
+  E[Event Store] --> R[getRun]
+  R --> M{runMeta.projectId terisi dan bukan path?}
+  M -- ya --> A[id dari meta]
+  M -- tidak --> B["projectId(run.project)"]
+  A --> C[buildingIds, digabung 250 ms]
+  B --> C
+  C --> S["SSE changed ke useLive: /api/buildings/:id"]
