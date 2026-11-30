@@ -3,8 +3,8 @@ import { MutationCache, QueryCache, QueryClient, QueryClientProvider, useQuery }
 import { Navigate, Outlet, Route, Routes, useParams } from 'react-router';
 import { ApiFailure, getSettings, qk } from './api.js';
 import { useLive } from './hooks/useLive.js';
-import { PengaturanTracer } from './tracer/PengaturanTracer.js';
-import { AksesDitolakScreen } from '../ui/screens/Pengaturan/AksesDitolakScreen.js';
+import { PengaturanContainer } from './containers/PengaturanContainer.js';
+import { AksesDitolakContainer } from './containers/AksesDitolakContainer.js';
 
 const ditolak = (e: unknown) => e instanceof ApiFailure && e.status === 403;
 
@@ -16,7 +16,7 @@ function Rangka({ onDitolak }: { onDitolak: boolean }) {
   const { terputus } = useLive();
   // Cek akses di awal: server menjawab 403 untuk semua rute bila pengguna tidak diizinkan.
   useQuery({ queryKey: qk.settings, queryFn: getSettings, retry: false });
-  if (onDitolak) return <AksesDitolakScreen />;
+  if (onDitolak) return <AksesDitolakContainer />;
   return (
     <>
       {terputus && <p role="status">Terputus. Mencoba tersambung lagi…</p>}
@@ -41,7 +41,7 @@ export function AppRoutes() {
           <Route path="/gedung/:id/detail" element={<Gedung judul="Detail gedung" />} />
           <Route path="/gedung/:id/energi" element={<Gedung judul="Laporan energi" />} />
           <Route path="/tunggu" element={<Menyusul judul="Butuh kamu" />} />
-          <Route path="/pengaturan" element={<PengaturanTracer />} />
+          <Route path="/pengaturan" element={<PengaturanContainer />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

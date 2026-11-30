@@ -1,0 +1,3 @@
+{ "item": "fe-pengaturan-akses", "entries": [
+  { "kind": "tests", "path": "docs/bukti/fe-pengaturan-akses/tes.json", "caption": "Typecheck klien bersih dan 3 tes pemetaan ambang lulus." }
+]}
