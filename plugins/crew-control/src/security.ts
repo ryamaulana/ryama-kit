@@ -113,7 +113,9 @@ export function installNetworkSecurity(app: FastifyInstance, o: { tailscaleUsers
     // Bawaan tertutup (cp-celah-izin-lanjutan): sampai diuji di tailnet asli, hanya laptop sendiri (peer + Host loopback, tanpa header proksi).
     // Batas: penerus lokal yang menulis Host loopback tanpa header apa pun tidak bisa dibedakan; README melarang tailscale serve.
     if (!o.tailscaleOpen && (!isLoopback(req.socket.remoteAddress) || !isLoopbackHostHeader(req.headers.host) || isProxied(req.headers))) {
-      return deny(reply, 403, 'forbidden_host', 'Akses dari luar laptop ditutup sampai diuji di jaringan asli (lihat README).');
+      // Kode mengikuti urutan penjaga lama: Host non-loopback = forbidden_host, lalu peer non-loopback = forbidden_peer.
+      const code = isLoopbackHostHeader(req.headers.host) && !isLoopback(req.socket.remoteAddress) ? 'forbidden_peer' : 'forbidden_host';
+      return deny(reply, 403, code,'Akses dari luar laptop ditutup sampai diuji di jaringan asli (lihat README).');
     }
     // Tanpa daftar login, hanya laptop sendiri: *.ts.net (tailscale serve memproksi siapa pun di tailnet) dan Host lain ditolak.
     if (!o.tailscaleUsers?.length && !isLoopbackHostHeader(req.headers.host)) {
