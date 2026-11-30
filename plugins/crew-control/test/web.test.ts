@@ -1,4 +1,4 @@
-// Penyajian web/dist lewat server: halaman, aset, rute klien, dan penolakan path lain.
+// Penyajian client/dist lewat server: halaman, aset, rute klien, dan penolakan path lain.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -8,7 +8,7 @@ import { createApp } from '../src/server.js';
 import { Store } from '../src/store/index.js';
 import { FAKE, tmpProject } from './helpers.js';
 
-test('server melayani web/dist di akar, rute klien jatuh ke index.html, path lain dan API tak dikenal 404', async (t) => {
+test('server melayani client/dist di akar, rute klien jatuh ke index.html, path lain dan API tak dikenal 404', async (t) => {
   const { root } = tmpProject('app');
   const dist = path.join(root, 'dist');
   fs.mkdirSync(path.join(dist, 'assets'), { recursive: true });

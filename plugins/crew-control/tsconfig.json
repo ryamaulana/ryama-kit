@@ -11,5 +11,5 @@
     "types": ["node", "vite/client"],
     "paths": { "@contract": ["./src/contract/index.ts"] }
   },
-  "include": ["src", "test", "web/src"]
+  "include": ["src", "test"]
 }

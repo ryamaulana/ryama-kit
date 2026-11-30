@@ -2131,7 +2131,7 @@
       "finishedAt": "2026-11-30T12:53:14.573Z"
     },
     {
-      "status": "todo",
+      "status": "done",
       "needs": [
         "tracer",
         "fe-kota",
@@ -2170,11 +2170,24 @@
         "test/history-web.test.ts",
         "test/kit-health-web.test.ts",
         "test/review-web.test.ts",
-        "test/run-title-web.test.ts"
+        "test/run-title-web.test.ts",
+        "test/answers.test.ts",
+        "test/breakpoint.test.ts",
+        "test/evidence-render.test.ts",
+        "test/new-run-tim.test.ts",
+        "test/push-pwa.test.ts",
+        "test/tim-data.test.ts",
+        "tsconfig.json",
+        "package-lock.json"
       ],
-      "done": "Folder web/ dan spec e2e lama di tests/e2e dihapus (helpers.ts dan server.ts tetap); semua test/*-web.test.ts yang mengimpor web/src dihapus; typecheck tidak lagi memakai -p web; paket yang hanya dipakai web (mermaid, @xyflow/react, react-markdown, remark-gfm) dicabut dari package.json bila tak dipakai client.",
-      "verify": "test ! -d web && npm run typecheck && npx vite build client --logLevel error",
-      "notes": "Daftar files panjang karena hanya penghapusan berkas lama yang sudah dipetakan di peta kode; item berjalan sendiri di ujung fase."
+      "done": "Folder web/ dan spec e2e lama di tests/e2e dihapus (helpers.ts dan server.ts tetap); semua test/*-web.test.ts yang mengimpor web/src dihapus; typecheck tidak lagi memakai -p web; paket yang hanya dipakai web (mermaid, @xyflow/react, react-markdown, remark-gfm) dicabut dari package.json bila tak dipakai client. Hapus test/{answers,breakpoint,evidence-render,new-run-tim}.test.ts. test/push-pwa.test.ts TIDAK dihapus: diarahkan ke client/public (sw.js menangani push; resolve menutup notifikasi; klik hanya membuka /tunggu..., url lain termasuk situs luar jatuh ke /tunggu; tanpa cache dan tanpa /api; manifest standalone dengan name, start_url, warna). Tes fungsi web/src/app/lib/push, offline.html, cache offline, /proyek/*, dan ikon dibuang. test/tim-data.test.ts: pindaian web/src diganti client/src, kecuali berkas data contoh contoh.ts; pengecualian web/src dibuang. \"web/src\" keluar dari include tsconfig.json; package-lock.json diperbarui dengan `npm install --package-lock-only`; `npm test` hijau.",
+      "verify": "test ! -d web && npm run typecheck && node --import tsx --test test/push-pwa.test.ts test/tim-data.test.ts && npx vite build client --logLevel error",
+      "notes": "Daftar files panjang karena hanya penghapusan berkas lama yang sudah dipetakan di peta kode; item berjalan sendiri di ujung fase. Diperluas setelah percobaan 1 gagal (6 tes di luar File masih bergantung pada web/src); perubahan percobaan 1 ada di working tree dan belum di-commit: lanjutkan, jangan ulang dari awal. PRD tidak mewajibkan PWA/offline, jadi offline.html dan cache offline lama tidak dibawa. Pendaftaran sw.js, tautan manifest, dan ikon di client di luar item ini.",
+      "attempts": 2,
+      "startedAt": "2026-11-30T13:10:02.670Z",
+      "lastFailure": "File paket kurang: 6 tes, tsconfig.json, package-lock.json di luar daftar",
+      "evidence": "Self-check LULUS: web/ terhapus; npm test 541 lulus 0 gagal 1 skip; typecheck, push-pwa+tim-data 9/0, vite build lulus; docs/bukti/fe-pembersihan-klien-lama",
+      "finishedAt": "2026-11-30T13:12:37.592Z"
     },
     {
       "status": "todo",
@@ -3016,7 +3029,7 @@
       "finishedAt": "2026-11-30T13:04:49.014Z"
     }
   ],
-  "updatedAt": "2026-11-30T13:04:49.019Z",
+  "updatedAt": "2026-11-30T13:12:37.595Z",
   "milestones": [
     {
       "id": "fondasi",

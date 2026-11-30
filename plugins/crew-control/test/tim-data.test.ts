@@ -13,20 +13,20 @@ const FIX = path.join(import.meta.dirname, 'fixtures', 'teams');
 const copy = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'cc-tim-')); fs.cpSync(FIX, d, { recursive: true }); return d; };
 
 // Sumber nama: plugin Fullstack asli (agents/*.md) + id agent di fallback. Data demo/pratinjau dan fallback JSON dikecualikan: itu data, bukan logika.
-const EXEMPT = ['/teams/fullstack.fallback.json', '/src/seed.ts', '/web/src/ui/preview/'];
+const EXEMPT = ['/teams/fullstack.fallback.json', '/src/seed.ts', '/contoh.ts'];
 const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
   const p = path.join(d, e.name);
   return e.isDirectory() ? walk(p) : /\.(tsx?|json)$/.test(e.name) ? [p] : [];
 });
 
-test('pemindaian: tak ada nama agent/perintah tim Fullstack tertulis di src/ dan web/src', () => {
+test('pemindaian: tak ada nama agent/perintah tim Fullstack tertulis di src/ dan client/src', () => {
   const plugin = path.join(ROOT, '..', 'fullstack-dev');
   const ids = new Set(fs.readdirSync(path.join(plugin, 'agents')).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)));
   for (const id of ['ui-designer', 'ui-critic', 'orchestrator']) ids.add(id);
   const names = [...ids].filter((n) => n.length > 2 && n !== 'backlog').map((n) => `['"\`]${n}['"\`]`);
   const re = new RegExp(`${names.join('|')}|/fullstack-dev:`);
   const hits: string[] = [];
-  for (const f of [...walk(path.join(ROOT, 'src')), ...walk(path.join(ROOT, 'web', 'src'))]) {
+  for (const f of [...walk(path.join(ROOT, 'src')), ...walk(path.join(ROOT, 'client', 'src'))]) {
     if (EXEMPT.some((x) => f.split(path.sep).join('/').includes(x))) continue;
     fs.readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
       if (/^\s*(\/\/|\*|\/\*)/.test(line)) return; // komentar tidak dihitung

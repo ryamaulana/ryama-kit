@@ -166,3 +166,7 @@
 - 2026-11-30 | fe-pasang-rute | dua h1 di Gedung 375 dan Kota 1440 | rendah
 - 2026-11-30 | fe-perbaiki-ukuran-kota | Kota 1440: papan nama menutupi gedung kecil, beda dari mockup | sedang
 - 2026-11-30 | fe-perbaiki-ukuran-kota | peta kecil DOM Kota tanpa gambar daratan dan gedung | sedang
+- 2026-11-30 | fe-pembersihan-klien-lama | komentar src/server.ts:45 masih menyebut web/dist | rendah
+- 2026-11-30 | fe-pembersihan-klien-lama | sw.js client tanpa cache offline/pesan Tailscale seperti PWA lama (tidak diwajibkan PRD) | rendah
+- 2026-11-30 | fe-pembersihan-klien-lama | ARCHITECTURE bagian 2 memensiunkan rute API lama dan unsafe-inline di CSP (security.ts:63) | sedang
+- 2026-11-30 | fe-pembersihan-klien-lama | tests/e2e kosong dari spec; docs/peta-kode/PENGUJIAN.md basi | rendah

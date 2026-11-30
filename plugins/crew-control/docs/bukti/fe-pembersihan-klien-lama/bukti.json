@@ -1,0 +1,4 @@
+{ "item": "fe-pembersihan-klien-lama", "entries": [
+  { "kind": "summary", "path": "docs/bukti/fe-pembersihan-klien-lama/ringkasan.md", "caption": "Isi pembersihan tampilan lama sebelum dan sesudah" },
+  { "kind": "tests", "path": "docs/bukti/fe-pembersihan-klien-lama/tes.json", "caption": "Hasil npm test setelah pembersihan, lulus" }
+]}

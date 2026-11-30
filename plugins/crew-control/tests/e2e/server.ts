@@ -46,7 +46,7 @@ store.saveProject({ id: projectId(emptyDir), path: emptyDir, name: 'f408', teamI
 const harness = new Harness({ store, hookBaseUrl: `http://127.0.0.1:${port}`, bin: process.execPath, binArgs: [path.join(root, 'test', 'fake-claude.mjs')], maxRuns: 3 });
 new FreeFlow({ harness });
 const app = createApp({
-  store, harness, workRoot: work, maxRuns: 3, defaultModel: 'sonnet', distDir: path.join(root, 'web', 'dist'),
+  store, harness, workRoot: work, maxRuns: 3, defaultModel: 'sonnet', distDir: path.join(root, 'client', 'dist'),
   teamDirs: [path.resolve(root, '..'), teams], allowedHosts: [], allowedOrigins: [], tailscaleUsers: [],
 });
 // Pemantau pemakaian jatah laju (hanya e2e): hitung permintaan pengubah per 60 dtk di port+1, dibaca helpers.headroom().
