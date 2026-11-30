@@ -2,20 +2,21 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 65/73 selesai** · berjalan 0 · siap 1 · menunggu 7 · gagal 0
+**Progres: 65/74 selesai** · berjalan 0 · siap 2 · menunggu 7 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | be-pembersihan-rute-lama | be | Rute server yang hanya dipakai tampilan lama dihapus dan keamanan gaya halaman diperketat | be | high/m |
+| fe-perbaiki-pasang-push | fe | Notifikasi HP bisa diaktifkan dan aplikasi bisa dipasang di layar utama HP | fe | high/s |
 
 ## Menunggu dependensi
 
 | ID | Judul | Menunggu |
 |---|---|---|
 | qa-kota-gedung | Uji ujung ke ujung: kota, gedung, lantai, penghuni, tamu, aktivitas hidup, laptop dan HP | be-pembersihan-rute-lama |
-| qa-tunggu-kendali | Uji ujung ke ujung: jawab izin/keputusan/desain, notifikasi, mulai-antre-hentikan run, satu lokasi data | be-pembersihan-rute-lama |
+| qa-tunggu-kendali | Uji ujung ke ujung: jawab izin/keputusan/desain, notifikasi, mulai-antre-hentikan run, satu lokasi data | be-pembersihan-rute-lama, fe-perbaiki-pasang-push |
 | qa-energi-detail | Uji ujung ke ujung: meter energi, laporan fase, detail gedung, angka sama dengan sumbernya | be-pembersihan-rute-lama |
 | kritik-ui-semua | Kritik tampilan semua layar dibanding desain yang disetujui | be-pembersihan-rute-lama |
 | review-kode-semua | Tinjau kualitas kode seluruh pekerjaan build | be-pembersihan-rute-lama |
