@@ -115,8 +115,7 @@ test('sesi desktop: satu run per session_id, judul dari prompt, proyek dari cwd,
   const steps = s.store.eventsAfter(run.id, 0).filter((e) => e.type === 'tool').map((e) => e.data as any);
   assert.deepEqual(steps.map((x) => [x.name, x.status, x.toolUseId, x.agent]), [['Bash', 'running', 'tu1', 'orkestrator'], ['Bash', 'done', 'tu1', 'orkestrator']]);
   // proyek tercatat dan dasbor tidak menghitung sesi desktop sebagai run aktif (kapasitas 1, proyek tidak terkunci)
-  const board = (await s.json('GET', '/api/projects')).body;
-  assert.equal(board.projects.find((p: any) => p.path === s.dir).origin, 'desktop');
+  assert.ok(s.store.listProjects().some((p) => p.path === s.dir));
   const started = await s.json('POST', '/api/runs', { project: s.dir, teamId: 'tiruan', commandId: 'bebas', prompt: 'x' });
   assert.equal(started.status, 201, JSON.stringify(started.body)); // maxRuns 1 dan folder sama, tetap bisa mulai
   // sesi kedua di folder yang sama = run kedua; Stop (giliran selesai) = Selesai

@@ -1,5 +1,5 @@
 // Seam: createApp (inject HTTP) untuk aturan jaringan sc01 + createRateLimiter (jam disuntik) + Store.replayAndSubscribe.
-// Menangkap: pengguna Tailscale, CSP berkas tampilan, 429 per alamat, hook dikecualikan, batas replay 5000.
+// Menangkap: pengguna Tailscale, CSP berkas tampilan (tanpa unsafe-inline), 429 per alamat, hook dikecualikan, batas replay 5000.
 // Terlewat: perilaku tailscale serve asli (header diisi proxy) dan CSP di hasil build Vite /app/ (rute statis yang sama-sama HTML).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -58,7 +58,7 @@ test('CSP bagian 10 pada respons berkas tampilan', async (t) => {
   const r = await s.app.inject({ method: 'GET', url: '/', headers: { host: 'localhost:4780' } });
   assert.equal(r.statusCode, 200);
   assert.equal(r.headers['content-security-policy'],
-    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'");
+    "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'");
 });
 
 test('batas laju: 60 permintaan pengubah per menit per alamat, ke-61 -> 429 rate_limited', async (t) => {

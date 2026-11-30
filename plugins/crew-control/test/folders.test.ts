@@ -1,4 +1,4 @@
-// Seam: projects.ts (createFolder, projectId, batas 500) + GET/POST /api/folders. Harapan dari ARCHITECTURE 6.2 dan PRD F2.
+// Seam: projects.ts (createFolder, projectId, batas 500). Harapan dari ARCHITECTURE 6.2 dan PRD F2.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

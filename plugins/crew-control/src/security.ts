@@ -58,9 +58,9 @@ export function isAllowedOrigin(origin: string, hostHeader: string | undefined, 
 
 // ---- sc01: pengguna Tailscale, CSP, batas laju (ARCHITECTURE 6.1 dan 10) ----
 
-/** CSP aplikasi (ARCHITECTURE 10). Inline style dibutuhkan kanvas peta dan Mermaid. */
+/** CSP aplikasi (ARCHITECTURE 9). Gaya dinamis klien lewat CSSOM, jadi tanpa 'unsafe-inline'. */
 export const CSP =
-  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'";
+  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'";
 
 /**
  * Bila daftar diisi: peer non-loopback ditolak (header bisa dipalsukan, termasuk Host 127.0.0.1 dari peer tailnet);

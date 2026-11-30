@@ -1,7 +1,5 @@
-// Seam: HTTP GET /api/runs (saringan, kursor), GET /api/compare, DELETE /api/runs/:id lewat server sungguhan (app.inject, Store memori).
-// Menangkap: saringan proyek/status/tim/q/origin, urutan terbaru dulu, kursor tanpa duplikat/lompat, isi baris (model, milestone n/N, token, durasi),
-// run selesai tidak berstatus running, angka banding (token 4 jenis, item, token per item, tunggu pemilik, batch), comparable + alasan, galat 400/404,
-// hapus (204, run_active, hanya data dashboard: proyek, milestone, item, bukti tetap). Tidak menangkap: tampilan, kinerja data besar.
+// Seam: HTTP DELETE /api/runs/:id lewat server sungguhan (app.inject, Store memori).
+// Menangkap: hapus (204, run_active, 404, badan strict, hanya data dashboard: proyek, milestone, item, bukti tetap). Tidak menangkap: tampilan.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -57,112 +55,6 @@ function setup() {
   };
   return { store, call, A, B, dirA, dirB, close: async () => { harness.shutdown(); await app.close(); } };
 }
-const ids = (b: { runs: { id: string }[] }) => b.runs.map((r) => r.id);
-
-test('GET /api/runs: terbaru dulu, isi baris, run selesai tidak berstatus running', async (t) => {
-  const s = setup(); t.after(s.close);
-  const { status, body } = await s.call('GET', '/api/runs');
-  assert.equal(status, 200);
-  assert.deepEqual(ids(body), ['r5', 'r4', 'r3', 'r2', 'r1']);
-  assert.equal(body.nextCursor, null);
-  const r1 = body.runs.find((r: { id: string }) => r.id === 'r1');
-  assert.equal(r1.model, 'opus');
-  assert.equal(r1.title, 'Lanjut backlog fase 1');
-  assert.equal(r1.durationMs, 600_000);
-  assert.deepEqual(r1.tokens, { input: 1200, output: 600, cacheRead: 9000, cacheWrite: 300 });
-  assert.deepEqual(r1.milestone, { id: 'm1', name: 'Fase 1', done: 2, total: 3 });
-  assert.equal(r1.batchNo, 2);
-  assert.equal(r1.projectId, s.A);
-  assert.equal(body.runs.find((r: { id: string }) => r.id === 'r3').status, 'done'); // tersimpan running, tapi sudah berakhir
-  assert.equal(body.runs.find((r: { id: string }) => r.id === 'r5').status, 'needs_owner');
-  assert.equal(body.runs.find((r: { id: string }) => r.id === 'r5').milestone, null);
-});
-
-test('GET /api/runs: saringan proyek (id atau path), status, tim, q, origin', async (t) => {
-  const s = setup(); t.after(s.close);
-  const g = async (qs: string) => { const r = await s.call('GET', `/api/runs?${qs}`); assert.equal(r.status, 200, qs); return ids(r.body); };
-  assert.deepEqual(await g(`project=${s.B}`), ['r4']);
-  assert.deepEqual(await g(`project=${encodeURIComponent(s.dirB)}`), ['r4']);
-  assert.deepEqual(await g('status=failed'), ['r2']);
-  assert.deepEqual(await g('status=done'), ['r4', 'r3', 'r1']); // r3 dihitung selesai
-  assert.deepEqual(await g('status=running'), []);
-  assert.deepEqual(await g('team=t2'), ['r2']);
-  assert.deepEqual(await g('origin=desktop'), ['r2']);
-  assert.deepEqual(await g('q=login'), ['r2']); // judul
-  assert.deepEqual(await g('q=PROMPT%20r4'), ['r4']); // prompt, tanpa beda huruf
-  assert.deepEqual(await g('q=100%25'), ['r4']); // % dibaca harfiah, bukan pola LIKE
-  assert.deepEqual(await g('q=%25'), ['r4']);
-  assert.deepEqual(await g(`project=${s.A}&status=done&team=t1`), ['r3', 'r1']);
-});
-
-test('GET /api/runs: id proyek dari papan (folder belum tersimpan) dan id tak dikenal memberi daftar kosong, bukan galat path', async (t) => {
-  const s = setup(); t.after(s.close);
-  const dirG = path.join(path.dirname(s.dirA), 'gamma'); fs.mkdirSync(dirG);
-  const gid = projectId(dirG);
-  for (const id of [gid, 'abcdef123456']) {
-    const r = await s.call('GET', `/api/runs?project=${id}`);
-    assert.equal(r.status, 200, id);
-    assert.deepEqual(r.body.runs, []);
-  }
-  const bad = await s.call('GET', `/api/runs?project=${encodeURIComponent(path.join(path.dirname(s.dirA), 'tidak-ada'))}`);
-  assert.equal(bad.status, 400); // path absolut tetap divalidasi (PathError)
-});
-
-test('GET /api/runs: kursor melanjutkan tanpa duplikat; masukan salah = 400', async (t) => {
-  const s = setup(); t.after(s.close);
-  const p1 = (await s.call('GET', '/api/runs?limit=2')).body;
-  assert.deepEqual(ids(p1), ['r5', 'r4']);
-  assert.ok(p1.nextCursor);
-  const p2 = (await s.call('GET', `/api/runs?limit=2&cursor=${encodeURIComponent(p1.nextCursor)}`)).body;
-  assert.deepEqual(ids(p2), ['r3', 'r2']);
-  const p3 = (await s.call('GET', `/api/runs?limit=2&cursor=${encodeURIComponent(p2.nextCursor)}`)).body;
-  assert.deepEqual(ids(p3), ['r1']);
-  assert.equal(p3.nextCursor, null);
-  for (const qs of ['limit=0', 'limit=101', 'cursor=ngawur', 'status=aneh', 'origin=x', 'zzz=1']) {
-    const r = await s.call('GET', `/api/runs?${qs}`);
-    assert.equal(r.status, 400, qs);
-    assert.equal(r.body.error.code, 'invalid_request');
-  }
-});
-
-test('GET /api/compare: angka kedua run, comparable dan alasan', async (t) => {
-  const s = setup(); t.after(s.close);
-  const ok = await s.call('GET', '/api/compare?a=r1&b=r4');
-  assert.equal(ok.status, 200);
-  assert.deepEqual(ok.body.a, {
-    runId: 'r1', title: 'Lanjut backlog fase 1', tokens: { input: 1200, output: 600, cacheRead: 9000, cacheWrite: 300 },
-    durationMs: 600_000, itemsDone: 2, tokensPerItem: 1050, ownerWaitMs: 30_000, batches: 2,
-  });
-  assert.deepEqual(ok.body.b, {
-    runId: 'r4', title: 'Beta 100% aman', tokens: { input: 10, output: 20, cacheRead: 5, cacheWrite: 0 },
-    durationMs: 600_000, itemsDone: null, tokensPerItem: null, ownerWaitMs: 0, batches: null, // tanpa milestone/batch = tak tercatat
-  });
-  assert.equal(ok.body.comparable, true);
-  assert.equal(ok.body.reason, null);
-  // Item selesai sama dengan kolom milestone di Riwayat (2/3), meski item tak punya doneBatchId.
-  const list = (await s.call('GET', '/api/runs')).body.runs.find((r: { id: string }) => r.id === 'r1');
-  assert.equal(ok.body.a.itemsDone, list.milestone.done);
-  // Run tanpa data sama sekali (r5): semua tak tercatat, bukan 0.
-  const empty = (await s.call('GET', '/api/compare?a=r1&b=r5')).body.b;
-  assert.deepEqual([empty.tokens, empty.itemsDone, empty.batches, empty.tokensPerItem], [null, null, null, null]);
-  const diff = (await s.call('GET', '/api/compare?a=r1&b=r2')).body; // tim dan perintah beda
-  assert.equal(diff.comparable, false);
-  assert.match(diff.reason, /tim/i);
-  assert.match(diff.reason, /perintah/i);
-});
-
-test('GET /api/compare: run tidak ada 404; a=b atau kosong 400', async (t) => {
-  const s = setup(); t.after(s.close);
-  const nf = await s.call('GET', '/api/compare?a=r1&b=hilang');
-  assert.equal(nf.status, 404);
-  assert.equal(nf.body.error.code, 'not_found');
-  for (const qs of ['a=r1&b=r1', 'a=r1', 'b=r1', 'a=&b=r1', '']) {
-    const r = await s.call('GET', `/api/compare?${qs}`);
-    assert.equal(r.status, 400, qs);
-    assert.equal(r.body.error.code, 'invalid_request');
-  }
-});
-
 test('DELETE /api/runs/:id: 204 menghapus data dashboard saja; run aktif ditolak; tidak ada = 404', async (t) => {
   const s = setup(); t.after(s.close);
   const active = await s.call('DELETE', '/api/runs/r5');
@@ -175,9 +67,8 @@ test('DELETE /api/runs/:id: 204 menghapus data dashboard saja; run aktif ditolak
   assert.equal(s.store.getRun('r1'), undefined);
   assert.deepEqual([s.store.listMessages('r1').length, s.store.listSessions('r1').length, s.store.listBatches('r1').length, s.store.eventsAfter('r1', 0).length], [0, 0, 0, 0]);
   assert.equal((await s.call('GET', '/api/runs/r1')).status, 404);
-  assert.equal((await s.call('GET', '/api/compare?a=r1&b=r4')).status, 404);
   assert.equal((await s.call('DELETE', '/api/runs/r1')).status, 404);
-  assert.deepEqual(ids((await s.call('GET', '/api/runs')).body), ['r5', 'r4', 'r3', 'r2']);
+  assert.deepEqual(s.store.listRuns().map((r) => r.id).sort(), ['r2', 'r3', 'r4', 'r5']);
   // data proyek (milestone, item, bukti) dan run lain tetap
   assert.ok(s.store.getProject(s.A));
   assert.ok(s.store.getMilestone('m1'));

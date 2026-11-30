@@ -112,25 +112,11 @@ test('validasi batas: folder di luar folder kerja, input rusak, galat seragam ta
   assert.equal((await s.api('GET', '/api/tidak-ada')).status, 404);
   const cfg = await s.api('GET', '/api/config');
   assert.deepEqual(cfg.body.projects.map((p: any) => p.name), ['app']);
-  assert.equal((await s.api('GET', '/api/folders?path=' + encodeURIComponent(path.dirname(s.root)))).status, 400);
 });
 
-test('folder: jelajah bertahap lewat HTTP, akar boleh jadi proyek, kedalaman bebas, keluar akar ditolak', async (t) => {
+test('akar dan folder bertingkat boleh jadi proyek lewat HTTP', async (t) => {
   const s = await setup(); t.after(s.close);
   fs.mkdirSync(path.join(s.dir, 'lv2', 'lv3'), { recursive: true });
-  const top = await s.api('GET', '/api/folders');
-  assert.equal(top.status, 200);
-  assert.equal(top.body.isRoot, true);
-  assert.equal(top.body.parent, null);
-  assert.deepEqual(top.body.folders.map((f: any) => f.name), ['app']);
-  const lv2 = await s.api('GET', '/api/folders?path=' + encodeURIComponent(path.join(s.dir, 'lv2')));
-  assert.deepEqual(lv2.body.folders.map((f: any) => f.name), ['lv3']);
-  assert.equal(lv2.body.parent, s.dir);
-  for (const p of [path.dirname(s.root), path.join(s.root, '..'), 'relatif']) {
-    const r = await s.api('GET', '/api/folders?path=' + encodeURIComponent(p));
-    assert.equal(r.status, 400, p);
-    assert.match(ApiError.parse(r.body).error.code, /project_outside_root|invalid_project/);
-  }
   // akar dan folder tiga tingkat sama-sama bisa dijadikan proyek
   const deep = await s.api('POST', '/api/runs', { project: path.join(s.dir, 'lv2', 'lv3'), prompt: '[ok]' });
   assert.equal(deep.status, 201);
@@ -207,8 +193,7 @@ test('ujung ke ujung: Run baru -> event live -> pertanyaan dijawab dari Chat -> 
   await waitFor(() => s.events.length > before, 4000, 'replay sebagian');
   assert.equal(s.events.length - before, 1);
   stop2();
-  const list = await s.api('GET', '/api/runs');
-  assert.equal(list.body.runs.length, 1);
+  assert.equal(s.store.listRuns().length, 1);
 });
 
 test('Jeda/Lanjut/Stop lewat HTTP, satu run aktif per proyek ditolak dengan tautan ke run aktif', async (t) => {
@@ -241,28 +226,6 @@ test('teks agent apa adanya (tanpa diubah) dan dikirim sebagai JSON + nosniff', 
   assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
   const d: any = await r.json();
   assert.equal(d.messages.find((m: any) => m.kind === 'agent').text, '<img src=x onerror=alert(1)> **tebal**');
-});
-
-test('folders: POST membuat folder (git init), project muncul, galat seragam', async (t) => {
-  const s = await setup(); t.after(s.close);
-  const top = await s.api('GET', '/api/folders');
-  assert.equal(top.body.project, null);
-  assert.equal(top.body.folders[0].activeRunId, null);
-  const made = await s.api('POST', '/api/folders', { parent: s.dir, name: 'baru' });
-  assert.equal(made.status, 201);
-  assert.equal(made.body.name, 'baru');
-  assert.ok(fs.existsSync(path.join(s.dir, 'baru', '.git')));
-  assert.equal((await s.api('POST', '/api/folders', { parent: s.dir, name: 'baru' })).status, 409);
-  assert.equal((await s.api('POST', '/api/folders', { parent: s.dir, name: 'a/b' })).body.error.code, 'invalid_folder_name');
-  assert.equal((await s.api('POST', '/api/folders', { parent: path.dirname(s.root), name: 'x' })).body.error.code, 'project_outside_root');
-  fs.mkdirSync(path.join(s.dir, 'docs'));
-  fs.writeFileSync(path.join(s.dir, 'docs', 'backlog.json'), JSON.stringify({ items: [{ id: 'a', status: 'todo' }] }));
-  const run = await s.api('POST', '/api/runs', { project: s.dir, prompt: '[ok]' });
-  const l = await s.api('GET', '/api/folders?path=' + encodeURIComponent(s.dir));
-  assert.equal(l.body.project.hasOpenBacklog, true);
-  assert.match(l.body.project.id, /^[0-9a-f]{12}$/);
-  const parent = await s.api('GET', '/api/folders');
-  assert.equal(parent.body.folders.find((f: any) => f.name === 'app').activeRunId, run.body.id);
 });
 
 test('POST /api/runs: tim, perintah, teks, backlog, model tersimpan, project_busy', async (t) => {
