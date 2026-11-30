@@ -2491,7 +2491,10 @@
         "fe-ruangan-gedung",
         "fe-kota-kamera-peta",
         "fe-laporan-energi-angka",
-        "fe-detail-pemanggilan"
+        "fe-detail-pemanggilan",
+        "cp-celah-izin-lanjutan",
+        "be-pengaman-lanjutan",
+        "be-izin-isi-lengkap"
       ],
       "criteria": [
         "F1",
@@ -2527,7 +2530,7 @@
       "files": [
         "tests/e2e"
       ],
-      "done": "Memverifikasi ulang qa-kota-gedung dan qa-tunggu-kendali dan qa-energi-detail: cd tests && npx playwright test kota-gedung.spec.ts tunggu-kendali.spec.ts energi-detail.spec.ts --reporter=line lulus; npm test dan typecheck lulus; temuan kritis keamanan dan 3 temuan tinggi review tidak bisa direproduksi lagi; hasil dilaporkan per item qa; satu kali saja (aturan 10).",
+      "done": "Memverifikasi ulang qa-kota-gedung dan qa-tunggu-kendali dan qa-energi-detail: cd tests && npx playwright test kota-gedung.spec.ts tunggu-kendali.spec.ts energi-detail.spec.ts --reporter=line lulus; npm test dan typecheck lulus; temuan kritis keamanan dan 3 temuan tinggi review tidak bisa direproduksi lagi; hasil dilaporkan per item qa; empat celah cp-celah-izin-lanjutan tidak bisa direproduksi lagi (celah 1 diuji lokal saja: akses Tailscale tertutup secara bawaan); satu kali saja (aturan 10).",
       "notes": "needs sengaja tidak memuat tiga item qa Pengujian (gagal atau belum selesai; needs hanya terpenuhi oleh done). Jangan jalankan ulang qa-energi-detail sendiri; cakupannya di sini. Bila lulus orkestrator menutup ketiganya dengan bukti qa-ulang (retry <id> lalu done <id> --evidence). Perintah verify di paket ketiganya salah bentuk. Spec dan helpers boleh dibetulkan bila memakai rute lama; asersi tidak dilonggarkan. Cek nyata claude --resume butuh claude /login dulu: node docs/bukti/qa-tunggu-kendali/cek-resume.mjs."
     },
     {
@@ -3479,7 +3482,9 @@
         "docs/backlog.json (qa-energi-detail lastFailure) isu 2 6 7",
         "docs/bukti/review-kode-semua/ringkasan.md temuan 3 4 12",
         "src/energy/report.ts",
-        "src/contract/energy.ts"
+        "src/contract/energy.ts",
+        "docs/TEMUAN.md (baris be-meter-dari-backlog: report.ts:41-48)",
+        "src/energy/meter.ts"
       ],
       "id": "be-laporan-energi-benar",
       "title": "Laporan energi memuat semua fase beserta lantainya dan pembanding run sebelumnya",
@@ -3498,10 +3503,13 @@
         "test/energy-laporan-lengkap.test.ts",
         "test/energy-laporan.test.ts",
         "test/contract-kota-energi.test.ts",
-        "test/client-detail-energi.test.ts"
+        "test/client-detail-energi.test.ts",
+        "src/energy/meter.ts",
+        "test/energy-meter-backlog.test.ts",
+        "test/energy-meter.test.ts"
       ],
-      "verify": "npm run typecheck && node --import tsx --test test/energy-laporan-lengkap.test.ts test/energy-laporan.test.ts test/contract-kota-energi.test.ts test/client-detail-energi.test.ts",
-      "done": "Status dan cache per item fase memakai sumber yang sama dengan meter; fase tanpa pemanggilan tetap tampil; lantai dikirim untuk setiap fase (kontrak diubah; di klien hanya pemetaan lantai); tanpa compare dipakai run sebelumnya. Tes baru test/energy-laporan-lengkap.test.ts gagal sebelum perbaikan dan lulus sesudahnya. Fixture floors di test/client-detail-energi.test.ts mengikuti bentuk baru; asersi pemetaan lantai (keLaporanProps) di tes itu diperiksa ulang, mencakup lantai lebih dari satu fase, tanpa dilonggarkan."
+      "verify": "npm run typecheck && node --import tsx --test test/energy-laporan-lengkap.test.ts test/energy-laporan.test.ts test/contract-kota-energi.test.ts test/client-detail-energi.test.ts test/energy-meter-backlog.test.ts test/energy-meter.test.ts",
+      "done": "Status dan cache per item fase memakai sumber yang sama dengan meter: item selesai dan kerja ulang per fase dihitung dari tabel items digabung docs/backlog.json proyek (satu logika bersama meter.ts, tidak disalin), sehingga di sesi terminal tanpa tabel items fase yang punya item selesai tidak tanpa data (diuji di tes baru); fase tanpa pemanggilan tetap tampil; lantai dikirim untuk setiap fase (kontrak diubah; di klien hanya pemetaan lantai); tanpa compare dipakai run sebelumnya. Tes baru test/energy-laporan-lengkap.test.ts gagal sebelum perbaikan dan lulus sesudahnya. Fixture floors di test/client-detail-energi.test.ts mengikuti bentuk baru; asersi pemetaan lantai (keLaporanProps) di tes itu diperiksa ulang, mencakup lantai lebih dari satu fase, tanpa dilonggarkan."
     },
     {
       "status": "todo",
@@ -3619,7 +3627,8 @@
       "status": "todo",
       "needs": [
         "be-izin-tampil-utuh",
-        "be-notifikasi-tautan"
+        "be-notifikasi-tautan",
+        "be-izin-isi-lengkap"
       ],
       "criteria": [
         "F6"
@@ -3630,7 +3639,8 @@
         "docs/bukti/review-kode-semua/ringkasan.md temuan 5",
         "docs/backlog.json (evidence kritik-ui-semua) butir 7",
         "docs/desain/LOFI.md#Butuh kamu",
-        "client/src/app/lib/jawab.ts"
+        "client/src/app/lib/jawab.ts",
+        "docs/TEMUAN.md (baris be-izin-tampil-utuh)"
       ],
       "id": "fe-jawab-butuh-kamu",
       "title": "Semua pertanyaan dan pilihan ganda dan semua gambar desain bisa dijawab dari layar",
@@ -3639,7 +3649,7 @@
       "milestone": "perbaikan",
       "origin": "perbaikan",
       "fixOf": "qa-tunggu-kendali",
-      "value": "high",
+      "value": "urgent",
       "size": "m",
       "files": [
         "client/src/app/lib/jawab.ts",
@@ -3655,7 +3665,7 @@
         "test/client-butuh-kamu.test.ts"
       ],
       "verify": "npm run typecheck && node --import tsx --test test/client-jawab-lengkap.test.ts test/client-butuh-kamu.test.ts && npm run build",
-      "done": "Semua pertanyaan tampil dan Kirim aktif bila semua terisi; multiSelect mengirim semua pilihan; semua PNG gerbang desain bisa dilihat; item desain hanya punya satu pilihan Setuju/Ubah; perintah izin panjang tampil utuh dan bisa digulir. Berlaku di Butuh kamu dan Gedung dan Detail. Tiap kartu di Butuh kamu punya anchor ber-id item menunggu; membuka /tunggu#<id> (tautan notifikasi) menggulir ke item itu setelah daftar selesai dimuat, dan id yang tidak ada tidak menimbulkan galat. Tes baru test/client-jawab-lengkap.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+      "done": "Semua pertanyaan tampil dan Kirim aktif bila semua terisi; multiSelect mengirim semua pilihan; semua PNG gerbang desain bisa dilihat; item desain hanya punya satu pilihan Setuju/Ubah; perintah izin panjang tampil utuh dan bisa digulir. Berlaku di Butuh kamu dan Gedung dan Detail. Tiap kartu di Butuh kamu punya anchor ber-id item menunggu; membuka /tunggu#<id> (tautan notifikasi) menggulir ke item itu setelah daftar selesai dimuat, dan id yang tidak ada tidak menimbulkan galat. Tes baru test/client-jawab-lengkap.test.ts gagal sebelum perbaikan dan lulus sesudahnya. Celah 3 (keamanan, cp-celah-izin-lanjutan): teks kartu izin mempertahankan baris baru dan spasi (perintah dua baris tampak dua baris, bukan satu), termasuk isi file dan argumen alat dari be-izin-isi-lengkap, tampil sebagai teks biasa, utuh dan bisa digulir; dicek di tes."
     },
     {
       "status": "todo",
@@ -3824,9 +3834,108 @@
       "origin": "ditambah",
       "evidence": "Keputusan pemilik: Tetap dimatikan; gerbang 1 tidak dibuka ulang; be-tutup-selalu-setujui tidak berubah (2026-12-01, lewat AskUserQuestion orkestrator)",
       "finishedAt": "2026-11-30T20:16:59.047Z"
+    },
+    {
+      "id": "cp-celah-izin-lanjutan",
+      "title": "Sisa celah persetujuan izin dan akses setelah perbaikan keamanan",
+      "type": "keputusan",
+      "status": "done",
+      "needs": [],
+      "criteria": [],
+      "context": [
+        "docs/TEMUAN.md"
+      ],
+      "value": "urgent",
+      "size": "s",
+      "checkpoint": "Masih ada 4 celah keamanan tingkat sedang setelah perbaikan: (1) bila penerus Tailscale tidak mengirim tanda apa pun, orang luar tetap dianggap Anda di laptop sendiri (belum dicoba di jaringan Tailscale asli); (2) perintah git yang membuang perubahan, mis. 'git reset -q --hard' atau 'git reset HEAD~1 --hard', disetujui otomatis tanpa bertanya (sudah terbukti); (3) di kartu izin, perintah dua baris tampak jadi satu sehingga perintah kedua terlihat seperti tambahan perintah pertama; (4) saat menyetujui penulisan atau pengubahan file dan alat tambahan, isi yang akan ditulis atau dikirim tidak terlihat. Pilih: A. Lanjut perbaiki keempatnya sebelum uji ulang, dan akses lewat Tailscale tidak dibuka sebelum (1) dicoba di jaringan asli, yang butuh bantuan Anda (rekomendasi); B. Parkir ke fase berikutnya, akses lewat Tailscale tetap tidak dibuka, dan risiko (2)-(4) diterima untuk pemakaian di laptop; C. Ubah atau kecualikan kriteria PRD yang terkait, sebutkan yang mana. Boleh dijawab per nomor.",
+      "milestone": "perbaikan",
+      "origin": "ditambah",
+      "evidence": "Keputusan pemilik: Perbaiki keempatnya sebelum uji ulang; akses lewat Tailscale tetap ditutup sampai celah proksi dicoba di jaringan asli (butuh bantuan pemilik).",
+      "finishedAt": "2026-11-30T21:19:37.941Z"
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "cp-celah-izin-lanjutan",
+        "be-akses-lewat-proksi",
+        "be-git-opsi-global"
+      ],
+      "criteria": [
+        "F6"
+      ],
+      "context": [
+        "skill diagnosing-bugs",
+        "docs/TEMUAN.md (baris be-akses-lewat-proksi",
+        "be-git-opsi-global",
+        "pilah gelombang 1-2)",
+        "docs/ARCHITECTURE.md#9",
+        "src/security.ts",
+        "src/policy.ts"
+      ],
+      "type": "be",
+      "agent": "be",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "value": "urgent",
+      "id": "be-pengaman-lanjutan",
+      "title": "Perintah git pembuang perubahan selalu ditanyakan dan akses lewat Tailscale ditutup sampai teruji di jaringan asli",
+      "fixOf": "be-akses-lewat-proksi",
+      "size": "l",
+      "model": "opus",
+      "files": [
+        "src/security.ts",
+        "src/server.ts",
+        "src/main.ts",
+        "src/policy.ts",
+        ".env.example",
+        "README.md",
+        "test/security.test.ts",
+        "test/security-proksi.test.ts",
+        "test/security-akses.test.ts",
+        "test/security-hook.test.ts",
+        "test/security-low.test.ts",
+        "test/server.test.ts",
+        "test/policy.test.ts",
+        "test/policy-git-opsi.test.ts"
+      ],
+      "verify": "npm run typecheck && node --import tsx --test test/security.test.ts test/security-proksi.test.ts test/security-akses.test.ts test/security-hook.test.ts test/security-low.test.ts test/server.test.ts test/policy.test.ts test/policy-git-opsi.test.ts",
+      "done": "Celah 2: git reset dengan --hard di posisi mana pun (git reset -q --hard, --quiet --hard HEAD~1, HEAD~1 --hard, -C . reset -q --hard) menghasilkan ask berisiko lewat decide(); reset tanpa --hard dan --hard milik perintah lain di rantai tidak ikut tertandai. Celah 1: bawaan, akses lewat Tailscale ditutup walau CREW_TAILSCALE_USERS terisi, termasuk jalur penerus tanpa tanda apa pun (bila server tidak bisa membedakannya dari laptop sendiri, penutupan dan batasnya dijelaskan di README, termasuk jangan menjalankan tailscale serve); pembukaan hanya lewat saklar eksplisit untuk uji jaringan asli bersama pemilik; pemakaian di laptop sendiri tetap jalan. README memuat langkah uji jaringan asli dan tidak lagi menyebut daftar kosong berarti semua anggota tailnet boleh. Tes baru gagal sebelum perbaikan dan lulus sesudahnya; asersi keamanan lama tidak dilonggarkan.",
+      "notes": "Ukuran l disengaja: dua celah keamanan kecil digabung demi rem melar (batas 20%). Uji di jaringan Tailscale asli butuh bantuan pemilik, bukan bagian done item ini dan tidak menahan qa-ulang; akses Tailscale tetap ditutup sampai uji itu dilakukan dan lulus (keputusan cp-celah-izin-lanjutan)."
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "cp-celah-izin-lanjutan",
+        "be-izin-tampil-utuh"
+      ],
+      "criteria": [
+        "F6"
+      ],
+      "context": [
+        "skill diagnosing-bugs",
+        "docs/TEMUAN.md (baris be-izin-tampil-utuh)",
+        "src/harness/stream.ts",
+        "src/notifier/index.ts"
+      ],
+      "type": "be",
+      "agent": "be",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "value": "urgent",
+      "id": "be-izin-isi-lengkap",
+      "title": "Kartu izin memuat isi yang akan ditulis, diubah, atau dikirim sebelum disetujui",
+      "fixOf": "be-izin-tampil-utuh",
+      "size": "s",
+      "files": [
+        "src/harness/stream.ts",
+        "test/izin-utuh.test.ts",
+        "test/waiting-daftar.test.ts"
+      ],
+      "verify": "npm run typecheck && node --import tsx --test test/izin-utuh.test.ts test/waiting-daftar.test.ts",
+      "done": "Celah 4: ringkasan izin untuk Write, Edit, MultiEdit, NotebookEdit memuat path dan seluruh isi yang ditulis atau teks lama dan baru; alat MCP dan alat lain di luar shell memuat semua argumen; teks tetap satu string (kontrak tidak berubah), dipisah per baris dan berlabel; batas dan tanda TERPOTONG tetap berlaku; perintah shell tampil seperti sebelumnya. Berlaku untuk jalur Harness dan aplikasi desktop. Tes baru di test/izin-utuh.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
     }
   ],
-  "updatedAt": "2026-11-30T21:00:36.102Z",
+  "updatedAt": "2026-11-30T21:21:23.961Z",
   "milestones": [
     {
       "id": "fondasi",
