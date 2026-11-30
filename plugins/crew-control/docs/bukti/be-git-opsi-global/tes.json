@@ -1,0 +1,1 @@
+{ "passed": 78, "failed": 0, "command": "npm run typecheck && node --import tsx --test test/policy-git-opsi.test.ts test/policy.test.ts test/rules.test.ts", "files": ["test/policy-git-opsi.test.ts", "test/policy.test.ts", "test/rules.test.ts"] }

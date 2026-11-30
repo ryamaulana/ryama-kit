@@ -218,3 +218,10 @@
 - 2026-11-30 | be-akses-lewat-proksi | src/routes/hook.ts punya daftar PROXY_HEADERS sendiri tanpa semua Tailscale-User-*; sebaiknya pakai isProxied | rendah
 - 2026-11-30 | be-akses-lewat-proksi | proksi tanpa header apa pun tetap dianggap lokal; perilaku tailscale serve perlu diverifikasi di tailnet nyata sebelum dibuka | sedang (keamanan)
 - 2026-11-30 | be-akses-lewat-proksi | ARCHITECTURE.md bagian 9 belum menyebut aturan header proksi | rendah
+- 2026-11-30 | be-izin-tampil-utuh | .butuh__kode (client/src/ui/styles/parts-khusus.css) tanpa white-space pre-wrap, perintah kedua tampak seperti argumen saat disetujui | sedang (keamanan)
+- 2026-11-30 | be-izin-tampil-utuh | kartu izin tanpa batas tinggi/gulir | rendah
+- 2026-11-30 | be-izin-tampil-utuh | izin non-shell hanya memuat satu field; isi Write/Edit atau argumen MCP tidak terlihat saat disetujui | sedang (keamanan)
+- 2026-11-30 | be-git-opsi-global | git reset -q --hard (opsi di antara reset dan --hard) diduga masih disetujui otomatis, belum diuji | sedang (keamanan)
+- 2026-11-30 | be-git-opsi-global | git disamarkan (path exe berkutip, alias, subperintah berkutip) tidak dikenali berisiko | rendah
+- 2026-11-30 | be-meter-dari-backlog | src/energy/report.ts:41-48 menghitung item selesai per fase dari tabel items saja, fase tetap tanpa_data di sesi terminal | sedang
+- 2026-11-30 | be-meter-dari-backlog | lokasi docs/backlog.json tertulis di meter.ts dan server.ts | rendah

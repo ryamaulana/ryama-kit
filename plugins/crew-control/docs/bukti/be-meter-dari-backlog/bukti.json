@@ -1,0 +1,4 @@
+{ "item": "be-meter-dari-backlog", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-meter-dari-backlog/alur.mmd", "caption": "Alur meter energi: item selesai dan kerja ulang dari backlog.json dicocokkan dengan itemKey aktivitas run, dipakai Kota, Gedung, dan Detail." },
+  { "kind": "tests", "path": "docs/bukti/be-meter-dari-backlog/tes.json", "caption": "Tes meter dari backlog (merah 3 gagal sebelum perbaikan) dan tes energi serta kota terkait lulus 37 dari 37." }
+]}

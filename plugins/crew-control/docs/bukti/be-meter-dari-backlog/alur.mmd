@@ -1,0 +1,16 @@
+flowchart TD
+  K[Kota cityView] --> S[summarize]
+  G[Gedung buildingView] --> S
+  D[Detail detailView] --> S
+  D --> E
+  S --> E[runEnergy store, runId]
+  E --> A[runArchive: sesi, aktivitas itemKey, batch, tabel items]
+  E --> B[docs/backlog.json proyek, cache per mtime]
+  A --> R{itemKey ada di aktivitas atau batch run?}
+  B --> R
+  R -->|status done| DONE[item selesai run]
+  R -->|origin perbaikan atau fixOf| RW[item kerja ulang]
+  DONE --> F[energyOf: cache read per item, porsi orkestrator]
+  RW --> F
+  F -->|item selesai 0 atau backlog tidak ada/rusak| TD[tanpa_data]
+  F --> M[hemat / normal / boros]

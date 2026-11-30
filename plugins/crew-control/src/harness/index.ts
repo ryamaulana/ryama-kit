@@ -8,7 +8,7 @@ import { TERMINAL_STATUSES, type AnswerRequest, type Message, type Question, typ
 import { decide } from '../policy.js';
 import { projectId, projectKey } from '../projects.js';
 import { HarnessError, type HarnessOptions, type Live } from './session.js';
-import { QuestionsInput, clip, createActivityTracker, nowIso, summarize } from './stream.js';
+import { QuestionsInput, clip, createActivityTracker, nowIso, permissionSummary } from './stream.js';
 import type { RunMeta } from '../store/types.js';
 import { recordSessionUsage } from '../transcripts.js';
 import { liveStatus } from '../conductor/status.js';
@@ -505,7 +505,7 @@ export class Harness {
     }
     const msg = withAsker({
       ...this.newMessage(l.run.id, 'permission', `Izin untuk ${tool}`),
-      state: 'pending', tool: { name: tool, summary: summarize(input), why: d.why },
+      state: 'pending', tool: { name: tool, summary: permissionSummary(input), why: d.why },
     }, l.run.project, this.askerOf(req));
     l.pending.set(msg.id, { requestId: m.request_id, input });
     this.store.saveMessage(msg);

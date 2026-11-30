@@ -1,0 +1,4 @@
+{ "item": "be-git-opsi-global", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-git-opsi-global/alur.mmd", "caption": "Alur keputusan izin untuk perintah git dengan opsi global." },
+  { "kind": "tests", "path": "docs/bukti/be-git-opsi-global/tes.json", "caption": "Pemeriksaan tipe dan 78 tes aturan izin lulus." }
+]}

@@ -15,10 +15,23 @@ export const QuestionsInput = z.object({
 export const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n) + '...' : s);
 export const nowIso = () => new Date().toISOString();
 
-export function summarize(input: unknown): string {
+function mainText(input: unknown): string {
   const i = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>;
   const v = i.command ?? i.file_path ?? i.notebook_path ?? i.pattern ?? i.path ?? i.description ?? i.prompt ?? i.url;
-  return clip(typeof v === 'string' ? v : JSON.stringify(input ?? {}), 300);
+  return typeof v === 'string' ? v : JSON.stringify(input ?? {});
+}
+export const summarize = (input: unknown) => clip(mainText(input), 300);
+
+/** Ringkasan kartu izin: yang disetujui pemilik harus terlihat utuh. Di atas batas: tanda di awal, lalu kepala + ekor. */
+const PERMISSION_MAX = 100_000;
+export function permissionSummary(input: unknown): string {
+  const s = mainText(input);
+  if (s.length <= PERMISSION_MAX) return s;
+  const head = PERMISSION_MAX * 0.8, tail = PERMISSION_MAX - head, cut = s.length - PERMISSION_MAX;
+  return `[TERPOTONG: teks asli ${s.length} karakter, ${cut} karakter di tengah tidak ditampilkan. Tolak bila ragu.]
+${s.slice(0, head)}
+[... ${cut} karakter tidak ditampilkan ...]
+${s.slice(-tail)}`;
 }
 
 // ---- Status agent live (F4, SPIKE T1) ----

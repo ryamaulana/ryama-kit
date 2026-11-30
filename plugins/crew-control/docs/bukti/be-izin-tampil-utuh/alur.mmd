@@ -1,0 +1,8 @@
+flowchart TD
+  A[Permintaan izin: input alat utuh] --> B[decide: risiko dinilai dari input utuh]
+  A --> C{Teks utama <= 100.000 karakter?}
+  C -- ya --> D[Ringkasan izin = teks utuh]
+  C -- tidak --> E[Tanda TERPOTONG di awal + 80.000 kepala + penanda + 20.000 ekor]
+  D --> F[GET /api/waiting, jalur dashboard dan terminal]
+  E --> F
+  A --> G[Langkah alat non-izin: ringkasan 300 karakter]

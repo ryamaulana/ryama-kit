@@ -18,12 +18,19 @@ const SAFE_TOOLS = new Set([
   'Task', 'Agent', 'TodoWrite', 'Skill', 'ToolSearch', 'BashOutput', 'KillShell', 'KillBash', 'ExitPlanMode', 'SlashCommand',
 ]);
 
+// `git` beserta opsi globalnya (-C <dir>, -c a=b, --git-dir=x, --no-pager, ...) sampai tepat sebelum subperintah.
+// Opsi yang nilainya terpisah dikecualikan dari cabang opsi biasa agar nilainya tidak terbaca sebagai subperintah.
+const GIT_CHAR = String.raw`(?:"[^"]*"|'[^']*'|[^\s"';&|<>])`;
+const GIT_TAKES_VALUE = '(?:-c|--git-dir|--work-tree|--namespace|--config-env|--super-prefix|--attr-source)';
+const GIT_OPTION = String.raw`(?:${GIT_TAKES_VALUE}\s+${GIT_CHAR}+|(?!${GIT_TAKES_VALUE}\s)-${GIT_CHAR}+)`;
+const GIT = String.raw`\bgit(?:\.exe)?\s+(?:${GIT_OPTION}\s+)*`;
+
 const DESTRUCTIVE: [RegExp, string][] = [
   [/\brm\s+(-[a-z]*[rf][a-z]*|--recursive|--force)\b/i, 'hapus massal'],
   [/\bRemove-Item\b[^\n]*(-Recurse|-Force)/i, 'hapus massal'],
   [/\b(del|erase|rmdir|rd)\b[^\n]*\/s\b/i, 'hapus massal'],
-  [/\bgit\s+push\b/i, 'git push'],
-  [/\bgit\s+(reset\s+--hard|clean\b)/i, 'membuang perubahan git'],
+  [new RegExp(`${GIT}push\\b`, 'i'), 'git push'],
+  [new RegExp(`${GIT}(reset\\s+--hard|clean\\b)`, 'i'), 'membuang perubahan git'],
   [/\b(npm|pnpm|yarn)\s+(i|install|add)\b[^\n]*(\s-g\b|--global)/i, 'instal global'],
   [/\b(winget|choco|scoop)\s+(install|upgrade|uninstall)\b/i, 'instal global'],
   [/\bpip\d?\s+install\b[^\n]*--user/i, 'instal global'],

@@ -1,0 +1,4 @@
+{ "item": "be-izin-tampil-utuh", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-izin-tampil-utuh/alur.mmd", "caption": "Alur ringkasan izin: utuh sampai batas, di atasnya bertanda dan ekornya tetap tampil." },
+  { "kind": "tests", "path": "docs/bukti/be-izin-tampil-utuh/tes.json", "caption": "Typecheck bersih dan 11 tes lulus; sebelum perbaikan 4 kasus pemotongan gagal." }
+]}

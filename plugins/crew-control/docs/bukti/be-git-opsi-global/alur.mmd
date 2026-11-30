@@ -1,0 +1,7 @@
+flowchart TD
+  A[Perintah shell] --> B["Cocokkan: git, lalu opsi global berulang"]
+  B --> C{"Subperintah push, reset --hard, atau clean?"}
+  C -- ya --> D["Tanya pemilik, tanpa Selalu setujui"]
+  C -- tidak --> E{Aturan A3 lain terpicu?}
+  E -- ya --> F[Tanya pemilik]
+  E -- tidak --> G[Setujui otomatis]

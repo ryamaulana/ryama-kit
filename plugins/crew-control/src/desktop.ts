@@ -9,7 +9,7 @@ import {
 } from './contract/index.js';
 import { HarnessError, observeSkills, withAsker, type AgentFileOf, type Harness } from './harness/index.js';
 import type { Skills } from './skills/index.js';
-import { QuestionsInput, clip, nowIso, summarize } from './harness/stream.js';
+import { QuestionsInput, clip, nowIso, permissionSummary, summarize } from './harness/stream.js';
 import { isInside, projectId } from './projects.js';
 import type { ActivityRow, Store } from './store/index.js';
 import { defaultRoot, itemOf, usage } from './transcripts.js';
@@ -323,7 +323,7 @@ export class DesktopSessions {
       }));
       m = { ...this.msg(s.runId, 'question', questions.map((q) => q.question).join('\n')), state: 'pending', questions };
     } else {
-      m = { ...this.msg(s.runId, 'permission', `Izin untuk ${tool}`), state: 'pending', tool: { name: tool, summary: summarize(input), why: 'Aplikasi desktop meminta izin ini.' } };
+      m = { ...this.msg(s.runId, 'permission', `Izin untuk ${tool}`), state: 'pending', tool: { name: tool, summary: permissionSummary(input), why: 'Aplikasi desktop meminta izin ini.' } };
     }
     m = withAsker(m, this.run(s).project, b.agent_id ? s.acts.get(b.agent_id)?.agent ?? null : null);
     return new Promise((resolve) => {
