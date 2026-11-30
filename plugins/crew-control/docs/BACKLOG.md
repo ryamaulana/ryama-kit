@@ -2,14 +2,13 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 67/76 selesai** · berjalan 0 · siap 7 · menunggu 1 · gagal 1
+**Progres: 67/76 selesai** · berjalan 0 · siap 6 · menunggu 1 · gagal 2
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | be-tutup-selalu-setujui | be | Pilihan selalu setujui dimatikan karena aturannya tidak bisa dibatalkan | be | urgent/s |
-| qa-tunggu-kendali | qa | Uji ujung ke ujung: jawab izin/keputusan/desain, notifikasi, mulai-antre-hentikan run, satu lokasi data | qa | high/m |
 | qa-energi-detail | qa | Uji ujung ke ujung: meter energi, laporan fase, detail gedung, angka sama dengan sumbernya | qa | high/m |
 | kritik-ui-semua | review | Kritik tampilan semua layar dibanding desain yang disetujui | ui-critic | high/m |
 | sec-keamanan | sec | Pemeriksaan keamanan atas semua permukaan bertanda [SEC] | cyber | high/l |
@@ -27,6 +26,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | ID | Judul | Alasan |
 |---|---|---|
 | qa-kota-gedung | Uji ujung ke ujung: kota, gedung, lantai, penghuni, tamu, aktivitas hidup, laptop dan HP | Tidak dijalankan ulang: tanpa perubahan produk hasilnya sama (gaps_found 19/26, 5 isu produk, rincian di kegagalan pertama dan docs/bukti/qa-kota-gedung/). Menunggu item fase Perbaikan, diverifikasi di qa-ulang. |
+| qa-tunggu-kendali | Uji ujung ke ujung: jawab izin/keputusan/desain, notifikasi, mulai-antre-hentikan run, satu lokasi data | Tidak dijalankan ulang tanpa perbaikan produk: 20 lulus 7 gagal, 6 isu. Rincian docs/bukti/qa-tunggu-kendali/ (ringkasan.md). Diverifikasi di qa-ulang. |
 
 ## Selesai
 

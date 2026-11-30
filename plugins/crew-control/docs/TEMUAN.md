@@ -191,3 +191,7 @@
 - 2026-11-30 | qa-tunggu-kendali | Gedung berstatus Antre masih menampilkan baris claude --resume | rendah
 - 2026-11-30 | qa-tunggu-kendali | helpers.ts start/uiStart memakai rute lama | rendah
 - 2026-11-30 | qa-tunggu-kendali | F11: .env repo dan plugin terpasang berisi CREW_DB=data/crew.db relatif, hook dan npm start bisa memakai dua DB | sedang
+- 2026-11-30 | qa-energi-detail | tautan kembali di Laporan energi menampilkan hash id, bukan nama gedung | rendah
+- 2026-11-30 | qa-energi-detail | tabel Per fase di 1440 px terpotong, kolom Ulang tidak terlihat tanpa geser | rendah
+- 2026-11-30 | qa-energi-detail | Kejadian terbaru memuat baris kembar dan nama agent dobel | rendah
+- 2026-11-30 | qa-energi-detail | setiap run e2e menghapus tests/test-results padahal sebagian isinya terlacak git | rendah

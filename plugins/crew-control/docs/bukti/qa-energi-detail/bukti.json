@@ -1,0 +1,7 @@
+{ "item": "qa-energi-detail", "entries": [
+  { "kind": "tests", "path": "docs/bukti/qa-energi-detail/tes.json", "caption": "Putaran akhir spec F5/F8: 8 lulus (termasuk 1 tes diagnosis) dan 10 gagal karena celah aplikasi." },
+  { "kind": "image", "path": "docs/screenshots/qa-energi-detail-laporan-1440.png", "caption": "Laporan energi 1440 px: meter tanpa data, sel fase kosong, dan Paralel tidak dibulatkan." },
+  { "kind": "image", "path": "docs/screenshots/qa-energi-detail-detail-1440.png", "caption": "Detail gedung 1440 px dengan data fixture nyata." },
+  { "kind": "image", "path": "docs/screenshots/qa-energi-detail-laporan-375.png", "caption": "Laporan energi 375 px untuk uji tanpa geser horizontal." },
+  { "kind": "image", "path": "docs/screenshots/qa-energi-detail-detail-375.png", "caption": "Detail gedung 375 px tanpa geser horizontal, model, token, dan alat tiap pemanggilan kosong." }
+]}
