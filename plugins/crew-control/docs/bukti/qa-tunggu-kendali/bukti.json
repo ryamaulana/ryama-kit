@@ -1,0 +1,50 @@
+{
+  "item": "qa-tunggu-kendali",
+  "entries": [
+    {
+      "kind": "tests",
+      "path": "docs/bukti/qa-tunggu-kendali/tes.json",
+      "caption": "Spec F6, F7, F11: 20 lulus dan 7 gagal."
+    },
+    {
+      "kind": "summary",
+      "path": "docs/bukti/qa-tunggu-kendali/ringkasan.md",
+      "caption": "Kegagalan, cek claude --resume yang belum tuntas, dan butir cek manusia."
+    },
+    {
+      "kind": "image",
+      "path": "docs/screenshots/qa-tunggu-kendali-f6-izin-1440.png",
+      "caption": "Izin di gedung pada laptop."
+    },
+    {
+      "kind": "image",
+      "path": "docs/screenshots/qa-tunggu-kendali-f6-tunggu-375.png",
+      "caption": "Izin di layar Butuh kamu pada HP."
+    },
+    {
+      "kind": "image",
+      "path": "docs/screenshots/qa-tunggu-kendali-f6-desain-1440.png",
+      "caption": "Gerbang desain hanya menampilkan PNG pertama."
+    },
+    {
+      "kind": "image",
+      "path": "docs/screenshots/qa-tunggu-kendali-f6-desain-ubah-375.png",
+      "caption": "Catatan Ubah pada gerbang desain di HP."
+    },
+    {
+      "kind": "image",
+      "path": "docs/screenshots/qa-tunggu-kendali-f6-kedaluwarsa-1440.png",
+      "caption": "Item kedaluwarsa setelah sesi berakhir."
+    },
+    {
+      "kind": "image",
+      "path": "docs/screenshots/qa-tunggu-kendali-f7-antre-1440.png",
+      "caption": "Pesan antre saat batas run penuh."
+    },
+    {
+      "kind": "image",
+      "path": "docs/screenshots/qa-tunggu-kendali-f7-izin-hp-375.png",
+      "caption": "Run dari HP menunggu persetujuan perintah berisiko."
+    }
+  ]
+}

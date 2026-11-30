@@ -1,0 +1,1 @@
+{ "passed": 20, "failed": 7, "skipped": 0, "command": "cd tests && npx playwright test tunggu-kendali.spec.ts --reporter=line", "files": ["tests/e2e/tunggu-kendali.spec.ts"] }

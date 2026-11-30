@@ -186,3 +186,8 @@
 - 2026-11-30 | qa-kota-gedung | cleanup di tests/e2e/helpers.ts memakai GET /api/runs yang dipensiunkan (sudah diganti, belum dijalankan) | rendah
 - 2026-11-30 | qa-kota-gedung | tests/test-results/ dan test-results/ terlacak git | rendah
 - 2026-11-30 | qa-kota-gedung | Perintah verifikasi e2e di paket qa salah bentuk (npm --prefix tests exec dari akar tidak memuat config) | rendah
+- 2026-11-30 | qa-tunggu-kendali | Ketuk notifikasi membuka /tunggu tanpa #id; notifier mengirim url tanpa id, beda dari ARCHITECTURE 8 | sedang
+- 2026-11-30 | qa-tunggu-kendali | Kartu desain menampilkan pilihan Setuju/Ubah ganda | sedang
+- 2026-11-30 | qa-tunggu-kendali | Gedung berstatus Antre masih menampilkan baris claude --resume | rendah
+- 2026-11-30 | qa-tunggu-kendali | helpers.ts start/uiStart memakai rute lama | rendah
+- 2026-11-30 | qa-tunggu-kendali | F11: .env repo dan plugin terpasang berisi CREW_DB=data/crew.db relatif, hook dan npm start bisa memakai dua DB | sedang
