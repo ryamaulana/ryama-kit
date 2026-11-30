@@ -211,3 +211,5 @@
 - 2026-11-30 | sec-keamanan | CSP frame-ancestors self, font-src tak eksplisit, tanpa HSTS (security.ts:60, server.ts:90) | rendah
 - 2026-11-30 | sec-keamanan | log antrean backlog memuat jawaban pemilik; rute lama /api/runs menerima path klien dan prompt 20000 | rendah
 - 2026-11-30 | sec-keamanan | README.md:58 menyebut daftar login kosong = semua anggota tailnet boleh | rendah
+- 2026-12-01 | kritik-ui-semua | butir 6 tidak dijadikan item: Kejadian terbaru mentah berbahasa Inggris tanpa batas, urutan fase Detail tidak kronologis, lencana status | sedang
+- 2026-12-01 | keputusan pemilik | {batchSize} mentah masuk be-saran-perintah; antrean tidak di-drain saat start masuk be-hentikan-sesi-terminal; Selalu izinkan tetap dimatikan tanpa membuka gerbang 1 (cp-selalu-izinkan), docs/UX.md:176 belum disesuaikan | rendah

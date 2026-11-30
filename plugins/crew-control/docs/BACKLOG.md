@@ -2,21 +2,38 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 70/76 selesai** · berjalan 0 · siap 3 · menunggu 1 · gagal 2
+**Progres: 71/94 selesai** · berjalan 0 · siap 14 · menunggu 7 · gagal 2
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | be-tutup-selalu-setujui | be | Pilihan selalu setujui dimatikan karena aturannya tidak bisa dibatalkan | be | urgent/s |
+| be-akses-lewat-proksi | be | Orang di jaringan Tailscale tidak bisa masuk tanpa terdaftar dengan menyamar sebagai laptop sendiri | be | urgent/s |
+| be-git-opsi-global | be | Perintah git berbahaya tetap ditanyakan walau ditulis dengan opsi tambahan | be | urgent/s |
+| be-e2e-folder-aman | be | Server uji hanya bisa menghapus folder uji di direktori temp komputer | be | urgent/s |
 | qa-energi-detail | qa | Uji ujung ke ujung: meter energi, laporan fase, detail gedung, angka sama dengan sumbernya | qa | high/m |
 | be-tes-tahanan-goyah | be | Tes batas permintaan izin yang kadang gagal dibuat stabil agar hasil uji bisa dipercaya | be | high/s |
+| be-hentikan-sesi-terminal | be | Tombol Hentikan benar-benar menghentikan sesi yang berjalan di terminal; antrean run berjalan lagi setelah server dimulai ulang | be | high/m |
+| be-skill-penghuni-tamu | be | Penghuni tetap dan tamu skill muncul di gedung pada pemakaian nyata | be | high/m |
+| be-item-agent-langsung | be | Nomor item agent tampil selagi agent masih bekerja | be | high/s |
+| be-meter-dari-backlog | be | Meter hemat atau boros dihitung dari item yang benar-benar selesai | be (opus) | high/m |
+| be-saran-perintah | be | Saran perintah saat mengetik garis miring muncul lagi termasuk dari plugin yang terpasang; tombol Lanjut backlog mengisi perintah yang lengkap | be | high/m |
+| be-notifikasi-tautan | be | Ketuk notifikasi di HP membuka halaman Butuh kamu dan bukan alamat yang tidak ada | be | high/s |
+| fe-ruangan-gedung | fe | Ruangan di dalam gedung tergambar sesuai desain dan angka bendera meja benar | fe | high/m |
+| fe-kota-kamera-peta | fe | Semua gedung bisa dijangkau di Kota dan peta kecil berisi serta memindahkan pandangan | fe | high/m |
 
 ## Menunggu dependensi
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | qa-kota-gedung, qa-tunggu-kendali, qa-energi-detail, be-tutup-selalu-setujui, be-tes-tahanan-goyah |
+| qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | be-tutup-selalu-setujui, be-tes-tahanan-goyah, be-akses-lewat-proksi, be-izin-tampil-utuh, be-git-opsi-global, be-e2e-folder-aman, be-hentikan-sesi-terminal, be-skill-penghuni-tamu, be-item-agent-langsung, be-meter-dari-backlog, be-laporan-energi-benar, be-pemanggilan-lengkap, be-saran-perintah, be-notifikasi-tautan, fe-jawab-butuh-kamu, fe-ruangan-gedung, fe-kota-kamera-peta, fe-laporan-energi-angka, fe-detail-pemanggilan |
+| be-izin-tampil-utuh | Perintah yang minta izin terkirim utuh sehingga ekornya tidak tersembunyi saat disetujui | be-tutup-selalu-setujui |
+| be-laporan-energi-benar | Laporan energi memuat semua fase beserta lantainya dan pembanding run sebelumnya | be-meter-dari-backlog |
+| be-pemanggilan-lengkap | Data tiap pemanggilan di Detail gedung memuat item dan model dan token dan alat serta status gagal | be-meter-dari-backlog |
+| fe-jawab-butuh-kamu | Semua pertanyaan dan pilihan ganda dan semua gambar desain bisa dijawab dari layar | be-izin-tampil-utuh |
+| fe-laporan-energi-angka | Angka Laporan energi tampil benar dan mudah dibaca | be-laporan-energi-benar |
+| fe-detail-pemanggilan | Tabel pemanggilan Detail gedung lengkap dan kegagalan agent terlihat | be-pemanggilan-lengkap, fe-jawab-butuh-kamu |
 
 ## Gagal (perlu keputusan)
 
@@ -99,6 +116,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | fe-pasang-rute | Semua layar baru bisa dibuka dari aplikasi (Kota, Gedung, Detail, Laporan energi, Butuh kamu) | Self-check LULUS: verify exit 0; client tes 44 lulus; 10 screenshot di docs/bukti/fe-pasang-rute |
 | fe-perbaiki-ukuran-kota | Peta Kota tampil penuh di laptop dan di pita HP (sekarang kosong) | Self-check LULUS: tsc + 9/9 tes + vite build; DOM canvas 1440x960 dan 375x158; docs/bukti/fe-perbaiki-ukuran-kota |
 | fe-perbaiki-pasang-push | Notifikasi HP bisa diaktifkan dan aplikasi bisa dipasang di layar utama HP | sw.js terdaftar, manifest+ikon ada; verify exit 0, push-pwa.test.ts 5 lulus; typecheck bersih; Chromium 1440 dan 375 serviceWorker.ready; subscribe/push/pasang di HP asli belum diuji. docs/bukti/fe-perbaiki-pasang-push/bukti.json. Self-check: LULUS |
+| cp-selalu-izinkan | Pilihan Selalu izinkan tetap dimatikan | Keputusan pemilik: Tetap dimatikan; gerbang 1 tidak dibuka ulang; be-tutup-selalu-setujui tidak berubah (2026-12-01, lewat AskUserQuestion orkestrator) |
 
 ## Ide / nanti (diparkir, belum dikerjakan)
 

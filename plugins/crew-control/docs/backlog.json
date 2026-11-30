@@ -2470,14 +2470,28 @@
     {
       "status": "todo",
       "needs": [
-        "qa-kota-gedung",
-        "qa-tunggu-kendali",
-        "qa-energi-detail",
         "kritik-ui-semua",
         "review-kode-semua",
         "sec-keamanan",
         "be-tutup-selalu-setujui",
-        "be-tes-tahanan-goyah"
+        "be-tes-tahanan-goyah",
+        "be-akses-lewat-proksi",
+        "be-izin-tampil-utuh",
+        "be-git-opsi-global",
+        "be-e2e-folder-aman",
+        "be-hentikan-sesi-terminal",
+        "be-skill-penghuni-tamu",
+        "be-item-agent-langsung",
+        "be-meter-dari-backlog",
+        "be-laporan-energi-benar",
+        "be-pemanggilan-lengkap",
+        "be-saran-perintah",
+        "be-notifikasi-tautan",
+        "fe-jawab-butuh-kamu",
+        "fe-ruangan-gedung",
+        "fe-kota-kamera-peta",
+        "fe-laporan-energi-angka",
+        "fe-detail-pemanggilan"
       ],
       "criteria": [
         "F1",
@@ -2494,7 +2508,13 @@
       ],
       "context": [
         "docs/TEMUAN.md",
-        "docs/backlog.json (item origin perbaikan)"
+        "docs/backlog.json (item origin perbaikan dan lastFailure tiga item qa Pengujian)",
+        "docs/bukti/qa-kota-gedung",
+        "docs/bukti/qa-tunggu-kendali/ringkasan.md",
+        "docs/bukti/qa-energi-detail/bukti.json",
+        "docs/bukti/sec-keamanan/ringkasan.md",
+        "docs/bukti/review-kode-semua/ringkasan.md",
+        "tests/playwright.config.ts"
       ],
       "id": "qa-ulang",
       "milestone": "perbaikan",
@@ -2507,8 +2527,8 @@
       "files": [
         "tests/e2e"
       ],
-      "done": "Spec e2e yang gagal di Pengujian dijalankan ulang dan lulus, ditambah tes terkait tiap item perbaikan; satu kali saja (aturan 10).",
-      "notes": "Agent backlog menambahkan id item perbaikan ke needs item ini saat temuan Pengujian masuk."
+      "done": "Memverifikasi ulang qa-kota-gedung dan qa-tunggu-kendali dan qa-energi-detail: cd tests && npx playwright test kota-gedung.spec.ts tunggu-kendali.spec.ts energi-detail.spec.ts --reporter=line lulus; npm test dan typecheck lulus; temuan kritis keamanan dan 3 temuan tinggi review tidak bisa direproduksi lagi; hasil dilaporkan per item qa; satu kali saja (aturan 10).",
+      "notes": "needs sengaja tidak memuat tiga item qa Pengujian (gagal atau belum selesai; needs hanya terpenuhi oleh done). Jangan jalankan ulang qa-energi-detail sendiri; cakupannya di sini. Bila lulus orkestrator menutup ketiganya dengan bukti qa-ulang (retry <id> lalu done <id> --evidence). Perintah verify di paket ketiganya salah bentuk. Spec dan helpers boleh dibetulkan bila memakai rute lama; asersi tidak dilonggarkan. Cek nyata claude --resume butuh claude /login dulu: node docs/bukti/qa-tunggu-kendali/cek-resume.mjs."
     },
     {
       "id": "lanjut-siklus-waktu",
@@ -3156,9 +3176,625 @@
       ],
       "fixOf": "be-keamanan-hook",
       "verify": "npm run typecheck && node --import tsx --test test/desktop-guard.test.ts"
+    },
+    {
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F10"
+      ],
+      "context": [
+        "skill diagnosing-bugs",
+        "docs/bukti/sec-keamanan/ringkasan.md",
+        "docs/ARCHITECTURE.md#9. Threat model"
+      ],
+      "id": "be-akses-lewat-proksi",
+      "title": "Orang di jaringan Tailscale tidak bisa masuk tanpa terdaftar dengan menyamar sebagai laptop sendiri",
+      "type": "be",
+      "agent": "be",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "fixOf": "sec-keamanan",
+      "value": "urgent",
+      "size": "s",
+      "files": [
+        "src/security.ts",
+        "test/security-proksi.test.ts",
+        "test/security-akses.test.ts",
+        "test/security.test.ts",
+        "test/security-hook.test.ts",
+        "test/security-low.test.ts"
+      ],
+      "verify": "npm run typecheck && node --import tsx --test test/security-proksi.test.ts test/security-akses.test.ts test/security.test.ts test/security-hook.test.ts test/security-low.test.ts",
+      "done": "Permintaan berheader proksi (X-Forwarded-For atau X-Forwarded-Host atau Forwarded atau Tailscale-User-*) wajib login terdaftar apa pun Host-nya; daftar kosong = ditolak; akses langsung laptop sendiri dan hook claude tetap jalan; reproduksi di ringkasan sec menghasilkan 403. Tes baru test/security-proksi.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
+      "notes": "Asumsi perilaku tailscale serve pada tailnet nyata belum teruji; jangan membuka tailscale serve sebelum item ini selesai."
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "be-tutup-selalu-setujui"
+      ],
+      "criteria": [
+        "F6"
+      ],
+      "context": [
+        "skill diagnosing-bugs",
+        "docs/bukti/sec-keamanan/ringkasan.md",
+        "src/harness/stream.ts:18-22",
+        "src/waiting/classify.ts",
+        "src/contract/messages.ts"
+      ],
+      "id": "be-izin-tampil-utuh",
+      "title": "Perintah yang minta izin terkirim utuh sehingga ekornya tidak tersembunyi saat disetujui",
+      "type": "be",
+      "agent": "be",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "fixOf": "sec-keamanan",
+      "value": "urgent",
+      "size": "s",
+      "files": [
+        "src/harness/stream.ts",
+        "src/harness/index.ts",
+        "src/desktop.ts",
+        "src/waiting/classify.ts",
+        "test/izin-utuh.test.ts",
+        "test/waiting-daftar.test.ts"
+      ],
+      "verify": "npm run typecheck && node --import tsx --test test/izin-utuh.test.ts test/waiting-daftar.test.ts",
+      "done": "Ringkasan izin (jalur dashboard dan terminal) memuat perintah utuh sampai batas besar; bila tetap terpotong ada tanda jelas di teksnya; penilaian risiko memakai input utuh; ringkasan alat non-izin boleh tetap pendek. Tes baru test/izin-utuh.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+    },
+    {
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F7"
+      ],
+      "context": [
+        "skill diagnosing-bugs",
+        "docs/bukti/sec-keamanan/ringkasan.md",
+        "src/policy.ts"
+      ],
+      "id": "be-git-opsi-global",
+      "title": "Perintah git berbahaya tetap ditanyakan walau ditulis dengan opsi tambahan",
+      "type": "be",
+      "agent": "be",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "fixOf": "sec-keamanan",
+      "value": "urgent",
+      "size": "s",
+      "files": [
+        "src/policy.ts",
+        "test/policy-git-opsi.test.ts",
+        "test/policy.test.ts",
+        "test/rules.test.ts"
+      ],
+      "verify": "npm run typecheck && node --import tsx --test test/policy-git-opsi.test.ts test/policy.test.ts test/rules.test.ts",
+      "done": "git -C . push dan git -c a=b reset --hard dan git --git-dir=x clean ditanyakan sebagai perintah berisiko; perintah git aman tetap otomatis. Tes baru test/policy-git-opsi.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+    },
+    {
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F11"
+      ],
+      "context": [
+        "skill diagnosing-bugs",
+        "docs/bukti/sec-keamanan/ringkasan.md",
+        "tests/e2e/server.ts",
+        "src/paths.ts"
+      ],
+      "id": "be-e2e-folder-aman",
+      "title": "Server uji hanya bisa menghapus folder uji di direktori temp komputer",
+      "type": "be",
+      "agent": "be",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "fixOf": "sec-keamanan",
+      "value": "urgent",
+      "size": "s",
+      "files": [
+        "src/paths.ts",
+        "tests/e2e/server.ts",
+        "test/e2e-folder-aman.test.ts",
+        "test/paths.test.ts"
+      ],
+      "verify": "npm run typecheck && node --import tsx --test test/e2e-folder-aman.test.ts test/paths.test.ts",
+      "done": "e2eGuardError menolak E2E_ROOT di luar os.tmpdir() atau sama dengannya sebelum ada penghapusan; nilai bawaan tetap diterima. Tes baru test/e2e-folder-aman.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+    },
+    {
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F7"
+      ],
+      "context": [
+        "skill diagnosing-bugs",
+        "docs/bukti/review-kode-semua/ringkasan.md temuan 1",
+        "docs/bukti/qa-tunggu-kendali/ringkasan.md F7-3b",
+        "src/server.ts:77-88",
+        "src/conductor/stop.ts",
+        "docs/bukti/review-kode-semua/ringkasan.md temuan 8",
+        "src/conductor/index.ts:25-82"
+      ],
+      "id": "be-hentikan-sesi-terminal",
+      "title": "Tombol Hentikan benar-benar menghentikan sesi yang berjalan di terminal; antrean run berjalan lagi setelah server dimulai ulang",
+      "type": "be",
+      "agent": "be",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "fixOf": "review-kode-semua",
+      "value": "high",
+      "size": "m",
+      "files": [
+        "src/server.ts",
+        "src/desktop.ts",
+        "src/conductor/index.ts",
+        "test/stop-desktop-app.test.ts",
+        "test/stop-run.test.ts",
+        "test/antre-run.test.ts",
+        "test/conductor.test.ts"
+      ],
+      "verify": "npm run typecheck && node --import tsx --test test/stop-desktop-app.test.ts test/stop-run.test.ts test/antre-run.test.ts test/conductor.test.ts",
+      "done": "Server memanggil conductor.drain() saat start dan Conductor diberi workRoot sehingga folder antre divalidasi ulang (dites lewat createApp dengan antrean tersimpan). DesktopSessions terdaftar di conductor.stops; tes lewat createApp penuh membuktikan hook berikutnya mendapat continue=false dan status run tidak lagi running. Tes baru test/stop-desktop-app.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+    },
+    {
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F3"
+      ],
+      "context": [
+        "skill diagnosing-bugs",
+        "docs/bukti/review-kode-semua/ringkasan.md temuan 2",
+        "docs/backlog.json (qa-kota-gedung; rincian 5 isu: git show 31b7911:./docs/backlog.json)",
+        "docs/TEMUAN.md (baris be-skills dan be-pencatatan-skill-pesan)",
+        "src/skills",
+        "src/store/kota.ts"
+      ],
+      "id": "be-skill-penghuni-tamu",
+      "title": "Penghuni tetap dan tamu skill muncul di gedung pada pemakaian nyata",
+      "type": "be",
+      "agent": "be",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "fixOf": "qa-kota-gedung",
+      "value": "high",
+      "size": "m",
+      "files": [
+        "src/server.ts",
+        "src/skills",
+        "src/desktop.ts",
+        "src/harness/index.ts",
+        "test/skills-server.test.ts",
+        "test/skills.test.ts",
+        "test/pencatatan-skill-pesan.test.ts",
+        "test/city-gedung.test.ts"
+      ],
+      "verify": "npm run typecheck && node --import tsx --test test/skills-server.test.ts test/skills.test.ts test/pencatatan-skill-pesan.test.ts test/city-gedung.test.ts",
+      "done": "createSkills terpasang di createApp untuk sesi terminal dan dashboard (termasuk agentFileOf untuk agent plugin); ledger menulis penghuni dan kunjungan lewat Store; tes dari hook sampai GET gedung memuat penghuni; tamu tampil di lantai pemanggil atau lobi lalu pergi saat selesai. Tes baru test/skills-server.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+    },
+    {
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F4"
+      ],
+      "context": [
+        "skill diagnosing-bugs",
+        "docs/backlog.json (qa-kota-gedung; rincian 5 isu: git show 31b7911:./docs/backlog.json) isu F4-2b",
+        "src/desktop.ts (wtItem)"
+      ],
+      "id": "be-item-agent-langsung",
+      "title": "Nomor item agent tampil selagi agent masih bekerja",
+      "type": "be",
+      "agent": "be",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "fixOf": "qa-kota-gedung",
+      "value": "high",
+      "size": "s",
+      "files": [
+        "src/desktop.ts",
+        "test/item-worktree-langsung.test.ts",
+        "test/pencatatan-gedung.test.ts"
+      ],
+      "verify": "npm run typecheck && node --import tsx --test test/item-worktree-langsung.test.ts test/pencatatan-gedung.test.ts",
+      "done": "Alat pertama yang menyentuh .wt/<id>/ sudah mengisi itemKey aktivitas dan mengirim perubahan live sebelum SubagentStop. Tes baru test/item-worktree-langsung.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+    },
+    {
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F5"
+      ],
+      "context": [
+        "skill diagnosing-bugs",
+        "docs/bukti/review-kode-semua/ringkasan.md temuan 3",
+        "docs/backlog.json (qa-energi-detail lastFailure) isu 1",
+        "docs/ARCHITECTURE.md#5. Model data#Rumus energi",
+        "src/energy/meter.ts",
+        "src/conductor/backlog-flow.ts:448",
+        "src/city/detail.ts"
+      ],
+      "id": "be-meter-dari-backlog",
+      "title": "Meter hemat atau boros dihitung dari item yang benar-benar selesai",
+      "type": "be",
+      "agent": "be",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "fixOf": "qa-energi-detail",
+      "value": "high",
+      "size": "m",
+      "model": "opus",
+      "files": [
+        "src/energy/meter.ts",
+        "src/city/summary.ts",
+        "src/city/building.ts",
+        "src/city/detail.ts",
+        "test/energy-meter-backlog.test.ts",
+        "test/energy-meter.test.ts",
+        "test/city-ringkas.test.ts",
+        "test/city-detail.test.ts"
+      ],
+      "verify": "npm run typecheck && node --import tsx --test test/energy-meter-backlog.test.ts test/energy-meter.test.ts test/city-ringkas.test.ts test/city-detail.test.ts",
+      "done": "Jumlah item selesai dan kerja ulang run berasal dari docs/backlog.json proyek yang dicocokkan dengan itemKey aktivitas run (sesi terminal dan Mulai baru) tanpa tabel items diisi tangan; tanpa backlog tetap tanpa data; Kota dan Gedung dan Detail memberi status yang sama. Tes baru test/energy-meter-backlog.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "be-meter-dari-backlog"
+      ],
+      "criteria": [
+        "F5"
+      ],
+      "context": [
+        "skill diagnosing-bugs",
+        "docs/backlog.json (qa-energi-detail lastFailure) isu 2 6 7",
+        "docs/bukti/review-kode-semua/ringkasan.md temuan 3 4 12",
+        "src/energy/report.ts",
+        "src/contract/energy.ts"
+      ],
+      "id": "be-laporan-energi-benar",
+      "title": "Laporan energi memuat semua fase beserta lantainya dan pembanding run sebelumnya",
+      "type": "be",
+      "agent": "be",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "fixOf": "qa-energi-detail",
+      "value": "high",
+      "size": "m",
+      "model": "opus",
+      "files": [
+        "src/energy/report.ts",
+        "src/contract/energy.ts",
+        "client/src/app/hooks/useEnergy.ts",
+        "test/energy-laporan-lengkap.test.ts",
+        "test/energy-laporan.test.ts",
+        "test/contract-kota-energi.test.ts"
+      ],
+      "verify": "npm run typecheck && node --import tsx --test test/energy-laporan-lengkap.test.ts test/energy-laporan.test.ts test/contract-kota-energi.test.ts",
+      "done": "Status dan cache per item fase memakai sumber yang sama dengan meter; fase tanpa pemanggilan tetap tampil; lantai dikirim untuk setiap fase (kontrak diubah; di klien hanya pemetaan lantai); tanpa compare dipakai run sebelumnya. Tes baru test/energy-laporan-lengkap.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "be-meter-dari-backlog"
+      ],
+      "criteria": [
+        "F4",
+        "F8"
+      ],
+      "context": [
+        "skill diagnosing-bugs",
+        "docs/backlog.json (qa-energi-detail lastFailure) isu 8",
+        "docs/bukti/review-kode-semua/ringkasan.md temuan 11",
+        "docs/backlog.json (qa-kota-gedung; rincian 5 isu: git show 31b7911:./docs/backlog.json) isu F4-4",
+        "src/contract/city.ts",
+        "src/city/detail.ts"
+      ],
+      "id": "be-pemanggilan-lengkap",
+      "title": "Data tiap pemanggilan di Detail gedung memuat item dan model dan token dan alat serta status gagal",
+      "type": "be",
+      "agent": "be",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "fixOf": "qa-energi-detail",
+      "value": "high",
+      "size": "m",
+      "files": [
+        "src/contract/city.ts",
+        "src/city/detail.ts",
+        "test/detail-pemanggilan.test.ts",
+        "test/city-detail.test.ts",
+        "test/contract-kota-energi.test.ts"
+      ],
+      "verify": "npm run typecheck && node --import tsx --test test/detail-pemanggilan.test.ts test/city-detail.test.ts test/contract-kota-energi.test.ts",
+      "done": "Invocation memuat item (null = tanpa item) dan model dan token dan jumlah alat dan status (bekerja atau selesai atau gagal) sama dengan arsip; urutan gagal dulu dipertahankan; kolom internal (transcriptPath) tidak keluar. Tes baru test/detail-pemanggilan.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+    },
+    {
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F7"
+      ],
+      "context": [
+        "skill diagnosing-bugs",
+        "docs/bukti/qa-tunggu-kendali/ringkasan.md F7-1a F7-1b F7-4a",
+        "src/contract/commands.ts",
+        "src/commands/catalog.ts",
+        "src/routes/commands.ts",
+        "src/main.ts:64",
+        "docs/bukti/review-kode-semua/ringkasan.md temuan 6",
+        "src/commands/index.ts",
+        "src/board.ts (effectiveBatchSize)",
+        "../fullstack-dev/crew/team.json:87"
+      ],
+      "id": "be-saran-perintah",
+      "title": "Saran perintah saat mengetik garis miring muncul lagi termasuk dari plugin yang terpasang; tombol Lanjut backlog mengisi perintah yang lengkap",
+      "type": "be",
+      "agent": "be",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "fixOf": "qa-tunggu-kendali",
+      "value": "high",
+      "size": "m",
+      "files": [
+        "src/contract/commands.ts",
+        "src/commands",
+        "src/routes/commands.ts",
+        "src/teams/catalog.ts",
+        "src/main.ts",
+        "src/city/building.ts",
+        "src/routes/index.ts",
+        "src/server.ts",
+        "test/commands-saran.test.ts",
+        "test/commands.test.ts",
+        "test/teams.test.ts",
+        "test/city-gedung.test.ts"
+      ],
+      "verify": "npm run typecheck && node --import tsx --test test/commands-saran.test.ts test/commands.test.ts test/teams.test.ts test/city-gedung.test.ts",
+      "done": "Draf Lanjut backlog mengganti juga {batchSize} dengan ukuran batch efektif gedung (dites dengan template asli team.json; tidak ada isian kurung kurawal tersisa). Respons /api/commands lolos skema CommandSuggestion yang dipakai klien dan perintah terminal tetap ditolak; folder tim bawaan menemukan perintah pada tata letak plugin terpasang cache/<plugin>/<versi> (/fullstack-dev:run muncul). Tes baru test/commands-saran.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+    },
+    {
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F6"
+      ],
+      "context": [
+        "skill diagnosing-bugs",
+        "docs/TEMUAN.md (baris fe-fondasi-app berderajat tinggi)",
+        "docs/ARCHITECTURE.md#8. Alur utama",
+        "src/notifier/index.ts"
+      ],
+      "id": "be-notifikasi-tautan",
+      "title": "Ketuk notifikasi di HP membuka halaman Butuh kamu dan bukan alamat yang tidak ada",
+      "type": "be",
+      "agent": "be",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "fixOf": "qa-tunggu-kendali",
+      "value": "high",
+      "size": "s",
+      "files": [
+        "src/notifier/index.ts",
+        "test/notifier-url-tunggu.test.ts",
+        "test/notifier.test.ts",
+        "test/push-pwa.test.ts"
+      ],
+      "verify": "npm run typecheck && node --import tsx --test test/notifier-url-tunggu.test.ts test/notifier.test.ts test/push-pwa.test.ts",
+      "done": "URL payload push berbentuk /tunggu#<id item menunggu> yang sama dengan id di GET /api/waiting; isi push tetap tanpa data sensitif. Tes baru test/notifier-url-tunggu.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "be-izin-tampil-utuh"
+      ],
+      "criteria": [
+        "F6"
+      ],
+      "context": [
+        "skill diagnosing-bugs",
+        "docs/bukti/qa-tunggu-kendali/ringkasan.md F6-2b F6-2c F6-3c",
+        "docs/bukti/review-kode-semua/ringkasan.md temuan 5",
+        "docs/backlog.json (evidence kritik-ui-semua) butir 7",
+        "docs/desain/LOFI.md#Butuh kamu",
+        "client/src/app/lib/jawab.ts"
+      ],
+      "id": "fe-jawab-butuh-kamu",
+      "title": "Semua pertanyaan dan pilihan ganda dan semua gambar desain bisa dijawab dari layar",
+      "type": "fe",
+      "agent": "fe",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "fixOf": "qa-tunggu-kendali",
+      "value": "high",
+      "size": "m",
+      "files": [
+        "client/src/app/lib/jawab.ts",
+        "client/src/ui/parts/ItemButuhKamu.tsx",
+        "client/src/ui/styles/parts-khusus.css",
+        "client/src/ui/screens/ButuhKamu",
+        "client/src/ui/screens/Gedung/ButuhKamuGedung.tsx",
+        "client/src/ui/screens/DetailGedung/DetailGedungScreen.tsx",
+        "client/src/app/containers/ButuhKamuContainer.tsx",
+        "client/src/app/containers/GedungContainer.tsx",
+        "client/src/app/hooks/useWaiting.ts",
+        "test/client-jawab-lengkap.test.ts",
+        "test/client-butuh-kamu.test.ts"
+      ],
+      "verify": "npm run typecheck && node --import tsx --test test/client-jawab-lengkap.test.ts test/client-butuh-kamu.test.ts && npm run build",
+      "done": "Semua pertanyaan tampil dan Kirim aktif bila semua terisi; multiSelect mengirim semua pilihan; semua PNG gerbang desain bisa dilihat; item desain hanya punya satu pilihan Setuju/Ubah; perintah izin panjang tampil utuh dan bisa digulir. Berlaku di Butuh kamu dan Gedung dan Detail. Tes baru test/client-jawab-lengkap.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+    },
+    {
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F2",
+        "F6"
+      ],
+      "context": [
+        "skill diagnosing-bugs",
+        "docs/backlog.json (evidence kritik-ui-semua) butir 1 2",
+        "docs/DESIGN.md#Masuk ke gedung",
+        "docs/desain/ekspor/hifi",
+        "client/src/render/room.ts",
+        "docs/TEMUAN.md (baris fe-gedung: monitor tertutup meja)"
+      ],
+      "id": "fe-ruangan-gedung",
+      "title": "Ruangan di dalam gedung tergambar sesuai desain dan angka bendera meja benar",
+      "type": "fe",
+      "agent": "fe",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "fixOf": "kritik-ui-semua",
+      "value": "high",
+      "size": "m",
+      "files": [
+        "client/src/render/room.ts",
+        "client/src/render/atlas.ts",
+        "client/src/ui/screens/Gedung/KanvasRuangan.tsx",
+        "client/src/ui/screens/Gedung/gedung.css",
+        "test/render-ruangan-susunan.test.ts",
+        "test/render-ruangan.test.ts"
+      ],
+      "verify": "npm run typecheck && node --import tsx --test test/render-ruangan-susunan.test.ts test/render-ruangan.test.ts && npm run build",
+      "done": "Susunan ruangan sama dengan hi-fi Gedung (urutan gambar perabot benar); bendera meja menampilkan jumlah hal menunggu (bukan jumlah item lantai); screenshot 1440 dan 375 dari aplikasi jalan sebagai bukti. Tes baru test/render-ruangan-susunan.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+    },
+    {
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F10"
+      ],
+      "context": [
+        "skill diagnosing-bugs",
+        "docs/backlog.json (qa-kota-gedung; rincian 5 isu: git show 31b7911:./docs/backlog.json) dua isu F10-3",
+        "docs/backlog.json (evidence kritik-ui-semua) butir 3",
+        "docs/DESIGN.md#Dial per jenis area",
+        "docs/desain/ekspor/hifi",
+        "client/src/render/camera.ts",
+        "client/src/app/hooks/useCamera.ts"
+      ],
+      "id": "fe-kota-kamera-peta",
+      "title": "Semua gedung bisa dijangkau di Kota dan peta kecil berisi serta memindahkan pandangan",
+      "type": "fe",
+      "agent": "fe",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "fixOf": "qa-kota-gedung",
+      "value": "high",
+      "size": "m",
+      "files": [
+        "client/src/render/camera.ts",
+        "client/src/render/layout.ts",
+        "client/src/render/minimap.ts",
+        "client/src/render/scene.ts",
+        "client/src/app/hooks/useCamera.ts",
+        "client/src/app/containers/KotaContainer.tsx",
+        "client/src/ui/screens/Kota",
+        "test/client-kota-kamera.test.ts",
+        "test/client-kota.test.ts",
+        "test/render-kota.test.ts",
+        "test/client-kota-ukuran.test.ts"
+      ],
+      "verify": "npm run typecheck && node --import tsx --test test/client-kota-kamera.test.ts test/client-kota.test.ts test/render-kota.test.ts test/client-kota-ukuran.test.ts && npm run build",
+      "done": "Perbesaran awal sesuai hi-fi sehingga papan nama tidak menutupi gedung; setiap petak (termasuk ke-11) bisa dibawa ke tengah layar; peta kecil menggambar isi dan menandai gedung butuh pemilik di luar layar. Tes baru test/client-kota-kamera.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "be-laporan-energi-benar"
+      ],
+      "criteria": [
+        "F5"
+      ],
+      "context": [
+        "skill diagnosing-bugs",
+        "docs/backlog.json (qa-energi-detail lastFailure) isu 3 4 5",
+        "docs/backlog.json (evidence kritik-ui-semua) butir 4 5",
+        "docs/desain/LOFI.md#Laporan energi",
+        "client/src/app/hooks/useEnergy.ts",
+        "client/src/app/lib/format.ts"
+      ],
+      "id": "fe-laporan-energi-angka",
+      "title": "Angka Laporan energi tampil benar dan mudah dibaca",
+      "type": "fe",
+      "agent": "fe",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "fixOf": "qa-energi-detail",
+      "value": "high",
+      "size": "m",
+      "files": [
+        "client/src/app/hooks/useEnergy.ts",
+        "client/src/app/lib/format.ts",
+        "client/src/ui/screens/LaporanEnergi",
+        "client/src/app/containers/LaporanEnergiContainer.tsx",
+        "test/client-laporan-angka.test.ts",
+        "test/client-laporan-fase.test.ts",
+        "test/client-detail-energi.test.ts",
+        "test/client-lib.test.ts"
+      ],
+      "verify": "npm run typecheck && node --import tsx --test test/client-laporan-angka.test.ts test/client-laporan-fase.test.ts test/client-detail-energi.test.ts test/client-lib.test.ts && npm run build",
+      "done": "Durasi dan rata-rata dan token tetap tampil saat status tanpa data; paralel dan durasi dibulatkan sama dengan backlog.js laporan; sel atau pembanding kosong bertuliskan tanpa data (bukan strip); kolom Ulang terlihat di 1440; judul dan tautan memakai nama gedung (bukan id); memilih fase lain menampilkan lantainya. Tes baru test/client-laporan-angka.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+    },
+    {
+      "status": "todo",
+      "needs": [
+        "be-pemanggilan-lengkap",
+        "fe-jawab-butuh-kamu"
+      ],
+      "criteria": [
+        "F4",
+        "F8"
+      ],
+      "context": [
+        "skill diagnosing-bugs",
+        "docs/backlog.json (qa-energi-detail lastFailure) isu 8",
+        "docs/bukti/review-kode-semua/ringkasan.md temuan 11",
+        "docs/backlog.json (evidence kritik-ui-semua) butir 5",
+        "client/src/app/hooks/useDetail.ts",
+        "client/src/ui/screens/DetailGedung"
+      ],
+      "id": "fe-detail-pemanggilan",
+      "title": "Tabel pemanggilan Detail gedung lengkap dan kegagalan agent terlihat",
+      "type": "fe",
+      "agent": "fe",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "fixOf": "qa-energi-detail",
+      "value": "high",
+      "size": "s",
+      "files": [
+        "client/src/app/hooks/useDetail.ts",
+        "client/src/ui/screens/DetailGedung",
+        "test/client-detail-pemanggilan.test.ts",
+        "test/client-detail-energi.test.ts"
+      ],
+      "verify": "npm run typecheck && node --import tsx --test test/client-detail-pemanggilan.test.ts test/client-detail-energi.test.ts && npm run build",
+      "done": "Item (atau tanpa item) dan model dan token dan alat tampil sesuai server; status gagal tampil dan urutan server (gagal dulu) tidak diubah; sel dan pembanding kosong bertuliskan tanpa data. Tes baru test/client-detail-pemanggilan.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+    },
+    {
+      "id": "cp-selalu-izinkan",
+      "title": "Pilihan Selalu izinkan tetap dimatikan",
+      "type": "keputusan",
+      "status": "done",
+      "needs": [],
+      "criteria": [],
+      "context": [],
+      "value": "mid",
+      "size": "m",
+      "checkpoint": "Selalu izinkan dimatikan karena aturannya tidak bisa dibatalkan (beda dari docs/UX.md:176). Tetap dimatikan atau buka ulang gerbang 1?",
+      "milestone": "perbaikan",
+      "origin": "ditambah",
+      "evidence": "Keputusan pemilik: Tetap dimatikan; gerbang 1 tidak dibuka ulang; be-tutup-selalu-setujui tidak berubah (2026-12-01, lewat AskUserQuestion orkestrator)",
+      "finishedAt": "2026-11-30T20:16:59.047Z"
     }
   ],
-  "updatedAt": "2026-11-30T20:08:31.503Z",
+  "updatedAt": "2026-11-30T20:17:05.821Z",
   "milestones": [
     {
       "id": "fondasi",
