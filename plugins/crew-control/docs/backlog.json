@@ -2190,7 +2190,7 @@
       "finishedAt": "2026-11-30T13:12:37.592Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "tracer",
         "fe-pembersihan-klien-lama",
@@ -2225,7 +2225,9 @@
         "test"
       ],
       "done": "Rute /api/folders, /api/projects*, /api/runs* (kecuali yang dipakai Harness/tes), /api/kit-health*, /api/compare, /api/milestones*, /api/evidence* dihapus beserta read model dan tes yang hanya melayaninya; CSP style-src tanpa unsafe-inline; `npm test` dan typecheck hijau; tes perakitan masih lulus.",
-      "verify": "npm run typecheck && node --import tsx --test test/perakitan.test.ts test/security.test.ts"
+      "verify": "npm run typecheck && node --import tsx --test test/perakitan.test.ts test/security.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-30T13:34:53.533Z"
     },
     {
       "status": "todo",
@@ -3034,7 +3036,7 @@
       "title": "Notifikasi HP bisa diaktifkan dan aplikasi bisa dipasang di layar utama HP",
       "type": "fe",
       "agent": "fe",
-      "status": "todo",
+      "status": "running",
       "needs": [
         "fe-pembersihan-klien-lama"
       ],
@@ -3061,10 +3063,12 @@
         "client/public/icons"
       ],
       "fixOf": "fe-fondasi-app",
-      "verify": "npx vite build client --logLevel error && node --import tsx --test test/push-pwa.test.ts && node -e \"const fs=require('fs'),d='client/dist/',r=f=>fs.readFileSync(d+f,'utf8');const m=JSON.parse(r('manifest.webmanifest'));const i=m.icons||[];const js=fs.readdirSync(d+'assets').filter(f=>f.endsWith('.js')).map(f=>r('assets/'+f)).join('');const ok=r('index.html').includes('manifest.webmanifest')&&js.includes('sw.js')&&js.includes('serviceWorker.register')&&['192x192','512x512'].every(s=>i.some(x=>x.sizes===s))&&i.every(x=>fs.existsSync(d+x.src.replace(/^[/]/,'')));process.exit(ok?0:1)\""
+      "verify": "npx vite build client --logLevel error && node --import tsx --test test/push-pwa.test.ts && node -e \"const fs=require('fs'),d='client/dist/',r=f=>fs.readFileSync(d+f,'utf8');const m=JSON.parse(r('manifest.webmanifest'));const i=m.icons||[];const js=fs.readdirSync(d+'assets').filter(f=>f.endsWith('.js')).map(f=>r('assets/'+f)).join('');const ok=r('index.html').includes('manifest.webmanifest')&&js.includes('sw.js')&&js.includes('serviceWorker.register')&&['192x192','512x512'].every(s=>i.some(x=>x.sizes===s))&&i.every(x=>fs.existsSync(d+x.src.replace(/^[/]/,'')));process.exit(ok?0:1)\"",
+      "attempts": 1,
+      "startedAt": "2026-11-30T13:34:53.649Z"
     }
   ],
-  "updatedAt": "2026-11-30T13:13:59.616Z",
+  "updatedAt": "2026-11-30T13:34:53.653Z",
   "milestones": [
     {
       "id": "fondasi",
