@@ -15,7 +15,7 @@ const test = base.extend({ baseURL: async ({}, use) => { await use(URL_); } });
 const APP = path.resolve(import.meta.dirname, '..', '..');
 const BACKLOG_JS = path.resolve(APP, '..', '..', 'skills', 'backlog', 'backlog.js');
 const BASE = path.join(os.tmpdir(), 'crew-energi-e2e');
-const HOME = path.join(BASE, 'home'), TMP = path.join(BASE, 'tmp'), WORK = path.join(BASE, 'work');
+const HOME = path.join(BASE, 'home'), TMP = path.join(BASE, 'tmp'), WORK = path.join(TMP, 'work');
 const HP = { width: 375, height: 812 };
 let server: ChildProcess;
 
