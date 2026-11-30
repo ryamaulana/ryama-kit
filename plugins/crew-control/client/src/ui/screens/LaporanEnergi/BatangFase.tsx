@@ -1,7 +1,7 @@
 import { MeterEnergi } from '../../parts/MeterEnergi.js';
 import type { FaseLaporan } from './contoh.js';
 
-const KOLOM = ['Cache/item', 'Orkestrator', 'Kerja ulang', 'Token', 'Item', 'Total waktu', 'Rata-rata/item', 'Paralel', 'Tambahan', 'Ulang'] as const;
+const KOLOM = ['Cache/item', 'Porsi orkestrator', 'Porsi perbaikan', 'Token', 'Item', 'Durasi', 'Rata-rata/item', 'Paralel', 'Tambahan', 'Ulang'] as const;
 
 /** Tabel per fase (kronologis). Memilih fase = tombol di sel nama; fase terpilih tersorot tint + garis kiri, bukan hanya warna. */
 export function BatangFase({ fase, terpilih, onPilih }: { fase: FaseLaporan[]; terpilih?: string; onPilih?: (id: string) => void }) {
@@ -23,7 +23,7 @@ export function BatangFase({ fase, terpilih, onPilih }: { fase: FaseLaporan[]; t
                   </button>
                 </th>
                 <td className="lpr-fase__status"><MeterEnergi tingkat={f.status} /></td>
-                {nilai.map((n, i) => <td key={KOLOM[i]} className="lpr-fase__n" data-l={KOLOM[i].toLowerCase()}>{n}</td>)}
+                {nilai.map((n, i) => <td key={KOLOM[i]} className="lpr-fase__n" data-l={KOLOM[i].toLowerCase()}>{n == null || n === '' ? '—' : n}</td>)}
               </tr>
             );
           })}
