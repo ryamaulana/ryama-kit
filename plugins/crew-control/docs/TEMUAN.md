@@ -195,3 +195,13 @@
 - 2026-11-30 | qa-energi-detail | tabel Per fase di 1440 px terpotong, kolom Ulang tidak terlihat tanpa geser | rendah
 - 2026-11-30 | qa-energi-detail | Kejadian terbaru memuat baris kembar dan nama agent dobel | rendah
 - 2026-11-30 | qa-energi-detail | setiap run e2e menghapus tests/test-results padahal sebagian isinya terlacak git | rendah
+- 2026-11-30 | kritik-ui-semua | tombol Kirim tes di Pengaturan kontras 4.40:1 (butuh 4.5) | rendah
+- 2026-11-30 | kritik-ui-semua | audit ui-kota-audit dan ui-gedung-ruang mengaudit pratinjau sprite statis, bukan aplikasi; perlu diulang pada aplikasi jalan | sedang
+- 2026-11-30 | kritik-ui-semua | bukti Akses ditolak (11-28) lebih tua dari kode (11-30) | rendah
+- 2026-11-30 | review-kode-semua | memilih fase lain di Laporan energi tidak menampilkan lantai (energy/report.ts:72-85, ubah kontrak) | sedang
+- 2026-11-30 | review-kode-semua | hanya questions[0] dikirim lalu server 400; batchSize mentah; aturan selalu setujui tak bisa dicabut; angka bendera ruangan, URL notifikasi, selectRunMeta, Tes terkirim, BacklogFlow ready_review | sedang
+- 2026-11-30 | review-kode-semua | antre run tidak di-drain saat server start; folder antre tidak divalidasi ulang (server.ts:77) | sedang
+- 2026-11-30 | review-kode-semua | Detail/Kota memuat arsip run penuh berulang sampai 1000 run per permintaan (city/detail.ts:80) | sedang
+- 2026-11-30 | review-kode-semua | panggilan agent gagal tampil selesai (useDetail.ts:42-46) | sedang
+- 2026-11-30 | review-kode-semua | execFileSync laporan backlog memblokir sampai 30 dtk; pembanding bawaan tidak dihitung; lencana data bolong permanen; lastActivityAt tidak diperbarui; CSP frame-ancestors self | rendah
+- 2026-11-30 | review-kode-semua | rapikan: regex dan brief tiga salinan, komentar usang useBuilding.ts:105, fetch manual di empat hook | rendah

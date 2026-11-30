@@ -2,7 +2,7 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 67/76 selesai** · berjalan 0 · siap 6 · menunggu 1 · gagal 2
+**Progres: 69/76 selesai** · berjalan 0 · siap 4 · menunggu 1 · gagal 2
 
 ## Siap dikerjakan
 
@@ -10,16 +10,14 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 |---|---|---|---|---|
 | be-tutup-selalu-setujui | be | Pilihan selalu setujui dimatikan karena aturannya tidak bisa dibatalkan | be | urgent/s |
 | qa-energi-detail | qa | Uji ujung ke ujung: meter energi, laporan fase, detail gedung, angka sama dengan sumbernya | qa | high/m |
-| kritik-ui-semua | review | Kritik tampilan semua layar dibanding desain yang disetujui | ui-critic | high/m |
 | sec-keamanan | sec | Pemeriksaan keamanan atas semua permukaan bertanda [SEC] | cyber | high/l |
-| review-kode-semua | review-kode | Tinjau kualitas kode seluruh pekerjaan build | cyber | mid/m |
 | be-tes-tahanan-goyah | be | Tes batas permintaan izin yang kadang gagal dibuat stabil agar hasil uji bisa dipercaya | be | high/s |
 
 ## Menunggu dependensi
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | qa-kota-gedung, qa-tunggu-kendali, qa-energi-detail, kritik-ui-semua, review-kode-semua, sec-keamanan, be-tutup-selalu-setujui, be-tes-tahanan-goyah |
+| qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | qa-kota-gedung, qa-tunggu-kendali, qa-energi-detail, sec-keamanan, be-tutup-selalu-setujui, be-tes-tahanan-goyah |
 
 ## Gagal (perlu keputusan)
 
@@ -84,6 +82,8 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | cp-daftar-tailscale | Isi daftar login Tailscale milikmu di laptop supaya HP bisa membuka Crew Control | Keputusan pemilik: Isi sebelum uji HP |
 | fe-pembersihan-klien-lama | Tampilan lama dan tes lamanya dihapus setelah semua layar baru berfungsi | Self-check LULUS: web/ terhapus; npm test 541 lulus 0 gagal 1 skip; typecheck, push-pwa+tim-data 9/0, vite build lulus; docs/bukti/fe-pembersihan-klien-lama |
 | be-pembersihan-rute-lama | Rute server yang hanya dipakai tampilan lama dihapus dan keamanan gaya halaman diperketat | typecheck bersih; npm test 507 lulus 0 gagal; perakitan+security 12/0; CSP style-src 'self' tanpa pelanggaran di Chromium 6 alamat; docs/bukti/be-pembersihan-rute-lama/bukti.json. Self-check: LULUS |
+| kritik-ui-semua | Kritik tampilan semua layar dibanding desain yang disetujui | Putusan FIX (putaran 1), 7 layar dinilai 1440 dan 375; Self-check LULUS. Batch perbaikan: (1) ruangan Gedung tergambar rusak, ikuti DESIGN Masuk ke gedung; (2) bendera meja menampilkan 0 saat 1 menunggu; (3) kamera awal Kota 2,5x, papan menutupi gedung, peta kecil kosong (F10); (4) kolom Paralel mentah, kolom Ulang hilang, judul/tautan pakai id; (5) sel dan baseline Detail/Laporan menampilkan strip, tampilkan tanpa data; (6) Kejadian terbaru mentah Inggris tanpa batas, urutan fase tidak kronologis, lencana status; (7) item desain Butuh kamu punya kotak centang ganda |
+| review-kode-semua | Tinjau kualitas kode seluruh pekerjaan build | docs/bukti/review-kode-semua/bukti.json dan ringkasan.md; putusan BLOCK, 18 temuan, 3 tinggi: (1) src/server.ts:85 Hentikan sesi desktop 202 tetapi run tetap running; (2) src/server.ts:77-88 + src/skills/ledger.ts penghuni/tamu skill F3 mati; (3) src/energy/meter.ts:20 meter F5 tanpa data karena items hanya diisi jalur lama. typecheck lulus, npm test 507/0; Self-check LULUS |
 | perbaikan-seed-v5 | Perbaiki data contoh demo agar sesuai skema versi 5 | seed path bukti diganti ke docs/bukti/arah-b-lengkapi; test/seed.test.ts lulus 1 gagal 0; typecheck bersih; Self-check: LULUS |
 | be-notifier-isi-aman | Notifikasi HP tidak membocorkan isi pesan: push hanya berisi judul, nama gedung, dan jenis | node --import tsx --test test/notifier.test.ts test/push-test-route.test.ts: 9 lulus 0 gagal; tsc bersih; Self-check: LULUS |
 | keputusan-kontrak-phaseenergy | Keputusan arsitek: kolom laporan energi per fase (waktu total, rata-rata per item, paralel, tambahan, ulang, porsi orkestrator/kerja ulang) sesuai UX 6.4 | Keputusan PhaseEnergy ditulis di docs/ARCHITECTURE.md bagian 6 (baris 132); git diff --stat 1 file; Self-check: LULUS |

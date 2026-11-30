@@ -2357,7 +2357,7 @@
       "lastFailure": "gaps_found: 8 lulus (1 diagnosis), 10 gagal, 0 flaky. 8 isu produk: (1) sesi desktop tidak mengisi tabel items, meter tanpa data dan kerja ulang 0% (src/desktop.ts, src/conductor/backlog-flow.ts:448, src/harness/index.ts:653); (2) fase tanpa pemanggilan hilang dari laporan (src/energy/report.ts:63); (3) durasi/rata-rata/token disembunyikan saat status tanpa data (client/src/app/hooks/useEnergy.ts); (4) paralel tidak dibulatkan (useEnergy.ts); (5) durasi dipotong, backlog.js membulatkan (client/src/app/lib/format.ts:12, baru dari baca kode); (6) per lantai hanya fase terboros (src/energy/report.ts:70-81); (7) pembanding bawaan run sebelumnya kosong (src/energy/report.ts); (8) pemanggilan agent tanpa item/model/token/alat (src/contract/city.ts:57, src/city/detail.ts:49-52, client/src/app/hooks/useDetail.ts; menambah field kontrak API). Bukti docs/bukti/qa-energi-detail/bukti.json, spec tests/e2e/energi-detail.spec.ts. Verifikasi di qa-ulang."
     },
     {
-      "status": "todo",
+      "status": "done",
       "needs": [
         "ui-sprite-kota",
         "ui-sprite-ruangan",
@@ -2395,10 +2395,14 @@
       "agent": "ui-critic",
       "value": "high",
       "size": "m",
-      "done": "Setiap layar (Kota, Gedung, Detail, Laporan, Butuh kamu, Pengaturan, Akses ditolak; 1440 dan 375) dibandingkan dengan hi-fi/lo-fi; temuan dengan berat dan bukti screenshot di docs/TEMUAN.md atau laporan."
+      "done": "Setiap layar (Kota, Gedung, Detail, Laporan, Butuh kamu, Pengaturan, Akses ditolak; 1440 dan 375) dibandingkan dengan hi-fi/lo-fi; temuan dengan berat dan bukti screenshot di docs/TEMUAN.md atau laporan.",
+      "attempts": 1,
+      "startedAt": "2026-11-30T19:56:23.447Z",
+      "evidence": "Putusan FIX (putaran 1), 7 layar dinilai 1440 dan 375; Self-check LULUS. Batch perbaikan: (1) ruangan Gedung tergambar rusak, ikuti DESIGN Masuk ke gedung; (2) bendera meja menampilkan 0 saat 1 menunggu; (3) kamera awal Kota 2,5x, papan menutupi gedung, peta kecil kosong (F10); (4) kolom Paralel mentah, kolom Ulang hilang, judul/tautan pakai id; (5) sel dan baseline Detail/Laporan menampilkan strip, tampilkan tanpa data; (6) Kejadian terbaru mentah Inggris tanpa batas, urutan fase tidak kronologis, lencana status; (7) item desain Butuh kamu punya kotak centang ganda",
+      "finishedAt": "2026-11-30T20:05:49.985Z"
     },
     {
-      "status": "todo",
+      "status": "done",
       "needs": [
         "fe-kota",
         "fe-gedung",
@@ -2421,7 +2425,11 @@
       "agent": "cyber",
       "value": "mid",
       "size": "m",
-      "done": "Laporan ponytail-review atas seluruh diff build dengan temuan berat; tanpa penulisan ulang."
+      "done": "Laporan ponytail-review atas seluruh diff build dengan temuan berat; tanpa penulisan ulang.",
+      "attempts": 1,
+      "startedAt": "2026-11-30T19:56:40.384Z",
+      "evidence": "docs/bukti/review-kode-semua/bukti.json dan ringkasan.md; putusan BLOCK, 18 temuan, 3 tinggi: (1) src/server.ts:85 Hentikan sesi desktop 202 tetapi run tetap running; (2) src/server.ts:77-88 + src/skills/ledger.ts penghuni/tamu skill F3 mati; (3) src/energy/meter.ts:20 meter F5 tanpa data karena items hanya diisi jalur lama. typecheck lulus, npm test 507/0; Self-check LULUS",
+      "finishedAt": "2026-11-30T20:05:49.985Z"
     },
     {
       "status": "todo",
@@ -3146,7 +3154,7 @@
       "verify": "npm run typecheck && node --import tsx --test test/desktop-guard.test.ts"
     }
   ],
-  "updatedAt": "2026-11-30T19:56:15.378Z",
+  "updatedAt": "2026-11-30T20:05:49.987Z",
   "milestones": [
     {
       "id": "fondasi",
