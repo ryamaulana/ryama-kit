@@ -2,18 +2,23 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 82/97 selesai** · berjalan 0 · siap 8 · menunggu 4 · gagal 3
+**Progres: 82/97 selesai** · berjalan 3 · siap 5 · menunggu 4 · gagal 3
+
+## Berjalan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
+| be-hentikan-sesi-terminal | be | Tombol Hentikan benar-benar menghentikan sesi yang berjalan di terminal; antrean run berjalan lagi setelah server dimulai ulang | be | high/m |
+| be-laporan-energi-benar | be | Laporan energi memuat semua fase beserta lantainya dan pembanding run sebelumnya | be (opus) | high/m |
+| be-notifikasi-tautan | be | Ketuk notifikasi di HP membuka halaman Butuh kamu dan bukan alamat yang tidak ada | be | high/s |
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| be-hentikan-sesi-terminal | be | Tombol Hentikan benar-benar menghentikan sesi yang berjalan di terminal; antrean run berjalan lagi setelah server dimulai ulang | be | high/m |
 | be-skill-penghuni-tamu | be | Penghuni tetap dan tamu skill muncul di gedung pada pemakaian nyata | be | high/m |
-| be-laporan-energi-benar | be | Laporan energi memuat semua fase beserta lantainya dan pembanding run sebelumnya | be (opus) | high/m |
 | be-pemanggilan-lengkap | be | Data tiap pemanggilan di Detail gedung memuat item dan model dan token dan alat serta status gagal | be | high/m |
 | be-saran-perintah | be | Saran perintah saat mengetik garis miring muncul lagi termasuk dari plugin yang terpasang; tombol Lanjut backlog mengisi perintah yang lengkap | be | high/m |
-| be-notifikasi-tautan | be | Ketuk notifikasi di HP membuka halaman Butuh kamu dan bukan alamat yang tidak ada | be | high/s |
 | fe-ruangan-gedung | fe | Ruangan di dalam gedung tergambar sesuai desain dan angka bendera meja benar | fe | high/m |
 | fe-kota-kamera-peta | fe | Semua gedung bisa dijangkau di Kota dan peta kecil berisi serta memindahkan pandangan | fe | high/m |
 

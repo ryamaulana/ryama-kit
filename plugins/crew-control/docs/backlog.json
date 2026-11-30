@@ -3331,7 +3331,7 @@
       "finishedAt": "2026-11-30T21:28:41.400Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F7"
@@ -3364,7 +3364,9 @@
         "test/conductor.test.ts"
       ],
       "verify": "npm run typecheck && node --import tsx --test test/stop-desktop-app.test.ts test/stop-run.test.ts test/antre-run.test.ts test/conductor.test.ts",
-      "done": "Server memanggil conductor.drain() saat start dan Conductor diberi workRoot sehingga folder antre divalidasi ulang (dites lewat createApp dengan antrean tersimpan). DesktopSessions terdaftar di conductor.stops; tes lewat createApp penuh membuktikan hook berikutnya mendapat continue=false dan status run tidak lagi running. Tes baru test/stop-desktop-app.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+      "done": "Server memanggil conductor.drain() saat start dan Conductor diberi workRoot sehingga folder antre divalidasi ulang (dites lewat createApp dengan antrean tersimpan). DesktopSessions terdaftar di conductor.stops; tes lewat createApp penuh membuktikan hook berikutnya mendapat continue=false dan status run tidak lagi running. Tes baru test/stop-desktop-app.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
+      "attempts": 1,
+      "startedAt": "2026-11-30T21:39:55.293Z"
     },
     {
       "status": "todo",
@@ -3478,7 +3480,7 @@
       "finishedAt": "2026-11-30T21:00:36.100Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "be-meter-dari-backlog"
       ],
@@ -3517,7 +3519,9 @@
         "test/energy-meter.test.ts"
       ],
       "verify": "npm run typecheck && node --import tsx --test test/energy-laporan-lengkap.test.ts test/energy-laporan.test.ts test/contract-kota-energi.test.ts test/client-detail-energi.test.ts test/energy-meter-backlog.test.ts test/energy-meter.test.ts",
-      "done": "Status dan cache per item fase memakai sumber yang sama dengan meter: item selesai dan kerja ulang per fase dihitung dari tabel items digabung docs/backlog.json proyek (satu logika bersama meter.ts, tidak disalin), sehingga di sesi terminal tanpa tabel items fase yang punya item selesai tidak tanpa data (diuji di tes baru); fase tanpa pemanggilan tetap tampil; lantai dikirim untuk setiap fase (kontrak diubah; di klien hanya pemetaan lantai); tanpa compare dipakai run sebelumnya. Tes baru test/energy-laporan-lengkap.test.ts gagal sebelum perbaikan dan lulus sesudahnya. Fixture floors di test/client-detail-energi.test.ts mengikuti bentuk baru; asersi pemetaan lantai (keLaporanProps) di tes itu diperiksa ulang, mencakup lantai lebih dari satu fase, tanpa dilonggarkan."
+      "done": "Status dan cache per item fase memakai sumber yang sama dengan meter: item selesai dan kerja ulang per fase dihitung dari tabel items digabung docs/backlog.json proyek (satu logika bersama meter.ts, tidak disalin), sehingga di sesi terminal tanpa tabel items fase yang punya item selesai tidak tanpa data (diuji di tes baru); fase tanpa pemanggilan tetap tampil; lantai dikirim untuk setiap fase (kontrak diubah; di klien hanya pemetaan lantai); tanpa compare dipakai run sebelumnya. Tes baru test/energy-laporan-lengkap.test.ts gagal sebelum perbaikan dan lulus sesudahnya. Fixture floors di test/client-detail-energi.test.ts mengikuti bentuk baru; asersi pemetaan lantai (keLaporanProps) di tes itu diperiksa ulang, mencakup lantai lebih dari satu fase, tanpa dilonggarkan.",
+      "attempts": 1,
+      "startedAt": "2026-11-30T21:39:55.387Z"
     },
     {
       "status": "todo",
@@ -3602,7 +3606,7 @@
       "done": "Draf Lanjut backlog mengganti juga {batchSize} dengan ukuran batch efektif gedung (dites dengan template asli team.json; tidak ada isian kurung kurawal tersisa). Respons /api/commands lolos skema CommandSuggestion yang dipakai klien dan perintah terminal tetap ditolak; folder tim bawaan menemukan perintah pada tata letak plugin terpasang cache/<plugin>/<versi> (/fullstack-dev:run muncul). Tes baru test/commands-saran.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F6"
@@ -3629,7 +3633,9 @@
         "test/push-pwa.test.ts"
       ],
       "verify": "npm run typecheck && node --import tsx --test test/notifier-url-tunggu.test.ts test/notifier.test.ts test/push-pwa.test.ts",
-      "done": "URL payload push berbentuk /tunggu#<id item menunggu> yang sama dengan id di GET /api/waiting; isi push tetap tanpa data sensitif. Tes baru test/notifier-url-tunggu.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+      "done": "URL payload push berbentuk /tunggu#<id item menunggu> yang sama dengan id di GET /api/waiting; isi push tetap tanpa data sensitif. Tes baru test/notifier-url-tunggu.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
+      "attempts": 1,
+      "startedAt": "2026-11-30T21:39:55.476Z"
     },
     {
       "status": "todo",
@@ -3952,7 +3958,7 @@
       "finishedAt": "2026-11-30T21:34:54.271Z"
     }
   ],
-  "updatedAt": "2026-11-30T21:39:36.457Z",
+  "updatedAt": "2026-11-30T21:39:55.480Z",
   "milestones": [
     {
       "id": "fondasi",
