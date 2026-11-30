@@ -2,19 +2,22 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 59/69 selesai** · berjalan 0 · siap 2 · menunggu 8 · gagal 0
+**Progres: 59/72 selesai** · berjalan 0 · siap 4 · menunggu 9 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | cp-daftar-tailscale | keputusan | Isi daftar login Tailscale milikmu di laptop supaya HP bisa membuka Crew Control (keputusan pemilik) | - | high/s |
-| fe-pembersihan-klien-lama | fe | Tampilan lama dan tes lamanya dihapus setelah semua layar baru berfungsi | fe | high/s |
+| be-perbaiki-detail-run | be | Halaman detail run dan agent tidak lagi galat, tes kembali hijau | be | high/s |
+| be-perbaiki-live-gedung | be | Layar Gedung, Detail, dan Energi ikut diperbarui langsung saat ada kegiatan | be | high/s |
+| fe-pasang-rute | fe | Semua layar baru bisa dibuka dari aplikasi (Kota, Gedung, Detail, Laporan energi, Butuh kamu) | fe | high/s |
 
 ## Menunggu dependensi
 
 | ID | Judul | Menunggu |
 |---|---|---|
+| fe-pembersihan-klien-lama | Tampilan lama dan tes lamanya dihapus setelah semua layar baru berfungsi | be-perbaiki-detail-run, be-perbaiki-live-gedung, fe-pasang-rute |
 | be-pembersihan-rute-lama | Rute server yang hanya dipakai tampilan lama dihapus dan keamanan gaya halaman diperketat | fe-pembersihan-klien-lama |
 | qa-kota-gedung | Uji ujung ke ujung: kota, gedung, lantai, penghuni, tamu, aktivitas hidup, laptop dan HP | fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
 | qa-tunggu-kendali | Uji ujung ke ujung: jawab izin/keputusan/desain, notifikasi, mulai-antre-hentikan run, satu lokasi data | fe-pembersihan-klien-lama, be-pembersihan-rute-lama, cp-daftar-tailscale |
