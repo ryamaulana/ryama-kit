@@ -3222,7 +3222,7 @@
       "finishedAt": "2026-11-30T20:54:33.839Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "be-tutup-selalu-setujui"
       ],
@@ -3254,10 +3254,12 @@
         "test/waiting-daftar.test.ts"
       ],
       "verify": "npm run typecheck && node --import tsx --test test/izin-utuh.test.ts test/waiting-daftar.test.ts",
-      "done": "Ringkasan izin (jalur dashboard dan terminal) memuat perintah utuh sampai batas besar; bila tetap terpotong ada tanda jelas di teksnya; penilaian risiko memakai input utuh; ringkasan alat non-izin boleh tetap pendek. Tes baru test/izin-utuh.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+      "done": "Ringkasan izin (jalur dashboard dan terminal) memuat perintah utuh sampai batas besar; bila tetap terpotong ada tanda jelas di teksnya; penilaian risiko memakai input utuh; ringkasan alat non-izin boleh tetap pendek. Tes baru test/izin-utuh.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
+      "attempts": 1,
+      "startedAt": "2026-11-30T20:55:33.679Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F7"
@@ -3283,7 +3285,9 @@
         "test/rules.test.ts"
       ],
       "verify": "npm run typecheck && node --import tsx --test test/policy-git-opsi.test.ts test/policy.test.ts test/rules.test.ts",
-      "done": "git -C . push dan git -c a=b reset --hard dan git --git-dir=x clean ditanyakan sebagai perintah berisiko; perintah git aman tetap otomatis. Tes baru test/policy-git-opsi.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+      "done": "git -C . push dan git -c a=b reset --hard dan git --git-dir=x clean ditanyakan sebagai perintah berisiko; perintah git aman tetap otomatis. Tes baru test/policy-git-opsi.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
+      "attempts": 1,
+      "startedAt": "2026-11-30T20:55:33.799Z"
     },
     {
       "status": "todo",
@@ -3416,7 +3420,7 @@
       "done": "Alat pertama yang menyentuh .wt/<id>/ sudah mengisi itemKey aktivitas dan mengirim perubahan live sebelum SubagentStop. Tes baru test/item-worktree-langsung.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F5"
@@ -3452,7 +3456,9 @@
         "test/energy-laporan.test.ts"
       ],
       "verify": "npm run typecheck && node --import tsx --test test/energy-meter-backlog.test.ts test/energy-meter.test.ts test/city-ringkas.test.ts test/city-detail.test.ts test/energy-laporan.test.ts",
-      "done": "Jumlah item selesai dan kerja ulang run berasal dari docs/backlog.json proyek yang dicocokkan dengan itemKey aktivitas run (sesi terminal dan Mulai baru) tanpa tabel items diisi tangan; tanpa backlog tetap tanpa data; Kota dan Gedung dan Detail memberi status yang sama. Tes baru test/energy-meter-backlog.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+      "done": "Jumlah item selesai dan kerja ulang run berasal dari docs/backlog.json proyek yang dicocokkan dengan itemKey aktivitas run (sesi terminal dan Mulai baru) tanpa tabel items diisi tangan; tanpa backlog tetap tanpa data; Kota dan Gedung dan Detail memberi status yang sama. Tes baru test/energy-meter-backlog.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
+      "attempts": 1,
+      "startedAt": "2026-11-30T20:55:33.916Z"
     },
     {
       "status": "todo",
@@ -3814,7 +3820,7 @@
       "finishedAt": "2026-11-30T20:16:59.047Z"
     }
   ],
-  "updatedAt": "2026-11-30T20:54:33.841Z",
+  "updatedAt": "2026-11-30T20:55:33.920Z",
   "milestones": [
     {
       "id": "fondasi",

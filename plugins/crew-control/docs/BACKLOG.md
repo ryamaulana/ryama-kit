@@ -2,19 +2,24 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 74/94 selesai** · berjalan 0 · siap 11 · menunggu 6 · gagal 3
+**Progres: 74/94 selesai** · berjalan 3 · siap 8 · menunggu 6 · gagal 3
 
-## Siap dikerjakan
+## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | be-izin-tampil-utuh | be | Perintah yang minta izin terkirim utuh sehingga ekornya tidak tersembunyi saat disetujui | be | urgent/s |
 | be-git-opsi-global | be | Perintah git berbahaya tetap ditanyakan walau ditulis dengan opsi tambahan | be | urgent/s |
+| be-meter-dari-backlog | be | Meter hemat atau boros dihitung dari item yang benar-benar selesai | be (opus) | high/m |
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
 | be-e2e-folder-aman | be | Server uji hanya bisa menghapus folder uji di direktori temp komputer | be | urgent/s |
 | be-hentikan-sesi-terminal | be | Tombol Hentikan benar-benar menghentikan sesi yang berjalan di terminal; antrean run berjalan lagi setelah server dimulai ulang | be | high/m |
 | be-skill-penghuni-tamu | be | Penghuni tetap dan tamu skill muncul di gedung pada pemakaian nyata | be | high/m |
 | be-item-agent-langsung | be | Nomor item agent tampil selagi agent masih bekerja | be | high/s |
-| be-meter-dari-backlog | be | Meter hemat atau boros dihitung dari item yang benar-benar selesai | be (opus) | high/m |
 | be-saran-perintah | be | Saran perintah saat mengetik garis miring muncul lagi termasuk dari plugin yang terpasang; tombol Lanjut backlog mengisi perintah yang lengkap | be | high/m |
 | be-notifikasi-tautan | be | Ketuk notifikasi di HP membuka halaman Butuh kamu dan bukan alamat yang tidak ada | be | high/s |
 | fe-ruangan-gedung | fe | Ruangan di dalam gedung tergambar sesuai desain dan angka bendera meja benar | fe | high/m |
