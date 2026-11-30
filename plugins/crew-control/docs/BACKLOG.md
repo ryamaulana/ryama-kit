@@ -2,13 +2,12 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 59/72 selesai** · berjalan 0 · siap 4 · menunggu 9 · gagal 0
+**Progres: 60/72 selesai** · berjalan 3 · siap 0 · menunggu 9 · gagal 0
 
-## Siap dikerjakan
+## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| cp-daftar-tailscale | keputusan | Isi daftar login Tailscale milikmu di laptop supaya HP bisa membuka Crew Control (keputusan pemilik) | - | high/s |
 | be-perbaiki-detail-run | be | Halaman detail run dan agent tidak lagi galat, tes kembali hijau | be | high/s |
 | be-perbaiki-live-gedung | be | Layar Gedung, Detail, dan Energi ikut diperbarui langsung saat ada kegiatan | be | high/s |
 | fe-pasang-rute | fe | Semua layar baru bisa dibuka dari aplikasi (Kota, Gedung, Detail, Laporan energi, Butuh kamu) | fe | high/s |
@@ -20,11 +19,11 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | fe-pembersihan-klien-lama | Tampilan lama dan tes lamanya dihapus setelah semua layar baru berfungsi | be-perbaiki-detail-run, be-perbaiki-live-gedung, fe-pasang-rute |
 | be-pembersihan-rute-lama | Rute server yang hanya dipakai tampilan lama dihapus dan keamanan gaya halaman diperketat | fe-pembersihan-klien-lama |
 | qa-kota-gedung | Uji ujung ke ujung: kota, gedung, lantai, penghuni, tamu, aktivitas hidup, laptop dan HP | fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
-| qa-tunggu-kendali | Uji ujung ke ujung: jawab izin/keputusan/desain, notifikasi, mulai-antre-hentikan run, satu lokasi data | fe-pembersihan-klien-lama, be-pembersihan-rute-lama, cp-daftar-tailscale |
+| qa-tunggu-kendali | Uji ujung ke ujung: jawab izin/keputusan/desain, notifikasi, mulai-antre-hentikan run, satu lokasi data | fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
 | qa-energi-detail | Uji ujung ke ujung: meter energi, laporan fase, detail gedung, angka sama dengan sumbernya | fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
 | kritik-ui-semua | Kritik tampilan semua layar dibanding desain yang disetujui | fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
 | review-kode-semua | Tinjau kualitas kode seluruh pekerjaan build | fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
-| sec-keamanan | Pemeriksaan keamanan atas semua permukaan bertanda [SEC] | fe-pembersihan-klien-lama, be-pembersihan-rute-lama, cp-daftar-tailscale |
+| sec-keamanan | Pemeriksaan keamanan atas semua permukaan bertanda [SEC] | fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
 | qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | qa-kota-gedung, qa-tunggu-kendali, qa-energi-detail, kritik-ui-semua, review-kode-semua, sec-keamanan |
 
 ## Selesai
@@ -80,6 +79,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | fe-gedung | Layar Gedung hidup: masuk ke lantai, Lift, penghuni dan tamu, jawab dan kendali run di panel, Esc berlapis kembali ke kota | Self-check LULUS: tsc client + client-gedung.test.ts 9 lulus 0 gagal; docs/bukti/fe-gedung/bukti.json. Rute belum dipasang (routes.tsx di luar File); Mulai/antre/Hentikan/jawab belum diklik di browser |
 | fe-detail-energi | Layar Detail gedung dan Laporan energi hidup dengan angka dari server | Self-check: LULUS; npx tsc --noEmit -p client && node --import tsx --test test/client-detail-energi.test.ts 7 pass 0 fail; docs/bukti/fe-detail-energi/bukti.json; SEBAGIAN: screenshot 1440/375 belum ada karena rute detail dan energi masih Menyusul |
 | fe-pengaturan-akses | Layar Pengaturan dan Akses ditolak yang sungguhan, menggantikan halaman jalur tipis | tsc client + client-pengaturan.test.ts 3 lulus 0 gagal (diverifikasi orkestrator 30 Nov); docs/bukti/fe-pengaturan-akses/bukti.json; agent terputus 28 Nov tanpa laporan akhir |
+| cp-daftar-tailscale | Isi daftar login Tailscale milikmu di laptop supaya HP bisa membuka Crew Control | Keputusan pemilik: Isi sebelum uji HP |
 | perbaikan-seed-v5 | Perbaiki data contoh demo agar sesuai skema versi 5 | seed path bukti diganti ke docs/bukti/arah-b-lengkapi; test/seed.test.ts lulus 1 gagal 0; typecheck bersih; Self-check: LULUS |
 | be-notifier-isi-aman | Notifikasi HP tidak membocorkan isi pesan: push hanya berisi judul, nama gedung, dan jenis | node --import tsx --test test/notifier.test.ts test/push-test-route.test.ts: 9 lulus 0 gagal; tsc bersih; Self-check: LULUS |
 | keputusan-kontrak-phaseenergy | Keputusan arsitek: kolom laporan energi per fase (waktu total, rata-rata per item, paralel, tambahan, ulang, porsi orkestrator/kerja ulang) sesuai UX 6.4 | Keputusan PhaseEnergy ditulis di docs/ARCHITECTURE.md bagian 6 (baris 132); git diff --stat 1 file; Self-check: LULUS |
