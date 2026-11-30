@@ -1,0 +1,55 @@
+{
+  "item": "fe-pasang-rute",
+  "entries": [
+    {
+      "kind": "image",
+      "path": "docs/bukti/fe-pasang-rute/kota-1440.png",
+      "caption": "Rute / membuka layar Kota; kartu angka dan daftar HP terisi, tetapi peta kanvas masih kosong, data contoh, 1440 px."
+    },
+    {
+      "kind": "image",
+      "path": "docs/bukti/fe-pasang-rute/kota-375.png",
+      "caption": "Rute / membuka layar Kota; kartu angka dan daftar HP terisi, tetapi peta kanvas masih kosong, data contoh, 375 px."
+    },
+    {
+      "kind": "image",
+      "path": "docs/bukti/fe-pasang-rute/gedung-1440.png",
+      "caption": "Rute /gedung/:id membuka layar Gedung toconnect, data contoh, 1440 px."
+    },
+    {
+      "kind": "image",
+      "path": "docs/bukti/fe-pasang-rute/gedung-375.png",
+      "caption": "Rute /gedung/:id membuka layar Gedung toconnect, data contoh, 375 px."
+    },
+    {
+      "kind": "image",
+      "path": "docs/bukti/fe-pasang-rute/detail-1440.png",
+      "caption": "Rute /gedung/:id/detail membuka Detail gedung, data contoh, 1440 px."
+    },
+    {
+      "kind": "image",
+      "path": "docs/bukti/fe-pasang-rute/detail-375.png",
+      "caption": "Rute /gedung/:id/detail membuka Detail gedung, data contoh, 375 px."
+    },
+    {
+      "kind": "image",
+      "path": "docs/bukti/fe-pasang-rute/energi-1440.png",
+      "caption": "Rute /gedung/:id/energi membuka Laporan energi (keadaan tanpa backlog), data contoh, 1440 px."
+    },
+    {
+      "kind": "image",
+      "path": "docs/bukti/fe-pasang-rute/energi-375.png",
+      "caption": "Rute /gedung/:id/energi membuka Laporan energi (keadaan tanpa backlog), data contoh, 375 px."
+    },
+    {
+      "kind": "image",
+      "path": "docs/bukti/fe-pasang-rute/butuh-kamu-1440.png",
+      "caption": "Rute /tunggu membuka Butuh kamu dengan satu keputusan menunggu, data contoh, 1440 px."
+    },
+    {
+      "kind": "image",
+      "path": "docs/bukti/fe-pasang-rute/butuh-kamu-375.png",
+      "caption": "Rute /tunggu membuka Butuh kamu dengan satu keputusan menunggu, data contoh, 375 px."
+    }
+  ]
+}
