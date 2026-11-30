@@ -2454,7 +2454,9 @@
         "qa-energi-detail",
         "kritik-ui-semua",
         "review-kode-semua",
-        "sec-keamanan"
+        "sec-keamanan",
+        "be-tutup-selalu-setujui",
+        "be-tes-tahanan-goyah"
       ],
       "criteria": [
         "F1",
@@ -3070,9 +3072,72 @@
       "startedAt": "2026-11-30T13:34:53.649Z",
       "evidence": "sw.js terdaftar, manifest+ikon ada; verify exit 0, push-pwa.test.ts 5 lulus; typecheck bersih; Chromium 1440 dan 375 serviceWorker.ready; subscribe/push/pasang di HP asli belum diuji. docs/bukti/fe-perbaiki-pasang-push/bukti.json. Self-check: LULUS",
       "finishedAt": "2026-11-30T13:43:13.960Z"
+    },
+    {
+      "id": "be-tutup-selalu-setujui",
+      "title": "Pilihan selalu setujui dimatikan karena aturannya tidak bisa dibatalkan",
+      "type": "be",
+      "agent": "be",
+      "status": "todo",
+      "needs": [
+        "be-pembersihan-rute-lama"
+      ],
+      "criteria": [
+        "F7"
+      ],
+      "context": [
+        "docs/TEMUAN.md",
+        "docs/ARCHITECTURE.md#9. Threat model",
+        "docs/UX.md:176",
+        "src/waiting/answer.ts",
+        "src/waiting/classify.ts",
+        "src/harness/index.ts"
+      ],
+      "value": "urgent",
+      "size": "s",
+      "done": "Tidak ada jalur HTTP yang bisa membuat aturan baru (always ditolak 400 rule_not_allowed, canAlways false, termasuk rute jawab lain yang masih hidup); aturan tersimpan lama tidak lagi menyetujui otomatis; izinkan/tolak sekali tetap jalan; ada tes untuk ketiganya; npm test dan typecheck hijau.",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "files": [
+        "src/waiting",
+        "src/harness/index.ts",
+        "test/rules.test.ts",
+        "test/waiting-jawab.test.ts",
+        "test/waiting-daftar.test.ts"
+      ],
+      "fixOf": "be-pembersihan-rute-lama",
+      "verify": "npm run typecheck && node --import tsx --test test/rules.test.ts test/waiting-jawab.test.ts test/waiting-daftar.test.ts"
+    },
+    {
+      "id": "be-tes-tahanan-goyah",
+      "title": "Tes batas permintaan izin yang kadang gagal dibuat stabil agar hasil uji bisa dipercaya",
+      "type": "be",
+      "agent": "be",
+      "status": "todo",
+      "needs": [
+        "be-keamanan-hook"
+      ],
+      "criteria": [],
+      "context": [
+        "skill diagnosing-bugs",
+        "test/desktop-guard.test.ts:54",
+        "src/desktop.ts"
+      ],
+      "value": "high",
+      "size": "s",
+      "done": "Kegagalan direproduksi (mis. di bawah beban) dan akar masalahnya dicatat: tes bergantung waktu atau bug nyata di batas tahanan; diperbaiki tanpa melonggarkan atau melewati asersi; npm test penuh lulus 3 kali berturut dan typecheck bersih.",
+      "notes": "Bukti awal (fase frontend): npm test penuh 506 lulus 1 gagal dua kali berturut di test/desktop-guard.test.ts:62 (expected 2 actual 0); berkas sendirian lulus 3/3; gerbang gelombang sebelumnya lulus. Dugaan flaky waktu/beban, belum terbukti. verify sendirian tidak cukup: bukti wajib 3x npm test penuh.",
+      "milestone": "perbaikan",
+      "origin": "perbaikan",
+      "files": [
+        "test/desktop-guard.test.ts",
+        "src/desktop.ts"
+      ],
+      "fixOf": "be-keamanan-hook",
+      "verify": "npm run typecheck && node --import tsx --test test/desktop-guard.test.ts"
     }
   ],
-  "updatedAt": "2026-11-30T13:43:13.961Z",
+  "updatedAt": "2026-11-30T13:46:18.653Z",
   "milestones": [
     {
       "id": "fondasi",

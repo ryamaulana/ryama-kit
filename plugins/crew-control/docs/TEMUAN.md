@@ -177,3 +177,7 @@
 - 2026-11-30 | fe-perbaiki-pasang-push | Bila pendaftaran SW gagal, usePush nyalakan/matikan menunggu serviceWorker.ready tanpa batas waktu | rendah
 - 2026-11-30 | fe-perbaiki-pasang-push | Izin ditolak atau langganan gagal: hasil nyalakan() diabaikan, pengguna tidak diberi pesan | sedang
 - 2026-11-30 | fe-perbaiki-pasang-push | Langganan push, kiriman, dan pemasangan di HP asli (HTTPS) belum diuji | sedang
+- 2026-11-30 | gerbang fase frontend | npm test penuh 506 lulus 1 gagal dua kali berturut, test/desktop-guard.test.ts:62 (expected 2 actual 0); sendirian 3/3 lulus; diduga flaky; item be-tes-tahanan-goyah | sedang
+- 2026-11-30 | peta-kode concerns | Ketuk notifikasi membuka /tunggu#id tetapi klien tidak membaca hash (dari pembacaan kode, belum diuji) | sedang
+- 2026-11-30 | peta-kode concerns | "Tes terkirim" tampil walau server menolak (dari pembacaan kode, belum diuji) | sedang
+- 2026-11-30 | peta-kode concerns | Hanya questions[0] yang bisa dijawab (dari pembacaan kode, belum diuji) | sedang

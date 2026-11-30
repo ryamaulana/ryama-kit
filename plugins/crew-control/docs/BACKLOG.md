@@ -2,24 +2,26 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 67/74 selesai** · berjalan 0 · siap 6 · menunggu 1 · gagal 0
+**Progres: 67/76 selesai** · berjalan 0 · siap 8 · menunggu 1 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
+| be-tutup-selalu-setujui | be | Pilihan selalu setujui dimatikan karena aturannya tidak bisa dibatalkan | be | urgent/s |
 | qa-kota-gedung | qa | Uji ujung ke ujung: kota, gedung, lantai, penghuni, tamu, aktivitas hidup, laptop dan HP | qa | high/m |
 | qa-tunggu-kendali | qa | Uji ujung ke ujung: jawab izin/keputusan/desain, notifikasi, mulai-antre-hentikan run, satu lokasi data | qa | high/m |
 | qa-energi-detail | qa | Uji ujung ke ujung: meter energi, laporan fase, detail gedung, angka sama dengan sumbernya | qa | high/m |
 | kritik-ui-semua | review | Kritik tampilan semua layar dibanding desain yang disetujui | ui-critic | high/m |
 | sec-keamanan | sec | Pemeriksaan keamanan atas semua permukaan bertanda [SEC] | cyber | high/l |
 | review-kode-semua | review-kode | Tinjau kualitas kode seluruh pekerjaan build | cyber | mid/m |
+| be-tes-tahanan-goyah | be | Tes batas permintaan izin yang kadang gagal dibuat stabil agar hasil uji bisa dipercaya | be | high/s |
 
 ## Menunggu dependensi
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | qa-kota-gedung, qa-tunggu-kendali, qa-energi-detail, kritik-ui-semua, review-kode-semua, sec-keamanan |
+| qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | qa-kota-gedung, qa-tunggu-kendali, qa-energi-detail, kritik-ui-semua, review-kode-semua, sec-keamanan, be-tutup-selalu-setujui, be-tes-tahanan-goyah |
 
 ## Selesai
 

@@ -8,5 +8,5 @@ Lo-fi: docs/desain/LOFI.md (Approved 2026-11-26, gerbang 1)
 Catatan pemilik untuk backlog: siklus waktu pagi ke senja tetap diinginkan, tetapi "tentukan MVP-nya dengan benar": satu waktu dulu di MVP, siklus dan gerak pemandangan jadi item lanjutan (jangan jadi syarat fase awal).
 Desain: docs/DESIGN.md (Approved 2026-11-27, gerbang 2, arah B kota air isometrik); hi-fi docs/desain/hifi.figcraft; token docs/design-tokens.css
 Tahap terakhir selesai: prd, peta-kode, ux, lofi, desain (gerbang 1 dan 2), arsitektur (disetujui pemilik 2026-11-27: MVP, akses HP, ubah plugin), backlog (2026-11-27, menunggu pemeriksa-backlog dan persetujuan pemilik)
-Backlog: docs/backlog.json (74 item aktif, 6 diparkir), progres 65/74; fase: Fondasi, Backend||UI, Frontend, Pengujian, Perbaikan; kit: docs/kit.json (bawaan)
-Tahap berikutnya: fase frontend, gelombang be-pembersihan-rute-lama + fe-perbaiki-pasang-push (paralel); melar frontend 54%, 7 tambahan dari 13 asli (disetujui pemilik 2026-11-30: "Tambah dan kerjakan"; sebelumnya disetujui sampai 38%)
+Backlog: docs/backlog.json (76 item aktif, 6 diparkir), progres 67/76; fase: Fondasi, Backend||UI, Frontend, Pengujian, Perbaikan; kit: docs/kit.json (bawaan)
+Tahap berikutnya: be-tutup-selalu-setujui (keamanan, urgent) dan be-tes-tahanan-goyah, lalu fase Pengujian; frontend selesai 20/20
