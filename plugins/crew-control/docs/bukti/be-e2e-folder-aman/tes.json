@@ -1,0 +1,1 @@
+{ "passed": 8, "failed": 0, "skipped": 0, "command": "npm run typecheck && node --import tsx --test test/e2e-folder-aman.test.ts test/paths.test.ts", "files": ["test/e2e-folder-aman.test.ts", "test/paths.test.ts"] }

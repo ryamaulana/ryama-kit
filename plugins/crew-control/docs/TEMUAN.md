@@ -227,3 +227,5 @@
 - 2026-11-30 | be-meter-dari-backlog | lokasi docs/backlog.json tertulis di meter.ts dan server.ts | rendah
 - 2026-12-01 | pilah gelombang 1-2 | terbukti lewat decide(): git reset -q --hard, --quiet --hard HEAD~1, HEAD~1 --hard, dan -C . reset -q --hard = allow; bersama baris proksi, butuh__kode, dan izin non-shell diangkat ke cp-celah-izin-lanjutan; baris report.ts:41-48 masuk be-laporan-energi-benar | sedang (keamanan)
 - 2026-12-01 | cp-celah-izin-lanjutan | celah 1-2 jadi be-pengaman-lanjutan, celah 4 be-izin-isi-lengkap, celah 3 digabung ke fe-jawab-butuh-kamu; uji Tailscale di jaringan asli (butuh pemilik) belum dilakukan dan belum jadi item, akses tetap ditutup sampai lulus | sedang (keamanan)
+- 2026-11-30 | be-e2e-folder-aman | 6 tes e2e energi-detail gagal pada isi laporan fase dan pemanggilan agent (F5-2a..d, F5-3, F8-1b); baseline belum dijalankan | sedang
+- 2026-11-30 | be-e2e-folder-aman | berkas di tests/test-results terlacak git sehingga terhapus setiap run Playwright | rendah

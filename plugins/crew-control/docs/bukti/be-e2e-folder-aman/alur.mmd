@@ -1,0 +1,7 @@
+flowchart TD
+  A[tests/e2e/server.ts mulai] --> B{e2eGuardError}
+  B -->|port 4780 atau DB bawaan| X[keluar kode 1, tidak ada yang dihapus]
+  B -->|E2E_ROOT kosong| X
+  B -->|lokasi asli di luar os.tmpdir atau sama dengannya| X
+  B -->|E2E_ROOT tidak diset atau di dalam os.tmpdir| C[hapus DB uji dan folder kerja]
+  C --> D[server uji menyala]

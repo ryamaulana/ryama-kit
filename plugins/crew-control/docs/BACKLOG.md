@@ -2,13 +2,12 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 78/97 selesai** · berjalan 0 · siap 12 · menunggu 4 · gagal 3
+**Progres: 79/97 selesai** · berjalan 0 · siap 11 · menunggu 4 · gagal 3
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| be-e2e-folder-aman | be | Server uji hanya bisa menghapus folder uji di direktori temp komputer | be | urgent/s |
 | be-pengaman-lanjutan | be | Perintah git pembuang perubahan selalu ditanyakan dan akses lewat Tailscale ditutup sampai teruji di jaringan asli | be (opus) | urgent/l |
 | be-izin-isi-lengkap | be | Kartu izin memuat isi yang akan ditulis, diubah, atau dikirim sebelum disetujui | be | urgent/s |
 | be-hentikan-sesi-terminal | be | Tombol Hentikan benar-benar menghentikan sesi yang berjalan di terminal; antrean run berjalan lagi setelah server dimulai ulang | be | high/m |
@@ -25,7 +24,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | be-e2e-folder-aman, be-hentikan-sesi-terminal, be-skill-penghuni-tamu, be-item-agent-langsung, be-laporan-energi-benar, be-pemanggilan-lengkap, be-saran-perintah, be-notifikasi-tautan, fe-jawab-butuh-kamu, fe-ruangan-gedung, fe-kota-kamera-peta, fe-laporan-energi-angka, fe-detail-pemanggilan, be-pengaman-lanjutan, be-izin-isi-lengkap |
+| qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | be-hentikan-sesi-terminal, be-skill-penghuni-tamu, be-item-agent-langsung, be-laporan-energi-benar, be-pemanggilan-lengkap, be-saran-perintah, be-notifikasi-tautan, fe-jawab-butuh-kamu, fe-ruangan-gedung, fe-kota-kamera-peta, fe-laporan-energi-angka, fe-detail-pemanggilan, be-pengaman-lanjutan, be-izin-isi-lengkap |
 | fe-jawab-butuh-kamu | Semua pertanyaan dan pilihan ganda dan semua gambar desain bisa dijawab dari layar | be-notifikasi-tautan, be-izin-isi-lengkap |
 | fe-laporan-energi-angka | Angka Laporan energi tampil benar dan mudah dibaca | be-laporan-energi-benar |
 | fe-detail-pemanggilan | Tabel pemanggilan Detail gedung lengkap dan kegagalan agent terlihat | be-pemanggilan-lengkap, fe-jawab-butuh-kamu |
@@ -117,6 +116,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | be-akses-lewat-proksi | Orang di jaringan Tailscale tidak bisa masuk tanpa terdaftar dengan menyamar sebagai laptop sendiri | 27/27 tes paket; 4 dari 5 tes baru merah sebelum patch; reproduksi sec menghasilkan 403; typecheck penuh diverifikasi gerbang; docs/bukti/be-akses-lewat-proksi/bukti.json |
 | be-izin-tampil-utuh | Perintah yang minta izin terkirim utuh sehingga ekornya tidak tersembunyi saat disetujui | Self-check LULUS: typecheck bersih, izin-utuh+waiting-daftar 11/0, 6 berkas terkait 54/0; ringkasan izin utuh s.d. 100.000 karakter; docs/bukti/be-izin-tampil-utuh/bukti.json |
 | be-git-opsi-global | Perintah git berbahaya tetap ditanyakan walau ditulis dengan opsi tambahan | Self-check LULUS: typecheck lulus, 78/0; 9 kasus merah sebelum patch; docs/bukti/be-git-opsi-global/bukti.json |
+| be-e2e-folder-aman | Server uji hanya bisa menghapus folder uji di direktori temp komputer | Self-check LULUS: typecheck bersih, e2e-folder-aman + paths 8 lulus 0 gagal; docs/bukti/be-e2e-folder-aman/bukti.json; spec energi-detail disesuaikan, server menyala |
 | be-meter-dari-backlog | Meter hemat atau boros dihitung dari item yang benar-benar selesai | Self-check LULUS: typecheck + 5 berkas tes 37/0; docs/bukti/be-meter-dari-backlog/ |
 | cp-selalu-izinkan | Pilihan Selalu izinkan tetap dimatikan | Keputusan pemilik: Tetap dimatikan; gerbang 1 tidak dibuka ulang; be-tutup-selalu-setujui tidak berubah (2026-12-01, lewat AskUserQuestion orkestrator) |
 | cp-celah-izin-lanjutan | Sisa celah persetujuan izin dan akses setelah perbaikan keamanan | Keputusan pemilik: Perbaiki keempatnya sebelum uji ulang; akses lewat Tailscale tetap ditutup sampai celah proksi dicoba di jaringan asli (butuh bantuan pemilik). |

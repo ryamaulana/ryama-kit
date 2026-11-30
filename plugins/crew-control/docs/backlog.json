@@ -3297,7 +3297,7 @@
       "finishedAt": "2026-11-30T21:00:36.100Z"
     },
     {
-      "status": "todo",
+      "status": "done",
       "needs": [],
       "criteria": [
         "F11"
@@ -3324,7 +3324,11 @@
         "test/paths.test.ts"
       ],
       "verify": "npm run typecheck && node --import tsx --test test/e2e-folder-aman.test.ts test/paths.test.ts",
-      "done": "e2eGuardError menolak E2E_ROOT di luar os.tmpdir() atau sama dengannya sebelum ada penghapusan; nilai bawaan tetap diterima. Tes baru test/e2e-folder-aman.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+      "done": "e2eGuardError menolak E2E_ROOT di luar os.tmpdir() atau sama dengannya sebelum ada penghapusan; nilai bawaan tetap diterima. Tes baru test/e2e-folder-aman.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
+      "attempts": 1,
+      "startedAt": "2026-11-30T21:24:20.152Z",
+      "evidence": "Self-check LULUS: typecheck bersih, e2e-folder-aman + paths 8 lulus 0 gagal; docs/bukti/be-e2e-folder-aman/bukti.json; spec energi-detail disesuaikan, server menyala",
+      "finishedAt": "2026-11-30T21:28:41.400Z"
     },
     {
       "status": "todo",
@@ -3935,7 +3939,7 @@
       "done": "Celah 4: ringkasan izin untuk Write, Edit, MultiEdit, NotebookEdit memuat path dan seluruh isi yang ditulis atau teks lama dan baru; alat MCP dan alat lain di luar shell memuat semua argumen; teks tetap satu string (kontrak tidak berubah), dipisah per baris dan berlabel; batas dan tanda TERPOTONG tetap berlaku; perintah shell tampil seperti sebelumnya. Berlaku untuk jalur Harness dan aplikasi desktop. Tes baru di test/izin-utuh.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
     }
   ],
-  "updatedAt": "2026-11-30T21:21:23.961Z",
+  "updatedAt": "2026-11-30T21:28:41.402Z",
   "milestones": [
     {
       "id": "fondasi",

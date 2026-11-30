@@ -1,0 +1,4 @@
+{ "item": "be-e2e-folder-aman", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-e2e-folder-aman/alur.mmd", "caption": "Penjaga E2E_ROOT dijalankan sebelum penghapusan apa pun" },
+  { "kind": "tests", "path": "docs/bukti/be-e2e-folder-aman/tes.json", "caption": "Tes penjaga folder uji dan lokasi data lulus 8 dari 8" }
+]}
