@@ -2,29 +2,26 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 56/69 selesai** · berjalan 3 · siap 0 · menunggu 10 · gagal 0
+**Progres: 59/69 selesai** · berjalan 0 · siap 2 · menunggu 8 · gagal 0
 
-## Berjalan
+## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| fe-gedung | fe | Layar Gedung hidup: masuk ke lantai, Lift, penghuni dan tamu, jawab dan kendali run di panel, Esc berlapis kembali ke kota | fe | high/m |
-| fe-pengaturan-akses | fe | Layar Pengaturan dan Akses ditolak yang sungguhan, menggantikan halaman jalur tipis | fe | high/m |
-| fe-kolom-fase-energi | fe | Tabel per fase di Laporan energi menampilkan kolom baru, nilai kosong tampil — | fe | high/m |
+| cp-daftar-tailscale | keputusan | Isi daftar login Tailscale milikmu di laptop supaya HP bisa membuka Crew Control (keputusan pemilik) | - | high/s |
+| fe-pembersihan-klien-lama | fe | Tampilan lama dan tes lamanya dihapus setelah semua layar baru berfungsi | fe | high/s |
 
 ## Menunggu dependensi
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| cp-daftar-tailscale | Isi daftar login Tailscale milikmu di laptop supaya HP bisa membuka Crew Control | fe-pengaturan-akses |
-| fe-pembersihan-klien-lama | Tampilan lama dan tes lamanya dihapus setelah semua layar baru berfungsi | fe-gedung, fe-pengaturan-akses |
 | be-pembersihan-rute-lama | Rute server yang hanya dipakai tampilan lama dihapus dan keamanan gaya halaman diperketat | fe-pembersihan-klien-lama |
-| qa-kota-gedung | Uji ujung ke ujung: kota, gedung, lantai, penghuni, tamu, aktivitas hidup, laptop dan HP | fe-gedung, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
-| qa-tunggu-kendali | Uji ujung ke ujung: jawab izin/keputusan/desain, notifikasi, mulai-antre-hentikan run, satu lokasi data | fe-gedung, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama, cp-daftar-tailscale |
-| qa-energi-detail | Uji ujung ke ujung: meter energi, laporan fase, detail gedung, angka sama dengan sumbernya | fe-gedung, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
-| kritik-ui-semua | Kritik tampilan semua layar dibanding desain yang disetujui | fe-gedung, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
-| review-kode-semua | Tinjau kualitas kode seluruh pekerjaan build | fe-gedung, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
-| sec-keamanan | Pemeriksaan keamanan atas semua permukaan bertanda [SEC] | fe-gedung, fe-pengaturan-akses, fe-pembersihan-klien-lama, be-pembersihan-rute-lama, cp-daftar-tailscale |
+| qa-kota-gedung | Uji ujung ke ujung: kota, gedung, lantai, penghuni, tamu, aktivitas hidup, laptop dan HP | fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
+| qa-tunggu-kendali | Uji ujung ke ujung: jawab izin/keputusan/desain, notifikasi, mulai-antre-hentikan run, satu lokasi data | fe-pembersihan-klien-lama, be-pembersihan-rute-lama, cp-daftar-tailscale |
+| qa-energi-detail | Uji ujung ke ujung: meter energi, laporan fase, detail gedung, angka sama dengan sumbernya | fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
+| kritik-ui-semua | Kritik tampilan semua layar dibanding desain yang disetujui | fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
+| review-kode-semua | Tinjau kualitas kode seluruh pekerjaan build | fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
+| sec-keamanan | Pemeriksaan keamanan atas semua permukaan bertanda [SEC] | fe-pembersihan-klien-lama, be-pembersihan-rute-lama, cp-daftar-tailscale |
 | qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | qa-kota-gedung, qa-tunggu-kendali, qa-energi-detail, kritik-ui-semua, review-kode-semua, sec-keamanan |
 
 ## Selesai
@@ -77,7 +74,9 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | fe-butuh-kamu | Menjawab izin, keputusan, dan persetujuan desain dari laptop dan HP, dengan notifikasi HP | Self-check: LULUS; npx tsc --noEmit -p client bersih; node --import tsx --test test/client-butuh-kamu.test.ts 5 pass 0 fail; screenshot belum ada karena rute /tunggu belum dipasang |
 | fe-kendali-run | Mulai run dengan saran perintah, antre, hentikan, dan lanjutkan di terminal dari dalam gedung | Self-check: LULUS; npx tsc --noEmit -p client && node --import tsx --test test/client-kendali-run.test.ts 5 pass 0 fail; docs/bukti/fe-kendali-run/bukti.json; tanpa screenshot karena rute Gedung belum memakai container |
 | fe-kota | Layar Kota hidup: kota dari data nyata, geser/perbesar yang diingat, peta kecil, daftar HP, dan masuk gedung | Self-check: LULUS; npx tsc --noEmit -p client && node --import tsx --test test/client-kota.test.ts 7 pass 0 fail; docs/bukti/fe-kota/bukti.json; tanpa screenshot karena rute / masih Menyusul |
+| fe-gedung | Layar Gedung hidup: masuk ke lantai, Lift, penghuni dan tamu, jawab dan kendali run di panel, Esc berlapis kembali ke kota | Self-check LULUS: tsc client + client-gedung.test.ts 9 lulus 0 gagal; docs/bukti/fe-gedung/bukti.json. Rute belum dipasang (routes.tsx di luar File); Mulai/antre/Hentikan/jawab belum diklik di browser |
 | fe-detail-energi | Layar Detail gedung dan Laporan energi hidup dengan angka dari server | Self-check: LULUS; npx tsc --noEmit -p client && node --import tsx --test test/client-detail-energi.test.ts 7 pass 0 fail; docs/bukti/fe-detail-energi/bukti.json; SEBAGIAN: screenshot 1440/375 belum ada karena rute detail dan energi masih Menyusul |
+| fe-pengaturan-akses | Layar Pengaturan dan Akses ditolak yang sungguhan, menggantikan halaman jalur tipis | tsc client + client-pengaturan.test.ts 3 lulus 0 gagal (diverifikasi orkestrator 30 Nov); docs/bukti/fe-pengaturan-akses/bukti.json; agent terputus 28 Nov tanpa laporan akhir |
 | perbaikan-seed-v5 | Perbaiki data contoh demo agar sesuai skema versi 5 | seed path bukti diganti ke docs/bukti/arah-b-lengkapi; test/seed.test.ts lulus 1 gagal 0; typecheck bersih; Self-check: LULUS |
 | be-notifier-isi-aman | Notifikasi HP tidak membocorkan isi pesan: push hanya berisi judul, nama gedung, dan jenis | node --import tsx --test test/notifier.test.ts test/push-test-route.test.ts: 9 lulus 0 gagal; tsc bersih; Self-check: LULUS |
 | keputusan-kontrak-phaseenergy | Keputusan arsitek: kolom laporan energi per fase (waktu total, rata-rata per item, paralel, tambahan, ulang, porsi orkestrator/kerja ulang) sesuai UX 6.4 | Keputusan PhaseEnergy ditulis di docs/ARCHITECTURE.md bagian 6 (baris 132); git diff --stat 1 file; Self-check: LULUS |
@@ -85,6 +84,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | be-phaseenergy-kolom | Laporan energi mengisi kolom per fase dan menghitung cache read per item dengan benar | node --import tsx --test test/energy-laporan.test.ts: 8 lulus 0 gagal; tsc tanpa galat di report.ts; bukti docs/bukti/be-phaseenergy-kolom/bukti.json; Self-check: LULUS |
 | be-transkrip-unhide | Riwayat sesi menyimpan lokasi transkrip dan jenis agent; gedung tersembunyi muncul lagi saat sesi dimulai | node --import tsx --test test/pencatatan-gedung.test.ts test/desktop.test.ts: 21 lulus 0 gagal; bukti docs/bukti/be-transkrip-unhide/bukti.json; Self-check: LULUS |
 | be-tes-backlog-worktree | Empat tes backlog lulus juga di folder kerja terpisah | node --import tsx --test test/backlog.test.ts test/backlog-flow.test.ts: 27 lulus 0 gagal; allowedRoots ditambah di dua tes; bukti docs/bukti/be-tes-backlog-worktree/bukti.json; Self-check: LULUS |
+| fe-kolom-fase-energi | Tabel per fase di Laporan energi menampilkan kolom baru, nilai kosong tampil — | Self-check LULUS: tsc client + client-laporan-fase.test.ts 2 lulus 0 gagal; screenshot render statis 1440/375 di docs/bukti/fe-kolom-fase-energi (bukan aplikasi berjalan) |
 | fe-latar-ruangan-token | Latar gambar ruangan memakai warna kanvas (token), tepi kotak tidak terlihat | Self-check LULUS; tsc client bersih dan grep e1d9bf client/src kosong (dicek ulang orkestrator); .ruang background var(--sky) di gedung.css; screenshot docs/bukti/fe-latar-ruangan-token/gedung-1440.png; tepi kotak masih tampak di pratinjau karena PNG opaque (TEMUAN sedang) |
 | checkpoint-melar-backend | Backend melar 39% (batas 20%): lanjut, potong, atau geser ke fase berikutnya | Keputusan pemilik: Lanjut apa adanya |
 

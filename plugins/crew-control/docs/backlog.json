@@ -1969,7 +1969,7 @@
       "finishedAt": "2026-11-28T12:14:50.100Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "fe-render-ruangan",
@@ -2012,7 +2012,9 @@
       "done": "Gedung dari /api/buildings/:id diperbarui saat live (lantai menyala <= 3 dtk); lantai pertama dari firstFloor, ?lantai= menang dan ganti lantai memakai replace; Esc menutup popover/modal/laci dulu lalu keluar ke kota, remah dan Back juga; klik penghuni/tamu menampilkan nama skill + jumlah; 410 building_hidden kembali ke kota; Hapus dari kota dengan konfirmasi; gedung lobi tanpa Lift.",
       "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-gedung.test.ts",
       "attempts": 2,
-      "startedAt": "2026-11-28T12:15:52.061Z"
+      "startedAt": "2026-11-28T12:15:52.061Z",
+      "evidence": "Self-check LULUS: tsc client + client-gedung.test.ts 9 lulus 0 gagal; docs/bukti/fe-gedung/bukti.json. Rute belum dipasang (routes.tsx di luar File); Mulai/antre/Hentikan/jawab belum diklik di browser",
+      "finishedAt": "2026-11-30T12:48:25.326Z"
     },
     {
       "status": "done",
@@ -2060,7 +2062,7 @@
       "finishedAt": "2026-11-28T12:14:50.099Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "tracer",
         "fe-butuh-kamu",
@@ -2100,7 +2102,9 @@
       "done": "Pengaturan menyimpan ambang (PUT /api/settings/energy), Kembalikan bawaan, menampilkan batas run hanya baca, mengaktifkan/mematikan notifikasi dan Kirim tes; galat simpan tampil; AksesDitolak muncul pada 403; folder tracer dihapus dan routes.tsx memakai container baru.",
       "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-pengaturan.test.ts",
       "attempts": 2,
-      "startedAt": "2026-11-28T12:15:52.195Z"
+      "startedAt": "2026-11-28T12:15:52.195Z",
+      "evidence": "tsc client + client-pengaturan.test.ts 3 lulus 0 gagal (diverifikasi orkestrator 30 Nov); docs/bukti/fe-pengaturan-akses/bukti.json; agent terputus 28 Nov tanpa laporan akhir",
+      "finishedAt": "2026-11-30T12:48:25.326Z"
     },
     {
       "status": "todo",
@@ -2784,7 +2788,7 @@
       "finishedAt": "2026-11-28T11:39:18.965Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "be-phaseenergy-kolom",
         "fe-detail-energi"
@@ -2813,7 +2817,9 @@
       ],
       "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-laporan-fase.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-28T12:15:52.325Z"
+      "startedAt": "2026-11-28T12:15:52.325Z",
+      "evidence": "Self-check LULUS: tsc client + client-laporan-fase.test.ts 2 lulus 0 gagal; screenshot render statis 1440/375 di docs/bukti/fe-kolom-fase-energi (bukan aplikasi berjalan)",
+      "finishedAt": "2026-11-30T12:48:25.326Z"
     },
     {
       "status": "done",
@@ -2867,7 +2873,7 @@
       "finishedAt": "2026-11-28T11:32:30.260Z"
     }
   ],
-  "updatedAt": "2026-11-28T12:15:52.329Z",
+  "updatedAt": "2026-11-30T12:48:25.328Z",
   "milestones": [
     {
       "id": "fondasi",

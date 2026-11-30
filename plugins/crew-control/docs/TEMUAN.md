@@ -145,3 +145,12 @@
 - 2026-11-28 | fe-kota | KotaScreen hanya satu onMasuk(id); aksi per jenis tanda UX 6.1 belum bisa dibedakan; perlu ui-designer | sedang
 - 2026-11-28 | fe-kota | PetaKecil DOM tanpa gambar daratan | rendah
 - 2026-11-28 | fe-kota | pita HP tanpa navigasi papan ketik selain tombol baris | rendah
+- 2026-11-30 | fe-gedung | src/live.ts mengisi buildingIds dengan path proyek, bukan id gedung, sehingga layar Gedung/Detail/Energi tidak dibatalkan oleh live | tinggi
+- 2026-11-30 | fe-gedung | routes.tsx masih placeholder untuk Gedung (KotaContainer juga belum terpasang) | tinggi
+- 2026-11-30 | fe-gedung | room.ts: monitor digambar sebelum meja sehingga tertutup; dinding tanpa garis tepi | sedang
+- 2026-11-30 | fe-gedung | kanvas ruangan 1020 px dengan isi mulai x=270; di HP fasad terpotong | rendah
+- 2026-11-30 | fe-gedung | modal dan menu Laci tidak bisa dikendalikan props; esc-berlapis.ts menutup lewat klik DOM, termasuk konfirmasi Hentikan (belum diuji browser) | rendah
+- 2026-11-30 | fe-gedung | memilih item di laci belum memindah ruangan; ModalHapus tanpa tempat pesan galat; di HP ketuk meja tanpa popover | sedang
+- 2026-11-30 | fe-kolom-fase-energi | routes.tsx masih placeholder untuk /gedung/:id/energi; LaporanEnergiContainer belum dipakai | tinggi
+- 2026-11-30 | fe-kolom-fase-energi | istilah tidak seragam: Porsi perbaikan vs Porsi kerja ulang (UX 6.4) | rendah
+- 2026-11-30 | fe-kolom-fase-energi | PhaseEnergy.orchestratorShare selalu null di v1, kolom Porsi orkestrator selalu kosong | sedang
