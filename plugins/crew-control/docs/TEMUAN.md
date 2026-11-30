@@ -170,3 +170,10 @@
 - 2026-11-30 | fe-pembersihan-klien-lama | sw.js client tanpa cache offline/pesan Tailscale seperti PWA lama (tidak diwajibkan PRD) | rendah
 - 2026-11-30 | fe-pembersihan-klien-lama | ARCHITECTURE bagian 2 memensiunkan rute API lama dan unsafe-inline di CSP (security.ts:63) | sedang
 - 2026-11-30 | fe-pembersihan-klien-lama | tests/e2e kosong dari spec; docs/peta-kode/PENGUJIAN.md basi | rendah
+- 2026-11-30 | be-pembersihan-rute-lama | BacklogFlow berhenti di ready_review tetapi rute approve/fixes sudah dihapus; run lewat POST /api/runs tidak bisa disetujui (klien baru tidak memanggilnya) | sedang
+- 2026-11-30 | be-pembersihan-rute-lama | Aturan selalu setujui masih bisa dibuat lewat /api/waiting tetapi tidak bisa dibatalkan lewat HTTP (rute DELETE rules dihapus) | sedang keamanan
+- 2026-11-30 | be-pembersihan-rute-lama | Kode tanpa pemakai: skema kontrak rute lama, browseFolder/createFolder, store.healthRows/searchRuns, tests/e2e/helpers.ts masih memanggil rute lama | rendah
+- 2026-11-30 | be-pembersihan-rute-lama | zod di klien memicu laporan CSP script-src; z.config({jitless:true}) menghilangkannya | rendah
+- 2026-11-30 | fe-perbaiki-pasang-push | Bila pendaftaran SW gagal, usePush nyalakan/matikan menunggu serviceWorker.ready tanpa batas waktu | rendah
+- 2026-11-30 | fe-perbaiki-pasang-push | Izin ditolak atau langganan gagal: hasil nyalakan() diabaikan, pengguna tidak diberi pesan | sedang
+- 2026-11-30 | fe-perbaiki-pasang-push | Langganan push, kiriman, dan pemasangan di HP asli (HTTPS) belum diuji | sedang
