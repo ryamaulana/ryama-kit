@@ -1,0 +1,12 @@
+flowchart TD
+  A[POST /api/buildings/:id/stop] --> B[Conductor.stop]
+  B --> C{StopRegistry: ada pemilik?}
+  C -- sesi terminal --> D[DesktopSessions.stop: status stopped]
+  D --> E[hook berikutnya: continue=false]
+  C -- tidak --> F[Harness.stop: proses dimatikan]
+  S[Server listen] --> G{data contoh?}
+  G -- tidak --> H[Conductor.drain, FIFO]
+  G -- ya --> X[antrean dibiarkan]
+  H --> I{folder sah di dalam folder kerja?}
+  I -- ya --> J[startRun]
+  I -- tidak --> K[antrean dibatalkan]

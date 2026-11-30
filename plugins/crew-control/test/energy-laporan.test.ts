@@ -81,7 +81,10 @@ test('angka fase sama dengan keluaran backlog.js laporan --json; token per fase 
   assert.deepEqual([m1.name, m1.tokens, m1.cacheReadPerItem, m1.status], ['Backend', 400, 4000 / cli.fase[0].item, 'boros']);
   assert.equal(cli.fase[0].item, 2);
   assert.deepEqual([m2.name, m2.tokens, m2.cacheReadPerItem, m2.status], ['UI', 50, 100, 'hemat']);
-  assert.deepEqual(body.floors, { phaseId: 'm1', rows: [{ agent: 'fe', tokens: 300, share: 75, top: true }, { agent: 'be', tokens: 100, share: 25, top: false }] });
+  assert.deepEqual(body.floors, [
+    { phaseId: 'm1', rows: [{ agent: 'fe', tokens: 300, share: 75, top: true }, { agent: 'be', tokens: 100, share: 25, top: false }] },
+    { phaseId: 'm2', rows: [{ agent: 'be', tokens: 50, share: 100, top: true }] },
+  ]);
 });
 
 test('kolom PhaseEnergy lengkap dari laporan; cache read per item hanya item selesai pada run itu', async () => {
@@ -99,8 +102,9 @@ test('kolom PhaseEnergy lengkap dari laporan; cache read per item hanya item sel
   assert.equal(m2.cacheReadPerItem, 100);
   // R2 hanya mengerjakan item a (fase m1): pembagi 1, bukan 2 item laporan
   const r2 = (await get(a, '/api/buildings/P1/energy?run=R2')).body.phases;
-  assert.equal(r2.length, 1);
   assert.equal(r2[0].cacheReadPerItem, 500);
+  // m2 tidak dipanggil di R2: tetap tampil, token 0, tanpa data
+  assert.deepEqual([r2.length, r2[1].tokens, r2[1].status, r2[1].cacheReadPerItem], [2, 0, 'tanpa_data', null]);
 });
 
 test('angka run: meter, porsi orkestrator, kerja ulang, total token, patokan GSD null, sesi', async () => {
@@ -134,7 +138,7 @@ test('tanpa backlog: hasBacklog false, tanpa fase dan lantai, angka run tetap ad
   const { status, body } = await get(await app(seed(tmpProject(false))), '/api/buildings/P1/energy');
   assert.equal(status, 200);
   assert.equal(body.hasBacklog, false);
-  assert.deepEqual([body.phases, body.floors], [[], null]);
+  assert.deepEqual([body.phases, body.floors], [[], []]);
   assert.equal(body.numbers.totalTokens.value, 1000);
 });
 

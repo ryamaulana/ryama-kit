@@ -68,7 +68,11 @@ const laporan = (o: object = {}) => EnergyReport.parse({
   run: run('r2', 'running'), compareRun: run('r1'), runs: [run('r2', 'running'), run('r1')], hasBacklog: true, meter,
   numbers: { cacheReadPerItem: num(2900000, 1900000, 2040000), orchestratorShare: num(24, null, 20), reworkShare: num(9, 4, null), totalTokens: num(18400000, 16100000, null) },
   phases: [fase('m1', 'hemat', 1800000), fase('m3', 'boros', 2900000), fase('m4', 'tanpa_data', null)],
-  floors: { phaseId: 'm3', rows: [{ agent: 'lobi', tokens: 2300000, share: 31, top: true }, { agent: 'be', tokens: 2100000, share: 28, top: false }] },
+  floors: [
+    { phaseId: 'm1', rows: [{ agent: 'fe', tokens: 900000, share: 60, top: true }] },
+    { phaseId: 'm3', rows: [{ agent: 'lobi', tokens: 2300000, share: 31, top: true }, { agent: 'be', tokens: 2100000, share: 28, top: false }] },
+    { phaseId: 'm4', rows: [] },
+  ],
   sessions: [], ...o,
 });
 
@@ -84,12 +88,16 @@ test('laporan: fase terboros dari server tetap yang terpilih bawaan di layar, la
   const p = keLaporanProps(laporan());
   assert.equal(faseTerboros(p.fase)?.id, 'm3');
   assert.deepEqual(p.lantai.m3.map((l) => [l.agent, l.token, l.porsi]), [['lobi', '2,3 jt', 31], ['be', '2,1 jt', 28]]);
+  // Lantai setiap fase terpetakan, bukan hanya fase terboros; fase tanpa pemanggilan = daftar kosong.
+  assert.deepEqual(Object.keys(p.lantai), ['m1', 'm3', 'm4']);
+  assert.deepEqual(p.lantai.m1.map((l) => [l.agent, l.token, l.porsi]), [['fe', '900.000', 60]]);
+  assert.deepEqual(p.lantai.m4, []);
   const kosongData = p.fase.find((f) => f.id === 'm4')!;
   assert.deepEqual([kosongData.status, kosongData.cache, kosongData.waktu], ['none', '—', '—']);
 });
 
-test('laporan: tanpa backlog = kosong dengan token per sesi; floors null aman', () => {
-  const p = keLaporanProps(laporan({ hasBacklog: false, phases: [], floors: null, sessions: [{ id: 'abcd1234', tokens: 4100000 }] }));
+test('laporan: tanpa backlog = kosong dengan token per sesi; floors kosong aman', () => {
+  const p = keLaporanProps(laporan({ hasBacklog: false, phases: [], floors: [], sessions: [{ id: 'abcd1234', tokens: 4100000 }] }));
   assert.equal(p.keadaan, 'kosong');
   assert.deepEqual(p.lantai, {});
   assert.deepEqual(p.sesi, [{ id: 'abcd1234', nama: 'Sesi abcd', token: '4,1 jt' }]);

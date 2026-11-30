@@ -1,0 +1,7 @@
+flowchart TD
+  A[Pesan pending atau status run] --> B[notifier: buat payload tanpa isi pesan]
+  B --> C{jenis izin atau pertanyaan?}
+  C -->|ya| D["url = /tunggu#id pesan (sama dengan id di GET /api/waiting)"]
+  C -->|"tidak: milestone, keputusan lama, status run"| E["url = /tunggu"]
+  D --> F[sw.js: ketuk notifikasi membuka url]
+  E --> F

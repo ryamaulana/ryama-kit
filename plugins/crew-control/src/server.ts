@@ -76,7 +76,9 @@ const publicActivity = <T extends object>(a: T) => {
 export function createApp(o: AppOptions): FastifyInstance {
   const app = Fastify({ bodyLimit: 64 * 1024, logger: false });
   const { store, harness } = o;
-  const conductor = new Conductor({ store, harness, maxRuns: o.maxRuns });
+  const conductor = new Conductor({ store, harness, maxRuns: o.maxRuns, workRoot: o.workRoot });
+  // Antrean sisa sebelum restart dimulai setelah port terbuka (hook claude sudah bisa diterima). Data contoh tidak dijalankan.
+  app.addHook('onListen', async () => { if (!store.getSetting('demo_label')) conductor.drain(); });
   const catalog = createCatalog(o.teamDirs ?? []);
   harness.teamAgentsOf = (id) => catalog.get(id)?.agents.map((a) => a.id) ?? null;
   // shortcut: berkas dan CLI backlog kit Fullstack untuk semua tim; baca dari team.json `backlog` bila katalog menyimpannya.
@@ -87,6 +89,7 @@ export function createApp(o: AppOptions): FastifyInstance {
   const desktop = new DesktopSessions({
     store, harness, workRoot: o.workRoot, maxHolds: o.desktopHookLimits?.maxHolds, transcriptRoot: o.transcriptRoot, teamAgentsOf: harness.teamAgentsOf,
     teamIdFor: (pid) => store.getProject(pid)?.teamId ?? catalog.list().find((t) => t.valid)?.id ?? null, // tim default proyek, atau tim sah pertama
+    stops: conductor.stops, // tanpa ini Hentikan pada sesi terminal jatuh ke Harness dan tidak berefek
   });
 
   // ---- Lapisan keamanan (semua rute) ----

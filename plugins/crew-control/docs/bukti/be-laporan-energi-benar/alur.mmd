@@ -1,0 +1,13 @@
+flowchart TD
+  Q["GET /api/buildings/:id/energy?run=&compare="] --> R["report.ts: run terpilih (berjalan / terbaru)"]
+  R --> C{"compare diisi?"}
+  C -- ya --> CX["run compare"]
+  C -- tidak --> CP["run sebelum run terpilih (tertua = null)"]
+  R --> RI["meter.ts runItems(store, arsip run)"]
+  RI --> T1["tabel items (jalur batch)"]
+  RI --> T2["docs/backlog.json proyek (sesi terminal, Mulai baru)"]
+  T1 & T2 --> DR["done + rework milik run (satu aturan untuk meter dan laporan)"]
+  DR --> RE["runEnergy: meter run"]
+  DR --> PH["per fase dari backlog.js laporan: SEMUA fase, token 0 = tanpa_data"]
+  PH --> FL["floors[]: satu entri lantai untuk setiap fase"]
+  FL --> CL["klien keLaporanProps: lantai[phaseId]"]

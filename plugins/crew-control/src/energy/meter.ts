@@ -27,16 +27,14 @@ function backlogItems(projectDir: string): BacklogItem[] {
   } catch { return []; }
 }
 
-/** Meter + porsi kerja ulang + jumlah item selesai run. Run tidak dikenal = tanpa_data dengan nol token. */
-export function runEnergy(store: Store, runId: string, t: Thresholds = store.getEnergyThresholds()): Energy {
-  const a = store.runArchive(runId);
-  if (!a) return energyOf({ cacheRead: 0, sessionTokens: 0, agentTokens: 0, itemsDone: 0, itemTokens: 0, reworkTokens: 0 }, t);
-  const perItem: Record<string, number> = {};
-  for (const x of a.activities) if (x.itemKey) perItem[x.itemKey] = (perItem[x.itemKey] ?? 0) + countTokens(x.tokens);
-  // Item selesai milik run ini: selesai lewat batch run, tercatat done di hasil batch, atau dikerjakan agent di run ini.
-  // Sumber status: tabel items (jalur batch) digabung docs/backlog.json proyek (sesi terminal dan Mulai baru tidak mengisi tabel).
+type Archive = NonNullable<ReturnType<Store['runArchive']>>;
+
+/** Item selesai dan item kerja ulang milik satu run (dipakai meter dan laporan per fase, satu aturan).
+ *  Selesai di run ini: selesai lewat batch run, tercatat done di hasil batch, atau dikerjakan agent di run ini.
+ *  Sumber status: tabel items (jalur batch) digabung docs/backlog.json proyek (sesi terminal dan Mulai baru tidak mengisi tabel). */
+export function runItems(store: Store, a: Archive): { done: Set<string>; rework: Set<string> } {
   const batchIds = new Set(a.batches.map((b) => b.id));
-  const inRun = new Set([...a.batches.flatMap((b) => b.result?.done ?? []), ...Object.keys(perItem)]);
+  const inRun = new Set([...a.batches.flatMap((b) => b.result?.done ?? []), ...a.activities.flatMap((x) => (x.itemKey ? [x.itemKey] : []))]);
   const projectDir = (a.projectId ? store.getProject(a.projectId)?.path : undefined) ?? a.run.project;
   const fromBacklog = backlogItems(projectDir).filter((i) => inRun.has(i.id));
   const done = new Set([
@@ -47,6 +45,16 @@ export function runEnergy(store: Store, runId: string, t: Thresholds = store.get
     ...a.items.filter((i) => i.origin === 'perbaikan' || i.fixOf).map((i) => i.itemKey),
     ...fromBacklog.filter((i) => i.origin === 'perbaikan' || i.fixOf).map((i) => i.id),
   ]);
+  return { done, rework };
+}
+
+/** Meter + porsi kerja ulang + jumlah item selesai run. Run tidak dikenal = tanpa_data dengan nol token. */
+export function runEnergy(store: Store, runId: string, t: Thresholds = store.getEnergyThresholds()): Energy {
+  const a = store.runArchive(runId);
+  if (!a) return energyOf({ cacheRead: 0, sessionTokens: 0, agentTokens: 0, itemsDone: 0, itemTokens: 0, reworkTokens: 0 }, t);
+  const perItem: Record<string, number> = {};
+  for (const x of a.activities) if (x.itemKey) perItem[x.itemKey] = (perItem[x.itemKey] ?? 0) + countTokens(x.tokens);
+  const { done, rework } = runItems(store, a);
   const sum = (xs: number[]) => xs.reduce((s, n) => s + n, 0);
   return energyOf({
     cacheRead: sum(a.sessions.map((s) => s.tokens.cacheRead)),

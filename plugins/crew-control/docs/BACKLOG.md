@@ -2,33 +2,25 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 82/97 selesai** · berjalan 3 · siap 5 · menunggu 4 · gagal 3
-
-## Berjalan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| be-hentikan-sesi-terminal | be | Tombol Hentikan benar-benar menghentikan sesi yang berjalan di terminal; antrean run berjalan lagi setelah server dimulai ulang | be | high/m |
-| be-laporan-energi-benar | be | Laporan energi memuat semua fase beserta lantainya dan pembanding run sebelumnya | be (opus) | high/m |
-| be-notifikasi-tautan | be | Ketuk notifikasi di HP membuka halaman Butuh kamu dan bukan alamat yang tidak ada | be | high/s |
+**Progres: 85/97 selesai** · berjalan 0 · siap 7 · menunggu 2 · gagal 3
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
+| fe-jawab-butuh-kamu | fe | Semua pertanyaan dan pilihan ganda dan semua gambar desain bisa dijawab dari layar | fe | urgent/m |
 | be-skill-penghuni-tamu | be | Penghuni tetap dan tamu skill muncul di gedung pada pemakaian nyata | be | high/m |
 | be-pemanggilan-lengkap | be | Data tiap pemanggilan di Detail gedung memuat item dan model dan token dan alat serta status gagal | be | high/m |
 | be-saran-perintah | be | Saran perintah saat mengetik garis miring muncul lagi termasuk dari plugin yang terpasang; tombol Lanjut backlog mengisi perintah yang lengkap | be | high/m |
 | fe-ruangan-gedung | fe | Ruangan di dalam gedung tergambar sesuai desain dan angka bendera meja benar | fe | high/m |
 | fe-kota-kamera-peta | fe | Semua gedung bisa dijangkau di Kota dan peta kecil berisi serta memindahkan pandangan | fe | high/m |
+| fe-laporan-energi-angka | fe | Angka Laporan energi tampil benar dan mudah dibaca | fe | high/m |
 
 ## Menunggu dependensi
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | be-hentikan-sesi-terminal, be-skill-penghuni-tamu, be-laporan-energi-benar, be-pemanggilan-lengkap, be-saran-perintah, be-notifikasi-tautan, fe-jawab-butuh-kamu, fe-ruangan-gedung, fe-kota-kamera-peta, fe-laporan-energi-angka, fe-detail-pemanggilan |
-| fe-jawab-butuh-kamu | Semua pertanyaan dan pilihan ganda dan semua gambar desain bisa dijawab dari layar | be-notifikasi-tautan |
-| fe-laporan-energi-angka | Angka Laporan energi tampil benar dan mudah dibaca | be-laporan-energi-benar |
+| qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | be-skill-penghuni-tamu, be-pemanggilan-lengkap, be-saran-perintah, fe-jawab-butuh-kamu, fe-ruangan-gedung, fe-kota-kamera-peta, fe-laporan-energi-angka, fe-detail-pemanggilan |
 | fe-detail-pemanggilan | Tabel pemanggilan Detail gedung lengkap dan kegagalan agent terlihat | be-pemanggilan-lengkap, fe-jawab-butuh-kamu |
 
 ## Gagal (perlu keputusan)
@@ -119,8 +111,11 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | be-izin-tampil-utuh | Perintah yang minta izin terkirim utuh sehingga ekornya tidak tersembunyi saat disetujui | Self-check LULUS: typecheck bersih, izin-utuh+waiting-daftar 11/0, 6 berkas terkait 54/0; ringkasan izin utuh s.d. 100.000 karakter; docs/bukti/be-izin-tampil-utuh/bukti.json |
 | be-git-opsi-global | Perintah git berbahaya tetap ditanyakan walau ditulis dengan opsi tambahan | Self-check LULUS: typecheck lulus, 78/0; 9 kasus merah sebelum patch; docs/bukti/be-git-opsi-global/bukti.json |
 | be-e2e-folder-aman | Server uji hanya bisa menghapus folder uji di direktori temp komputer | Self-check LULUS: typecheck bersih, e2e-folder-aman + paths 8 lulus 0 gagal; docs/bukti/be-e2e-folder-aman/bukti.json; spec energi-detail disesuaikan, server menyala |
+| be-hentikan-sesi-terminal | Tombol Hentikan benar-benar menghentikan sesi yang berjalan di terminal; antrean run berjalan lagi setelah server dimulai ulang | Self-check LULUS: typecheck lulus, verify 25 lulus 0 gagal, regresi tambahan 52 lulus; tes merah sebelum perbaikan; docs/bukti/be-hentikan-sesi-terminal/bukti.json |
 | be-item-agent-langsung | Nomor item agent tampil selagi agent masih bekerja | Self-check LULUS: typecheck exit 0, 12 tes lulus 0 gagal (salinan terisolasi), desktop.test 15/15; 5 tes merah sebelum perbaikan; docs/bukti/be-item-agent-langsung/bukti.json |
 | be-meter-dari-backlog | Meter hemat atau boros dihitung dari item yang benar-benar selesai | Self-check LULUS: typecheck + 5 berkas tes 37/0; docs/bukti/be-meter-dari-backlog/ |
+| be-laporan-energi-benar | Laporan energi memuat semua fase beserta lantainya dan pembanding run sebelumnya | Self-check LULUS: typecheck + 6 berkas tes 49 lulus 0 gagal; tes baru 0/4 sebelum, 4/4 sesudah; docs/bukti/be-laporan-energi-benar/bukti.json |
+| be-notifikasi-tautan | Ketuk notifikasi di HP membuka halaman Butuh kamu dan bukan alamat yang tidak ada | Self-check LULUS: typecheck bersih, 12 lulus 0 gagal; tes baru 0/2 sebelum; docs/bukti/be-notifikasi-tautan/bukti.json |
 | cp-selalu-izinkan | Pilihan Selalu izinkan tetap dimatikan | Keputusan pemilik: Tetap dimatikan; gerbang 1 tidak dibuka ulang; be-tutup-selalu-setujui tidak berubah (2026-12-01, lewat AskUserQuestion orkestrator) |
 | cp-celah-izin-lanjutan | Sisa celah persetujuan izin dan akses setelah perbaikan keamanan | Keputusan pemilik: Perbaiki keempatnya sebelum uji ulang; akses lewat Tailscale tetap ditutup sampai celah proksi dicoba di jaringan asli (butuh bantuan pemilik). |
 | be-pengaman-lanjutan | Perintah git pembuang perubahan selalu ditanyakan dan akses lewat Tailscale ditutup sampai teruji di jaringan asli | Self-check LULUS: typecheck + 8 berkas tes 135 lulus 0 gagal; 7 tes merah sebelum perbaikan; docs/bukti/be-pengaman-lanjutan/bukti.json |

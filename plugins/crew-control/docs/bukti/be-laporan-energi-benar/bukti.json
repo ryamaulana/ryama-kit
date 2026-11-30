@@ -1,0 +1,4 @@
+{ "item": "be-laporan-energi-benar", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-laporan-energi-benar/alur.mmd", "caption": "Alur laporan energi: status item dari sumber bersama meter, semua fase, lantai per fase, dan pembanding run sebelumnya." },
+  { "kind": "tests", "path": "docs/bukti/be-laporan-energi-benar/tes.json", "caption": "Typecheck dan 49 tes energi lulus, termasuk 4 tes baru yang gagal sebelum perbaikan." }
+]}

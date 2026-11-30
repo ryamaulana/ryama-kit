@@ -10,6 +10,8 @@ const SEND_TIMEOUT_MS = 10_000;
 /** Store tanpa DELETE: langganan mati (404/410) ditandai failures >= DEAD dan dilewati; dibersihkan manual/oleh nt02. */
 export const DEAD = 5;
 const PENDING_KINDS = new Set(['question', 'permission', 'milestone', 'decision']);
+// Hanya jenis ini yang muncul di GET /api/waiting (waiting/classify.ts); id item = id pesan.
+const WAITING_KINDS = new Set(['question', 'permission']);
 const RUN_TRIGGERS = new Set(['ready_review', 'failed', 'disconnected', 'limit_paused']);
 // Jenis yang aman ditampilkan di layar kunci; teks pesan/alasan tidak pernah masuk payload (F6, threat model).
 const KIND_LABEL: Record<string, string> = {
@@ -44,10 +46,9 @@ export function startNotifier(store: Store, sender: PushSender): { stop(): void;
 
   function payload(runId: string, key: string, kind: string, msgId: string | null, resolve: boolean): PushPayload {
     const projectName = store.getRun(runId)?.projectName ?? '';
-    const pid = store.runMeta(runId)?.projectId ?? '';
     return {
       title: `Butuh kamu · ${projectName}`, body: `${projectName} · ${KIND_LABEL[kind] ?? kind}`, tag: key, resolve,
-      url: `/proyek/${encodeURIComponent(pid)}` + (msgId ? `?m=${encodeURIComponent(msgId)}` : ''),
+      url: '/tunggu' + (msgId && WAITING_KINDS.has(kind) ? `#${encodeURIComponent(msgId)}` : ''),
     };
   }
   function track(p: Promise<unknown>): void { tasks.add(p); void p.finally(() => tasks.delete(p)); }

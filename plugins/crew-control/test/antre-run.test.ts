@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Fastify from 'fastify';
 import { Conductor } from '../src/conductor/index.js';
+import { createApp } from '../src/server.js';
 import { controlRoutes } from '../src/routes/control.js';
 import { projectId } from '../src/projects.js';
 import { setupHarness, tmpProject, waitFor } from './helpers.js';
@@ -142,4 +143,36 @@ test('prompt dengan karakter shell disimpan apa adanya (tanpa shell)', async (t)
   const { run } = (await s.post(b.id, { prompt })).json();
   assert.equal(s.store.getRun(run.id)!.prompt, prompt);
   await waitFor(() => s.store.getRun(run.id)!.status === 'done', 8000, 'run selesai tanpa efek samping');
+});
+
+/** Antrean sudah ada di DB sebelum server dibuat (sisa sebelum restart): satu folder di luar folder kerja di depan, satu sah. */
+async function restartWithQueue(demo = false) {
+  const h = await setupHarness({ maxRuns: 3 });
+  const { root, dir } = tmpProject('sah');
+  const outside = tmpProject('luar').dir;
+  for (const [id, p] of [['luar1', outside], ['sah1', dir]] as const) {
+    h.store.saveProject({ id, path: p, name: id, teamId: null, batchSize: null, lastCommandId: null, lastActivityAt: null });
+    h.store.enqueueRun({ id: `q-${id}`, projectId: id, prompt: `${id} [ok]`, model: null, createdAt: new Date(Date.now() + (id === 'sah1' ? 1 : 0)).toISOString() });
+  }
+  if (demo) h.store.setSetting('demo_label', 'Data contoh');
+  const app = createApp({ store: h.store, harness: h.harness, workRoot: root, maxRuns: 1 });
+  await app.listen({ port: 0, host: '127.0.0.1' });
+  const close = async () => { h.close(); await app.close(); };
+  return { ...h, dir, outside, close };
+}
+
+test('server dimulai ulang: antrean tersimpan langsung jalan; folder di luar folder kerja dibatalkan, tidak dijalankan', async (t) => {
+  const s = await restartWithQueue(); t.after(s.close);
+  await waitFor(() => s.store.listRuns(s.dir).length === 1, 8000, 'antrean mulai tanpa pemicu lain');
+  assert.equal(s.store.listRuns(s.outside).length, 0);
+  assert.equal(s.store.listQueuedRuns().length, 0);
+  const run = s.store.listRuns(s.dir)[0]!;
+  assert.equal(run.prompt, 'sah1 [ok]');
+  await waitFor(() => s.store.getRun(run.id)!.status === 'done', 8000, 'run selesai');
+});
+
+test('data contoh (demo_label): start server tidak menjalankan antrean', async (t) => {
+  const s = await restartWithQueue(true); t.after(s.close);
+  assert.equal(s.store.listRuns().length, 0);
+  assert.equal(s.store.listQueuedRuns().length, 2);
 });

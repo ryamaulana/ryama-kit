@@ -237,3 +237,6 @@
 - 2026-11-30 | be-izin-isi-lengkap | alat non-shell berargumen command saja dikenali sebagai shell; kirim nama alat ke permissionSummary | rendah
 - 2026-11-30 | be-item-agent-langsung | itemOf di src/transcripts.ts bisa menghasilkan 'paket' bila prompt tanpa ITEM menyebut .wt/paket/ dan menimpa id benar saat SubagentStop | rendah
 - 2026-12-01 | backlog | temuan tinggi .butuh__kode tanpa pre-wrap dan temuan sedang tinggi kartu izin (be-izin-isi-lengkap) digabung ke fe-jawab-butuh-kamu (prasyarat qa-ulang), tanpa item baru | tinggi
+- 2026-11-30 | be-laporan-energi-benar | docs/ARCHITECTURE.md baris 113 masih floors:{phaseId, rows}|null; harus array per fase + catatan compare bawaan | sedang
+- 2026-11-30 | be-laporan-energi-benar | tes client-detail-energi baris 88 masih mengharapkan waktu '-' untuk fase tanpa_data (milik item lain) | rendah
+- 2026-11-30 | be-notifikasi-tautan | ButuhKamuContainer tidak membaca hash, jadi /tunggu#id tampaknya tidak menggulir/menyorot item; belum diuji di browser | sedang

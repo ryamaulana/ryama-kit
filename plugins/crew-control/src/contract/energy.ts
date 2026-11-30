@@ -19,10 +19,11 @@ export const makeEnergyReport = <R extends z.ZodTypeAny>(run: R) => z.object({
   run: run.nullable(), compareRun: run.nullable(), runs: z.array(run), hasBacklog: z.boolean(), meter: Meter,
   numbers: z.object({ cacheReadPerItem: Num, orchestratorShare: Num, reworkShare: Num, totalTokens: Num }).strict(),
   phases: z.array(PhaseEnergy),
-  floors: z.object({
+  // Lantai per fase (satu entri untuk setiap fase di phases, rows kosong bila fase tanpa pemanggilan); tanpa backlog = [].
+  floors: z.array(z.object({
     phaseId: z.string(),
     rows: z.array(z.object({ agent: z.string(), tokens: z.number(), share: z.number(), top: z.boolean() }).strict()),
-  }).strict().nullable(),
+  }).strict()),
   sessions: z.array(z.object({ id: z.string(), tokens: z.number() }).strict()),
 }).strict();
 

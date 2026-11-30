@@ -1,0 +1,4 @@
+{ "item": "be-notifikasi-tautan", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-notifikasi-tautan/alur.mmd", "caption": "Alur pembentukan tautan notifikasi ke halaman Butuh kamu" },
+  { "kind": "tests", "path": "docs/bukti/be-notifikasi-tautan/tes.json", "caption": "Tes tautan notifikasi, notifier, dan service worker lulus 12 dari 12" }
+]}

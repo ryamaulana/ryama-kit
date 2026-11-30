@@ -33,9 +33,8 @@ export function keLaporanProps(r: EnergyReport) {
       tambahan: String(p.added), ulang: String(p.retried),
     };
   });
-  const lantai: Record<string, Lantai[]> = r.floors
-    ? { [r.floors.phaseId]: r.floors.rows.map((x) => ({ agent: x.agent, token: formatToken(x.tokens), porsi: x.share })) }
-    : {};
+  const lantai: Record<string, Lantai[]> = Object.fromEntries(
+    r.floors.map((f) => [f.phaseId, f.rows.map((x) => ({ agent: x.agent, token: formatToken(x.tokens), porsi: x.share }))]));
   const sesi: TokenSesi[] = r.sessions.map((s) => ({ id: s.id, nama: `Sesi ${s.id.slice(0, 4)}`, token: formatToken(s.tokens) }));
   return {
     keadaan: r.hasBacklog ? ('siap' as const) : ('kosong' as const),

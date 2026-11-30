@@ -1,0 +1,4 @@
+{ "item": "be-hentikan-sesi-terminal", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-hentikan-sesi-terminal/alur.mmd", "caption": "Alur Hentikan sesi terminal dan antrean saat server dimulai ulang." },
+  { "kind": "tests", "path": "docs/bukti/be-hentikan-sesi-terminal/tes.json", "caption": "Typecheck lulus dan 25 tes hentikan, antrean, serta conductor lulus." }
+]}
