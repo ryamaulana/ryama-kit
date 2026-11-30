@@ -2317,7 +2317,7 @@
       "verify": "npm --prefix tests exec playwright test tunggu-kendali.spec.ts --reporter=line",
       "attempts": 1,
       "startedAt": "2026-11-30T15:14:47.557Z",
-      "lastFailure": "gaps_found: 20 lulus 7 gagal (bug produk). Perintah: cd tests && npx playwright test tunggu-kendali.spec.ts. Bukti docs/bukti/qa-tunggu-kendali/. Isu: (1) F7-1a/4a saran / selalu kosong, kontrak invalid (src/routes/commands.ts, src/commands/catalog.ts, src/contract/commands.ts); (2) F7-3b Hentikan sesi terminal tidak menghentikan, DesktopSessions tanpa stops (src/server.ts); (3) F7-1b teamDirs tidak cocok plugin terpasang (src/main.ts); (4) F6-2b hanya pertanyaan pertama AskUserQuestion tampil; (5) F6-2c multi-pilih hanya satu; (6) F6-3c gerbang desain hanya PNG pertama (isu 4-6: client/src/app/lib/jawab.ts, client/src/ui/parts/ItemButuhKamu.tsx, jangan diparalelkan). claude --resume nyata belum tuntas (OAuth kedaluwarsa)."
+      "lastFailure": "Tidak dijalankan ulang: tanpa perubahan produk hasilnya sama. Menunggu fase Perbaikan, diverifikasi di qa-ulang. Rincian 6 isu di kegagalan pertama dan docs/bukti/qa-tunggu-kendali/."
     },
     {
       "status": "todo",
@@ -3143,7 +3143,7 @@
       "verify": "npm run typecheck && node --import tsx --test test/desktop-guard.test.ts"
     }
   ],
-  "updatedAt": "2026-11-30T15:37:50.197Z",
+  "updatedAt": "2026-11-30T15:37:51.292Z",
   "milestones": [
     {
       "id": "fondasi",
