@@ -157,7 +157,7 @@ test('bukti, aktivitas agent, aturan izin, push, notifikasi, pengaturan: simpan,
 
   const act = { id: 'tu1', runId: 'r1', sessionId: 's1', agent: 'be', inTeam: true, itemKey: 'f06', round: 1, status: 'running' as const, startedAt: 't1', endedAt: null, modelUsed: null, toolCount: 0, files: ['a.ts'], tokens: tok };
   s.saveActivity(act); s.saveActivity({ ...act, status: 'done', endedAt: 't2', toolCount: 7, modelUsed: 'sonnet' });
-  assert.deepEqual(s.listActivities('r1'), [{ ...act, status: 'done', endedAt: 't2', toolCount: 7, modelUsed: 'sonnet' }]);
+  assert.deepEqual(s.listActivities('r1'), [{ ...act, status: 'done', endedAt: 't2', toolCount: 7, modelUsed: 'sonnet', transcriptPath: null, agentType: null }]);
 
   const rule = { id: 'ru1', projectId: 'p1', tool: 'Bash', pattern: 'npm test*', createdFrom: 'm1', createdAt: 't', revokedAt: null };
   s.saveRule(rule); s.saveRule({ ...rule, revokedAt: 't9' });
@@ -193,4 +193,32 @@ test('subscribeAll memancarkan event semua run (baru saja) dan bisa berhenti; pa
   assert.equal((s.eventsAfter('b', 0).at(-1)!.data as any).result.out.length, 200_000);
   off(); s.saveRun(run('c'));
   assert.equal(got.length, 6);
+});
+
+test('transcriptPath dan agentType tersimpan di Store tetapi tidak bocor ke RunDetail, AgentDetail, maupun SSE', async (t) => {
+  const { createApp } = await import('../src/server.js');
+  const s = new Store(':memory:');
+  s.saveRun(run('r1'));
+  s.saveActivity({ id: 'tu1', runId: 'r1', sessionId: 's1', agent: 'be', inTeam: false, itemKey: null, round: 1, status: 'running', startedAt: '2026-01-01T00:00:00.000Z', endedAt: null, modelUsed: null, toolCount: 0, files: [], tokens: tok, transcriptPath: '/rahasia/t.jsonl', agentType: 'fullstack-dev:be' });
+  assert.equal(s.listActivities('r1')[0].transcriptPath, '/rahasia/t.jsonl');
+  assert.equal(s.listActivities('r1')[0].agentType, 'fullstack-dev:be');
+  const app = createApp({ store: s, harness: {} as never, workRoot: process.cwd(), maxRuns: 1 });
+  const ac = new AbortController();
+  t.after(async () => { ac.abort(); await app.close(); s.close(); });
+  const base = await app.listen({ port: 0, host: '127.0.0.1' });
+  const bodies: string[] = [];
+  for (const url of ['/api/runs/r1', '/api/runs/r1/agents/be']) {
+    const res = await fetch(base + url);
+    assert.equal(res.status, 200, url);
+    bodies.push(await res.text());
+  }
+  const sse = await fetch(base + '/api/runs/r1/events', { signal: ac.signal });
+  const reader = sse.body!.getReader(), dec = new TextDecoder();
+  let stream = '';
+  while (!/event: activity\r?\ndata: .*\r?\n/.test(stream)) stream += dec.decode((await reader.read()).value, { stream: true });
+  bodies.push(stream);
+  for (const body of bodies) {
+    assert.match(body, /tu1/);
+    assert.doesNotMatch(body, /transcriptPath|agentType|rahasia/);
+  }
 });

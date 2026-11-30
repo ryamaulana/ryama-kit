@@ -1,0 +1,1 @@
+{ "passed": 637, "failed": 0, "skipped": 1, "command": "npm test (HOME sementara berisi salinan backlog.js milik worktree)", "files": ["test/run-detail-api.test.ts", "test/store.test.ts", "test/tim-data.test.ts", "test/pencatatan-gedung.test.ts", "test/desktop.test.ts"] }
