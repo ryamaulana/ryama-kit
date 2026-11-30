@@ -16,6 +16,9 @@
 .kota__kanvas { position: relative; flex: 1; min-height: calc(var(--space-64) * 15); overflow: hidden; background: var(--sand); }
 .kota__slot { position: absolute; inset: 0; }
 .kota__slot > * { width: 100%; height: 100%; max-width: none; }
+/* Buffer kanvas mengikuti ukuran CSS (KanvasKota), jadi ukuran CSS tidak boleh berasal dari atribut width/height. */
+.kota__slot > * > canvas, .pita > * > canvas { width: 100%; height: 100%; max-width: none; }
+.pita > * { height: 100%; }
 .kota__lapisan { position: absolute; inset: 0; pointer-events: none; }
 .kota__lapisan > * { pointer-events: auto; }
 

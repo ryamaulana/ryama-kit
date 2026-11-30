@@ -164,3 +164,5 @@
 - 2026-11-30 | fe-pasang-rute | Gedung Kendali run: kolom Perintah menampilkan placeholder mentah {batchSize} | sedang
 - 2026-11-30 | fe-pasang-rute | /tunggu di 1440 hanya laci di latar kosong | rendah
 - 2026-11-30 | fe-pasang-rute | dua h1 di Gedung 375 dan Kota 1440 | rendah
+- 2026-11-30 | fe-perbaiki-ukuran-kota | Kota 1440: papan nama menutupi gedung kecil, beda dari mockup | sedang
+- 2026-11-30 | fe-perbaiki-ukuran-kota | peta kecil DOM Kota tanpa gambar daratan dan gedung | sedang

@@ -37,6 +37,8 @@ function KanvasKota({ aset, gedung, kamera, sentuh, onUkuran, onKamera, onGeser,
   const adegan = useRef<ReturnType<typeof createScene> | null>(null);
   const terbaru = useRef({ onMasuk, onKamera, onUkuran });
   terbaru.current = { onMasuk, onKamera, onUkuran };
+  const kameraKini = useRef(kamera);
+  kameraKini.current = kamera;
   const seret = useRef<{ x: number; y: number; jauh: boolean } | null>(null);
 
   useEffect(() => {
@@ -48,6 +50,7 @@ function KanvasKota({ aset, gedung, kamera, sentuh, onUkuran, onKamera, onGeser,
     const ukur = () => {
       const r = c.getBoundingClientRect();
       c.width = Math.round(r.width); c.height = Math.round(r.height);
+      if (kameraKini.current) s.setCamera(kameraKini.current); // mengubah ukuran mengosongkan kanvas: gambar ulang
       terbaru.current.onUkuran({ w: c.width, h: c.height });
     };
     const ro = new ResizeObserver(ukur);

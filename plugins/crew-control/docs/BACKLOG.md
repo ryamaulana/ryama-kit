@@ -2,19 +2,18 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 63/73 selesai** · berjalan 0 · siap 1 · menunggu 9 · gagal 0
+**Progres: 64/73 selesai** · berjalan 0 · siap 1 · menunggu 8 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| fe-perbaiki-ukuran-kota | fe | Peta Kota tampil penuh di laptop dan di pita HP (sekarang kosong) | fe | high/s |
+| fe-pembersihan-klien-lama | fe | Tampilan lama dan tes lamanya dihapus setelah semua layar baru berfungsi | fe | high/s |
 
 ## Menunggu dependensi
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| fe-pembersihan-klien-lama | Tampilan lama dan tes lamanya dihapus setelah semua layar baru berfungsi | fe-perbaiki-ukuran-kota |
 | be-pembersihan-rute-lama | Rute server yang hanya dipakai tampilan lama dihapus dan keamanan gaya halaman diperketat | fe-pembersihan-klien-lama |
 | qa-kota-gedung | Uji ujung ke ujung: kota, gedung, lantai, penghuni, tamu, aktivitas hidup, laptop dan HP | fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
 | qa-tunggu-kendali | Uji ujung ke ujung: jawab izin/keputusan/desain, notifikasi, mulai-antre-hentikan run, satu lokasi data | fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
@@ -91,6 +90,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | be-perbaiki-detail-run | Halaman detail run dan agent tidak lagi galat, tes kembali hijau | Self-check LULUS: verify 41 lulus; npm test worktree 637 lulus 0 gagal 1 skip (HOME sementara); typecheck bersih; docs/bukti/be-perbaiki-detail-run |
 | be-perbaiki-live-gedung | Layar Gedung, Detail, dan Energi ikut diperbarui langsung saat ada kegiatan | Self-check LULUS: live.test.ts 6 lulus (3 gagal di kode lama); tsc bersih; docs/bukti/be-perbaiki-live-gedung; belum dicek di browser |
 | fe-pasang-rute | Semua layar baru bisa dibuka dari aplikasi (Kota, Gedung, Detail, Laporan energi, Butuh kamu) | Self-check LULUS: verify exit 0; client tes 44 lulus; 10 screenshot di docs/bukti/fe-pasang-rute |
+| fe-perbaiki-ukuran-kota | Peta Kota tampil penuh di laptop dan di pita HP (sekarang kosong) | Self-check LULUS: tsc + 9/9 tes + vite build; DOM canvas 1440x960 dan 375x158; docs/bukti/fe-perbaiki-ukuran-kota |
 
 ## Ide / nanti (diparkir, belum dikerjakan)
 

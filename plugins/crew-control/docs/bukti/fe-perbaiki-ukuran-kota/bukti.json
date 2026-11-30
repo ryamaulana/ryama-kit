@@ -1,0 +1,6 @@
+{ "item": "fe-perbaiki-ukuran-kota", "entries": [
+  { "kind": "image", "path": "docs/bukti/fe-perbaiki-ukuran-kota/kota-1440.png", "caption": "Peta Kota mengisi slot kanvas 1440x960 pada layar 1440 px, data contoh." },
+  { "kind": "image", "path": "docs/bukti/fe-perbaiki-ukuran-kota/kota-375.png", "caption": "Pita kota HP terisi canvas 375x158 pada layar 375 px, data contoh." },
+  { "kind": "summary", "path": "docs/bukti/fe-perbaiki-ukuran-kota/ukuran-dom.md", "caption": "Ukuran canvas dan wadah yang diukur dari DOM." },
+  { "kind": "tests", "path": "docs/bukti/fe-perbaiki-ukuran-kota/tes.json", "caption": "Pemeriksaan tipe, tes Kota, dan build lulus." }
+]}

@@ -1,0 +1,1 @@
+{ "passed": 9, "failed": 0, "skipped": 0, "command": "npx tsc --noEmit -p client && node --import tsx --test test/client-kota-ukuran.test.ts test/client-kota.test.ts && npx vite build client --logLevel error", "files": ["test/client-kota-ukuran.test.ts", "test/client-kota.test.ts"] }
