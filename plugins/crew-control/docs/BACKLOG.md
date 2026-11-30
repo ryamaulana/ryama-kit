@@ -2,18 +2,19 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 63/72 selesai** · berjalan 0 · siap 1 · menunggu 8 · gagal 0
+**Progres: 63/73 selesai** · berjalan 0 · siap 1 · menunggu 9 · gagal 0
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| fe-pembersihan-klien-lama | fe | Tampilan lama dan tes lamanya dihapus setelah semua layar baru berfungsi | fe | high/s |
+| fe-perbaiki-ukuran-kota | fe | Peta Kota tampil penuh di laptop dan di pita HP (sekarang kosong) | fe | high/s |
 
 ## Menunggu dependensi
 
 | ID | Judul | Menunggu |
 |---|---|---|
+| fe-pembersihan-klien-lama | Tampilan lama dan tes lamanya dihapus setelah semua layar baru berfungsi | fe-perbaiki-ukuran-kota |
 | be-pembersihan-rute-lama | Rute server yang hanya dipakai tampilan lama dihapus dan keamanan gaya halaman diperketat | fe-pembersihan-klien-lama |
 | qa-kota-gedung | Uji ujung ke ujung: kota, gedung, lantai, penghuni, tamu, aktivitas hidup, laptop dan HP | fe-pembersihan-klien-lama, be-pembersihan-rute-lama |
 | qa-tunggu-kendali | Uji ujung ke ujung: jawab izin/keputusan/desain, notifikasi, mulai-antre-hentikan run, satu lokasi data | fe-pembersihan-klien-lama, be-pembersihan-rute-lama |

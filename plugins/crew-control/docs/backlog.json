@@ -2140,7 +2140,8 @@
         "fe-pengaturan-akses",
         "be-perbaiki-detail-run",
         "be-perbaiki-live-gedung",
-        "fe-pasang-rute"
+        "fe-pasang-rute",
+        "fe-perbaiki-ukuran-kota"
       ],
       "criteria": [
         "F10"
@@ -2978,9 +2979,40 @@
       "startedAt": "2026-11-30T12:53:14.884Z",
       "evidence": "Self-check LULUS: verify exit 0; client tes 44 lulus; 10 screenshot di docs/bukti/fe-pasang-rute",
       "finishedAt": "2026-11-30T12:59:18.502Z"
+    },
+    {
+      "id": "fe-perbaiki-ukuran-kota",
+      "title": "Peta Kota tampil penuh di laptop dan di pita HP (sekarang kosong)",
+      "type": "fe",
+      "agent": "fe",
+      "status": "todo",
+      "needs": [],
+      "criteria": [
+        "F1",
+        "F10"
+      ],
+      "context": [
+        "docs/TEMUAN.md (baris 2026-11-30 fe-pasang-rute",
+        "KanvasKota tanpa ukuran)",
+        "docs/desain/ekspor/hifi/kota-1440.png",
+        "docs/desain/ekspor/hifi/kota-375.png"
+      ],
+      "value": "high",
+      "size": "s",
+      "done": "Di browser, canvas Kota terlihat dan berukuran sama dengan wadahnya: 1440 mengisi slot kanvas (bukan 300x150), 375 mengisi pita (lebar dan tinggi > 0); gedung tergambar; ukuran terukur dari DOM dicatat di bukti dengan screenshot 1440 dan 375; tes regresi gagal pada kode lama.",
+      "notes": "Temuan tinggi alur utama; generasi pertama (cacat ada di fe-kota yang asli, baru terlihat setelah rute dipasang). Harus selesai sebelum fe-pembersihan-klien-lama.",
+      "milestone": "frontend",
+      "origin": "perbaikan",
+      "files": [
+        "client/src/app/containers/KotaContainer.tsx",
+        "client/src/ui/screens/Kota/kota.css",
+        "test/client-kota-ukuran.test.ts"
+      ],
+      "fixOf": "fe-kota",
+      "verify": "npx tsc --noEmit -p client && node --import tsx --test test/client-kota-ukuran.test.ts test/client-kota.test.ts && npx vite build client --logLevel error"
     }
   ],
-  "updatedAt": "2026-11-30T12:59:18.504Z",
+  "updatedAt": "2026-11-30T13:00:37.440Z",
   "milestones": [
     {
       "id": "fondasi",
