@@ -1,5 +1,5 @@
 // Seam: plugin waitingJawabRoutes lewat HTTP inject; Harness/DesktopSessions diganti perekam jawaban, data di Store (:memory:).
-// Menangkap: penyaluran ke sumber yang tepat, 404/409/410/400, terjemahan Setuju/Ubah+catatan, always untuk perintah berisiko, kelola gambar (PNG, 10 MB, traversal, symlink).
+// Menangkap: penyaluran ke sumber yang tepat, 404/409/410/400, terjemahan Setuju/Ubah+catatan, always selalu ditolak, kelola gambar (PNG, 10 MB, traversal, symlink).
 // Terlewat: Harness/DesktopSessions sungguhan (diuji di answers.test/desktop.test), push, daftar (waiting-daftar.test).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -81,7 +81,7 @@ test('status: 404 tidak ada, 409 sudah dijawab, 410 kedaluwarsa (run selesai ata
   assert.equal(r.statusCode, 410); void app;
 });
 
-test('always: ditolak 400 rule_not_allowed untuk perintah berisiko dan sesi desktop; lolos bila policy membolehkan', async () => {
+test('always: selalu ditolak 400 rule_not_allowed (berisiko, desktop, maupun aman); izinkan dan tolak sekali tetap jalan', async () => {
   const { store, calls, desktopRuns, post } = await setup();
   const { dir } = tmpProject('g');
   store.saveRun(run('r1', dir, 'needs_owner', 'dashboard'), { projectId: 'b1', origin: 'dashboard' });
@@ -90,14 +90,14 @@ test('always: ditolak 400 rule_not_allowed untuk perintah berisiko dan sesi desk
   store.saveMessage(msg('risky', 'r1', { kind: 'permission', tool: { name: 'Bash', summary: 'rm -rf build', why: 'hapus' } }));
   store.saveMessage(msg('desk', 'r2', { kind: 'permission', tool: { name: 'Bash', summary: 'cat ../catatan.txt', why: 'tes' } }));
   store.saveMessage(msg('safe', 'r1', { kind: 'permission', tool: { name: 'Bash', summary: 'cat ../catatan.txt', why: 'tes' } }));
-  for (const id of ['risky', 'desk']) {
+  for (const id of ['risky', 'desk', 'safe']) {
     const r = await post(id, { kind: 'izin', decision: 'always' });
     assert.equal(r.statusCode, 400); assert.equal(r.json().error.code, 'rule_not_allowed');
   }
   assert.equal(calls.length, 0);
   assert.equal((await post('risky', { kind: 'izin', decision: 'allow' })).statusCode, 200);
-  assert.equal((await post('safe', { kind: 'izin', decision: 'always' })).statusCode, 200);
-  assert.equal(calls[1].body.kind === 'permission' && calls[1].body.decision, 'always');
+  assert.equal((await post('safe', { kind: 'izin', decision: 'deny' })).statusCode, 200);
+  assert.deepEqual(calls.map((c) => c.body), [{ kind: 'permission', decision: 'allow' }, { kind: 'permission', decision: 'deny' }]);
 });
 
 test('desain: Setuju dan Ubah+catatan jadi jawaban atas pertanyaan yang sama', async () => {

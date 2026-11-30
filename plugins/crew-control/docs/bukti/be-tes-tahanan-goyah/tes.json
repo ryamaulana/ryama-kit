@@ -1,0 +1,1 @@
+{ "passed": 514, "failed": 0, "skipped": 0, "command": "npm test (3 kali berturut, tiap kali 514 lulus 0 gagal); npm run typecheck bersih", "files": ["test/desktop-guard.test.ts"] }

@@ -1,0 +1,1 @@
+{ "passed": 514, "failed": 0, "skipped": 0, "command": "npm run typecheck && npm test", "files": ["test/rules.test.ts", "test/waiting-jawab.test.ts", "test/waiting-daftar.test.ts"] }

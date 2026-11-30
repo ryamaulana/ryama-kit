@@ -1,0 +1,12 @@
+sequenceDiagram
+  participant T as Tes
+  participant A as App (inject)
+  participant H as Tahanan (maks 2)
+  T->>A: perm h1, h2
+  Note over A: permintaan pertama menunggu startup app (45-69 ms terukur)
+  Note over T: lama: tidur 50 ms lalu asersi, bisa melihat 0 (merah)
+  A->>H: holds.set + simpan pesan pending
+  T->>H: baru: tunggu sampai pending >= 2 (tenggat 10 dtk)
+  T->>T: asersi tetap: pending == 2
+  T->>A: perm h3
+  A-->>T: {} (batas penuh, cek dan holds.set sinkron)

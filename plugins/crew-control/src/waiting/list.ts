@@ -16,7 +16,7 @@ const buildingOf = (store: Store, run: Run) => store.runMeta(run.id)?.projectId 
 
 function toItem(store: Store, m: Message, run: Run, state: WaitingItem['state']): WaitingItem | null {
   const buildingId = buildingOf(store, run);
-  const body = classify(m, run.project, store.runMeta(run.id)?.origin ?? run.origin);
+  const body = classify(m, run.project);
   if (!body) return null;
   return { id: m.id, buildingId, buildingName: store.getProject(buildingId)?.name ?? run.projectName, runId: run.id,
     floor: m.agent || 'orkestrator', createdAt: m.createdAt, state, ...body };

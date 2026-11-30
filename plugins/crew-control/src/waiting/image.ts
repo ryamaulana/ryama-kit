@@ -13,7 +13,7 @@ export function image(store: Store, id: string, n: string | number): { path: str
   const m = store.getMessage(id);
   const run = m && store.getRun(m.runId);
   if (!m || !run || m.kind !== 'question') throw notFound();
-  const design = classify(m, run.project, store.runMeta(run.id)?.origin ?? run.origin)?.design;
+  const design = classify(m, run.project)?.design;
   const idx = typeof n === 'number' ? n : /^\d{1,6}$/.test(n) ? Number(n) : -1;
   const item = design?.images.find((i) => i.n === idx);
   if (!design || !item) throw notFound();

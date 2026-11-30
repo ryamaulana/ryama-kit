@@ -1,0 +1,12 @@
+flowchart TD
+  R[Permintaan] --> D{Peer, Host, Origin sah?}
+  D -- tidak --> X[403]
+  D -- ya --> P{Ada header proksi?\nX-Forwarded-For/Host, Forwarded, Tailscale-User-*}
+  P -- ya --> H{Rute /hook/?}
+  H -- ya --> X
+  H -- tidak --> L{Peer loopback DAN login terdaftar?\ndaftar kosong = tidak}
+  L -- tidak --> X
+  L -- ya --> OK[Diteruskan ke rute]
+  P -- tidak --> A[Aturan lama: laptop sendiri dan hook claude tetap jalan]
+  A --> OK
+  A -- melanggar --> X

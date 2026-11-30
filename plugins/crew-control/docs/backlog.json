@@ -3119,7 +3119,7 @@
       "title": "Pilihan selalu setujui dimatikan karena aturannya tidak bisa dibatalkan",
       "type": "be",
       "agent": "be",
-      "status": "running",
+      "status": "done",
       "needs": [
         "be-pembersihan-rute-lama"
       ],
@@ -3149,14 +3149,16 @@
       "fixOf": "be-pembersihan-rute-lama",
       "verify": "npm run typecheck && node --import tsx --test test/rules.test.ts test/waiting-jawab.test.ts test/waiting-daftar.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-30T20:42:35.322Z"
+      "startedAt": "2026-11-30T20:42:35.322Z",
+      "evidence": "Self-check LULUS: typecheck bersih, 15/15, npm test 514/514; always ditolak 400 rule_not_allowed; docs/bukti/be-tutup-selalu-setujui/bukti.json",
+      "finishedAt": "2026-11-30T20:54:33.839Z"
     },
     {
       "id": "be-tes-tahanan-goyah",
       "title": "Tes batas permintaan izin yang kadang gagal dibuat stabil agar hasil uji bisa dipercaya",
       "type": "be",
       "agent": "be",
-      "status": "running",
+      "status": "done",
       "needs": [
         "be-keamanan-hook"
       ],
@@ -3179,10 +3181,12 @@
       "fixOf": "be-keamanan-hook",
       "verify": "npm run typecheck && node --import tsx --test test/desktop-guard.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-30T20:42:35.434Z"
+      "startedAt": "2026-11-30T20:42:35.434Z",
+      "evidence": "Self-check LULUS: npm test 3x 514/0, typecheck exit 0, desktop-guard 3/3; akar masalah tidur 50 ms diganti tunggu kondisi; docs/bukti/be-tes-tahanan-goyah/bukti.json",
+      "finishedAt": "2026-11-30T20:54:33.839Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [],
       "criteria": [
         "F10"
@@ -3213,7 +3217,9 @@
       "done": "Permintaan berheader proksi (X-Forwarded-For atau X-Forwarded-Host atau Forwarded atau Tailscale-User-*) wajib login terdaftar apa pun Host-nya; daftar kosong = ditolak; akses langsung laptop sendiri dan hook claude tetap jalan; reproduksi di ringkasan sec menghasilkan 403. Tes baru test/security-proksi.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
       "notes": "Asumsi perilaku tailscale serve pada tailnet nyata belum teruji; jangan membuka tailscale serve sebelum item ini selesai.",
       "attempts": 1,
-      "startedAt": "2026-11-30T20:42:35.379Z"
+      "startedAt": "2026-11-30T20:42:35.379Z",
+      "evidence": "27/27 tes paket; 4 dari 5 tes baru merah sebelum patch; reproduksi sec menghasilkan 403; typecheck penuh diverifikasi gerbang; docs/bukti/be-akses-lewat-proksi/bukti.json",
+      "finishedAt": "2026-11-30T20:54:33.839Z"
     },
     {
       "status": "todo",
@@ -3808,7 +3814,7 @@
       "finishedAt": "2026-11-30T20:16:59.047Z"
     }
   ],
-  "updatedAt": "2026-11-30T20:42:35.435Z",
+  "updatedAt": "2026-11-30T20:54:33.841Z",
   "milestones": [
     {
       "id": "fondasi",

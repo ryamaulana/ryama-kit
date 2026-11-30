@@ -2,20 +2,13 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 71/94 selesai** · berjalan 3 · siap 10 · menunggu 7 · gagal 3
-
-## Berjalan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| be-tutup-selalu-setujui | be | Pilihan selalu setujui dimatikan karena aturannya tidak bisa dibatalkan | be | urgent/s |
-| be-tes-tahanan-goyah | be | Tes batas permintaan izin yang kadang gagal dibuat stabil agar hasil uji bisa dipercaya | be | high/s |
-| be-akses-lewat-proksi | be | Orang di jaringan Tailscale tidak bisa masuk tanpa terdaftar dengan menyamar sebagai laptop sendiri | be | urgent/s |
+**Progres: 74/94 selesai** · berjalan 0 · siap 11 · menunggu 6 · gagal 3
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
+| be-izin-tampil-utuh | be | Perintah yang minta izin terkirim utuh sehingga ekornya tidak tersembunyi saat disetujui | be | urgent/s |
 | be-git-opsi-global | be | Perintah git berbahaya tetap ditanyakan walau ditulis dengan opsi tambahan | be | urgent/s |
 | be-e2e-folder-aman | be | Server uji hanya bisa menghapus folder uji di direktori temp komputer | be | urgent/s |
 | be-hentikan-sesi-terminal | be | Tombol Hentikan benar-benar menghentikan sesi yang berjalan di terminal; antrean run berjalan lagi setelah server dimulai ulang | be | high/m |
@@ -31,8 +24,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | be-tutup-selalu-setujui, be-tes-tahanan-goyah, be-akses-lewat-proksi, be-izin-tampil-utuh, be-git-opsi-global, be-e2e-folder-aman, be-hentikan-sesi-terminal, be-skill-penghuni-tamu, be-item-agent-langsung, be-meter-dari-backlog, be-laporan-energi-benar, be-pemanggilan-lengkap, be-saran-perintah, be-notifikasi-tautan, fe-jawab-butuh-kamu, fe-ruangan-gedung, fe-kota-kamera-peta, fe-laporan-energi-angka, fe-detail-pemanggilan |
-| be-izin-tampil-utuh | Perintah yang minta izin terkirim utuh sehingga ekornya tidak tersembunyi saat disetujui | be-tutup-selalu-setujui |
+| qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | be-izin-tampil-utuh, be-git-opsi-global, be-e2e-folder-aman, be-hentikan-sesi-terminal, be-skill-penghuni-tamu, be-item-agent-langsung, be-meter-dari-backlog, be-laporan-energi-benar, be-pemanggilan-lengkap, be-saran-perintah, be-notifikasi-tautan, fe-jawab-butuh-kamu, fe-ruangan-gedung, fe-kota-kamera-peta, fe-laporan-energi-angka, fe-detail-pemanggilan |
 | be-laporan-energi-benar | Laporan energi memuat semua fase beserta lantainya dan pembanding run sebelumnya | be-meter-dari-backlog |
 | be-pemanggilan-lengkap | Data tiap pemanggilan di Detail gedung memuat item dan model dan token dan alat serta status gagal | be-meter-dari-backlog |
 | fe-jawab-butuh-kamu | Semua pertanyaan dan pilihan ganda dan semua gambar desain bisa dijawab dari layar | be-izin-tampil-utuh, be-notifikasi-tautan |
@@ -121,6 +113,9 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | fe-pasang-rute | Semua layar baru bisa dibuka dari aplikasi (Kota, Gedung, Detail, Laporan energi, Butuh kamu) | Self-check LULUS: verify exit 0; client tes 44 lulus; 10 screenshot di docs/bukti/fe-pasang-rute |
 | fe-perbaiki-ukuran-kota | Peta Kota tampil penuh di laptop dan di pita HP (sekarang kosong) | Self-check LULUS: tsc + 9/9 tes + vite build; DOM canvas 1440x960 dan 375x158; docs/bukti/fe-perbaiki-ukuran-kota |
 | fe-perbaiki-pasang-push | Notifikasi HP bisa diaktifkan dan aplikasi bisa dipasang di layar utama HP | sw.js terdaftar, manifest+ikon ada; verify exit 0, push-pwa.test.ts 5 lulus; typecheck bersih; Chromium 1440 dan 375 serviceWorker.ready; subscribe/push/pasang di HP asli belum diuji. docs/bukti/fe-perbaiki-pasang-push/bukti.json. Self-check: LULUS |
+| be-tutup-selalu-setujui | Pilihan selalu setujui dimatikan karena aturannya tidak bisa dibatalkan | Self-check LULUS: typecheck bersih, 15/15, npm test 514/514; always ditolak 400 rule_not_allowed; docs/bukti/be-tutup-selalu-setujui/bukti.json |
+| be-tes-tahanan-goyah | Tes batas permintaan izin yang kadang gagal dibuat stabil agar hasil uji bisa dipercaya | Self-check LULUS: npm test 3x 514/0, typecheck exit 0, desktop-guard 3/3; akar masalah tidur 50 ms diganti tunggu kondisi; docs/bukti/be-tes-tahanan-goyah/bukti.json |
+| be-akses-lewat-proksi | Orang di jaringan Tailscale tidak bisa masuk tanpa terdaftar dengan menyamar sebagai laptop sendiri | 27/27 tes paket; 4 dari 5 tes baru merah sebelum patch; reproduksi sec menghasilkan 403; typecheck penuh diverifikasi gerbang; docs/bukti/be-akses-lewat-proksi/bukti.json |
 | cp-selalu-izinkan | Pilihan Selalu izinkan tetap dimatikan | Keputusan pemilik: Tetap dimatikan; gerbang 1 tidak dibuka ulang; be-tutup-selalu-setujui tidak berubah (2026-12-01, lewat AskUserQuestion orkestrator) |
 
 ## Ide / nanti (diparkir, belum dikerjakan)

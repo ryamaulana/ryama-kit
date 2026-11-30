@@ -1,0 +1,4 @@
+{ "item": "be-tes-tahanan-goyah", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-tes-tahanan-goyah/alur.mmd", "caption": "Akar masalah: tes menebak durasi 50 ms, kini menunggu keadaan tahanan." },
+  { "kind": "tests", "path": "docs/bukti/be-tes-tahanan-goyah/tes.json", "caption": "Suite penuh lulus tiga kali berturut dengan 514 tes per putaran." }
+]}

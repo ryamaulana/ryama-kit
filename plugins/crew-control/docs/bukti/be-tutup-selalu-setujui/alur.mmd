@@ -1,0 +1,9 @@
+flowchart TD
+  A["POST /api/waiting/:id/answer"] --> W{decision = always?}
+  B["POST /api/runs/:id/messages/:mid/answer"] --> W
+  W -- ya --> R["400 rule_not_allowed, item tetap menunggu"]
+  W -- allow / deny --> S["Jawab sekali ke sesi, tidak disimpan sebagai aturan"]
+  P["Permintaan izin baru dari sesi"] --> D["policy.decide tanpa aturan tersimpan"]
+  L[("permission_rules: baris lama tetap ada")] -. tidak dibaca lagi .-> D
+  D -- aman menurut A3 --> OK["Disetujui otomatis"]
+  D -- selain itu --> Q["Tanya pemilik, canAlways = false"]

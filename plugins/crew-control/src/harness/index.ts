@@ -51,7 +51,7 @@ export function observeSkills(skills: Skills | undefined, c: { buildingId: strin
 export function withAsker(m: Message, projectDir: string, agent: string | null): Message {
   const out: Message = { ...m, agent };
   const q = m.questions?.[0];
-  if (q && classify(m, projectDir, 'dashboard')?.kind === 'desain') {
+  if (q && classify(m, projectDir)?.kind === 'desain') {
     const line = /^\s*Ekspor:\s*(\S.*?)\s*$/im.exec(`${q.question}
 ${q.header ?? ''}
 ${m.text}`);
@@ -214,11 +214,8 @@ export class Harness {
       this.reply(l, p.requestId, { behavior: 'allow', updatedInput: { ...(p.input as object), answers } });
       answered = { ...msg, state: 'answered', answer: { from: 'dashboard', answers, decision: null, reason: null }, answeredAt: nowIso() };
     } else {
-      // always: aturan dihitung ulang dari input asli; kategori berisiko tidak pernah disimpan.
-      const rule = body.decision === 'always' ? this.ruleFor(msg, p.input, l.run.project) : null;
-      if (body.decision === 'always' && !rule) {
-        throw new HarnessError('rule_not_allowed', 'Selalu setujui tidak tersedia untuk perintah berisiko. Pilih Izinkan atau Tolak.', 400);
-      }
+      // Selalu setujui dimatikan: aturan yang tersimpan tidak bisa dibatalkan pemilik.
+      if (body.decision === 'always') throw new HarnessError('rule_not_allowed', 'Selalu setujui tidak tersedia. Pilih Izinkan atau Tolak.', 400);
       if (body.decision !== 'deny') this.reply(l, p.requestId, { behavior: 'allow', updatedInput: p.input });
       else this.reply(l, p.requestId, { behavior: 'deny', message: body.reason ? `Ditolak pemilik: ${body.reason}` : 'Ditolak pemilik.' });
       answered = {
@@ -228,30 +225,8 @@ export class Harness {
     }
     l.pending.delete(messageId);
     this.store.saveMessage(answered);
-    if (body.kind === 'permission' && body.decision === 'always') this.saveRule(msg, p.input, l.run.project);
     this.sync(l);
     return answered;
-  }
-
-  private ruleFor(msg: Message, input: unknown, project: string) {
-    const d = decide(msg.tool?.name ?? '', input, project);
-    return d.action === 'ask' ? d.rule : null;
-  }
-
-  private saveRule(msg: Message, input: unknown, project: string) {
-    const rule = this.ruleFor(msg, input, project)!;
-    const id = crypto.randomUUID();
-    this.store.saveRule({ id, projectId: projectId(project), tool: rule.tool, pattern: rule.pattern, createdFrom: msg.id, createdAt: nowIso(), revokedAt: null });
-    this.store.saveMessage({ ...this.newMessage(msg.runId, 'system', `Aturan disimpan untuk proyek ini: ${describeRule(rule)}`), ref: { ruleId: id } });
-  }
-
-  /** Batalkan "Selalu setujui" (DELETE /api/projects/:id/rules/:ruleId); pesan sistem di run asal aturan. */
-  revokeRule(projectIdOf: string, ruleId: string): void {
-    const rule = this.store.listRules(projectIdOf).find((r) => r.id === ruleId);
-    if (!rule) throw new HarnessError('not_found', 'Aturan tidak ditemukan.', 404);
-    this.store.saveRule({ ...rule, revokedAt: nowIso() });
-    const origin = rule.createdFrom ? this.store.getMessage(rule.createdFrom) : undefined;
-    if (origin) this.store.saveMessage({ ...this.newMessage(origin.runId, 'system', `Aturan dibatalkan: ${describeRule(rule)}`), ref: { ruleId } });
   }
 
   /** Run aktif: pesan masuk ke sesi yang jalan. Run sudah berakhir tetapi punya sesi: lanjutkan sesi yang sama (chat berkelanjutan). */
@@ -522,7 +497,8 @@ export class Harness {
       this.sync(l);
       return;
     }
-    const d = decide(tool, input, l.run.project, this.store.listRules(projectId(l.run.project)));
+    // Tanpa aturan tersimpan: baris lama di permission_rules tetap ada, tetapi tidak menyetujui apa pun.
+    const d = decide(tool, input, l.run.project);
     if (d.action === 'allow') {
       this.reply(l, m.request_id, { behavior: 'allow', updatedInput: input });
       return;
@@ -688,4 +664,3 @@ export class Harness {
   }
 }
 
-const describeRule = (r: { tool: string; pattern: string | null }) => (r.pattern === null ? r.tool : `${r.tool} ${r.pattern}`);

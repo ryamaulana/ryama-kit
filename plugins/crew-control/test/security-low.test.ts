@@ -33,7 +33,7 @@ test('L1: laju per Tailscale-User-Login saat peer loopback (serve); pengguna lai
 });
 
 test('L1: maksimal 10 SSE terbuka per klien, ke-11 -> 429 too_many_streams; tertutup = jatah kembali', async (t) => {
-  const s = setup(); t.after(s.close);
+  const s = setup({ tailscaleUsers: ['c@x.com'] }); t.after(s.close); // header Tailscale = lewat proksi, wajib terdaftar
   const run: Run = { id: 'r1', project: s.dir, projectName: 'p', prompt: 'x', model: 'sonnet', origin: 'dashboard', status: 'done', reason: null, lastLog: null,
     sessionId: null, pending: 0, tokens: null, startedAt: new Date(0).toISOString(), endedAt: null, durationMs: null };
   s.store.saveRun(run);

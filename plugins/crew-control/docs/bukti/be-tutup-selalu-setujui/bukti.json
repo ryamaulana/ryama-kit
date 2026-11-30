@@ -1,0 +1,4 @@
+{ "item": "be-tutup-selalu-setujui", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-tutup-selalu-setujui/alur.mmd", "caption": "Kedua rute jawab menolak always dan aturan lama tidak lagi dibaca saat sesi meminta izin." },
+  { "kind": "tests", "path": "docs/bukti/be-tutup-selalu-setujui/tes.json", "caption": "Suite penuh 514 tes lulus dan typecheck bersih." }
+]}

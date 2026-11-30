@@ -24,6 +24,12 @@ function setup(limits?: AppOptions['desktopHookLimits']) {
   return { store, app, hook, close };
 }
 
+// Tunggu keadaan, bukan durasi tetap. Batas 10 dtk hanya agar tidak menggantung: asersi sesudahnya yang memutuskan lulus/gagal.
+async function until(ok: () => boolean) {
+  const end = Date.now() + 10_000;
+  while (!ok() && Date.now() < end) await new Promise((r) => setTimeout(r, 5));
+}
+
 test('Host non-loopback atau header proksi (tailscale serve) ditolak walau peer loopback', async (t) => {
   const s = setup(); t.after(s.close);
   const cases: Record<string, string>[] = [
@@ -55,10 +61,12 @@ test('banjir kejadian: di atas batas laju 429 rate_limited dan tidak membuat run
 
 test('tahanan melebihi batas: PermissionRequest berikutnya langsung {} tanpa pesan tertahan; slot kembali setelah dijawab', async (t) => {
   const s = setup({ maxHolds: 2 }); t.after(s.close);
+  // Startup sengaja diperlambat: tes tidak boleh bergantung pada secepat apa permintaan pertama sampai di tahanan.
+  s.app.addHook('onReady', async () => { await new Promise((r) => setTimeout(r, 200)); });
   const perm = (sid: string) => s.hook({ session_id: sid, hook_event_name: 'PermissionRequest', tool_name: 'Bash', tool_input: { command: 'ls' } });
-  const held = [perm('h1'), perm('h2')];
-  await new Promise((r) => setTimeout(r, 50));
   const pending = () => s.store.listRuns().flatMap((r) => s.store.listMessages(r.id)).filter((m) => m.state === 'pending');
+  const held = [perm('h1'), perm('h2')];
+  await until(() => pending().length >= 2);
   assert.equal(pending().length, 2);
 
   const extra = await perm('h3');
@@ -75,7 +83,7 @@ test('tahanan melebihi batas: PermissionRequest berikutnya langsung {} tanpa pes
   assert.equal(freed.hookSpecificOutput.decision.behavior, 'allow');
 
   const again = perm('h4');
-  await new Promise((r) => setTimeout(r, 50));
+  await until(() => pending().length >= 2);
   assert.equal(pending().length, 2, 'slot yang dilepas dipakai lagi');
   // bereskan tahanan agar app.close tidak menggantung
   for (const p of pending()) {

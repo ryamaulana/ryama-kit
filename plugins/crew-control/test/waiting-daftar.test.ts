@@ -104,3 +104,11 @@ test('dismiss: 409 not_expired untuk yang menunggu, 204 untuk kedaluwarsa lalu h
   const body = await get(app);
   assert.deepEqual(body.expired, []); assert.deepEqual(body.items.map((i: { id: string }) => i.id), ['hidup']);
 });
+
+test('canAlways selalu false, juga untuk run dashboard dengan perintah tak berisiko', async () => {
+  const { store, app } = await setup();
+  const { dir } = tmpProject('gedung');
+  store.saveRun(run('r1', dir, 'needs_owner', 'dashboard'), { projectId: 'b1', origin: 'dashboard' });
+  store.saveMessage(msg('aman', 'r1', { kind: 'permission', tool: { name: 'Bash', summary: 'cat ../catatan.txt', why: 'baca' } }));
+  assert.equal((await get(app)).items[0].permission.canAlways, false);
+});

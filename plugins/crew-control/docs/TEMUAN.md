@@ -213,3 +213,8 @@
 - 2026-11-30 | sec-keamanan | README.md:58 menyebut daftar login kosong = semua anggota tailnet boleh | rendah
 - 2026-12-01 | kritik-ui-semua | butir 6 tidak dijadikan item: Kejadian terbaru mentah berbahasa Inggris tanpa batas, urutan fase Detail tidak kronologis, lencana status | sedang
 - 2026-12-01 | keputusan pemilik | {batchSize} mentah masuk be-saran-perintah; antrean tidak di-drain saat start masuk be-hentikan-sesi-terminal; Selalu izinkan tetap dimatikan tanpa membuka gerbang 1 (cp-selalu-izinkan), docs/UX.md:176 belum disesuaikan | rendah
+- 2026-11-30 | be-tutup-selalu-setujui | ARCHITECTURE.md:115,201, UX.md:176, src/contract/messages.ts:33,111 masih menyebut always bisa dipakai | rendah
+- 2026-11-30 | be-tutup-selalu-setujui | kode aturan tersisa tanpa pemakai (parameter rules di src/policy.ts, saveRule/listRules di store); komentar src/desktop.ts:130 menyesatkan | rendah
+- 2026-11-30 | be-akses-lewat-proksi | src/routes/hook.ts punya daftar PROXY_HEADERS sendiri tanpa semua Tailscale-User-*; sebaiknya pakai isProxied | rendah
+- 2026-11-30 | be-akses-lewat-proksi | proksi tanpa header apa pun tetap dianggap lokal; perilaku tailscale serve perlu diverifikasi di tailnet nyata sebelum dibuka | sedang (keamanan)
+- 2026-11-30 | be-akses-lewat-proksi | ARCHITECTURE.md bagian 9 belum menyebut aturan header proksi | rendah

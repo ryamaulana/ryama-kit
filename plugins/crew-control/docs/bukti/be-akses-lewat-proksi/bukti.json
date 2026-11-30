@@ -1,0 +1,4 @@
+{ "item": "be-akses-lewat-proksi", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-akses-lewat-proksi/alur.mmd", "caption": "Permintaan berheader proksi wajib login terdaftar apa pun Host-nya." },
+  { "kind": "tests", "path": "docs/bukti/be-akses-lewat-proksi/tes.json", "caption": "27 tes keamanan lulus; 4 dari 5 tes proksi baru gagal sebelum perbaikan." }
+]}

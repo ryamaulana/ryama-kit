@@ -1,0 +1,3 @@
+{ "passed": 27, "failed": 0, "skipped": 0,
+  "command": "npm run typecheck && node --import tsx --test test/security-proksi.test.ts test/security-akses.test.ts test/security.test.ts test/security-hook.test.ts test/security-low.test.ts",
+  "files": ["test/security-proksi.test.ts", "test/security-akses.test.ts", "test/security.test.ts", "test/security-hook.test.ts", "test/security-low.test.ts"] }

@@ -15,8 +15,7 @@ export function answer(d: AnswerDeps, id: string, body: AnswerWaiting): { sent: 
   const m = d.store.getMessage(id);
   const run = m && d.store.getRun(m.runId);
   if (!m || !run || (m.kind !== 'permission' && m.kind !== 'question')) throw new WaitingError('not_found', 'Item tidak ditemukan.', 404);
-  const origin = d.store.runMeta(run.id)?.origin ?? run.origin;
-  const c = classify(m, run.project, origin);
+  const c = classify(m, run.project);
   if (!c) throw new WaitingError('not_found', 'Item tidak ditemukan.', 404);
   if (body.kind !== KIND_OF[c.kind]) throw new WaitingError('wrong_kind', `Item ini bertipe ${c.kind}, bukan ${body.kind}.`, 400);
 
@@ -26,8 +25,8 @@ export function answer(d: AnswerDeps, id: string, body: AnswerWaiting): { sent: 
 
   let req: AnswerRequest;
   if (body.kind === 'izin') {
-    // Server yang memutuskan: "always" hanya bila policy.ts membolehkan (tidak untuk perintah berisiko atau sesi desktop).
-    if (body.decision === 'always' && !c.permission?.canAlways) throw new WaitingError('rule_not_allowed', 'Selalu setujui tidak tersedia untuk perintah ini. Pilih Izinkan atau Tolak.', 400);
+    // Selalu setujui dimatikan: aturan yang tersimpan tidak bisa dibatalkan pemilik.
+    if (body.decision === 'always') throw new WaitingError('rule_not_allowed', 'Selalu setujui tidak tersedia. Pilih Izinkan atau Tolak.', 400);
     req = { kind: 'permission', decision: body.decision, ...(body.reason ? { reason: body.reason } : {}) };
   } else if (body.kind === 'keputusan') {
     req = { kind: 'question', answers: body.answers };

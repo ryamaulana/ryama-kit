@@ -62,16 +62,23 @@ export function isAllowedOrigin(origin: string, hostHeader: string | undefined, 
 export const CSP =
   "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'";
 
+/** Header yang ditambahkan proksi (tailscale serve/funnel). Browser atau Claude Code yang memanggil laptop langsung tidak mengirimnya. */
+export function isProxied(headers: Record<string, unknown>): boolean {
+  return Object.keys(headers).some((k) => k === 'x-forwarded-for' || k === 'x-forwarded-host' || k === 'forwarded' || k.startsWith('tailscale-user-'));
+}
+
 /**
+ * Permintaan lewat proksi (`proxied`) wajib login terdaftar apa pun Host-nya, karena Host kiriman klien bisa "localhost";
+ * daftar kosong = ditolak. Tanpa header proksi:
  * Bila daftar diisi: peer non-loopback ditolak (header bisa dipalsukan, termasuk Host 127.0.0.1 dari peer tailnet);
  * peer loopback dengan Host loopback diterima (laptop sendiri); Host lain (*.ts.net, IP Tailscale, dll.)
  * wajib Tailscale-User-Login yang terdaftar (tailscale serve memproksi dari localhost).
  */
-export function isAllowedTailscaleUser(hostHeader: string | undefined, login: string | undefined, peer: string | undefined, users: string[]): boolean {
-  if (!users.length) return true;
+export function isAllowedTailscaleUser(hostHeader: string | undefined, login: string | undefined, peer: string | undefined, users: string[], proxied = false): boolean {
+  if (!users.length) return !proxied;
   if (!isLoopback(peer)) return false;
   const h = hostHeader ? hostnameOf(hostHeader) : '';
-  if (h === 'localhost' || h === '127.0.0.1' || h === '::1') return true;
+  if (!proxied && (h === 'localhost' || h === '127.0.0.1' || h === '::1')) return true;
   const l = (login ?? '').trim().toLowerCase();
   return !!l && users.some((u) => u.trim().toLowerCase() === l);
 }
@@ -107,8 +114,11 @@ export function installNetworkSecurity(app: FastifyInstance, o: { tailscaleUsers
     if (!o.tailscaleUsers?.length && !isLoopbackHostHeader(req.headers.host)) {
       return deny(reply, 403, 'forbidden_host', 'Akses dari luar laptop butuh CREW_TAILSCALE_USERS.');
     }
+    const proxied = isProxied(req.headers);
+    // Hook hanya untuk Claude Code lokal: lewat proksi ditolak walau loginnya terdaftar.
+    if (proxied && req.routeOptions.url?.startsWith('/hook/')) return deny(reply, 403, 'forbidden_host', 'Hook hanya dari localhost.');
     const login = req.headers['tailscale-user-login'];
-    if (!isAllowedTailscaleUser(req.headers.host, Array.isArray(login) ? login[0] : login, req.socket.remoteAddress, o.tailscaleUsers ?? [])) {
+    if (!isAllowedTailscaleUser(req.headers.host, Array.isArray(login) ? login[0] : login, req.socket.remoteAddress, o.tailscaleUsers ?? [], proxied)) {
       return deny(reply, 403, 'forbidden_user', 'Pengguna Tailscale tidak diizinkan.');
     }
     // L1: lewat tailscale serve semua peer = loopback, jadi kunci per Tailscale-User-Login (hanya dipercaya dari loopback).

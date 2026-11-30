@@ -2,7 +2,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Message, WaitingItem } from '../contract/index.js';
-import { decide } from '../policy.js';
 
 type Body = Pick<WaitingItem, 'kind' | 'permission' | 'questions' | 'design'>;
 const MAX_IMAGES = 50;
@@ -22,12 +21,10 @@ function designOf(m: Message, projectDir: string): NonNullable<WaitingItem['desi
   return { gate, question: q.question, images: names.map((name, i) => ({ n: i, name })) };
 }
 
-export function classify(m: Message, projectDir: string, origin: 'dashboard' | 'desktop'): Body | null {
+export function classify(m: Message, projectDir: string): Body | null {
   if (m.kind === 'permission' && m.tool) {
-    const input = m.tool.name === 'Bash' ? { command: m.tool.summary } : { file_path: m.tool.summary };
-    const d = decide(m.tool.name, input, projectDir);
-    const canAlways = origin === 'dashboard' && d.action === 'ask' && d.rule !== null;
-    return { kind: 'izin', permission: { tool: m.tool.name, summary: m.tool.summary, why: m.tool.why, canAlways } };
+    // canAlways tetap di kontrak, selalu false: Selalu setujui dimatikan karena aturannya tidak bisa dibatalkan.
+    return { kind: 'izin', permission: { tool: m.tool.name, summary: m.tool.summary, why: m.tool.why, canAlways: false } };
   }
   if (m.kind === 'question' && m.questions) {
     const design = designOf(m, projectDir);
