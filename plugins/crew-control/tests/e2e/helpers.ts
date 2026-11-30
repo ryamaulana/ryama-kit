@@ -53,8 +53,45 @@ export const shot = (page: Page, name: string) => page.screenshot({ path: path.j
 
 /** Hentikan semua run yang masih hidup supaya kapasitas run bersamaan (3) tidak habis antar tes. */
 export async function cleanup(request: APIRequestContext) {
-  const all = await (await request.get('/api/runs')).json();
-  for (const r of (Array.isArray(all) ? all : all.runs) as { id: string; status: string }[]) {
-    if (['running', 'paused', 'needs_owner', 'limit_paused'].includes(r.status)) await request.post(`/api/runs/${r.id}/stop`, { data: {} });
+  const { buildings } = await (await request.get('/api/city')).json();
+  for (const b of buildings as { id: string; runStatus: string | null }[]) {
+    if (['running', 'paused', 'needs_owner', 'limit_paused'].includes(b.runStatus ?? '')) { await spendPost(); await request.post(`/api/buildings/${b.id}/stop`, { data: {} }); }
   }
+}
+
+/** Sesi Claude Code tiruan: kirim kejadian lewat endpoint hook yang dipakai plugin (hooks/hooks.json). */
+export function session(request: APIRequestContext, cwd: string, extra: Record<string, unknown> = {}) {
+  const sid = crypto.randomUUID();
+  // agent_id Claude asli acak dan unik; id pendek dari uji diberi akhiran sesi supaya tidak bertabrakan antar sesi.
+  const idAgen = (id: string) => `${id}-${sid.slice(0, 8)}`;
+  const kirim = async (event: string, data: Record<string, unknown> = {}) => {
+    if (typeof data.agent_id === 'string') data = { ...data, agent_id: idAgen(data.agent_id) };
+    const res = await request.post('/hook/desktop', { headers: { 'x-crew-hook': '1' }, data: { session_id: sid, hook_event_name: event, cwd, ...extra, ...data } });
+    expect(res.status(), await res.text()).toBe(200);
+  };
+  return {
+    kirim, idAgen,
+    mulai: () => kirim('SessionStart', { source: 'startup' }),
+    selesai: () => kirim('SessionEnd'),
+    agenMulai: (id: string, type: string, data: Record<string, unknown> = {}) => kirim('SubagentStart', { agent_id: id, agent_type: type, ...data }),
+    agenSelesai: (id: string, type: string) => kirim('SubagentStop', { agent_id: id, agent_type: type }),
+    skill: (skill: string, useId: string, agentId?: string, agentType?: string) =>
+      kirim('PreToolUse', { tool_name: 'Skill', tool_use_id: useId, tool_input: { skill }, ...(agentId ? { agent_id: agentId, agent_type: agentType } : {}) }),
+    /** PermissionRequest ditahan server sampai dijawab; batal() = Claude Code menutup koneksi. */
+    izin: (agentId?: string) => {
+      const c = new AbortController();
+      void fetch(`http://127.0.0.1:${Number(process.env.E2E_PORT ?? 4791)}/hook/desktop`, {
+        method: 'POST', signal: c.signal, headers: { 'content-type': 'application/json', 'x-crew-hook': '1' },
+        body: JSON.stringify({ session_id: sid, hook_event_name: 'PermissionRequest', cwd, ...extra, tool_name: 'Bash', tool_input: { command: 'npm test' }, ...(agentId ? { agent_id: idAgen(agentId) } : {}) }),
+      }).catch(() => {});
+      return { batal: () => c.abort() };
+    },
+  };
+}
+
+/** Gedung menurut nama folder dari GET /api/city. */
+export async function building(request: APIRequestContext, name: string, wajib = true) {
+  const b = (await (await request.get('/api/city')).json()).buildings.find((x: { name: string }) => x.name === name);
+  if (wajib) expect(b, `gedung ${name} ada di kota`).toBeTruthy();
+  return b as { id: string; waiting: number };
 }
