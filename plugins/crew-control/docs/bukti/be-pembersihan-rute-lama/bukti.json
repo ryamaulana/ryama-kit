@@ -1,0 +1,4 @@
+{ "item": "be-pembersihan-rute-lama", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-pembersihan-rute-lama/alur.mmd", "caption": "Rute yang dipertahankan dan rute tampilan lama yang dihapus." },
+  { "kind": "tests", "path": "docs/bukti/be-pembersihan-rute-lama/tes.json", "caption": "Typecheck bersih dan seluruh tes lulus setelah pembersihan." }
+]}

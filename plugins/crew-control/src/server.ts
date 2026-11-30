@@ -5,23 +5,18 @@ import fastifyStatic from '@fastify/static';
 import Fastify, { type FastifyInstance, type FastifyReply } from 'fastify';
 import { z, type ZodType } from 'zod';
 import {
-  AgentDetail, AnswerRequest, AnswerRequestV2, ApiError, MessageV2, Config, EmptyBody, FolderListing, Message, MODELS, OwnerMessageRequest, Project, ProjectBoard, ProjectSettingsRequest,
-  ProjectsQuery, Run, RunDetail, StartRunResponse, RunListQuery, RunListV2, CompareQuery, RunComparison, SettingsRequest, SettingsResponse,
-  HealthDrill, HealthItems, HealthItemsQuery, HealthMetricId, HealthQuery, KitHealth,
-  PushSubscribeRequest, PushUnsubscribeRequest, StartRunRequestV2, TERMINAL_STATUSES, Review, FixesRequest, FixesResponse, Milestone, Team, type ModelId, type Tokens,
+  AgentDetail, AnswerRequest, AnswerRequestV2, ApiError, MessageV2, Config, EmptyBody, Message, MODELS, OwnerMessageRequest,
+  Run, RunDetail, StartRunResponse, SettingsRequest, SettingsResponse,
+  PushSubscribeRequest, PushUnsubscribeRequest, StartRunRequestV2, TERMINAL_STATUSES, Team, type ModelId, type Tokens,
 } from './contract/index.js';
-import { healthDrill, healthItems, kitHealth } from './kit-health.js';
 import { Conductor } from './conductor/index.js';
 import { BacklogFlow } from './conductor/backlog-flow.js';
 import { createBacklogPort } from './backlog/index.js';
 import { DesktopSessions } from './desktop.js';
-import { buildReview, itemInfo } from './review.js';
-import { compareRuns, runRow } from './compare.js';
-import { buildBoard, detail, effectiveBatchSize, findProject } from './board.js';
+import { effectiveBatchSize } from './board.js';
 import { createCatalog } from './teams/catalog.js';
 import { HarnessError, type Harness } from './harness/index.js';
-import { open as openEvidence, EvidenceFileError } from './evidence/index.js';
-import { browseFolder, createFolder, listProjects, projectId, PathError, resolveProject } from './projects.js';
+import { listProjects, projectId, PathError, resolveProject } from './projects.js';
 import { installNetworkSecurity, isAllowedHost, isAllowedOrigin, isAllowedPeer } from './security.js';
 import type { Store } from './store/index.js';
 import { DEAD } from './notifier/index.js';
@@ -52,14 +47,6 @@ export interface AppOptions {
   pushSender?: PushSender | null;
   /** Batas hook sesi desktop: kejadian per menit total (default 600) dan per session_id (default 120) dan PermissionRequest tertahan serentak (default 32). */
   desktopHookLimits?: { perMinute?: number; perSession?: number; maxHolds?: number };
-}
-
-/** docs/backlog.json ada dan masih punya item yang belum done. */
-function openBacklog(dir: string): boolean {
-  try {
-    const b = JSON.parse(fs.readFileSync(path.join(dir, 'docs', 'backlog.json'), 'utf8'));
-    return Array.isArray(b.items) && b.items.some((i: { status?: string }) => i.status !== 'done');
-  } catch { return false; }
 }
 
 export const err = (reply: FastifyReply, status: number, code: string, message: string, details?: Record<string, unknown>) =>
@@ -119,7 +106,6 @@ export function createApp(o: AppOptions): FastifyInstance {
 
   app.setErrorHandler((e: any, _req, reply) => {
     if (e instanceof HarnessError) return err(reply, e.status, e.code, e.message, e.details);
-    if (e instanceof EvidenceFileError) return err(reply, e.status, e.code, e.message, e.details);
     if (e instanceof PathError) return err(reply, e.code === 'folder_exists' ? 409 : 400, e.code, e.message);
     if (e instanceof z.ZodError) return err(reply, 500, 'internal_error', 'Galat internal.'); // respons gagal kontrak: bug server
     if (e.statusCode && e.statusCode < 500) return err(reply, e.statusCode, 'invalid_request', 'Permintaan tidak valid.');
@@ -147,7 +133,6 @@ export function createApp(o: AppOptions): FastifyInstance {
   });
 
   const defaultModel = o.defaultModel ?? 'sonnet';
-  const defBatch = o.defaultBatchSize ?? 5;
   app.get('/api/config', async (_req, reply) =>
     ok(reply, Config, {
       workRoot: o.workRoot, projects: listProjects(o.workRoot), models: MODELS, defaultModel, maxRuns: o.maxRuns, permissionMode: 'A3',
@@ -160,55 +145,6 @@ export function createApp(o: AppOptions): FastifyInstance {
     return ok(reply, Team, team);
   });
 
-  // Jelajah bertahap: tanpa ?path = folder kerja. Path divalidasi seperti proyek (di dalam folder kerja, symlink diselesaikan).
-  const withProject = (l: ReturnType<typeof browseFolder>) => {
-    const hasRuns = store.listRuns(l.path, 1).length > 0;
-    const hasOpenBacklog = openBacklog(l.path);
-    return {
-      ...l,
-      folders: l.folders.map((f) => ({ ...f, activeRunId: harness.activeRunId(f.path) })),
-      project: hasRuns || hasOpenBacklog
-        ? { id: projectId(l.path), lastCommandId: null, hasOpenBacklog, activeRunId: harness.activeRunId(l.path) }
-        : null,
-    };
-  };
-
-  app.get('/api/folders', async (req, reply) => {
-    const { path: p } = parse(z.object({ path: z.string().min(1).max(500).optional() }), req.query);
-    return ok(reply, FolderListing, withProject(browseFolder(o.workRoot, p)));
-  });
-
-  app.post('/api/folders', async (req, reply) => {
-    const body = parse(z.object({ parent: z.string().min(1).max(500), name: z.string().min(1).max(100) }).strict(), req.body);
-    return ok(reply, FolderListing, withProject(createFolder(o.workRoot, body.parent, body.name)), 201);
-  });
-
-  // ---- Proyek dan pengaturan ----
-    const projectOr404 = (id: string) => {
-    const p = findProject(store, id);
-    if (!p) throw new HarnessError('not_found', 'Proyek tidak ditemukan.', 404);
-    return p;
-  };
-  app.get('/api/projects', async (req, reply) => {
-    const q = parse(ProjectsQuery, req.query);
-    return ok(reply, ProjectBoard, buildBoard(store, o.workRoot, o.maxRuns, q.recent));
-  });
-  app.get('/api/projects/:id', async (req, reply) =>
-    ok(reply, Project, detail(store, o.workRoot, defBatch, projectOr404((req.params as { id: string }).id))));
-  app.put('/api/projects/:id/settings', async (req, reply) => {
-    const p = projectOr404((req.params as { id: string }).id);
-    const body = parse(ProjectSettingsRequest, req.body);
-    if (body.teamId !== undefined && !catalog.get(body.teamId)) throw new HarnessError('team_not_found', 'Tim tidak ditemukan.', 400);
-    store.saveProject({ id: p.id, path: p.path, name: p.name, lastActivityAt: p.lastActivityAt, lastCommandId: store.getProject(p.id)?.lastCommandId ?? null,
-      teamId: body.teamId ?? p.teamId, batchSize: body.batchSize ?? p.batchSize });
-    return ok(reply, Project, detail(store, o.workRoot, defBatch, projectOr404(p.id)));
-  });
-  app.delete('/api/projects/:id/rules/:ruleId', async (req, reply) => {
-    const p = req.params as { id: string; ruleId: string };
-    parse(z.object({}).strict(), req.body);
-    harness.revokeRule(projectOr404(p.id).id, p.ruleId);
-    return reply.code(204).send();
-  });
   app.post('/api/push/subscriptions', async (req, reply) => {
     const b = parse(PushSubscribeRequest, req.body);
     if (!isAllowedPushEndpoint(b.endpoint)) throw new HarnessError('push_endpoint_rejected', 'Alamat layanan push tidak diizinkan.', 400);
@@ -252,63 +188,11 @@ export function createApp(o: AppOptions): FastifyInstance {
     return ok(reply, StartRunResponse, { ...run, projectId: pid }, 201);
   });
 
-  // ---- Kesehatan kit (F9) ----
-  const healthFilter = (q: z.infer<typeof HealthQuery>) => {
-    const to = q.to ?? new Date().toISOString();
-    const from = q.from ?? new Date(Date.parse(to) - 30 * 86_400_000).toISOString();
-    if (!(Date.parse(from) < Date.parse(to))) throw new HarnessError('invalid_request', 'Rentang tanggal tidak sah.', 400);
-    return { from, to, projectId: q.project, teamId: q.team };
-  };
-  app.get('/api/kit-health', async (req, reply) => ok(reply, KitHealth, kitHealth(store, healthFilter(parse(HealthQuery, req.query)))));
-  app.get('/api/kit-health/items', async (req, reply) => {
-    const q = parse(HealthItemsQuery, req.query);
-    return ok(reply, HealthItems, healthItems(store, healthFilter(q), q.sort, q.dir, q.page));
-  });
-  app.get('/api/kit-health/drill/:metric', async (req, reply) => {
-    const m = HealthMetricId.safeParse((req.params as { metric: string }).metric);
-    if (!m.success) throw new HarnessError('not_found', 'Angka tidak dikenal.', 404);
-    return ok(reply, HealthDrill, healthDrill(store, m.data, healthFilter(parse(HealthQuery, req.query))));
-  });
-
   const runOr404 = (id: string) => {
     const run = store.getRun(id);
     if (!run) throw new HarnessError('not_found', 'Run tidak ditemukan.', 404);
     return run;
   };
-
-  // Riwayat (F12): kursor = "<startedAt>~<id>" dari baris terakhir halaman sebelumnya.
-  app.get('/api/runs', async (req, reply) => {
-    const q = parse(RunListQuery, req.query);
-    const limit = q.limit ?? 50;
-    let after: { startedAt: string; id: string } | undefined;
-    if (q.cursor) {
-      const i = q.cursor.lastIndexOf('~');
-      if (i < 1 || i === q.cursor.length - 1 || Number.isNaN(Date.parse(q.cursor.slice(0, i)))) throw new HarnessError('invalid_request', 'Kursor tidak sah.', 400);
-      after = { startedAt: q.cursor.slice(0, i), id: q.cursor.slice(i + 1) };
-    }
-    // Id dikenal: tersimpan/pernah ada run, atau folder di folder kerja (papan). Path absolut: divalidasi. Selain itu: daftar kosong.
-    let known = q.project ? findProject(store, q.project) : undefined;
-    if (q.project && !known) {
-      const f = listProjects(o.workRoot).find((p) => projectId(p.path) === q.project);
-      if (f) known = { id: q.project, path: f.path, name: f.name, teamId: null, batchSize: null, lastActivityAt: null };
-    }
-    if (q.project && !known && !path.isAbsolute(q.project)) return ok(reply, RunListV2, { runs: [], nextCursor: null });
-    const projectPath = q.project ? known?.path ?? resolveProject(o.workRoot, q.project) : undefined;
-    const hits = store.searchRuns({ projectPath, projectId: projectPath && (known?.id ?? projectId(projectPath)), status: q.status, team: q.team, origin: q.origin, q: q.q, after, limit: limit + 1 });
-    const page = hits.slice(0, limit);
-    const miles = new Map<string, ReturnType<typeof store.listMilestones>>();
-    const runs = page.map((h) => runRow(store, store.getRun(h.id)!, defBatch, miles));
-    const last = page[limit - 1];
-    return ok(reply, RunListV2, { runs, nextCursor: hits.length > limit && last ? `${last.startedAt}~${last.id}` : null });
-  });
-
-  app.get('/api/compare', async (req, reply) => {
-    const { a, b } = parse(CompareQuery, req.query);
-    if (a === b) throw new HarnessError('invalid_request', 'Pilih dua run yang berbeda.', 400);
-    const c = compareRuns(store, a, b);
-    if (!c) throw new HarnessError('not_found', 'Run tidak ditemukan.', 404);
-    return ok(reply, RunComparison, c);
-  });
 
   // Hanya data dashboard; folder proyek, commit, dan berkas bukti tidak disentuh.
   app.delete('/api/runs/:id', async (req, reply) => {
@@ -347,45 +231,6 @@ export function createApp(o: AppOptions): FastifyInstance {
       evidence: [...keys].flatMap((k) => store.listEvidence(pid, k)).map(({ id, itemKey, kind, path, caption, size, present }) => ({ id, itemKey, kind, path, caption, size, present })),
     });
   });
-
-  // Review milestone (F7): bukti dipindai saat dibuka; setujui/perbaikan lewat BacklogFlow.
-  const milestoneOr404 = (id: string) => {
-    const ms = store.getMilestone(id);
-    if (!ms) throw new HarnessError('not_found', 'Milestone tidak ditemukan.', 404);
-    return ms;
-  };
-  app.get('/api/milestones/:id', async (req, reply) => {
-    const ms = milestoneOr404((req.params as { id: string }).id);
-    const proj = store.getProject(ms.projectId);
-    let dir: string;
-    try { dir = resolveProject(o.workRoot, proj?.path ?? ''); } catch { throw new HarnessError('not_found', 'Folder proyek tidak ditemukan.', 404); }
-    const teamId = ms.runId ? store.runTeamId(ms.runId) : null;
-    return ok(reply, Review, buildReview(store, dir, ms, backlog.fixNotes(dir, teamId)));
-  });
-  app.post('/api/milestones/:id/approve', async (req, reply) => {
-    parse(EmptyBody, req.body);
-    return ok(reply, Milestone, backlog.accept(milestoneOr404((req.params as { id: string }).id).id));
-  });
-  app.post('/api/milestones/:id/fixes', async (req, reply) => {
-    const { notes } = parse(FixesRequest, req.body);
-    const r = backlog.requestFixes(milestoneOr404((req.params as { id: string }).id).id, notes);
-    return ok(reply, FixesResponse, { milestone: r.milestone, fixItems: r.fixItems.map(itemInfo) });
-  });
-
-  // [SEC] Berkas bukti: id -> baris bukti -> proyek sah -> hanya path yang tercantum di bukti.json.
-  const sendEvidence = (req: { params: unknown; query: unknown }, reply: FastifyReply, asset: boolean) => {
-    const row = store.getEvidence((req.params as { id: string }).id);
-    const proj = row && store.getProject(row.projectId);
-    if (!row || !proj) throw new HarnessError('not_found', 'Bukti tidak ditemukan.', 404);
-    let dir: string;
-    try { dir = resolveProject(o.workRoot, proj.path); } catch { throw new HarnessError('not_found', 'Folder proyek tidak ditemukan.', 404); }
-    const q = (req.query as { path?: unknown }).path;
-    if (asset && typeof q !== 'string') throw new EvidenceFileError('file_not_allowed', 'Path aset wajib diisi.', 403);
-    const f = openEvidence(dir, row.itemKey, row.path, asset ? (q as string) : undefined);
-    return reply.header('Content-Length', f.size).type(f.contentType).headers(f.headers).send(f.stream);
-  };
-  app.get('/api/evidence/:id/file', async (req, reply) => sendEvidence(req, reply, false));
-  app.get('/api/evidence/:id/asset', async (req, reply) => sendEvidence(req, reply, true));
 
   app.post('/api/runs/:id/messages', async (req, reply) => {
     const { text } = parse(OwnerMessageRequest, req.body);

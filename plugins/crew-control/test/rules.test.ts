@@ -1,10 +1,9 @@
-// Seam: Harness.answer(always) terhadap claude tiruan + rute DELETE /api/projects/:id/rules/:ruleId (app.inject).
+// Seam: Harness.answer(always) terhadap claude tiruan .
 // Nilai harapan dari ARCHITECTURE 7.D.4 dan 6.2: aturan per proyek, kategori berisiko -> rule_not_allowed.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { HarnessError } from '../src/harness/index.js';
 import { projectId } from '../src/projects.js';
-import { createApp } from '../src/server.js';
 import { setupHarness, tmpProject, waitFor } from './helpers.js';
 
 const terminal = (s: string) => ['done', 'failed', 'stopped', 'disconnected'].includes(s);
@@ -42,22 +41,12 @@ test('Selalu setujui: aturan disimpan per proyek, run berikutnya tidak ditanya, 
   h.harness.answer(r3.id, p3.id, { kind: 'permission', decision: 'deny' });
   await waitFor(() => terminal(h.run(r3.id).status));
 
-  // Batalkan lewat API
-  const app = createApp({ store: h.store, harness: h.harness, workRoot: a.root, maxRuns: 1 });
-  t.after(() => app.close());
-  const del = (url: string) => app.inject({ method: 'DELETE', url, headers: { 'content-type': 'application/json' }, payload: '{}' });
-  const res = await del(`/api/projects/${pid}/rules/${rules[0].id}`);
-  assert.equal(res.statusCode, 204);
+  // Batalkan aturan
+  h.harness.revokeRule(pid, rules[0].id);
   assert.equal(h.store.listRules(pid).length, 0);
   assert.ok(h.store.listRules(pid, true)[0].revokedAt);
   assert.ok(h.find(r1.id, (m) => m.kind === 'system' && m.text.startsWith('Aturan dibatalkan')), 'pesan sistem pembatalan');
-  const again = await del(`/api/projects/${pid}/rules/${rules[0].id}`);
-  assert.equal(again.statusCode, 404);
-  assert.equal(again.json().error.code, 'not_found');
-  assert.equal((await del(`/api/projects/000000000000/rules/${rules[0].id}`)).statusCode, 404);
-  assert.equal((await del(`/api/projects/${projectId(b.dir)}/rules/${rules[0].id}`)).statusCode, 404); // aturan milik proyek lain
-  const bad = await app.inject({ method: 'DELETE', url: `/api/projects/${pid}/rules/${rules[0].id}`, headers: { 'content-type': 'application/json' }, payload: '{"x":1}' });
-  assert.equal(bad.statusCode, 400);
+  for (const id of [pid, '000000000000', projectId(b.dir)]) assert.equal(thrown(() => h.harness.revokeRule(id, rules[0].id)).code, 'not_found'); // sudah batal / milik proyek lain
 
   const r4 = h.harness.startRun({ projectDir: a.dir, prompt: '[izin]' });
   const p4 = await waitFor(() => h.find(r4.id, (m) => m.kind === 'permission'), 8000, 'izin setelah dibatalkan');

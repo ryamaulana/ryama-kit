@@ -1,0 +1,5 @@
+flowchart LR
+  K[Klien baru] --> T["/api/city, buildings, waiting, commands, settings, push, live"]
+  H[Hook Claude Code] --> HK["/hook/desktop, /hook/:token"]
+  U[Tes Harness] --> R["/api/runs: POST, :id, agents, events, messages, answer, continue, pause, resume, stop, DELETE"]
+  L[Tampilan lama web/] -. dihapus, 404 .-> X["/api/folders, projects, GET /api/runs, compare, kit-health, milestones, evidence"]
