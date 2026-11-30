@@ -1,0 +1,7 @@
+{ "item": "fe-perbaiki-pasang-push", "entries": [
+  { "kind": "image", "path": "docs/bukti/fe-perbaiki-pasang-push/tunggu-1440.png", "caption": "Butuh kamu di 1440 px dari build produksi dengan service worker aktif (ajakan notifikasi hanya tampil di HP)." },
+  { "kind": "image", "path": "docs/bukti/fe-perbaiki-pasang-push/tunggu-375.png", "caption": "Butuh kamu di 375 px dengan tombol Nyalakan notifikasi." },
+  { "kind": "image", "path": "docs/bukti/fe-perbaiki-pasang-push/ikon-512.png", "caption": "Ikon aplikasi 512 px dari sprite gedung kecil yang sudah ada di atlas." },
+  { "kind": "tests", "path": "docs/bukti/fe-perbaiki-pasang-push/tes.json", "caption": "Tes push dan PWA lulus." },
+  { "kind": "summary", "path": "docs/bukti/fe-perbaiki-pasang-push/uji-browser.md", "caption": "Hasil uji browser sebelum dan sesudah perbaikan beserta bagian yang belum terbukti." }
+]}
