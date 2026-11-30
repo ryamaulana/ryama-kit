@@ -1,0 +1,8 @@
+flowchart LR
+  DB[(agent_activity)] --> S["Store.listActivities (menyimpan transcriptPath, agentType)"]
+  S --> I["Pemakai internal"]
+  S --> P["publicActivity (server.ts)"]
+  E["Event activity tersimpan"] --> P
+  P --> A["RunDetail.activities"]
+  P --> B["AgentDetail.rounds"]
+  P --> C["SSE /api/runs/:id/events"]

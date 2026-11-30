@@ -1,0 +1,4 @@
+{ "item": "be-perbaiki-detail-run", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-perbaiki-detail-run/alur.mmd", "caption": "Kolom internal disaring sebelum data aktivitas sampai ke klien." },
+  { "kind": "tests", "path": "docs/bukti/be-perbaiki-detail-run/tes.json", "caption": "Seluruh tes lulus tanpa kegagalan, satu dilewati." }
+]}

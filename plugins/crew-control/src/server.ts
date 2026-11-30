@@ -78,6 +78,12 @@ export function parse<T>(schema: ZodType<T>, data: unknown): T {
   return r.data;
 }
 
+// [SEC] Kolom internal Store (path transkrip lokal, agentType) tidak keluar ke klien; AgentActivity strict.
+const publicActivity = <T extends object>(a: T) => {
+  const { transcriptPath, agentType, ...rest } = a as T & { transcriptPath?: unknown; agentType?: unknown };
+  return rest;
+};
+
 export function createApp(o: AppOptions): FastifyInstance {
   const app = Fastify({ bodyLimit: 64 * 1024, logger: false });
   const { store, harness } = o;
@@ -319,7 +325,7 @@ export function createApp(o: AppOptions): FastifyInstance {
     return ok(reply, RunDetail, {
       run, messages: store.listMessages(run.id), batches: store.listBatches(run.id),
       milestone: store.listMilestones(pid).filter((m) => m.runId === run.id).pop() ?? null,
-      activities: store.listActivities(run.id), isLatest: store.listRuns(run.project, 1)[0]?.id === run.id,
+      activities: store.listActivities(run.id).map(publicActivity), isLatest: store.listRuns(run.project, 1)[0]?.id === run.id,
     });
   });
 
@@ -334,7 +340,7 @@ export function createApp(o: AppOptions): FastifyInstance {
     const keys = new Set(rounds.map((a) => a.itemKey).filter((k): k is string => !!k));
     const pid = projectId(run.project);
     return ok(reply, AgentDetail, {
-      definition, inTeam: !!definition, modelDeclared: definition?.model ?? null, modelUsed: rounds.at(-1)?.modelUsed ?? null, rounds,
+      definition, inTeam: !!definition, modelDeclared: definition?.model ?? null, modelUsed: rounds.at(-1)?.modelUsed ?? null, rounds: rounds.map(publicActivity),
       steps: store.agentSteps(run.id, p.agent), files: [...new Set(rounds.flatMap((a) => a.files))],
       tokens: { input: sum('input'), output: sum('output'), cacheRead: sum('cacheRead'), cacheWrite: sum('cacheWrite') },
       durationMs: rounds.reduce((n, a) => n + (Date.parse(a.endedAt ?? new Date().toISOString()) - Date.parse(a.startedAt)), 0),
@@ -433,7 +439,7 @@ export function createApp(o: AppOptions): FastifyInstance {
     });
     res.write(': terhubung\n\n');
     const off = store.replayAndSubscribe(run.id, after, (e) => {
-      res.write(`id: ${e.seq}\nevent: ${e.type}\ndata: ${JSON.stringify(e.data)}\n\n`);
+      res.write(`id: ${e.seq}\nevent: ${e.type}\ndata: ${JSON.stringify(e.type === 'activity' ? publicActivity(e.data) : e.data)}\n\n`);
     });
     const beat = setInterval(() => res.write(': ping\n\n'), 15000);
     req.raw.on('close', () => { clearInterval(beat); off(); });
