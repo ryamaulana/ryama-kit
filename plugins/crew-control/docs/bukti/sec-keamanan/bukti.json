@@ -1,0 +1,4 @@
+{ "item": "sec-keamanan", "entries": [
+  { "kind": "summary", "path": "docs/bukti/sec-keamanan/ringkasan.md", "caption": "Putusan BLOCK: satu temuan kritis (cek login Tailscale bisa dilewati) beserta temuan lain dan perbaikannya." },
+  { "kind": "tests", "path": "docs/bukti/sec-keamanan/tes.json", "caption": "Tes keamanan yang ada lulus 126 dari 126, tetapi belum mencakup celah Host localhost lewat proksi." }
+]}

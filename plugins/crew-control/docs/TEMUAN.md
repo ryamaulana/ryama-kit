@@ -205,3 +205,9 @@
 - 2026-11-30 | review-kode-semua | panggilan agent gagal tampil selesai (useDetail.ts:42-46) | sedang
 - 2026-11-30 | review-kode-semua | execFileSync laporan backlog memblokir sampai 30 dtk; pembanding bawaan tidak dihitung; lencana data bolong permanen; lastActivityAt tidak diperbarui; CSP frame-ancestors self | rendah
 - 2026-11-30 | review-kode-semua | rapikan: regex dan brief tiga salinan, komentar usang useBuilding.ts:105, fetch manual di empat hook | rendah
+- 2026-11-30 | sec-keamanan | izin dipotong 300 karakter, ekor perintah tak terlihat saat Izinkan dan canAlways dihitung dari potongan (harness/stream.ts:18-22, waiting/classify.ts:31-33) | sedang keamanan
+- 2026-11-30 | sec-keamanan | git -C . push dan git -c a=b reset --hard disetujui otomatis (src/policy.ts:25-26) | sedang keamanan
+- 2026-11-30 | sec-keamanan | tests/e2e/server.ts:19,24 menghapus rekursif E2E_ROOT apa pun (src/paths.ts:20 tak memeriksa) | sedang keamanan
+- 2026-11-30 | sec-keamanan | CSP frame-ancestors self, font-src tak eksplisit, tanpa HSTS (security.ts:60, server.ts:90) | rendah
+- 2026-11-30 | sec-keamanan | log antrean backlog memuat jawaban pemilik; rute lama /api/runs menerima path klien dan prompt 20000 | rendah
+- 2026-11-30 | sec-keamanan | README.md:58 menyebut daftar login kosong = semua anggota tailnet boleh | rendah
