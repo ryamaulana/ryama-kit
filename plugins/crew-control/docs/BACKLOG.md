@@ -2,18 +2,22 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 71/94 selesai** · berjalan 0 · siap 14 · menunggu 7 · gagal 2
+**Progres: 71/94 selesai** · berjalan 3 · siap 10 · menunggu 7 · gagal 3
+
+## Berjalan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
+| be-tutup-selalu-setujui | be | Pilihan selalu setujui dimatikan karena aturannya tidak bisa dibatalkan | be | urgent/s |
+| be-tes-tahanan-goyah | be | Tes batas permintaan izin yang kadang gagal dibuat stabil agar hasil uji bisa dipercaya | be | high/s |
+| be-akses-lewat-proksi | be | Orang di jaringan Tailscale tidak bisa masuk tanpa terdaftar dengan menyamar sebagai laptop sendiri | be | urgent/s |
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| be-tutup-selalu-setujui | be | Pilihan selalu setujui dimatikan karena aturannya tidak bisa dibatalkan | be | urgent/s |
-| be-akses-lewat-proksi | be | Orang di jaringan Tailscale tidak bisa masuk tanpa terdaftar dengan menyamar sebagai laptop sendiri | be | urgent/s |
 | be-git-opsi-global | be | Perintah git berbahaya tetap ditanyakan walau ditulis dengan opsi tambahan | be | urgent/s |
 | be-e2e-folder-aman | be | Server uji hanya bisa menghapus folder uji di direktori temp komputer | be | urgent/s |
-| qa-energi-detail | qa | Uji ujung ke ujung: meter energi, laporan fase, detail gedung, angka sama dengan sumbernya | qa | high/m |
-| be-tes-tahanan-goyah | be | Tes batas permintaan izin yang kadang gagal dibuat stabil agar hasil uji bisa dipercaya | be | high/s |
 | be-hentikan-sesi-terminal | be | Tombol Hentikan benar-benar menghentikan sesi yang berjalan di terminal; antrean run berjalan lagi setelah server dimulai ulang | be | high/m |
 | be-skill-penghuni-tamu | be | Penghuni tetap dan tamu skill muncul di gedung pada pemakaian nyata | be | high/m |
 | be-item-agent-langsung | be | Nomor item agent tampil selagi agent masih bekerja | be | high/s |
@@ -31,7 +35,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | be-izin-tampil-utuh | Perintah yang minta izin terkirim utuh sehingga ekornya tidak tersembunyi saat disetujui | be-tutup-selalu-setujui |
 | be-laporan-energi-benar | Laporan energi memuat semua fase beserta lantainya dan pembanding run sebelumnya | be-meter-dari-backlog |
 | be-pemanggilan-lengkap | Data tiap pemanggilan di Detail gedung memuat item dan model dan token dan alat serta status gagal | be-meter-dari-backlog |
-| fe-jawab-butuh-kamu | Semua pertanyaan dan pilihan ganda dan semua gambar desain bisa dijawab dari layar | be-izin-tampil-utuh |
+| fe-jawab-butuh-kamu | Semua pertanyaan dan pilihan ganda dan semua gambar desain bisa dijawab dari layar | be-izin-tampil-utuh, be-notifikasi-tautan |
 | fe-laporan-energi-angka | Angka Laporan energi tampil benar dan mudah dibaca | be-laporan-energi-benar |
 | fe-detail-pemanggilan | Tabel pemanggilan Detail gedung lengkap dan kegagalan agent terlihat | be-pemanggilan-lengkap, fe-jawab-butuh-kamu |
 
@@ -41,6 +45,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 |---|---|---|
 | qa-kota-gedung | Uji ujung ke ujung: kota, gedung, lantai, penghuni, tamu, aktivitas hidup, laptop dan HP | Tidak dijalankan ulang: tanpa perubahan produk hasilnya sama (gaps_found 19/26, 5 isu produk, rincian di kegagalan pertama dan docs/bukti/qa-kota-gedung/). Menunggu item fase Perbaikan, diverifikasi di qa-ulang. |
 | qa-tunggu-kendali | Uji ujung ke ujung: jawab izin/keputusan/desain, notifikasi, mulai-antre-hentikan run, satu lokasi data | Tidak dijalankan ulang tanpa perbaikan produk: 20 lulus 7 gagal, 6 isu. Rincian docs/bukti/qa-tunggu-kendali/ (ringkasan.md). Diverifikasi di qa-ulang. |
+| qa-energi-detail | Uji ujung ke ujung: meter energi, laporan fase, detail gedung, angka sama dengan sumbernya | Tidak dijalankan ulang sendiri: menunggu item fase Perbaikan, diverifikasi di qa-ulang. Kegagalan pertama: gaps_found: 8 lulus (1 diagnosis), 10 gagal, 0 flaky. 8 isu produk: (1) sesi desktop tidak mengisi tabel items, meter tanpa data dan kerja ulang 0% (src/desktop.ts, src/conductor/backlog-flow.ts:448, src/harness/index.ts:653); (2) fase tanpa pemanggilan hilang dari laporan (src/energy/report.ts:63); (3) durasi/rata-rata/token disembunyikan saat status tanpa data (client/src/app/hooks/useEnergy.ts); (4) paralel tidak dibulatkan (useEnergy.ts); (5) durasi dipotong, backlog.js membulatkan (client/src/app/lib/format.ts:12, baru dari baca kode); (6) per lantai hanya fase terboros (src/energy/report.ts:70-81); (7) pembanding bawaan run sebelumnya kosong (src/energy/report.ts); (8) pemanggilan agent tanpa item/model/token/alat (src/contract/city.ts:57, src/city/detail.ts:49-52, client/src/app/hooks/useDetail.ts; menambah field kontrak API). Bukti docs/bukti/qa-energi-detail/bukti.json, spec tests/e2e/energi-detail.spec.ts. Verifikasi di qa-ulang. |
 
 ## Selesai
 

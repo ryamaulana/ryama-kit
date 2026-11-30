@@ -2320,7 +2320,7 @@
       "lastFailure": "Tidak dijalankan ulang tanpa perbaikan produk: 20 lulus 7 gagal, 6 isu. Rincian docs/bukti/qa-tunggu-kendali/ (ringkasan.md). Diverifikasi di qa-ulang."
     },
     {
-      "status": "todo",
+      "status": "failed",
       "needs": [
         "fe-kota",
         "fe-gedung",
@@ -2352,9 +2352,9 @@
       ],
       "done": "Spec Playwright membuktikan F5 (meter hemat/normal/boros pada ambang bawaan dan yang diubah di Pengaturan, tanpa backlog tanpa status, total token gedung = semua sesi, laporan sama dengan `backlog.js laporan`) dan F8 (angka detail sama dengan backlog.json/laporan/transkrip fixture, 375 tanpa geser horizontal).",
       "verify": "npm --prefix tests exec playwright test energi-detail.spec.ts --reporter=line",
-      "attempts": 1,
-      "startedAt": "2026-11-30T19:44:46.997Z",
-      "lastFailure": "gaps_found: 8 lulus (1 diagnosis), 10 gagal, 0 flaky. 8 isu produk: (1) sesi desktop tidak mengisi tabel items, meter tanpa data dan kerja ulang 0% (src/desktop.ts, src/conductor/backlog-flow.ts:448, src/harness/index.ts:653); (2) fase tanpa pemanggilan hilang dari laporan (src/energy/report.ts:63); (3) durasi/rata-rata/token disembunyikan saat status tanpa data (client/src/app/hooks/useEnergy.ts); (4) paralel tidak dibulatkan (useEnergy.ts); (5) durasi dipotong, backlog.js membulatkan (client/src/app/lib/format.ts:12, baru dari baca kode); (6) per lantai hanya fase terboros (src/energy/report.ts:70-81); (7) pembanding bawaan run sebelumnya kosong (src/energy/report.ts); (8) pemanggilan agent tanpa item/model/token/alat (src/contract/city.ts:57, src/city/detail.ts:49-52, client/src/app/hooks/useDetail.ts; menambah field kontrak API). Bukti docs/bukti/qa-energi-detail/bukti.json, spec tests/e2e/energi-detail.spec.ts. Verifikasi di qa-ulang."
+      "attempts": 2,
+      "startedAt": "2026-11-30T20:41:55.971Z",
+      "lastFailure": "Tidak dijalankan ulang sendiri: menunggu item fase Perbaikan, diverifikasi di qa-ulang. Kegagalan pertama: gaps_found: 8 lulus (1 diagnosis), 10 gagal, 0 flaky. 8 isu produk: (1) sesi desktop tidak mengisi tabel items, meter tanpa data dan kerja ulang 0% (src/desktop.ts, src/conductor/backlog-flow.ts:448, src/harness/index.ts:653); (2) fase tanpa pemanggilan hilang dari laporan (src/energy/report.ts:63); (3) durasi/rata-rata/token disembunyikan saat status tanpa data (client/src/app/hooks/useEnergy.ts); (4) paralel tidak dibulatkan (useEnergy.ts); (5) durasi dipotong, backlog.js membulatkan (client/src/app/lib/format.ts:12, baru dari baca kode); (6) per lantai hanya fase terboros (src/energy/report.ts:70-81); (7) pembanding bawaan run sebelumnya kosong (src/energy/report.ts); (8) pemanggilan agent tanpa item/model/token/alat (src/contract/city.ts:57, src/city/detail.ts:49-52, client/src/app/hooks/useDetail.ts; menambah field kontrak API). Bukti docs/bukti/qa-energi-detail/bukti.json, spec tests/e2e/energi-detail.spec.ts. Verifikasi di qa-ulang."
     },
     {
       "status": "done",
@@ -3119,7 +3119,7 @@
       "title": "Pilihan selalu setujui dimatikan karena aturannya tidak bisa dibatalkan",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "running",
       "needs": [
         "be-pembersihan-rute-lama"
       ],
@@ -3147,14 +3147,16 @@
         "test/waiting-daftar.test.ts"
       ],
       "fixOf": "be-pembersihan-rute-lama",
-      "verify": "npm run typecheck && node --import tsx --test test/rules.test.ts test/waiting-jawab.test.ts test/waiting-daftar.test.ts"
+      "verify": "npm run typecheck && node --import tsx --test test/rules.test.ts test/waiting-jawab.test.ts test/waiting-daftar.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-30T20:42:35.322Z"
     },
     {
       "id": "be-tes-tahanan-goyah",
       "title": "Tes batas permintaan izin yang kadang gagal dibuat stabil agar hasil uji bisa dipercaya",
       "type": "be",
       "agent": "be",
-      "status": "todo",
+      "status": "running",
       "needs": [
         "be-keamanan-hook"
       ],
@@ -3175,10 +3177,12 @@
         "src/desktop.ts"
       ],
       "fixOf": "be-keamanan-hook",
-      "verify": "npm run typecheck && node --import tsx --test test/desktop-guard.test.ts"
+      "verify": "npm run typecheck && node --import tsx --test test/desktop-guard.test.ts",
+      "attempts": 1,
+      "startedAt": "2026-11-30T20:42:35.434Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F10"
@@ -3207,7 +3211,9 @@
       ],
       "verify": "npm run typecheck && node --import tsx --test test/security-proksi.test.ts test/security-akses.test.ts test/security.test.ts test/security-hook.test.ts test/security-low.test.ts",
       "done": "Permintaan berheader proksi (X-Forwarded-For atau X-Forwarded-Host atau Forwarded atau Tailscale-User-*) wajib login terdaftar apa pun Host-nya; daftar kosong = ditolak; akses langsung laptop sendiri dan hook claude tetap jalan; reproduksi di ringkasan sec menghasilkan 403. Tes baru test/security-proksi.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
-      "notes": "Asumsi perilaku tailscale serve pada tailnet nyata belum teruji; jangan membuka tailscale serve sebelum item ini selesai."
+      "notes": "Asumsi perilaku tailscale serve pada tailnet nyata belum teruji; jangan membuka tailscale serve sebelum item ini selesai.",
+      "attempts": 1,
+      "startedAt": "2026-11-30T20:42:35.379Z"
     },
     {
       "status": "todo",
@@ -3436,9 +3442,10 @@
         "test/energy-meter-backlog.test.ts",
         "test/energy-meter.test.ts",
         "test/city-ringkas.test.ts",
-        "test/city-detail.test.ts"
+        "test/city-detail.test.ts",
+        "test/energy-laporan.test.ts"
       ],
-      "verify": "npm run typecheck && node --import tsx --test test/energy-meter-backlog.test.ts test/energy-meter.test.ts test/city-ringkas.test.ts test/city-detail.test.ts",
+      "verify": "npm run typecheck && node --import tsx --test test/energy-meter-backlog.test.ts test/energy-meter.test.ts test/city-ringkas.test.ts test/city-detail.test.ts test/energy-laporan.test.ts",
       "done": "Jumlah item selesai dan kerja ulang run berasal dari docs/backlog.json proyek yang dicocokkan dengan itemKey aktivitas run (sesi terminal dan Mulai baru) tanpa tabel items diisi tangan; tanpa backlog tetap tanpa data; Kota dan Gedung dan Detail memberi status yang sama. Tes baru test/energy-meter-backlog.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
     },
     {
@@ -3472,10 +3479,11 @@
         "client/src/app/hooks/useEnergy.ts",
         "test/energy-laporan-lengkap.test.ts",
         "test/energy-laporan.test.ts",
-        "test/contract-kota-energi.test.ts"
+        "test/contract-kota-energi.test.ts",
+        "test/client-detail-energi.test.ts"
       ],
-      "verify": "npm run typecheck && node --import tsx --test test/energy-laporan-lengkap.test.ts test/energy-laporan.test.ts test/contract-kota-energi.test.ts",
-      "done": "Status dan cache per item fase memakai sumber yang sama dengan meter; fase tanpa pemanggilan tetap tampil; lantai dikirim untuk setiap fase (kontrak diubah; di klien hanya pemetaan lantai); tanpa compare dipakai run sebelumnya. Tes baru test/energy-laporan-lengkap.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+      "verify": "npm run typecheck && node --import tsx --test test/energy-laporan-lengkap.test.ts test/energy-laporan.test.ts test/contract-kota-energi.test.ts test/client-detail-energi.test.ts",
+      "done": "Status dan cache per item fase memakai sumber yang sama dengan meter; fase tanpa pemanggilan tetap tampil; lantai dikirim untuk setiap fase (kontrak diubah; di klien hanya pemetaan lantai); tanpa compare dipakai run sebelumnya. Tes baru test/energy-laporan-lengkap.test.ts gagal sebelum perbaikan dan lulus sesudahnya. Fixture floors di test/client-detail-energi.test.ts mengikuti bentuk baru; asersi pemetaan lantai (keLaporanProps) di tes itu diperiksa ulang, mencakup lantai lebih dari satu fase, tanpa dilonggarkan."
     },
     {
       "status": "todo",
@@ -3508,10 +3516,11 @@
         "src/city/detail.ts",
         "test/detail-pemanggilan.test.ts",
         "test/city-detail.test.ts",
-        "test/contract-kota-energi.test.ts"
+        "test/contract-kota-energi.test.ts",
+        "test/client-detail-energi.test.ts"
       ],
-      "verify": "npm run typecheck && node --import tsx --test test/detail-pemanggilan.test.ts test/city-detail.test.ts test/contract-kota-energi.test.ts",
-      "done": "Invocation memuat item (null = tanpa item) dan model dan token dan jumlah alat dan status (bekerja atau selesai atau gagal) sama dengan arsip; urutan gagal dulu dipertahankan; kolom internal (transcriptPath) tidak keluar. Tes baru test/detail-pemanggilan.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+      "verify": "npm run typecheck && node --import tsx --test test/detail-pemanggilan.test.ts test/city-detail.test.ts test/contract-kota-energi.test.ts test/client-detail-energi.test.ts",
+      "done": "Invocation memuat item (null = tanpa item) dan model dan token dan jumlah alat dan status (bekerja atau selesai atau gagal) sama dengan arsip; urutan gagal dulu dipertahankan; kolom internal (transcriptPath) tidak keluar. Tes baru test/detail-pemanggilan.test.ts gagal sebelum perbaikan dan lulus sesudahnya. Fixture pemanggilan di test/client-detail-energi.test.ts (skema Invocation strict) memuat field baru tanpa melonggarkan asersi."
     },
     {
       "status": "todo",
@@ -3552,9 +3561,10 @@
         "test/commands-saran.test.ts",
         "test/commands.test.ts",
         "test/teams.test.ts",
-        "test/city-gedung.test.ts"
+        "test/city-gedung.test.ts",
+        "test/contract-tunggu-kendali.test.ts"
       ],
-      "verify": "npm run typecheck && node --import tsx --test test/commands-saran.test.ts test/commands.test.ts test/teams.test.ts test/city-gedung.test.ts",
+      "verify": "npm run typecheck && node --import tsx --test test/commands-saran.test.ts test/commands.test.ts test/teams.test.ts test/city-gedung.test.ts test/perakitan.test.ts test/rute-pensiun.test.ts test/contract-tunggu-kendali.test.ts",
       "done": "Draf Lanjut backlog mengganti juga {batchSize} dengan ukuran batch efektif gedung (dites dengan template asli team.json; tidak ada isian kurung kurawal tersisa). Respons /api/commands lolos skema CommandSuggestion yang dipakai klien dan perintah terminal tetap ditolak; folder tim bawaan menemukan perintah pada tata letak plugin terpasang cache/<plugin>/<versi> (/fullstack-dev:run muncul). Tes baru test/commands-saran.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
     },
     {
@@ -3590,7 +3600,8 @@
     {
       "status": "todo",
       "needs": [
-        "be-izin-tampil-utuh"
+        "be-izin-tampil-utuh",
+        "be-notifikasi-tautan"
       ],
       "criteria": [
         "F6"
@@ -3626,7 +3637,7 @@
         "test/client-butuh-kamu.test.ts"
       ],
       "verify": "npm run typecheck && node --import tsx --test test/client-jawab-lengkap.test.ts test/client-butuh-kamu.test.ts && npm run build",
-      "done": "Semua pertanyaan tampil dan Kirim aktif bila semua terisi; multiSelect mengirim semua pilihan; semua PNG gerbang desain bisa dilihat; item desain hanya punya satu pilihan Setuju/Ubah; perintah izin panjang tampil utuh dan bisa digulir. Berlaku di Butuh kamu dan Gedung dan Detail. Tes baru test/client-jawab-lengkap.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+      "done": "Semua pertanyaan tampil dan Kirim aktif bila semua terisi; multiSelect mengirim semua pilihan; semua PNG gerbang desain bisa dilihat; item desain hanya punya satu pilihan Setuju/Ubah; perintah izin panjang tampil utuh dan bisa digulir. Berlaku di Butuh kamu dan Gedung dan Detail. Tiap kartu di Butuh kamu punya anchor ber-id item menunggu; membuka /tunggu#<id> (tautan notifikasi) menggulir ke item itu setelah daftar selesai dimuat, dan id yang tidak ada tidak menimbulkan galat. Tes baru test/client-jawab-lengkap.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
     },
     {
       "status": "todo",
@@ -3658,10 +3669,13 @@
         "client/src/ui/screens/Gedung/KanvasRuangan.tsx",
         "client/src/ui/screens/Gedung/gedung.css",
         "test/render-ruangan-susunan.test.ts",
-        "test/render-ruangan.test.ts"
+        "test/render-ruangan.test.ts",
+        "client/src/app/hooks/useBuilding.ts",
+        "client/src/app/containers/GedungContainer.tsx",
+        "test/client-gedung.test.ts"
       ],
-      "verify": "npm run typecheck && node --import tsx --test test/render-ruangan-susunan.test.ts test/render-ruangan.test.ts && npm run build",
-      "done": "Susunan ruangan sama dengan hi-fi Gedung (urutan gambar perabot benar); bendera meja menampilkan jumlah hal menunggu (bukan jumlah item lantai); screenshot 1440 dan 375 dari aplikasi jalan sebagai bukti. Tes baru test/render-ruangan-susunan.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+      "verify": "npm run typecheck && node --import tsx --test test/render-ruangan-susunan.test.ts test/render-ruangan.test.ts test/client-gedung.test.ts && npm run build",
+      "done": "Susunan ruangan sama dengan hi-fi Gedung (urutan gambar perabot benar); bendera meja menampilkan jumlah hal menunggu (bukan jumlah item lantai); kontrak Floor tidak memuat angka ini, jadi sumbernya item GET /api/waiting gedung itu yang disaring per floor sama dengan agent lantai (lobi = orkestrator, kedaluwarsa tidak dihitung) dan disambungkan dari useBuilding.ts (keRuang) lewat GedungContainer.tsx ke renderer, dengan tes untuk sambungan ini; screenshot 1440 dan 375 dari aplikasi jalan sebagai bukti. Tes baru test/render-ruangan-susunan.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
     },
     {
       "status": "todo",
@@ -3794,7 +3808,7 @@
       "finishedAt": "2026-11-30T20:16:59.047Z"
     }
   ],
-  "updatedAt": "2026-11-30T20:17:05.821Z",
+  "updatedAt": "2026-11-30T20:42:35.435Z",
   "milestones": [
     {
       "id": "fondasi",
