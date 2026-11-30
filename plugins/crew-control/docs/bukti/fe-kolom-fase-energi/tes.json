@@ -1,0 +1,1 @@
+{ "passed": 2, "failed": 0, "skipped": 0, "command": "npx tsc --noEmit -p client && node --import tsx --test test/client-laporan-fase.test.ts", "files": ["test/client-laporan-fase.test.ts"] }

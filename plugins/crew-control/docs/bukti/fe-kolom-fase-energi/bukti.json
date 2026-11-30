@@ -1,0 +1,5 @@
+{ "item": "fe-kolom-fase-energi", "entries": [
+  { "kind": "image", "path": "docs/bukti/fe-kolom-fase-energi/laporan-1440.png", "caption": "Tabel per fase di 1440 px dari komponen asli dengan data uji (render statis), nilai kosong tampil —." },
+  { "kind": "image", "path": "docs/bukti/fe-kolom-fase-energi/laporan-375.png", "caption": "Tabel per fase di 375 px dari komponen asli dengan data uji (render statis), tanpa geser mendatar." },
+  { "kind": "tests", "path": "docs/bukti/fe-kolom-fase-energi/tes.json", "caption": "Tipe client lolos dan 2 tes kolom tabel per fase lulus." }
+]}
