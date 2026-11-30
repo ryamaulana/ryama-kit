@@ -1,0 +1,4 @@
+{ "item": "be-perbaiki-live-gedung", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-perbaiki-live-gedung/alur.mmd", "caption": "Alur penentuan id gedung pada kabar langsung." },
+  { "kind": "tests", "path": "docs/bukti/be-perbaiki-live-gedung/tes.json", "caption": "Tes kabar langsung lulus 6 dari 6, setelah 3 di antaranya gagal pada kode lama." }
+]}

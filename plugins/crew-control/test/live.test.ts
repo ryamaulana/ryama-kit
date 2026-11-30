@@ -14,6 +14,8 @@ const run = (id: string, project: string, status: Run['status'] = 'running'): Ru
   id, project, projectName: 'x', prompt: 'x', model: null, origin: 'desktop', status, reason: null, lastLog: null,
   sessionId: null, pending: 0, tokens: null, startedAt: '2026-11-28T12:00:00Z', endedAt: null, durationMs: null,
 });
+// Path proyek sengaja beda dari id gedung. Id = 12 heks sha1 path, dihitung di luar kode (printf %s <path> | sha1sum).
+const A = '/kerja/toko-a', A_ID = 'dd0d1e978b5a', B = '/kerja/toko-b', B_ID = 'd86d0b01cd4c';
 const setup = async (o: { heartbeatMs?: number } = {}) => {
   const store = new Store(':memory:');
   const app = Fastify();
@@ -37,7 +39,7 @@ test('hello lebih dulu, lalu satu changed untuk banyak event dalam 250 ms', asyn
   const c = await connect();
   assert.equal(c.res.headers['content-type'], 'text/event-stream; charset=utf-8');
   await wait(50);
-  store.saveRun(run('r1', 'b1')); store.saveRun(run('r2', 'b2')); store.saveRun(run('r3', 'b1'));
+  store.saveRun(run('r1', A)); store.saveRun(run('r2', B)); store.saveRun(run('r3', A));
   await wait(100);
   assert.equal(events(c.text()).length, 1, 'belum ada changed sebelum jendela habis');
   await wait(350);
@@ -45,7 +47,7 @@ test('hello lebih dulu, lalu satu changed untuk banyak event dalam 250 ms', asyn
   assert.deepEqual(evs[0], { type: 'hello', serverStartedAt: '2026-11-28T00:00:00Z' });
   assert.equal(evs.length, 2);
   const ch = evs[1] as Extract<LiveEvent, { type: 'changed' }>;
-  assert.deepEqual([...ch.buildingIds].sort(), ['b1', 'b2']);
+  assert.deepEqual([...ch.buildingIds].sort(), [B_ID, A_ID]);
   assert.equal(ch.city, true);
   assert.equal(ch.waiting, true);
   c.close(); await app.close();
@@ -53,12 +55,22 @@ test('hello lebih dulu, lalu satu changed untuk banyak event dalam 250 ms', asyn
 
 test('event tool saja: gedung berubah, kota dan menunggu tidak', async () => {
   const { store, app, connect, events } = await setup();
-  store.saveRun(run('r1', 'b1'));
+  store.saveRun(run('r1', A));
   const c = await connect(); await wait(400);
   store.addTool('r1', { agent: 'be', tool: 'Read' } as never);
   await wait(450);
   const ch = events(c.text()).find((e) => e.type === 'changed');
-  assert.deepEqual(ch, { type: 'changed', buildingIds: ['b1'], waiting: false, city: false });
+  assert.deepEqual(ch, { type: 'changed', buildingIds: [A_ID], waiting: false, city: false });
+  c.close(); await app.close();
+});
+
+test('projectId pada meta run menang atas id turunan path', async () => {
+  const { store, app, connect, events } = await setup();
+  const c = await connect(); await wait(50);
+  store.saveRun(run('r1', A), { projectId: 'gedung-meta' });
+  await wait(450);
+  const ch = events(c.text()).find((e) => e.type === 'changed');
+  assert.deepEqual(ch?.type === 'changed' && ch.buildingIds, ['gedung-meta']);
   c.close(); await app.close();
 });
 
@@ -83,6 +95,6 @@ test('aliran ke-11 dari klien sama ditolak 429; setelah satu putus bisa lagi', a
 test('klien putus: pelanggan dilepas, server bisa tutup bersih', async () => {
   const { store, app, connect } = await setup();
   const c = await connect(); c.close(); await wait(100);
-  store.saveRun(run('r1', 'b1')); await wait(350);
+  store.saveRun(run('r1', A)); await wait(350);
   await app.close();
 });

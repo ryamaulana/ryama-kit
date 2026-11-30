@@ -1,5 +1,6 @@
 // Satu aliran kabar global: event Store digabung per jendela (250 ms) jadi satu LiveEvent 'changed'.
 import type { LiveEvent } from './contract/live.js';
+import { projectId } from './projects.js';
 import type { Store } from './store/index.js';
 
 export const COALESCE_MS = 250;
@@ -16,8 +17,11 @@ export function createLiveHub(store: Store, o: { windowMs?: number } = {}) {
   };
   const off = store.subscribeAll((e) => {
     if (!subs.size) return;
-    const project = store.getRun(e.runId)?.project;
-    if (project) ids.add(project);
+    const run = store.getRun(e.runId);
+    if (run) {
+      const pid = store.runMeta(run.id)?.projectId; // tanpa project_id, Store mengembalikan path
+      ids.add(pid && pid !== run.project ? pid : projectId(run.project)); // id rute /api/buildings/:id
+    }
     if (e.type === 'message' || e.type === 'run' || e.type === 'status') waiting = true; // item menunggu lahir dari pesan dan perubahan status run
     if (e.type !== 'message' && e.type !== 'tool') city = true;
     timer ??= setTimeout(flush, o.windowMs ?? COALESCE_MS);
