@@ -1,0 +1,50 @@
+{
+ "item": "qa-kota-gedung",
+ "entries": [
+  {
+   "kind": "tests",
+   "path": "docs/bukti/qa-kota-gedung/tes.json",
+   "caption": "E2E kota dan gedung: 19 lulus, 7 gagal (bug F3, F4 item, F10 peta kecil)."
+  },
+  {
+   "kind": "chart",
+   "path": "docs/bukti/qa-kota-gedung/kinerja.json",
+   "caption": "Kota 20+ gedung headless: fps saat digeser dan gambar kanvas berhenti saat tab tersembunyi (ditiru)."
+  },
+  {
+   "kind": "image",
+   "path": "docs/bukti/qa-kota-gedung/petak11-tak-terlihat-1440.png",
+   "caption": "Bug: sesudah tanda peta kecil diklik, gedung petak ke-11 tetap di luar layar."
+  },
+  {
+   "kind": "image",
+   "path": "docs/screenshots/qa-kota-gedung-kota-1440.png",
+   "caption": "Kota 1440 px dengan gedung menunggu di tengah."
+  },
+  {
+   "kind": "image",
+   "path": "docs/screenshots/qa-kota-gedung-kota-375.png",
+   "caption": "Kota di HP 375 px, gedung butuh perhatian di atas."
+  },
+  {
+   "kind": "image",
+   "path": "docs/screenshots/qa-kota-gedung-gedung-1440.png",
+   "caption": "Gedung 1440 px, tiga lantai bekerja dengan id item."
+  },
+  {
+   "kind": "image",
+   "path": "docs/screenshots/qa-kota-gedung-lift-375.png",
+   "caption": "Lift 13 lantai di 375 px tanpa geser horizontal."
+  },
+  {
+   "kind": "image",
+   "path": "docs/screenshots/qa-kota-gedung-lobi-1440.png",
+   "caption": "Gedung lobi 1440 px dengan izin menunggu."
+  },
+  {
+   "kind": "image",
+   "path": "docs/screenshots/qa-kota-gedung-lobi-375.png",
+   "caption": "Gedung lobi 375 px dengan izin menunggu."
+  }
+ ]
+}

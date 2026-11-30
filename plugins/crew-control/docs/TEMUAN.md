@@ -181,3 +181,8 @@
 - 2026-11-30 | peta-kode concerns | Ketuk notifikasi membuka /tunggu#id tetapi klien tidak membaca hash (dari pembacaan kode, belum diuji) | sedang
 - 2026-11-30 | peta-kode concerns | "Tes terkirim" tampil walau server menolak (dari pembacaan kode, belum diuji) | sedang
 - 2026-11-30 | peta-kode concerns | Hanya questions[0] yang bisa dijawab (dari pembacaan kode, belum diuji) | sedang
+- 2026-11-30 | qa-kota-gedung | Angka bendera ruangan tampil 0 saat 1 hal menunggu (client/src/render/room.ts menulis floor.items.length) | sedang
+- 2026-11-30 | qa-kota-gedung | src/live.ts mengirim path, bukan id gedung, di buildingIds; ditutupi polling 2,5 dtk | rendah
+- 2026-11-30 | qa-kota-gedung | cleanup di tests/e2e/helpers.ts memakai GET /api/runs yang dipensiunkan (sudah diganti, belum dijalankan) | rendah
+- 2026-11-30 | qa-kota-gedung | tests/test-results/ dan test-results/ terlacak git | rendah
+- 2026-11-30 | qa-kota-gedung | Perintah verifikasi e2e di paket qa salah bentuk (npm --prefix tests exec dari akar tidak memuat config) | rendah

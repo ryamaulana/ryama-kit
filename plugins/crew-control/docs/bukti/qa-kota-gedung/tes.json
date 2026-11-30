@@ -1,0 +1,10 @@
+{
+ "passed": 19,
+ "failed": 7,
+ "skipped": 0,
+ "command": "cd tests && npx playwright test kota-gedung.spec.ts --reporter=line",
+ "files": [
+  "tests/e2e/kota-gedung.spec.ts",
+  "tests/e2e/helpers.ts"
+ ]
+}
