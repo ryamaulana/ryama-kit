@@ -3403,7 +3403,7 @@
       "done": "createSkills terpasang di createApp untuk sesi terminal dan dashboard (termasuk agentFileOf untuk agent plugin); ledger menulis penghuni dan kunjungan lewat Store; tes dari hook sampai GET gedung memuat penghuni; tamu tampil di lantai pemanggil atau lobi lalu pergi saat selesai. Tes baru test/skills-server.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F4"
@@ -3428,7 +3428,9 @@
         "test/pencatatan-gedung.test.ts"
       ],
       "verify": "npm run typecheck && node --import tsx --test test/item-worktree-langsung.test.ts test/pencatatan-gedung.test.ts",
-      "done": "Alat pertama yang menyentuh .wt/<id>/ sudah mengisi itemKey aktivitas dan mengirim perubahan live sebelum SubagentStop. Tes baru test/item-worktree-langsung.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+      "done": "Alat pertama yang menyentuh .wt/<id>/ sudah mengisi itemKey aktivitas dan mengirim perubahan live sebelum SubagentStop. Tes baru test/item-worktree-langsung.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
+      "attempts": 1,
+      "startedAt": "2026-11-30T21:29:26.174Z"
     },
     {
       "status": "done",
@@ -3858,7 +3860,7 @@
       "finishedAt": "2026-11-30T21:19:37.941Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "cp-celah-izin-lanjutan",
         "be-akses-lewat-proksi",
@@ -3904,10 +3906,12 @@
       ],
       "verify": "npm run typecheck && node --import tsx --test test/security.test.ts test/security-proksi.test.ts test/security-akses.test.ts test/security-hook.test.ts test/security-low.test.ts test/server.test.ts test/policy.test.ts test/policy-git-opsi.test.ts",
       "done": "Celah 2: git reset dengan --hard di posisi mana pun (git reset -q --hard, --quiet --hard HEAD~1, HEAD~1 --hard, -C . reset -q --hard) menghasilkan ask berisiko lewat decide(); reset tanpa --hard dan --hard milik perintah lain di rantai tidak ikut tertandai. Celah 1: bawaan, akses lewat Tailscale ditutup walau CREW_TAILSCALE_USERS terisi, termasuk jalur penerus tanpa tanda apa pun (bila server tidak bisa membedakannya dari laptop sendiri, penutupan dan batasnya dijelaskan di README, termasuk jangan menjalankan tailscale serve); pembukaan hanya lewat saklar eksplisit untuk uji jaringan asli bersama pemilik; pemakaian di laptop sendiri tetap jalan. README memuat langkah uji jaringan asli dan tidak lagi menyebut daftar kosong berarti semua anggota tailnet boleh. Tes baru gagal sebelum perbaikan dan lulus sesudahnya; asersi keamanan lama tidak dilonggarkan.",
-      "notes": "Ukuran l disengaja: dua celah keamanan kecil digabung demi rem melar (batas 20%). Uji di jaringan Tailscale asli butuh bantuan pemilik, bukan bagian done item ini dan tidak menahan qa-ulang; akses Tailscale tetap ditutup sampai uji itu dilakukan dan lulus (keputusan cp-celah-izin-lanjutan)."
+      "notes": "Ukuran l disengaja: dua celah keamanan kecil digabung demi rem melar (batas 20%). Uji di jaringan Tailscale asli butuh bantuan pemilik, bukan bagian done item ini dan tidak menahan qa-ulang; akses Tailscale tetap ditutup sampai uji itu dilakukan dan lulus (keputusan cp-celah-izin-lanjutan).",
+      "attempts": 1,
+      "startedAt": "2026-11-30T21:29:25.830Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "cp-celah-izin-lanjutan",
         "be-izin-tampil-utuh"
@@ -3936,10 +3940,12 @@
         "test/waiting-daftar.test.ts"
       ],
       "verify": "npm run typecheck && node --import tsx --test test/izin-utuh.test.ts test/waiting-daftar.test.ts",
-      "done": "Celah 4: ringkasan izin untuk Write, Edit, MultiEdit, NotebookEdit memuat path dan seluruh isi yang ditulis atau teks lama dan baru; alat MCP dan alat lain di luar shell memuat semua argumen; teks tetap satu string (kontrak tidak berubah), dipisah per baris dan berlabel; batas dan tanda TERPOTONG tetap berlaku; perintah shell tampil seperti sebelumnya. Berlaku untuk jalur Harness dan aplikasi desktop. Tes baru di test/izin-utuh.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+      "done": "Celah 4: ringkasan izin untuk Write, Edit, MultiEdit, NotebookEdit memuat path dan seluruh isi yang ditulis atau teks lama dan baru; alat MCP dan alat lain di luar shell memuat semua argumen; teks tetap satu string (kontrak tidak berubah), dipisah per baris dan berlabel; batas dan tanda TERPOTONG tetap berlaku; perintah shell tampil seperti sebelumnya. Berlaku untuk jalur Harness dan aplikasi desktop. Tes baru di test/izin-utuh.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
+      "attempts": 1,
+      "startedAt": "2026-11-30T21:29:26.001Z"
     }
   ],
-  "updatedAt": "2026-11-30T21:28:41.402Z",
+  "updatedAt": "2026-11-30T21:29:26.179Z",
   "milestones": [
     {
       "id": "fondasi",

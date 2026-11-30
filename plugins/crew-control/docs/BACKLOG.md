@@ -2,17 +2,22 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 79/97 selesai** · berjalan 0 · siap 11 · menunggu 4 · gagal 3
+**Progres: 79/97 selesai** · berjalan 3 · siap 8 · menunggu 4 · gagal 3
+
+## Berjalan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
+| be-item-agent-langsung | be | Nomor item agent tampil selagi agent masih bekerja | be | high/s |
+| be-pengaman-lanjutan | be | Perintah git pembuang perubahan selalu ditanyakan dan akses lewat Tailscale ditutup sampai teruji di jaringan asli | be (opus) | urgent/l |
+| be-izin-isi-lengkap | be | Kartu izin memuat isi yang akan ditulis, diubah, atau dikirim sebelum disetujui | be | urgent/s |
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| be-pengaman-lanjutan | be | Perintah git pembuang perubahan selalu ditanyakan dan akses lewat Tailscale ditutup sampai teruji di jaringan asli | be (opus) | urgent/l |
-| be-izin-isi-lengkap | be | Kartu izin memuat isi yang akan ditulis, diubah, atau dikirim sebelum disetujui | be | urgent/s |
 | be-hentikan-sesi-terminal | be | Tombol Hentikan benar-benar menghentikan sesi yang berjalan di terminal; antrean run berjalan lagi setelah server dimulai ulang | be | high/m |
 | be-skill-penghuni-tamu | be | Penghuni tetap dan tamu skill muncul di gedung pada pemakaian nyata | be | high/m |
-| be-item-agent-langsung | be | Nomor item agent tampil selagi agent masih bekerja | be | high/s |
 | be-laporan-energi-benar | be | Laporan energi memuat semua fase beserta lantainya dan pembanding run sebelumnya | be (opus) | high/m |
 | be-pemanggilan-lengkap | be | Data tiap pemanggilan di Detail gedung memuat item dan model dan token dan alat serta status gagal | be | high/m |
 | be-saran-perintah | be | Saran perintah saat mengetik garis miring muncul lagi termasuk dari plugin yang terpasang; tombol Lanjut backlog mengisi perintah yang lengkap | be | high/m |
