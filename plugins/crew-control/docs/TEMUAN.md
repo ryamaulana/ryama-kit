@@ -229,3 +229,10 @@
 - 2026-12-01 | cp-celah-izin-lanjutan | celah 1-2 jadi be-pengaman-lanjutan, celah 4 be-izin-isi-lengkap, celah 3 digabung ke fe-jawab-butuh-kamu; uji Tailscale di jaringan asli (butuh pemilik) belum dilakukan dan belum jadi item, akses tetap ditutup sampai lulus | sedang (keamanan)
 - 2026-11-30 | be-e2e-folder-aman | 6 tes e2e energi-detail gagal pada isi laporan fase dan pemanggilan agent (F5-2a..d, F5-3, F8-1b); baseline belum dijalankan | sedang
 - 2026-11-30 | be-e2e-folder-aman | berkas di tests/test-results terlacak git sehingga terhapus setiap run Playwright | rendah
+- 2026-11-30 | be-pengaman-lanjutan | docs/ARCHITECTURE.md bagian 9 belum menyebut Tailscale tertutup bawaan dan saklar CREW_TAILSCALE_OPEN | rendah
+- 2026-11-30 | be-pengaman-lanjutan | pesan galat main.ts untuk 0.0.0.0 masih menyarankan IP Tailscale sebagai CREW_HOST | rendah
+- 2026-11-30 | be-pengaman-lanjutan | isAllowedTailscaleUser dengan daftar kosong masih true untuk peer non-loopback; dijaga saklar dan exposureError | rendah
+- 2026-11-30 | be-izin-isi-lengkap | .butuh__kode (client/src/ui/styles/parts-khusus.css:53) tanpa white-space: pre-wrap, baris berlabel menyatu sehingga perlindungan label palsu tidak terlihat | tinggi
+- 2026-11-30 | be-izin-isi-lengkap | kartu izin tanpa batas tinggi/gulir; makin terasa karena isi berkas tampil utuh | sedang
+- 2026-11-30 | be-izin-isi-lengkap | alat non-shell berargumen command saja dikenali sebagai shell; kirim nama alat ke permissionSummary | rendah
+- 2026-11-30 | be-item-agent-langsung | itemOf di src/transcripts.ts bisa menghasilkan 'paket' bila prompt tanpa ITEM menyebut .wt/paket/ dan menimpa id benar saat SubagentStop | rendah

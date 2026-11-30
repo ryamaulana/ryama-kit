@@ -35,8 +35,10 @@ export interface AppOptions {
   defaultBatchSize?: number; // default 5
   allowedHosts?: string[];
   allowedOrigins?: string[];
-  /** CREW_TAILSCALE_USERS: login Tailscale yang boleh lewat Host *.ts.net. Kosong = tanpa cek. */
+  /** CREW_TAILSCALE_USERS: login Tailscale yang boleh lewat Host *.ts.net (hanya berlaku bila tailscaleOpen). */
   tailscaleUsers?: string[];
+  /** CREW_TAILSCALE_OPEN=1: buka jalur Tailscale (hanya uji jaringan asli bersama pemilik). Bawaan tertutup: hanya laptop sendiri. */
+  tailscaleOpen?: boolean;
   /** Hasil build Vite (web/dist), dilayani di akar. Tanpa ini, hanya API yang dilayani. */
   distDir?: string;
   /** Akar transkrip Claude Code untuk token sesi desktop; default ~/.claude/projects. */
@@ -102,7 +104,7 @@ export function createApp(o: AppOptions): FastifyInstance {
     }
   });
 
-  installNetworkSecurity(app, { tailscaleUsers: o.tailscaleUsers }); // pengguna Tailscale, batas laju, CSP
+  installNetworkSecurity(app, { tailscaleUsers: o.tailscaleUsers, tailscaleOpen: o.tailscaleOpen }); // pengguna Tailscale, batas laju, CSP
 
   app.setErrorHandler((e: any, _req, reply) => {
     if (e instanceof HarnessError) return err(reply, e.status, e.code, e.message, e.details);

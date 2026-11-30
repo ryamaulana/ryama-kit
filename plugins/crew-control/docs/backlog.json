@@ -3403,7 +3403,7 @@
       "done": "createSkills terpasang di createApp untuk sesi terminal dan dashboard (termasuk agentFileOf untuk agent plugin); ledger menulis penghuni dan kunjungan lewat Store; tes dari hook sampai GET gedung memuat penghuni; tamu tampil di lantai pemanggil atau lobi lalu pergi saat selesai. Tes baru test/skills-server.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [],
       "criteria": [
         "F4"
@@ -3430,7 +3430,9 @@
       "verify": "npm run typecheck && node --import tsx --test test/item-worktree-langsung.test.ts test/pencatatan-gedung.test.ts",
       "done": "Alat pertama yang menyentuh .wt/<id>/ sudah mengisi itemKey aktivitas dan mengirim perubahan live sebelum SubagentStop. Tes baru test/item-worktree-langsung.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
       "attempts": 1,
-      "startedAt": "2026-11-30T21:29:26.174Z"
+      "startedAt": "2026-11-30T21:29:26.174Z",
+      "evidence": "Self-check LULUS: typecheck exit 0, 12 tes lulus 0 gagal (salinan terisolasi), desktop.test 15/15; 5 tes merah sebelum perbaikan; docs/bukti/be-item-agent-langsung/bukti.json",
+      "finishedAt": "2026-11-30T21:34:54.271Z"
     },
     {
       "status": "done",
@@ -3860,7 +3862,7 @@
       "finishedAt": "2026-11-30T21:19:37.941Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "cp-celah-izin-lanjutan",
         "be-akses-lewat-proksi",
@@ -3908,10 +3910,12 @@
       "done": "Celah 2: git reset dengan --hard di posisi mana pun (git reset -q --hard, --quiet --hard HEAD~1, HEAD~1 --hard, -C . reset -q --hard) menghasilkan ask berisiko lewat decide(); reset tanpa --hard dan --hard milik perintah lain di rantai tidak ikut tertandai. Celah 1: bawaan, akses lewat Tailscale ditutup walau CREW_TAILSCALE_USERS terisi, termasuk jalur penerus tanpa tanda apa pun (bila server tidak bisa membedakannya dari laptop sendiri, penutupan dan batasnya dijelaskan di README, termasuk jangan menjalankan tailscale serve); pembukaan hanya lewat saklar eksplisit untuk uji jaringan asli bersama pemilik; pemakaian di laptop sendiri tetap jalan. README memuat langkah uji jaringan asli dan tidak lagi menyebut daftar kosong berarti semua anggota tailnet boleh. Tes baru gagal sebelum perbaikan dan lulus sesudahnya; asersi keamanan lama tidak dilonggarkan.",
       "notes": "Ukuran l disengaja: dua celah keamanan kecil digabung demi rem melar (batas 20%). Uji di jaringan Tailscale asli butuh bantuan pemilik, bukan bagian done item ini dan tidak menahan qa-ulang; akses Tailscale tetap ditutup sampai uji itu dilakukan dan lulus (keputusan cp-celah-izin-lanjutan).",
       "attempts": 1,
-      "startedAt": "2026-11-30T21:29:25.830Z"
+      "startedAt": "2026-11-30T21:29:25.830Z",
+      "evidence": "Self-check LULUS: typecheck + 8 berkas tes 135 lulus 0 gagal; 7 tes merah sebelum perbaikan; docs/bukti/be-pengaman-lanjutan/bukti.json",
+      "finishedAt": "2026-11-30T21:34:54.271Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [
         "cp-celah-izin-lanjutan",
         "be-izin-tampil-utuh"
@@ -3942,10 +3946,12 @@
       "verify": "npm run typecheck && node --import tsx --test test/izin-utuh.test.ts test/waiting-daftar.test.ts",
       "done": "Celah 4: ringkasan izin untuk Write, Edit, MultiEdit, NotebookEdit memuat path dan seluruh isi yang ditulis atau teks lama dan baru; alat MCP dan alat lain di luar shell memuat semua argumen; teks tetap satu string (kontrak tidak berubah), dipisah per baris dan berlabel; batas dan tanda TERPOTONG tetap berlaku; perintah shell tampil seperti sebelumnya. Berlaku untuk jalur Harness dan aplikasi desktop. Tes baru di test/izin-utuh.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
       "attempts": 1,
-      "startedAt": "2026-11-30T21:29:26.001Z"
+      "startedAt": "2026-11-30T21:29:26.001Z",
+      "evidence": "Self-check LULUS: typecheck + izin-utuh + waiting-daftar 31 lulus 0 gagal; sebelum perbaikan 19 dari 26 gagal; docs/bukti/be-izin-isi-lengkap/bukti.json",
+      "finishedAt": "2026-11-30T21:34:54.271Z"
     }
   ],
-  "updatedAt": "2026-11-30T21:29:26.179Z",
+  "updatedAt": "2026-11-30T21:34:54.273Z",
   "milestones": [
     {
       "id": "fondasi",

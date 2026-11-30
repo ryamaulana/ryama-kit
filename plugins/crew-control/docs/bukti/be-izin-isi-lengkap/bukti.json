@@ -1,0 +1,4 @@
+{ "item": "be-izin-isi-lengkap", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-izin-isi-lengkap/alur.mmd", "caption": "Alur penyusunan teks kartu izin untuk jalur Harness dan aplikasi desktop" },
+  { "kind": "tests", "path": "docs/bukti/be-izin-isi-lengkap/tes.json", "caption": "Typecheck dan 31 tes izin serta daftar tunggu lulus setelah perbaikan" }
+]}

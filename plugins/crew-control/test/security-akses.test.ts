@@ -42,8 +42,8 @@ test('tailnet: *.ts.net dan Host non-loopback lain ditolak bila CREW_TAILSCALE_U
   assert.equal(post.statusCode, 403);
 });
 
-test('tailnet: dengan CREW_TAILSCALE_USERS hanya login terdaftar lewat tailscale serve yang diterima', async (t) => {
-  const s = setup({ tailscaleUsers: [OWNER] }); t.after(s.close);
+test('tailnet: dengan CREW_TAILSCALE_USERS dan saklar terbuka hanya login terdaftar lewat tailscale serve yang diterima', async (t) => {
+  const s = setup({ tailscaleUsers: [OWNER], tailscaleOpen: true }); t.after(s.close);
   const get = (headers: H, remoteAddress = '127.0.0.1') => s.app.inject({ method: 'GET', url: '/api/health', headers, remoteAddress });
   assert.equal((await get({ host: TS, 'tailscale-user-login': OWNER })).statusCode, 200);
   assert.equal((await get({ host: TS, 'tailscale-user-login': 'tamu@example.com' })).statusCode, 403);
@@ -105,6 +105,42 @@ test('createRateLimiter membersihkan kunci tak aktif', () => {
 test('bind 0.0.0.0 / :: / kosong ditolak walau daftar login diisi', () => {
   for (const h of ['0.0.0.0', '::', '[::]', '0:0:0:0:0:0:0:0', '']) assert.match(exposureError(h, [OWNER]) ?? '', /0\.0\.0\.0|semua antarmuka/, JSON.stringify(h));
   assert.equal(exposureError('127.0.0.1', []), null);
-  assert.equal(exposureError('100.64.0.5', [OWNER]), null);
-  assert.match(exposureError('100.64.0.5', []) ?? '', /CREW_TAILSCALE_USERS/);
+  assert.equal(exposureError('100.64.0.5', [OWNER], true), null);
+  assert.match(exposureError('100.64.0.5', [], true) ?? '', /CREW_TAILSCALE_USERS/);
+});
+
+// Celah 1 (cp-celah-izin-lanjutan): akses Tailscale ditutup bawaan walau daftar login terisi; dibuka hanya lewat saklar eksplisit.
+test('tailnet ditutup bawaan walau CREW_TAILSCALE_USERS terisi, termasuk penerus tanpa tanda; laptop sendiri tetap jalan', async (t) => {
+  const s = setup({ tailscaleUsers: [OWNER] }); t.after(s.close);
+  const get = (headers: H, remoteAddress = '127.0.0.1') => s.app.inject({ method: 'GET', url: '/api/health', headers, remoteAddress });
+  for (const [headers, peer] of <[H, string][]>[
+    [{ host: TS, 'tailscale-user-login': OWNER }, '127.0.0.1'], // tailscale serve dengan login terdaftar
+    [{ host: TS, 'tailscale-user-login': OWNER, 'x-forwarded-for': '100.101.102.103' }, '127.0.0.1'],
+    [{ host: 'localhost:4780', 'tailscale-user-login': OWNER }, '127.0.0.1'], // penerus yang menulis ulang Host
+    [{ host: TS }, '127.0.0.1'], // penerus tanpa header apa pun, Host ts.net
+    [{ host: '127.0.0.1:4780' }, '100.101.102.103'], // peer tailnet langsung dengan Host palsu
+    [{ host: '100.101.102.103:4780', 'tailscale-user-login': OWNER }, '100.101.102.103'],
+  ]) {
+    const r = await get(headers, peer);
+    assert.equal(r.statusCode, 403, `${peer} ${JSON.stringify(headers)}`);
+    assert.match(r.json().error.code, /^forbidden_/, JSON.stringify(headers));
+  }
+  for (const host of ['localhost:4780', '127.0.0.1:4780', '[::1]:4780']) assert.equal((await get({ host }, host.startsWith('[') ? '::1' : '127.0.0.1')).statusCode, 200, host);
+});
+
+test('saklar tailscaleOpen membuka jalur tailscale serve hanya untuk login terdaftar', async (t) => {
+  const s = setup({ tailscaleUsers: [OWNER], tailscaleOpen: true }); t.after(s.close);
+  const get = (headers: H, remoteAddress = '127.0.0.1') => s.app.inject({ method: 'GET', url: '/api/health', headers, remoteAddress });
+  assert.equal((await get({ host: TS, 'tailscale-user-login': OWNER })).statusCode, 200);
+  assert.equal((await get({ host: TS, 'tailscale-user-login': 'tamu@example.com' })).statusCode, 403);
+  assert.equal((await get({ host: TS })).statusCode, 403);
+  const closedNoList = setup({ tailscaleOpen: true }); t.after(closedNoList.close); // saklar tanpa daftar tidak membuka apa pun
+  assert.equal((await closedNoList.app.inject({ method: 'GET', url: '/api/health', headers: { host: TS, 'tailscale-user-login': OWNER }, remoteAddress: '127.0.0.1' })).statusCode, 403);
+});
+
+test('exposureError: bind non-loopback ditolak bawaan walau daftar terisi; hanya saklar + daftar yang lolos', () => {
+  assert.match(exposureError('100.64.0.5', [OWNER]) ?? '', /CREW_TAILSCALE_OPEN/);
+  assert.match(exposureError('100.64.0.5', [], true) ?? '', /CREW_TAILSCALE_USERS/);
+  assert.equal(exposureError('100.64.0.5', [OWNER], true), null);
+  assert.equal(exposureError('127.0.0.1', []), null);
 });

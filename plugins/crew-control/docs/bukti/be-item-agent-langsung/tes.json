@@ -1,0 +1,1 @@
+{ "passed": 12, "failed": 0, "command": "node --import tsx --test test/item-worktree-langsung.test.ts test/pencatatan-gedung.test.ts", "files": ["test/item-worktree-langsung.test.ts", "test/pencatatan-gedung.test.ts"] }

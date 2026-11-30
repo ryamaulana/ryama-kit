@@ -1,0 +1,8 @@
+flowchart TD
+  A[SubagentStart: itemKey dari ITEM di prompt, atau kosong] --> B[PreToolUse alat milik agent]
+  B --> C{itemKey masih kosong?}
+  C -- ya --> D[Cari .wt/id/ di file_path, notebook_path, path, command; paket dilewati]
+  C -- tidak --> E[saveActivity]
+  D --> E
+  E --> F[Perubahan live activity, agent masih bekerja]
+  F --> G[SubagentStop: ITEM dari transkrip menang, selain itu nilai yang sudah ada]

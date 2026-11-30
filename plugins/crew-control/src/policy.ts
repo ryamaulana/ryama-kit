@@ -30,7 +30,8 @@ const DESTRUCTIVE: [RegExp, string][] = [
   [/\bRemove-Item\b[^\n]*(-Recurse|-Force)/i, 'hapus massal'],
   [/\b(del|erase|rmdir|rd)\b[^\n]*\/s\b/i, 'hapus massal'],
   [new RegExp(`${GIT}push\\b`, 'i'), 'git push'],
-  [new RegExp(`${GIT}(reset\\s+--hard|clean\\b)`, 'i'), 'membuang perubahan git'],
+  // --hard di posisi mana pun dalam argumen reset (reset -q --hard, reset HEAD~1 --hard); tidak menyeberang ke perintah lain di rantai.
+  [new RegExp(`${GIT}(reset\\b[^;&|\\n\\r\`]*?\\s--hard\\b|clean\\b)`, 'i'), 'membuang perubahan git'],
   [/\b(npm|pnpm|yarn)\s+(i|install|add)\b[^\n]*(\s-g\b|--global)/i, 'instal global'],
   [/\b(winget|choco|scoop)\s+(install|upgrade|uninstall)\b/i, 'instal global'],
   [/\bpip\d?\s+install\b[^\n]*--user/i, 'instal global'],

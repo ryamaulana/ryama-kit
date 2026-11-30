@@ -70,7 +70,7 @@ test('keamanan: peer, Host, Origin, Content-Type', async (t) => {
   const hdr = { host: 'localhost:4780' };
   const get = (o: object) => s.app.inject({ method: 'GET', url: '/api/health', ...o });
   assert.equal((await get({ headers: hdr })).statusCode, 200);
-  assert.equal((await get({ headers: hdr, remoteAddress: '100.101.102.103' })).statusCode, 200); // Tailscale
+  assert.equal((await get({ headers: hdr, remoteAddress: '100.101.102.103' })).statusCode, 403); // peer Tailscale: ditutup bawaan (cp-celah-izin-lanjutan)
   assert.equal((await get({ headers: { host: 'laptop.tail1234.ts.net' }, remoteAddress: '100.101.102.103' })).statusCode, 403); // tanpa CREW_TAILSCALE_USERS
   for (const remoteAddress of ['8.8.8.8', '192.168.1.20', '100.128.0.1', '10.0.0.5']) {
     const r = await get({ headers: hdr, remoteAddress });

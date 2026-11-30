@@ -1,0 +1,4 @@
+{ "item": "be-item-agent-langsung", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-item-agent-langsung/alur.mmd", "caption": "Alur pengisian nomor item selagi agent masih bekerja" },
+  { "kind": "tests", "path": "docs/bukti/be-item-agent-langsung/tes.json", "caption": "Tes item worktree dan pencatatan gedung lulus" }
+]}

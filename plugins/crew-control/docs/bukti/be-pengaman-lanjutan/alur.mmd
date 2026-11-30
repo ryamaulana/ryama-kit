@@ -1,0 +1,11 @@
+flowchart TD
+  R[Permintaan masuk] --> S{CREW_TAILSCALE_OPEN=1?}
+  S -- tidak, bawaan --> L{peer loopback DAN Host localhost DAN tanpa header proksi?}
+  L -- ya --> OK[Laptop sendiri: lanjut ke rute]
+  L -- tidak --> X[403 forbidden_host: ditutup sampai uji jaringan asli]
+  S -- ya, hanya uji bersama pemilik --> U{peer loopback DAN Tailscale-User-Login terdaftar?}
+  U -- ya --> OK
+  U -- tidak --> Y[403 forbidden_user / forbidden_host]
+  P[Perintah shell ke decide] --> G{git ... reset ... --hard dalam perintah yang sama?}
+  G -- ya --> A[ask berisiko, rule null: tidak bisa Selalu setujui]
+  G -- tidak / --hard milik perintah lain di rantai --> N[aturan A3 biasa]

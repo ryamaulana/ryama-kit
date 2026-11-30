@@ -105,11 +105,16 @@ export function createRateLimiter(max = 60, windowMs = 60_000, now: () => number
 const MAX_STREAMS = 10;
 
 /** Dipasang setelah lapisan peer/Host/Origin di server.ts. Hook claude (/hook/, loopback + token) tidak dibatasi laju. */
-export function installNetworkSecurity(app: FastifyInstance, o: { tailscaleUsers?: string[] } = {}) {
+export function installNetworkSecurity(app: FastifyInstance, o: { tailscaleUsers?: string[]; tailscaleOpen?: boolean } = {}) {
   const allow = createRateLimiter();
   const streams = new Map<string, number>(); // SSE terbuka per klien (L1)
   const deny = (reply: FastifyReply, status: number, code: string, message: string) => reply.code(status).send({ error: { code, message } });
   app.addHook('onRequest', async (req, reply) => {
+    // Bawaan tertutup (cp-celah-izin-lanjutan): sampai diuji di tailnet asli, hanya laptop sendiri (peer + Host loopback, tanpa header proksi).
+    // Batas: penerus lokal yang menulis Host loopback tanpa header apa pun tidak bisa dibedakan; README melarang tailscale serve.
+    if (!o.tailscaleOpen && (!isLoopback(req.socket.remoteAddress) || !isLoopbackHostHeader(req.headers.host) || isProxied(req.headers))) {
+      return deny(reply, 403, 'forbidden_host', 'Akses dari luar laptop ditutup sampai diuji di jaringan asli (lihat README).');
+    }
     // Tanpa daftar login, hanya laptop sendiri: *.ts.net (tailscale serve memproksi siapa pun di tailnet) dan Host lain ditolak.
     if (!o.tailscaleUsers?.length && !isLoopbackHostHeader(req.headers.host)) {
       return deny(reply, 403, 'forbidden_host', 'Akses dari luar laptop butuh CREW_TAILSCALE_USERS.');
@@ -141,11 +146,13 @@ export function installNetworkSecurity(app: FastifyInstance, o: { tailscaleUsers
 }
 
 /** Pesan galat bila host terbuka (bukan loopback) tanpa daftar pengguna Tailscale; null bila aman. Dipakai main.ts saat start. */
-export function exposureError(host: string, users: string[]): string | null {
+export function exposureError(host: string, users: string[], open = false): string | null {
   const h = host.trim().toLowerCase().replace(/^\[|\]$/g, '');
   if (h === '' || h === '0.0.0.0' || (net.isIPv6(h) && /^[0:]+$/.test(h))) {
     return `CREW_HOST=${host} membuka server di semua antarmuka (0.0.0.0 / ::). Pakai 127.0.0.1 dengan "tailscale serve".`;
   }
-  if (h === 'localhost' || isLoopback(h) || users.length) return null;
+  if (h === 'localhost' || isLoopback(h)) return null;
+  if (!open) return `CREW_HOST=${host} membuka server di luar localhost, padahal akses Tailscale ditutup sampai diuji di jaringan asli. Pakai 127.0.0.1, atau CREW_TAILSCALE_OPEN=1 hanya saat uji bersama pemilik.`;
+  if (users.length) return null;
   return `CREW_HOST=${host} membuka server di luar localhost tetapi CREW_TAILSCALE_USERS kosong. Isi daftar login Tailscale, atau pakai 127.0.0.1 dengan "tailscale serve".`;
 }

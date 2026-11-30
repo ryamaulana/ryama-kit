@@ -53,3 +53,36 @@ test('opsi git berulang yang panjang tidak membuat pencocokan macet', () => {
   assert.deepEqual(decide('Bash', { command }, dir), { action: 'allow' });
   assert.ok(performance.now() - start < 1000);
 });
+
+// Celah 2 (cp-celah-izin-lanjutan): --hard di posisi mana pun setelah reset, dalam perintah git yang sama.
+const RESET_HARD = [
+  'git reset -q --hard',
+  'git reset --quiet --hard HEAD~1',
+  'git reset HEAD~1 --hard',
+  'git -C . reset -q --hard',
+  'git reset --hard',
+  'npm test && git reset -q --hard',
+];
+for (const command of RESET_HARD) {
+  test(`reset --hard di posisi mana pun ditanyakan berisiko: ${command}`, () => {
+    for (const tool of ['Bash', 'PowerShell']) {
+      assert.deepEqual(decide(tool, { command }, dir, [{ tool, pattern: null }]), {
+        action: 'ask', why: 'Perintah berisiko: membuang perubahan git', rule: null,
+      });
+    }
+  });
+}
+
+const RESET_AMAN = [
+  'git reset -q HEAD~1',
+  'git reset --soft HEAD~1',
+  'git reset HEAD file.txt',
+  'git reset -q && npx tool --hard',
+  'git reset HEAD~1; node build.js --hard',
+  'git reset | tool --hard',
+];
+for (const command of RESET_AMAN) {
+  test(`reset tanpa --hard miliknya tetap otomatis: ${command}`, () => {
+    assert.deepEqual(decide('Bash', { command }, dir), { action: 'allow' });
+  });
+}

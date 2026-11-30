@@ -19,8 +19,12 @@ import type { StopRegistry } from './conductor/stop.js';
 const isTeamAgent = (t: string) => t.startsWith('fullstack-dev:') || t === 'ui-designer-kit:ui-designer';
 
 // Agent paralel bekerja di worktree `.wt/<id>/`: id item bisa dibaca dari path file yang disentuh bila prompt tidak memuat "ITEM <id>".
-const wtItem = (files: readonly string[] | undefined): string | null => {
-  for (const f of files ?? []) { const m = /[\\/]\.wt[\\/]([a-z0-9][a-z0-9-]*)[\\/]/.exec(f); if (m) return m[1]; }
+// `.wt/paket/` berisi paket kerja semua item, bukan worktree.
+const wtItem = (texts: readonly unknown[]): string | null => {
+  for (const t of texts) {
+    if (typeof t !== 'string') continue;
+    for (const m of t.matchAll(/[\\/]\.wt[\\/]([a-z0-9][a-z0-9-]*)(?=[\\/])/g)) if (m[1] !== 'paket') return m[1]!;
+  }
   return null;
 };
 
@@ -258,7 +262,9 @@ export class DesktopSessions {
     store.addTool(s.runId, ev);
     if (act && !post) {
       act.toolCount++;
-      const f = isObj(b.tool_input) ? b.tool_input.file_path ?? b.tool_input.notebook_path : undefined;
+      const input: Record<string, unknown> = isObj(b.tool_input) ? b.tool_input : {};
+      const f = input.file_path ?? input.notebook_path;
+      act.itemKey ??= wtItem([f, input.path, input.command]);
       if (FILE_TOOLS.has(name) && typeof f === 'string' && !act.files.includes(f)) act.files.push(f);
       store.saveActivity(act);
     }

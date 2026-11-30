@@ -54,24 +54,26 @@ Lalu mulai ulang sesi Claude Code (aplikasi desktop atau terminal) agar hook ter
 
 ## 4. Buka dari HP lewat Tailscale
 
+**Saat ini ditutup.** Akses lewat Tailscale ditolak secara bawaan, walau `CREW_TAILSCALE_USERS` terisi, sampai diuji di jaringan Tailscale asli bersama pemilik. Pemakaian di laptop sendiri (`http://localhost:4780`) tetap jalan.
+
+Batas penutupan: server menolak peer non-loopback, Host selain localhost, dan permintaan yang membawa header proksi (`X-Forwarded-*`, `Forwarded`, `Tailscale-User-*`). Penerus lokal yang meneruskan ke `127.0.0.1` dengan Host `localhost` tanpa header apa pun tidak bisa dibedakan dari laptop sendiri. Karena itu, selama akses ditutup, **jangan menjalankan `tailscale serve`** (atau proksi lain) ke port dashboard, dan jangan memakai `tailscale funnel`. Bila pernah dijalankan: `tailscale serve reset`.
+
+### Uji jaringan asli (bersama pemilik)
+
+Hanya untuk sesi uji; matikan lagi sesudahnya.
+
 1. Pasang Tailscale di laptop dan HP, masuk dengan akun yang sama.
-2. Batasi siapa yang boleh masuk: isi `CREW_TAILSCALE_USERS` di `.env` dengan login Tailscale pemilik (pisah koma bila lebih dari satu), lalu mulai ulang server. Kosong berarti semua anggota tailnet boleh. Bila daftar diisi, hanya akses lewat `tailscale serve` (langkah 3) yang diterima; membuka langsung `http://100.x.y.z:4780` dari perangkat tailnet ditolak, karena header login bisa dipalsukan di jalur itu (temuan M1). Jangan mengisi `CREW_HOST` dengan IP Tailscale sebagai pengganti `tailscale serve`.
-3. Bagikan server ke tailnet (tetap tanpa membuka ke internet umum):
-
-```
-tailscale serve --bg --https=443 http://127.0.0.1:4780
-```
-
-4. Di HP buka `https://<laptop>.<tailnet>.ts.net`, pilih Tambahkan ke layar utama, lalu tekan Aktifkan pemberitahuan.
-
-Untuk berhenti berbagi: `tailscale serve reset`. Jangan memakai `tailscale funnel` (itu membuka ke internet umum).
+2. Di `.env`: isi `CREW_TAILSCALE_USERS` dengan login Tailscale pemilik (pisah koma bila lebih dari satu; daftar kosong tetap menolak semua akses dari luar laptop), lalu `CREW_TAILSCALE_OPEN=1`. Biarkan `CREW_HOST=127.0.0.1`. Mulai ulang server; log menampilkan peringatan bahwa saklar terbuka.
+3. Bagikan server ke tailnet (tanpa membuka ke internet umum): `tailscale serve --bg --https=443 http://127.0.0.1:4780`.
+4. Di HP buka `https://<laptop>.<tailnet>.ts.net`. Harus terbuka untuk login terdaftar.
+5. Periksa penolakan: dari perangkat tailnet dengan login lain harus 403; membuka langsung `http://100.x.y.z:4780` harus gagal; `curl -H "Host: localhost" -H "X-Forwarded-For: 1.2.3.4" http://127.0.0.1:4780/api/health` di laptop harus 403. Catat juga header yang benar-benar dikirim `tailscale serve` (minimal `Tailscale-User-Login` dan Host `*.ts.net`).
+6. Selesai uji: kosongkan `CREW_TAILSCALE_OPEN`, jalankan `tailscale serve reset`, mulai ulang server. Akses tetap ditutup sampai hasil uji dinyatakan lulus dan bawaan diubah lewat item backlog.
 
 ## Risiko izin otomatis A3
 
 Izin otomatis A3 (policy) memakai pola sederhana dan TIDAK menahan semua bahaya. Terima risikonya hanya bila dipakai di laptop sendiri:
 
 - Path POSIX absolut tidak ditahan (mis. `cat /etc/passwd`); hanya path drive-letter dan `..` yang dideteksi.
-- `git -C . push` lolos, karena pola hanya cocok dengan `git push` tanpa opsi sebelum subcommand.
 - `node -e` dan `curl -d @file https://...` tidak ditahan.
 - Symlink di dalam proyek yang menunjuk ke luar tidak ditahan.
 

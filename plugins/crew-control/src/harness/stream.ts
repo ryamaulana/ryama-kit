@@ -22,10 +22,39 @@ function mainText(input: unknown): string {
 }
 export const summarize = (input: unknown) => clip(mainText(input), 300);
 
+// Pemanggil tidak mengirim nama alat: shell dikenali dari bentuk input. Satu argumen asing saja = tampilkan semuanya.
+const SHELL_KEYS = new Set(['command', 'description', 'timeout', 'run_in_background', 'dangerouslyDisableSandbox']);
+const PATH_KEYS = ['file_path', 'notebook_path']; // di depan, supaya tetap terlihat bila teks dipotong
+const MAX_DEPTH = 8;
+
+/** Satu argumen berlabel. Hanya label di kolom awal: nilai berbaris banyak diindentasi agar isinya tidak bisa menyamar jadi label. */
+function field(label: string, v: unknown, depth: number): string {
+  const nest = (lines: string[]) => `${label}:\n${lines.join('\n').replace(/^/gm, '  ')}`;
+  if (typeof v === 'string') {
+    const lines = v.split(/\r\n|[\r\n\u2028\u2029]/);
+    return lines.length > 1 ? `${label}:\n${lines.map((l) => '  ' + l).join('\n')}` : `${label}: ${v || '""'}`;
+  }
+  if (v && typeof v === 'object' && depth < MAX_DEPTH) {
+    const list = Array.isArray(v);
+    const entries = Object.entries(v);
+    if (entries.length) return nest(entries.map(([k, x]) => field(list ? `[${Number(k) + 1}]` : keyLabel(k), x, depth + 1)));
+  }
+  return `${label}: ${JSON.stringify(v)}`;
+}
+const keyLabel = (k: string) => (/^[\w.$-]+$/.test(k) ? k : JSON.stringify(k).replace(/[\u2028\u2029]/g, ' '));
+
+function permissionText(input: unknown): string {
+  if (!input || typeof input !== 'object' || Array.isArray(input) || !Object.keys(input).length) return JSON.stringify(input ?? {});
+  const i = input as Record<string, unknown>;
+  if (typeof i.command === 'string' && Object.keys(i).every((k) => SHELL_KEYS.has(k))) return i.command;
+  const keys = [...PATH_KEYS.filter((k) => k in i), ...Object.keys(i).filter((k) => !PATH_KEYS.includes(k))];
+  return keys.map((k) => field(keyLabel(k), i[k], 0)).join('\n');
+}
+
 /** Ringkasan kartu izin: yang disetujui pemilik harus terlihat utuh. Di atas batas: tanda di awal, lalu kepala + ekor. */
 const PERMISSION_MAX = 100_000;
 export function permissionSummary(input: unknown): string {
-  const s = mainText(input);
+  const s = permissionText(input);
   if (s.length <= PERMISSION_MAX) return s;
   const head = PERMISSION_MAX * 0.8, tail = PERMISSION_MAX - head, cut = s.length - PERMISSION_MAX;
   return `[TERPOTONG: teks asli ${s.length} karakter, ${cut} karakter di tengah tidak ditampilkan. Tolak bila ragu.]

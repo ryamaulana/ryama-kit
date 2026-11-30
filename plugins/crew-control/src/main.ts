@@ -29,6 +29,7 @@ const env = z.object({
   CREW_ALLOWED_HOSTS: z.string().optional(),
   CREW_ALLOWED_ORIGINS: z.string().optional(),
   CREW_TAILSCALE_USERS: z.string().optional(),
+  CREW_TAILSCALE_OPEN: z.enum(['', '0', '1']).optional(), // 1 = buka jalur Tailscale, hanya untuk uji jaringan asli
   CREW_VAPID_SUBJECT: z.string().default('mailto:admin@localhost.invalid'),
 }).parse(process.env);
 
@@ -37,7 +38,9 @@ if (env.CREW_HOST === '0.0.0.0' || env.CREW_HOST === '::') {
   process.exit(1);
 }
 
-const exposed = exposureError(env.CREW_HOST, list(env.CREW_TAILSCALE_USERS));
+const tailscaleOpen = env.CREW_TAILSCALE_OPEN === '1';
+if (tailscaleOpen) console.warn('CREW_TAILSCALE_OPEN=1: akses Tailscale dibuka untuk uji jaringan asli. Matikan lagi setelah uji.');
+const exposed = exposureError(env.CREW_HOST, list(env.CREW_TAILSCALE_USERS), tailscaleOpen);
 if (exposed) {
   console.error(exposed);
   process.exit(1);
@@ -62,7 +65,7 @@ const app = createApp({
   store, harness, workRoot: env.CREW_WORK_ROOT, maxRuns: env.CREW_MAX_RUNS, defaultModel: env.CREW_DEFAULT_MODEL,
   distDir: path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'client', 'dist'),
   teamDirs: list(env.CREW_TEAM_DIRS).length ? list(env.CREW_TEAM_DIRS) : [path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')],
-  allowedHosts: list(env.CREW_ALLOWED_HOSTS), allowedOrigins: list(env.CREW_ALLOWED_ORIGINS), tailscaleUsers: list(env.CREW_TAILSCALE_USERS),
+  allowedHosts: list(env.CREW_ALLOWED_HOSTS), allowedOrigins: list(env.CREW_ALLOWED_ORIGINS), tailscaleUsers: list(env.CREW_TAILSCALE_USERS), tailscaleOpen,
 });
 
 let stopBeat = () => {};

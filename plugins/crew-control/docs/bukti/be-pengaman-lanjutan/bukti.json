@@ -1,0 +1,4 @@
+{ "item": "be-pengaman-lanjutan", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-pengaman-lanjutan/alur.mmd", "caption": "Alur penutupan akses Tailscale bawaan dan deteksi git reset --hard di posisi mana pun." },
+  { "kind": "tests", "path": "docs/bukti/be-pengaman-lanjutan/tes.json", "caption": "Verifikasi otomatis paket lulus 135 dari 135 setelah typecheck." }
+]}

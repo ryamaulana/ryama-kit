@@ -1,0 +1,10 @@
+flowchart TD
+  D[Hook aplikasi desktop] --> P[permissionSummary input utuh]
+  H[Harness can_use_tool] --> P
+  P --> S{command berupa teks dan tidak ada argumen asing?}
+  S -- ya --> C[perintah apa adanya]
+  S -- tidak --> L[semua argumen berlabel, path di depan, isi berbaris banyak diindentasi]
+  C --> B{lebih dari 100000 karakter?}
+  L --> B
+  B -- tidak --> W[GET /api/waiting permission.summary]
+  B -- ya --> T[tanda TERPOTONG, kepala dan ekor] --> W

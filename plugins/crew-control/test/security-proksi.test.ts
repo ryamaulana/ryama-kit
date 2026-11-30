@@ -54,8 +54,8 @@ test('daftar login kosong: header proksi ditolak walau membawa login', async (t)
   assert.equal(r.statusCode, 403);
 });
 
-test('header proksi + login terdaftar dari loopback diterima; peer non-loopback tetap ditolak', async (t) => {
-  const s = setup({ tailscaleUsers: [OWNER] }); t.after(s.close);
+test('header proksi + login terdaftar dari loopback diterima (saklar terbuka); peer non-loopback tetap ditolak', async (t) => {
+  const s = setup({ tailscaleUsers: [OWNER], tailscaleOpen: true }); t.after(s.close);
   for (const host of HOSTS) {
     const h = { host, 'x-forwarded-for': '100.101.102.103', 'tailscale-user-login': 'Pemilik@Example.com' };
     assert.equal((await s.send('GET', '/api/config', h)).statusCode, 200, host);

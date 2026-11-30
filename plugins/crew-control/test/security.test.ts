@@ -23,7 +23,7 @@ function setup(extra: Partial<AppOptions> = {}) {
 const TS_HOST = 'laptop.tail1234.ts.net';
 
 test('CREW_TAILSCALE_USERS: Host *.ts.net wajib Tailscale-User-Login yang terdaftar (403 forbidden_user)', async (t) => {
-  const s = setup({ tailscaleUsers: ['pemilik@example.com'] }); t.after(s.close);
+  const s = setup({ tailscaleUsers: ['pemilik@example.com'], tailscaleOpen: true }); t.after(s.close);
   const get = (headers: Record<string, string>, remoteAddress = '127.0.0.1') =>
     s.app.inject({ method: 'GET', url: '/api/health', headers, remoteAddress });
   assert.equal((await get({ host: TS_HOST, 'tailscale-user-login': 'pemilik@example.com' })).statusCode, 200);
@@ -62,7 +62,8 @@ test('CSP bagian 10 pada respons berkas tampilan', async (t) => {
 });
 
 test('batas laju: 60 permintaan pengubah per menit per alamat, ke-61 -> 429 rate_limited', async (t) => {
-  const s = setup(); t.after(s.close);
+  const s = setup({ tailscaleOpen: true }); // peer tailnet perlu saklar terbuka untuk menguji jatah per alamat
+  t.after(s.close);
   const post = (remoteAddress: string, url = '/api/runs/x/stop') =>
     s.app.inject({ method: 'POST', url, payload: '{}', headers: { host: 'localhost:4780', 'content-type': 'application/json' }, remoteAddress });
   for (let i = 0; i < 60; i++) assert.equal((await post('127.0.0.1')).json().error.code, 'not_found', `ke-${i + 1}`);
@@ -115,7 +116,8 @@ test('isAllowedTailscaleUser (M1): Host IP Tailscale dan peer non-loopback tidak
 
 test('exposureError: loopback lolos, non-loopback tanpa daftar ditolak, dengan daftar lolos', () => {
   for (const h of ['127.0.0.1', 'localhost', '::1', '[::1]']) assert.equal(exposureError(h, []), null, h);
-  assert.match(exposureError('100.64.0.5', []) ?? '', /CREW_TAILSCALE_USERS kosong/);
-  assert.match(exposureError('192.168.1.5', []) ?? '', /CREW_TAILSCALE_USERS/);
-  assert.equal(exposureError('100.64.0.5', ['a@b.c']), null);
+  assert.match(exposureError('100.64.0.5', [], true) ?? '', /CREW_TAILSCALE_USERS kosong/);
+  assert.match(exposureError('192.168.1.5', [], true) ?? '', /CREW_TAILSCALE_USERS/);
+  assert.equal(exposureError('100.64.0.5', ['a@b.c'], true), null);
+  assert.match(exposureError('100.64.0.5', ['a@b.c']) ?? '', /CREW_TAILSCALE_OPEN/); // bawaan tertutup
 });
