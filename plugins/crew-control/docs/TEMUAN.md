@@ -154,3 +154,13 @@
 - 2026-11-30 | fe-kolom-fase-energi | routes.tsx masih placeholder untuk /gedung/:id/energi; LaporanEnergiContainer belum dipakai | tinggi
 - 2026-11-30 | fe-kolom-fase-energi | istilah tidak seragam: Porsi perbaikan vs Porsi kerja ulang (UX 6.4) | rendah
 - 2026-11-30 | fe-kolom-fase-energi | PhaseEnergy.orchestratorShare selalu null di v1, kolom Porsi orkestrator selalu kosong | sedang
+- 2026-11-30 | be-perbaiki-detail-run | review-api.test.ts 'fixes' selalu gagal di worktree karena memakai backlog.js dari HOME asli; gerbang di worktree bisa salah merah | sedang
+- 2026-11-30 | be-perbaiki-detail-run | payload event activity di tabel events dan bus internal masih memuat transcriptPath/agentType (saveActivity); lebih aman disaring di sumber | rendah
+- 2026-11-30 | be-perbaiki-live-gedung | selectRunMeta (store/archive.ts:27) COALESCE(project_id, project) sehingga projectId bisa berisi path | sedang
+- 2026-11-30 | be-perbaiki-live-gedung | buildingOf (waiting/list.ts:15) memberi path sebagai buildingId; filter run di city/summary, building, detail membuang run tanpa project_id | sedang
+- 2026-11-30 | be-perbaiki-live-gedung | useBuilding.ts masih interval 2,5 dtk dengan komentar shortcut | rendah
+- 2026-11-30 | fe-pasang-rute | KotaContainer KanvasKota tanpa ukuran: peta Kota kosong di 1440 (canvas 300x150 tak terlihat) dan 375 (0x0) | tinggi
+- 2026-11-30 | fe-pasang-rute | /gedung/:id/energi: tautan kembali menampilkan id, bukan nama gedung | sedang
+- 2026-11-30 | fe-pasang-rute | Gedung Kendali run: kolom Perintah menampilkan placeholder mentah {batchSize} | sedang
+- 2026-11-30 | fe-pasang-rute | /tunggu di 1440 hanya laci di latar kosong | rendah
+- 2026-11-30 | fe-pasang-rute | dua h1 di Gedung 375 dan Kota 1440 | rendah

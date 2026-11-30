@@ -2882,7 +2882,7 @@
       "title": "Halaman detail run dan agent tidak lagi galat, tes kembali hijau",
       "type": "be",
       "agent": "be",
-      "status": "running",
+      "status": "done",
       "needs": [],
       "criteria": [
         "F8"
@@ -2905,14 +2905,16 @@
       "fixOf": "be-transkrip-unhide",
       "verify": "node --import tsx --test test/run-detail-api.test.ts test/store.test.ts test/tim-data.test.ts test/pencatatan-gedung.test.ts test/desktop.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-30T12:53:14.778Z"
+      "startedAt": "2026-11-30T12:53:14.778Z",
+      "evidence": "Self-check LULUS: verify 41 lulus; npm test worktree 637 lulus 0 gagal 1 skip (HOME sementara); typecheck bersih; docs/bukti/be-perbaiki-detail-run",
+      "finishedAt": "2026-11-30T12:59:18.502Z"
     },
     {
       "id": "be-perbaiki-live-gedung",
       "title": "Layar Gedung, Detail, dan Energi ikut diperbarui langsung saat ada kegiatan",
       "type": "be",
       "agent": "be",
-      "status": "running",
+      "status": "done",
       "needs": [],
       "criteria": [
         "F2",
@@ -2938,14 +2940,16 @@
       "fixOf": "be-live",
       "verify": "node --import tsx --test test/live.test.ts",
       "attempts": 1,
-      "startedAt": "2026-11-30T12:53:14.830Z"
+      "startedAt": "2026-11-30T12:53:14.830Z",
+      "evidence": "Self-check LULUS: live.test.ts 6 lulus (3 gagal di kode lama); tsc bersih; docs/bukti/be-perbaiki-live-gedung; belum dicek di browser",
+      "finishedAt": "2026-11-30T12:59:18.502Z"
     },
     {
       "id": "fe-pasang-rute",
       "title": "Semua layar baru bisa dibuka dari aplikasi (Kota, Gedung, Detail, Laporan energi, Butuh kamu)",
       "type": "fe",
       "agent": "fe",
-      "status": "running",
+      "status": "done",
       "needs": [],
       "criteria": [
         "F1",
@@ -2971,10 +2975,12 @@
       "fixOf": "fe-fondasi-app",
       "verify": "node -e \"process.exit(require('fs').readFileSync('client/src/app/routes.tsx','utf8').includes('Menyusul')?1:0)\" && npx tsc --noEmit -p client && npx vite build client --logLevel error",
       "attempts": 1,
-      "startedAt": "2026-11-30T12:53:14.884Z"
+      "startedAt": "2026-11-30T12:53:14.884Z",
+      "evidence": "Self-check LULUS: verify exit 0; client tes 44 lulus; 10 screenshot di docs/bukti/fe-pasang-rute",
+      "finishedAt": "2026-11-30T12:59:18.502Z"
     }
   ],
-  "updatedAt": "2026-11-30T12:53:14.885Z",
+  "updatedAt": "2026-11-30T12:59:18.504Z",
   "milestones": [
     {
       "id": "fondasi",
