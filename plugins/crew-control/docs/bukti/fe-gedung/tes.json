@@ -1,0 +1,1 @@
+{ "passed": 9, "failed": 0, "skipped": 0, "command": "npx tsc --noEmit -p client && node --import tsx --test test/client-gedung.test.ts", "files": ["test/client-gedung.test.ts"] }

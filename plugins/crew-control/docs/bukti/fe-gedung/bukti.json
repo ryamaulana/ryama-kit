@@ -1,0 +1,6 @@
+{ "item": "fe-gedung", "entries": [
+  { "kind": "image", "path": "docs/bukti/fe-gedung/gedung-1440.png", "caption": "Gedung dari server dengan data uji di 1440 px, popover penghuni terbuka (rute dipasang sementara untuk pengambilan gambar)." },
+  { "kind": "image", "path": "docs/bukti/fe-gedung/gedung-375.png", "caption": "Gedung di 375 px dengan rincian penghuni di kartu, tanpa geser horizontal." },
+  { "kind": "image", "path": "docs/bukti/fe-gedung/gedung-lobi-1440.png", "caption": "Gedung lobi tanpa Lift di 1440 px." },
+  { "kind": "tests", "path": "docs/bukti/fe-gedung/tes.json", "caption": "Tes logika Gedung lulus 9 dari 9 dan typecheck klien bersih." }
+] }
