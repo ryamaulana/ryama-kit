@@ -1,0 +1,1 @@
+{ "passed": 13, "failed": 0, "command": "node --import tsx --test test/client-detail-pemanggilan.test.ts test/client-detail-energi.test.ts (12 lulus); cd tests && npx playwright test energi-detail.spec.ts -g F8-1b (1 lulus)", "files": ["test/client-detail-pemanggilan.test.ts", "test/client-detail-energi.test.ts", "tests/e2e/energi-detail.spec.ts"] }

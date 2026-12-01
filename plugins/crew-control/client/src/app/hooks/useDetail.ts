@@ -10,12 +10,13 @@ import { keItemLaci } from '../lib/jawab.js';
 export type QueryDetail = { run?: string; agent?: string; phase?: string };
 
 const dua = (n: number) => String(n).padStart(2, '0');
-/** "10.02" (jam lokal); '—' bila tak terbaca. */
+const KOSONG = 'tanpa data';
+/** "10.02" (jam lokal); "tanpa data" bila tak terbaca. */
 export function jamDari(iso: string | null): string {
   const d = new Date(iso ?? '');
-  return Number.isNaN(d.getTime()) ? '—' : `${dua(d.getHours())}.${dua(d.getMinutes())}`;
+  return Number.isNaN(d.getTime()) ? KOSONG : `${dua(d.getHours())}.${dua(d.getMinutes())}`;
 }
-const tanggalJam = (iso: string) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? '—' : `${dua(d.getDate())}/${dua(d.getMonth() + 1)} ${jamDari(iso)}`; };
+const tanggalJam = (iso: string) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? KOSONG : `${dua(d.getDate())}/${dua(d.getMonth() + 1)} ${jamDari(iso)}`; };
 const totalToken = (t: { input: number; output: number; cacheWrite: number } | null) => (t ? t.input + t.output + t.cacheWrite : 0); // sama dengan countTokens kontrak
 
 const AKHIR = ['stopped', 'failed', 'done', 'disconnected'];
@@ -28,9 +29,9 @@ export function keDetailProps(d: BuildingDetail, sekarang: number = Date.now()) 
   const fase = d.phases?.find((p) => p.done < p.total)?.name;
   const angka: AngkaRun = {
     tokenRun: formatToken(d.numbers.runTokens),
-    tokenSebelumnya: d.numbers.prevRunTokens == null ? undefined : formatToken(d.numbers.prevRunTokens),
+    tokenSebelumnya: d.numbers.prevRunTokens == null ? KOSONG : formatToken(d.numbers.prevRunTokens),
     itemSelesai: d.numbers.itemsDone, itemTotal: d.numbers.itemsTotal, fase,
-    durasi: d.numbers.durationMs == null ? '—' : formatUmur(d.numbers.durationMs),
+    durasi: d.numbers.durationMs == null ? KOSONG : formatUmur(d.numbers.durationMs),
     mulai: jamDari(d.run?.startedAt ?? null),
     kerjaUlang: d.numbers.reworkItems, tokenGedung: formatToken(d.numbers.buildingTokens),
   };
@@ -39,14 +40,14 @@ export function keDetailProps(d: BuildingDetail, sekarang: number = Date.now()) 
     return { id: i.id, jenis: i.jenis, sumber: i.sumber, waktu: i.waktu, judul: i.judul, perintah: i.perintah, opsi: i.opsi };
   });
   const backlog: FaseBacklog[] = (d.phases ?? []).map((p) => ({ id: p.id, nama: p.name, selesai: p.done, total: p.total }));
-  // Kontrak Invocation belum memuat model, token, alat, dan status gagal: ditampilkan "—" (lihat laporan item).
-  const panggilan: Panggilan[] = [...d.invocations].sort((a, b) => b.startedAt.localeCompare(a.startedAt)).map((v) => ({
-    id: v.id, agent: v.agent, item: v.skill ?? '—', model: '—', token: '—', alat: '—',
+  // Urutan dari server (gagal dulu, lalu terbaru) dipertahankan.
+  const panggilan: Panggilan[] = d.invocations.map((v) => ({
+    id: v.id, agent: v.agent, item: v.item ?? 'tanpa item', model: v.model ?? KOSONG, token: formatToken(totalToken(v.tokens)), alat: String(v.toolCount),
     durasi: formatUmur((v.endedAt ? Date.parse(v.endedAt) : sekarang) - Date.parse(v.startedAt)),
-    status: v.endedAt ? 'selesai' : 'bekerja',
+    status: v.status,
   }));
   const kejadian: Kejadian[] = d.events.map((e) => ({ jam: jamDari(e.at), teks: e.agent ? `${e.agent}: ${e.text}` : e.text }));
-  const sesi: SesiLain[] = d.otherSessions.map((s) => ({ id: s.id, nama: `Sesi ${s.id.slice(0, 4)}`, ket: `${tanggalJam(s.startedAt)} · ${s.status} · ${formatToken(totalToken(s.tokens))} token` }));
+  const sesi: SesiLain[] = d.otherSessions.map((s) => ({ id: s.id, nama: `Sesi ${s.id.slice(0, 4)}`, ket: `${tanggalJam(s.startedAt)} · ${s.status} · ${s.tokens ? `${formatToken(totalToken(s.tokens))} token` : `token ${KOSONG}`}` }));
   const kosong = d.backlogError === 'tidak_ada' && d.invocations.length === 0 && d.events.length === 0;
   return {
     keadaan: kosong ? ('kosong' as const) : ('siap' as const),

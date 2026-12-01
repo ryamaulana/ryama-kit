@@ -2,19 +2,13 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 92/97 selesai** · berjalan 0 · siap 1 · menunggu 1 · gagal 3
+**Progres: 93/97 selesai** · berjalan 0 · siap 1 · menunggu 0 · gagal 3
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| fe-detail-pemanggilan | fe | Tabel pemanggilan Detail gedung lengkap dan kegagalan agent terlihat | fe | high/s |
-
-## Menunggu dependensi
-
-| ID | Judul | Menunggu |
-|---|---|---|
-| qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | fe-detail-pemanggilan |
+| qa-ulang | qa | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | qa | high/m |
 
 ## Gagal (perlu keputusan)
 
@@ -116,6 +110,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | fe-ruangan-gedung | Ruangan di dalam gedung tergambar sesuai desain dan angka bendera meja benar | Self-check LULUS: typecheck dan build lulus; tes 24 lulus 0 gagal; docs/bukti/fe-ruangan-gedung/bukti.json |
 | fe-kota-kamera-peta | Semua gedung bisa dijangkau di Kota dan peta kecil berisi serta memindahkan pandangan | Self-check LULUS: typecheck bersih, 22/22 tes lulus, build berhasil; docs/bukti/fe-kota-kamera-peta/bukti.json |
 | fe-laporan-energi-angka | Angka Laporan energi tampil benar dan mudah dibaca | Self-check LULUS: typecheck 0, 18/18 tes, build 0; e2e F5-2/F5-3 5 lulus 1 gagal (F5-3 masih harap teks lama); docs/bukti/fe-laporan-energi-angka/bukti.json |
+| fe-detail-pemanggilan | Tabel pemanggilan Detail gedung lengkap dan kegagalan agent terlihat | Self-check LULUS: tes baru gagal 5/5 sebelum perbaikan; typecheck, 12/12 tes, build lulus; e2e F8-1b 1 lulus; docs/bukti/fe-detail-pemanggilan/bukti.json |
 | cp-selalu-izinkan | Pilihan Selalu izinkan tetap dimatikan | Keputusan pemilik: Tetap dimatikan; gerbang 1 tidak dibuka ulang; be-tutup-selalu-setujui tidak berubah (2026-12-01, lewat AskUserQuestion orkestrator) |
 | cp-celah-izin-lanjutan | Sisa celah persetujuan izin dan akses setelah perbaikan keamanan | Keputusan pemilik: Perbaiki keempatnya sebelum uji ulang; akses lewat Tailscale tetap ditutup sampai celah proksi dicoba di jaringan asli (butuh bantuan pemilik). |
 | be-pengaman-lanjutan | Perintah git pembuang perubahan selalu ditanyakan dan akses lewat Tailscale ditutup sampai teruji di jaringan asli | Self-check LULUS: typecheck + 8 berkas tes 135 lulus 0 gagal; 7 tes merah sebelum perbaikan; docs/bukti/be-pengaman-lanjutan/bukti.json |

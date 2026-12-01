@@ -260,3 +260,7 @@
 - 2026-12-01 | fe-kota-kamera-peta | tests/e2e/server.ts memakai DB dan folder tim tetap di TEMP; dua server e2e paralel saling menghapus | sedang
 - 2026-12-01 | fe-laporan-energi-angka | Detail gedung masih memakai id sebagai nama gedung (DetailGedungContainer.tsx, gedung: id) dan durasinya dipotong, bukan dibulatkan (useDetail.ts) | sedang
 - 2026-12-01 | fe-laporan-energi-angka | tests/e2e/energi-detail.spec.ts F5-3 masih mengharapkan 'patokan GSD —', perlu diubah ke 'patokan GSD tanpa data' di qa-ulang; docs/UX.md baris 154 dan 245 masih menulis '—' | sedang
+- 2026-12-01 | fe-detail-pemanggilan | Di 375 px kolom Alat tampil angka saja tanpa label di baris sendiri | sedang
+- 2026-12-01 | fe-detail-pemanggilan | Di 375 px 'tanpa data' di kartu angka terpecah dua baris huruf besar | rendah
+- 2026-12-01 | fe-detail-pemanggilan | kejadianTerakhir untuk baris gagal tidak ada di kontrak Invocation, rincian baris gagal tidak pernah tampil | rendah
+- 2026-12-01 | fe-detail-pemanggilan | Folder test-results/ dan tests/test-results/ tidak diabaikan git | rendah

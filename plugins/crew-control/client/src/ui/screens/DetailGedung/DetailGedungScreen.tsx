@@ -71,7 +71,7 @@ export function DetailGedungScreen({ keadaan = 'siap', gedung, runBerjalan = fal
   const memuat = keadaan === 'memuat';
   const kosong = keadaan === 'kosong';
   const tanpaBacklog = kosong || backlog.length === 0;
-  const item = tanpaBacklog ? '—' : `${angka.itemSelesai} / ${angka.itemTotal}`;
+  const item = tanpaBacklog ? 'tanpa data' : `${angka.itemSelesai} / ${angka.itemTotal}`;
   const tab = [{ id: 'kota', label: 'Gedung' }, { id: 'butuh', label: butuh.length > 0 ? `Butuh kamu · ${butuh.length}` : 'Butuh kamu' }, { id: 'pengaturan', label: 'Pengaturan' }];
 
   return (
@@ -110,10 +110,10 @@ export function DetailGedungScreen({ keadaan = 'siap', gedung, runBerjalan = fal
             <div className="dtl-pesan" role="alert"><p>Tidak bisa memuat {NAMA_BAGIAN.angka}.</p><Tombol onClick={() => onCobaLagi?.('angka')}>Coba lagi</Tombol></div>
           ) : memuat ? <Kerangka baris={5} /> : (
             <>
-              <PapanAngka label="Token run" nilai={angka.tokenRun} keterangan={angka.tokenSebelumnya ? `sebelumnya ${angka.tokenSebelumnya}` : 'sebelumnya: —'} />
+              <PapanAngka label="Token run" nilai={angka.tokenRun} keterangan={angka.tokenSebelumnya ? `sebelumnya ${angka.tokenSebelumnya}` : 'sebelumnya: tanpa data'} />
               <PapanAngka label="Item" nilai={item} keterangan={tanpaBacklog ? 'tanpa backlog' : angka.fase} />
               <PapanAngka label="Durasi run" nilai={angka.durasi} keterangan={`mulai ${angka.mulai}`} />
-              <PapanAngka label="Kerja ulang" nilai={tanpaBacklog ? '—' : `${angka.kerjaUlang} item`} keterangan="item perbaikan" />
+              <PapanAngka label="Kerja ulang" nilai={tanpaBacklog ? 'tanpa data' : `${angka.kerjaUlang} item`} keterangan="item perbaikan" />
               <PapanAngka label="Total token gedung" nilai={angka.tokenGedung} keterangan="semua sesi di folder ini" />
             </>
           )}

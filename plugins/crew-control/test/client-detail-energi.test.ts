@@ -27,7 +27,7 @@ test('detail: angka run, baseline, item, durasi, kerja ulang, total gedung', () 
   assert.equal(p.runBerjalan, true);
   assert.match(p.runs[0].label, /berjalan/);
   assert.doesNotMatch(p.runs[1].label, /berjalan/);
-  assert.deepEqual([p.angka.tokenRun, p.angka.tokenSebelumnya, p.angka.itemSelesai, p.angka.itemTotal], ['18,4 jt', undefined, 7, 12]);
+  assert.deepEqual([p.angka.tokenRun, p.angka.tokenSebelumnya, p.angka.itemSelesai, p.angka.itemTotal], ['18,4 jt', 'tanpa data', 7, 12]);
   assert.deepEqual([p.angka.fase, p.angka.durasi, p.angka.kerjaUlang, p.angka.tokenGedung], ['M3 Backend', '1 j 24 mnt', 2, '212 jt']);
   assert.equal(p.energi, 'boros');
   assert.deepEqual(p.backlog.map((b) => [b.nama, b.selesai, b.total]), [['M1', 8, 8], ['M3 Backend', 7, 12]]);
@@ -41,15 +41,15 @@ test('detail: backlog rusak dan tidak ada dibedakan; tanpa apa pun = kosong', ()
   assert.equal(keDetailProps(detail({ backlogError: 'tidak_ada', phases: null, events: [{ at: '2026-11-28T10:00:00Z', agent: 'fe', text: 'mulai' }] })).keadaan, 'siap');
 });
 
-test('detail: pemanggilan terbaru dulu, yang belum selesai = bekerja; kejadian memuat nama agent', () => {
+test('detail: pemanggilan memakai urutan dan status server; kejadian memuat nama agent', () => {
   const p = keDetailProps(detail({
     invocations: [
-      { id: 'a', agent: 'be', skill: 't1', startedAt: '2026-11-28T10:00:00Z', endedAt: '2026-11-28T10:10:00Z', item: 'be-x', model: 'claude-opus-4', tokens: { input: 10, output: 5, cacheRead: 0, cacheWrite: 0 }, toolCount: 3, status: 'selesai' },
       { id: 'b', agent: 'fe', skill: null, startedAt: '2026-11-28T10:20:00Z', endedAt: null, item: null, model: null, tokens: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }, toolCount: 0, status: 'bekerja' },
+      { id: 'a', agent: 'be', skill: 't1', startedAt: '2026-11-28T10:00:00Z', endedAt: '2026-11-28T10:10:00Z', item: 'be-x', model: 'claude-opus-4', tokens: { input: 10, output: 5, cacheRead: 0, cacheWrite: 0 }, toolCount: 3, status: 'selesai' },
     ],
     events: [{ at: '2026-11-28T10:20:00Z', agent: 'fe', text: 'mulai' }, { at: '2026-11-28T10:21:00Z', agent: null, text: 'server mulai' }],
   }), Date.parse('2026-11-28T10:25:00Z'));
-  assert.deepEqual(p.panggilan.map((x) => [x.id, x.status, x.durasi, x.item]), [['b', 'bekerja', '5 mnt', '—'], ['a', 'selesai', '10 mnt', 't1']]);
+  assert.deepEqual(p.panggilan.map((x) => [x.id, x.status, x.durasi, x.item]), [['b', 'bekerja', '5 mnt', 'tanpa item'], ['a', 'selesai', '10 mnt', 'be-x']]);
   assert.deepEqual(p.kejadian.map((k) => k.teks), ['fe: mulai', 'server mulai']);
 });
 

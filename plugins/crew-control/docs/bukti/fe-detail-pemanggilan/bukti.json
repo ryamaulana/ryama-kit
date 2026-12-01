@@ -1,0 +1,5 @@
+{ "item": "fe-detail-pemanggilan", "entries": [
+  { "kind": "image", "path": "docs/bukti/fe-detail-pemanggilan/detail-1440.png", "caption": "Detail gedung 1440 px dari build nyata dengan data uji berisi baris gagal, tanpa item, dan tanpa model." },
+  { "kind": "image", "path": "docs/bukti/fe-detail-pemanggilan/detail-375.png", "caption": "Detail gedung 375 px dengan data uji yang sama, tanpa geser horizontal." },
+  { "kind": "tests", "path": "docs/bukti/fe-detail-pemanggilan/tes.json", "caption": "Tes pemetaan dan e2e F8-1b lulus; tes baru gagal 5 dari 5 sebelum perbaikan." }
+]}
