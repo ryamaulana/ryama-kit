@@ -2,15 +2,20 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 85/97 selesai** · berjalan 0 · siap 7 · menunggu 2 · gagal 3
+**Progres: 85/97 selesai** · berjalan 3 · siap 4 · menunggu 2 · gagal 3
+
+## Berjalan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
+| be-skill-penghuni-tamu | be | Penghuni tetap dan tamu skill muncul di gedung pada pemakaian nyata | be | high/m |
+| be-pemanggilan-lengkap | be | Data tiap pemanggilan di Detail gedung memuat item dan model dan token dan alat serta status gagal | be | high/m |
+| fe-jawab-butuh-kamu | fe | Semua pertanyaan dan pilihan ganda dan semua gambar desain bisa dijawab dari layar | fe | urgent/m |
 
 ## Siap dikerjakan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
-| fe-jawab-butuh-kamu | fe | Semua pertanyaan dan pilihan ganda dan semua gambar desain bisa dijawab dari layar | fe | urgent/m |
-| be-skill-penghuni-tamu | be | Penghuni tetap dan tamu skill muncul di gedung pada pemakaian nyata | be | high/m |
-| be-pemanggilan-lengkap | be | Data tiap pemanggilan di Detail gedung memuat item dan model dan token dan alat serta status gagal | be | high/m |
 | be-saran-perintah | be | Saran perintah saat mengetik garis miring muncul lagi termasuk dari plugin yang terpasang; tombol Lanjut backlog mengisi perintah yang lengkap | be | high/m |
 | fe-ruangan-gedung | fe | Ruangan di dalam gedung tergambar sesuai desain dan angka bendera meja benar | fe | high/m |
 | fe-kota-kamera-peta | fe | Semua gedung bisa dijangkau di Kota dan peta kecil berisi serta memindahkan pandangan | fe | high/m |

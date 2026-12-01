@@ -3371,7 +3371,7 @@
       "finishedAt": "2026-11-30T21:43:07.382Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F3"
@@ -3404,7 +3404,9 @@
         "test/city-gedung.test.ts"
       ],
       "verify": "npm run typecheck && node --import tsx --test test/skills-server.test.ts test/skills.test.ts test/pencatatan-skill-pesan.test.ts test/city-gedung.test.ts",
-      "done": "createSkills terpasang di createApp untuk sesi terminal dan dashboard (termasuk agentFileOf untuk agent plugin); ledger menulis penghuni dan kunjungan lewat Store; tes dari hook sampai GET gedung memuat penghuni; tamu tampil di lantai pemanggil atau lobi lalu pergi saat selesai. Tes baru test/skills-server.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+      "done": "createSkills terpasang di createApp untuk sesi terminal dan dashboard (termasuk agentFileOf untuk agent plugin); ledger menulis penghuni dan kunjungan lewat Store; tes dari hook sampai GET gedung memuat penghuni; tamu tampil di lantai pemanggil atau lobi lalu pergi saat selesai. Tes baru test/skills-server.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
+      "attempts": 1,
+      "startedAt": "2026-12-01T16:22:17.289Z"
     },
     {
       "status": "done",
@@ -3528,7 +3530,7 @@
       "finishedAt": "2026-11-30T21:43:07.382Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "be-meter-dari-backlog"
       ],
@@ -3562,7 +3564,9 @@
         "test/client-detail-energi.test.ts"
       ],
       "verify": "npm run typecheck && node --import tsx --test test/detail-pemanggilan.test.ts test/city-detail.test.ts test/contract-kota-energi.test.ts test/client-detail-energi.test.ts",
-      "done": "Invocation memuat item (null = tanpa item) dan model dan token dan jumlah alat dan status (bekerja atau selesai atau gagal) sama dengan arsip; urutan gagal dulu dipertahankan; kolom internal (transcriptPath) tidak keluar. Tes baru test/detail-pemanggilan.test.ts gagal sebelum perbaikan dan lulus sesudahnya. Fixture pemanggilan di test/client-detail-energi.test.ts (skema Invocation strict) memuat field baru tanpa melonggarkan asersi."
+      "done": "Invocation memuat item (null = tanpa item) dan model dan token dan jumlah alat dan status (bekerja atau selesai atau gagal) sama dengan arsip; urutan gagal dulu dipertahankan; kolom internal (transcriptPath) tidak keluar. Tes baru test/detail-pemanggilan.test.ts gagal sebelum perbaikan dan lulus sesudahnya. Fixture pemanggilan di test/client-detail-energi.test.ts (skema Invocation strict) memuat field baru tanpa melonggarkan asersi.",
+      "attempts": 1,
+      "startedAt": "2026-12-01T16:22:17.447Z"
     },
     {
       "status": "todo",
@@ -3644,7 +3648,7 @@
       "finishedAt": "2026-11-30T21:43:07.382Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [
         "be-izin-tampil-utuh",
         "be-notifikasi-tautan",
@@ -3686,7 +3690,9 @@
         "test/client-butuh-kamu.test.ts"
       ],
       "verify": "npm run typecheck && node --import tsx --test test/client-jawab-lengkap.test.ts test/client-butuh-kamu.test.ts && npm run build",
-      "done": "Semua pertanyaan tampil dan Kirim aktif bila semua terisi; multiSelect mengirim semua pilihan; semua PNG gerbang desain bisa dilihat; item desain hanya punya satu pilihan Setuju/Ubah; perintah izin panjang tampil utuh dan bisa digulir. Berlaku di Butuh kamu dan Gedung dan Detail. Tiap kartu di Butuh kamu punya anchor ber-id item menunggu; membuka /tunggu#<id> (tautan notifikasi) menggulir ke item itu setelah daftar selesai dimuat, dan id yang tidak ada tidak menimbulkan galat. Tes baru test/client-jawab-lengkap.test.ts gagal sebelum perbaikan dan lulus sesudahnya. Celah 3 (keamanan, cp-celah-izin-lanjutan): teks kartu izin mempertahankan baris baru dan spasi (perintah dua baris tampak dua baris, bukan satu), termasuk isi file dan argumen alat dari be-izin-isi-lengkap, tampil sebagai teks biasa, utuh dan bisa digulir; dicek di tes. Temuan TINGGI be-izin-isi-lengkap: .butuh__kode (client/src/ui/styles/parts-khusus.css) memakai white-space: pre-wrap sehingga tiap baris berlabel tetap di barisnya sendiri dan teks isi yang meniru label tidak tampak sebagai label asli; tes gagal bila aturan itu hilang. Temuan sedang terkait: .butuh__kode punya batas tinggi (max-height) dengan gulir sendiri (overflow auto), sehingga isi berkas panjang tidak mendorong tombol jawab jauh ke bawah dan seluruh isi tetap bisa digulir, di layar lebar dan HP."
+      "done": "Semua pertanyaan tampil dan Kirim aktif bila semua terisi; multiSelect mengirim semua pilihan; semua PNG gerbang desain bisa dilihat; item desain hanya punya satu pilihan Setuju/Ubah; perintah izin panjang tampil utuh dan bisa digulir. Berlaku di Butuh kamu dan Gedung dan Detail. Tiap kartu di Butuh kamu punya anchor ber-id item menunggu; membuka /tunggu#<id> (tautan notifikasi) menggulir ke item itu setelah daftar selesai dimuat, dan id yang tidak ada tidak menimbulkan galat. Tes baru test/client-jawab-lengkap.test.ts gagal sebelum perbaikan dan lulus sesudahnya. Celah 3 (keamanan, cp-celah-izin-lanjutan): teks kartu izin mempertahankan baris baru dan spasi (perintah dua baris tampak dua baris, bukan satu), termasuk isi file dan argumen alat dari be-izin-isi-lengkap, tampil sebagai teks biasa, utuh dan bisa digulir; dicek di tes. Temuan TINGGI be-izin-isi-lengkap: .butuh__kode (client/src/ui/styles/parts-khusus.css) memakai white-space: pre-wrap sehingga tiap baris berlabel tetap di barisnya sendiri dan teks isi yang meniru label tidak tampak sebagai label asli; tes gagal bila aturan itu hilang. Temuan sedang terkait: .butuh__kode punya batas tinggi (max-height) dengan gulir sendiri (overflow auto), sehingga isi berkas panjang tidak mendorong tombol jawab jauh ke bawah dan seluruh isi tetap bisa digulir, di layar lebar dan HP.",
+      "attempts": 1,
+      "startedAt": "2026-12-01T16:22:17.146Z"
     },
     {
       "status": "todo",
@@ -3964,7 +3970,7 @@
       "finishedAt": "2026-11-30T21:34:54.271Z"
     }
   ],
-  "updatedAt": "2026-11-30T21:43:07.383Z",
+  "updatedAt": "2026-12-01T16:22:17.452Z",
   "milestones": [
     {
       "id": "fondasi",
