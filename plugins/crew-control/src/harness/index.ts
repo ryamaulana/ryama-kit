@@ -29,21 +29,38 @@ const defaultAgentFile: AgentFileOf = (t, dir) => {
   return [path.join(dir, '.claude', 'agents', `${n}.md`), path.join(os.homedir(), '.claude', 'agents', `${n}.md`)].find((f) => fs.existsSync(f)) ?? null;
 };
 
+/** Agent plugin `plugin:agent` dari `<akar>/<plugin>/agents/`; tanpa awalan = agent proyek atau rumah. */
+export const pluginAgentFile = (roots: readonly string[]): AgentFileOf => (t, dir) => {
+  if (!t.includes(':')) return defaultAgentFile(t, dir);
+  const plugin = skillName(t.split(':')[0]!), agent = skillName(t);
+  if (!plugin || !agent) return null;
+  return roots.map((r) => path.join(r, plugin, 'agents', `${agent}.md`)).find((f) => fs.existsSync(f)) ?? null;
+};
+
 /** Hook Skill/SubagentStop -> ledger skills (dipakai Harness dan DesktopSessions). callId = agent_id hook (null = orkestrator/lobi). */
-export function observeSkills(skills: Skills | undefined, c: { buildingId: string; projectDir: string; transcript: string | null; agentFileOf?: AgentFileOf }, b: any): void {
+export function observeSkills(skills: Skills | undefined, c: {
+  buildingId: string; projectDir: string; transcript: string | null; agentFileOf?: AgentFileOf;
+  /** Id aktivitas tersimpan untuk agent_id, bila pemanggil mengetahuinya. */
+  activityIdOf?: (agentId: string) => string | null;
+}, b: any): void {
   if (!skills || !b) return;
   const ev = b.hook_event_name, at = nowIso();
   const useId = typeof b.tool_use_id === 'string' ? b.tool_use_id : null;
+  const agent = typeof b.agent_type === 'string' ? b.agent_type.split(':').pop()! : null; // "fullstack-dev:be" -> "be"
   if (b.tool_name === 'Skill' && useId) {
     if (ev === 'PreToolUse' && typeof b.tool_input?.skill === 'string') {
-      skills.observe({ type: 'skill-call', buildingId: c.buildingId, skill: b.tool_input.skill, callId: typeof b.agent_id === 'string' ? b.agent_id : null, useId, at });
-    } else if (ev === 'PostToolUse') skills.observe({ type: 'skill-done', buildingId: c.buildingId, useId });
+      const callId = typeof b.agent_id === 'string' ? b.agent_id : null;
+      skills.observe({
+        type: 'skill-call', buildingId: c.buildingId, skill: b.tool_input.skill, callId, useId, at, agent,
+        activityId: callId ? c.activityIdOf?.(callId) ?? null : null, session: typeof b.session_id === 'string' ? b.session_id : null,
+      });
+    }
   } else if (ev === 'SubagentStop' && typeof b.agent_id === 'string' && /^[\w-]+$/.test(b.agent_id)) {
     const t = typeof b.transcript_path === 'string' && b.transcript_path.endsWith('.jsonl') ? b.transcript_path : c.transcript;
-    if (!t || !t.endsWith('.jsonl')) { skills.observe({ type: 'agent-stop', buildingId: c.buildingId, callId: b.agent_id, agentFile: '', transcriptPath: '', at }); return; }
+    if (!t || !t.endsWith('.jsonl')) { skills.observe({ type: 'agent-stop', buildingId: c.buildingId, callId: b.agent_id, agentFile: '', transcriptPath: '', at, agent }); return; }
     const tr = path.join(path.dirname(t), path.basename(t, '.jsonl'), 'subagents', `agent-${b.agent_id}.jsonl`);
     const file = typeof b.agent_type === 'string' ? (c.agentFileOf ?? defaultAgentFile)(b.agent_type, c.projectDir) : null;
-    skills.observe({ type: 'agent-stop', buildingId: c.buildingId, callId: b.agent_id, agentFile: file ?? '', transcriptPath: tr, at });
+    skills.observe({ type: 'agent-stop', buildingId: c.buildingId, callId: b.agent_id, agentFile: file ?? '', transcriptPath: tr, at, agent });
   }
 }
 
@@ -135,7 +152,7 @@ export class Harness {
     if (!resumeId) run = { ...run, sessionId: crypto.randomUUID() };
     const token = crypto.randomBytes(16).toString('hex');
     const settings = {
-      hooks: (() => { const h = [{ type: 'http', url: `${this.o.hookBaseUrl}/hook/${token}`, timeout: 3600 }]; return { PreToolUse: [{ matcher: '*', hooks: h }], PostToolUse: [{ matcher: 'Skill', hooks: h }], SubagentStop: [{ hooks: h }] }; })(),
+      hooks: (() => { const h = [{ type: 'http', url: `${this.o.hookBaseUrl}/hook/${token}`, timeout: 3600 }]; return { PreToolUse: [{ matcher: '*', hooks: h }], SubagentStop: [{ hooks: h }] }; })(),
     };
     const args = [
       ...this.o.binArgs,
@@ -558,6 +575,7 @@ export class Harness {
   private finalize(l: Live, code: number | null) {
     if (l.exited) return;
     l.exited = true;
+    if (l.run.sessionId) this.skills?.observe({ type: 'session-end', buildingId: projectId(l.run.project), session: l.run.sessionId, at: nowIso() });
     for (const a of l.tracker.end()) this.store.saveActivity(a);
     this.onTurn?.(l.run.id, 'end');
     l.stopTimers.forEach(clearTimeout);

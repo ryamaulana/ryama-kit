@@ -1,0 +1,4 @@
+{ "item": "be-pemanggilan-lengkap", "entries": [
+  { "kind": "mermaid", "path": "docs/bukti/be-pemanggilan-lengkap/alur.mmd", "caption": "Alur data tiap pemanggilan dari arsip ke Detail gedung." },
+  { "kind": "tests", "path": "docs/bukti/be-pemanggilan-lengkap/tes.json", "caption": "Typecheck bersih dan 24 tes terkait lulus; tes baru gagal sebelum perbaikan." }
+]}

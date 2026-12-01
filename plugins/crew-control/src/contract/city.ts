@@ -56,6 +56,8 @@ export const PhaseProgress = z.object({
 }).strict();
 export const Invocation = z.object({
   id: z.string(), agent: z.string(), skill: z.string().nullable(), startedAt: z.string(), endedAt: Iso,
+  item: z.string().nullable(), model: z.string().nullable(), tokens: Tokens, toolCount: z.number().int(), // item null = tanpa item (F4)
+  status: z.enum(['bekerja', 'selesai', 'gagal']),
 }).strict();
 export const EventLine = z.object({ at: z.string(), agent: z.string().nullable(), text: z.string() }).strict();
 export const Gap = z.object({ id: z.string(), runId: z.string().nullable(), fromAt: z.string(), toAt: z.string() }).strict();

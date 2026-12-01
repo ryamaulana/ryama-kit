@@ -50,7 +50,8 @@
 .butuh__lewat { padding: 0 var(--space-8); min-height: 24px; display: inline-flex; align-items: center; font: var(--weight-bold) var(--text-12)/var(--lh-body) var(--font-body); color: var(--text-muted); border: 1px solid var(--text-muted); }
 .butuh__judul { margin: 0; font: var(--weight-medium) var(--text-14)/var(--lh-body) var(--font-body); }
 .butuh__judul--redup { color: var(--text-muted); font-weight: 400; }
-.butuh__kode { align-self: stretch; padding: var(--space-8) var(--space-12); font: var(--text-12)/var(--lh-body) var(--font-code); background: var(--surface-sunk); overflow-wrap: anywhere; }
+.butuh__kode { align-self: stretch; padding: var(--space-8) var(--space-12); font: var(--text-12)/var(--lh-body) var(--font-code); background: var(--surface-sunk); overflow-wrap: anywhere; white-space: pre-wrap; max-height: 12lh; overflow: auto; flex-shrink: 0; }
+.butuh__kode:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
 .butuh__opsi { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-12); }
 .butuh__gambar { align-self: stretch; width: 100%; height: auto; border: 1px solid var(--outline); }
 .butuh__tautan { font: var(--weight-medium) var(--text-12)/var(--lh-body) var(--font-body); color: var(--action); text-decoration: underline; }

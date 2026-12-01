@@ -8,6 +8,7 @@ import { Tombol } from '../../parts/Tombol.js';
 import { BacklogFase } from './BacklogFase.js';
 import { TabelPemanggilan } from './TabelPemanggilan.js';
 import type { AngkaRun, ButuhKamuDetail, FaseBacklog, Kejadian, Panggilan, RunPilihan, SesiLain } from './contoh.js';
+import { useWaiting } from '../../../app/hooks/useWaiting.js';
 import './detail.css';
 
 export type BagianDetail = 'angka' | 'butuh' | 'backlog' | 'panggilan' | 'kejadian' | 'sesi';
@@ -37,6 +38,13 @@ export type DetailGedungScreenProps = {
   onJawab?: (id: string, aksi: string, isi?: string) => void;
   onCobaLagi?: (bagian: BagianDetail) => void;
 };
+
+// shortcut: ButuhKamuDetail dari useDetail tidak membawa soal, gambar, dan status kirim, jadi dilengkapi dari daftar menunggu
+// (query yang sama); hapus bila useDetail meneruskan hasil keItemLaci utuh.
+function DaftarButuh({ butuh, onJawab }: Pick<DetailGedungScreenProps, 'butuh' | 'onJawab'>) {
+  const lengkap = new Map(useWaiting().item.map((x) => [x.id, x]));
+  return <>{butuh.map((b, i) => <ItemButuhKamu {...b} {...lengkap.get(b.id)} key={b.id} berisi={i === 0} onJawab={(aksi, isi) => onJawab?.(b.id, aksi, isi)} />)}</>;
+}
 
 function Bagian({ id, judul, galat, onCobaLagi, aksi, children }: { id: BagianDetail; judul: string; galat?: boolean; onCobaLagi?: (b: BagianDetail) => void; aksi?: ReactNode; children: ReactNode }) {
   return (
@@ -114,7 +122,7 @@ export function DetailGedungScreen({ keadaan = 'siap', gedung, runBerjalan = fal
         {!memuat && butuh.length > 0 && (
           <Bagian id="butuh" judul="Butuh kamu" galat={galat.butuh} onCobaLagi={onCobaLagi}>
             <div className="dtl-butuh">
-              {butuh.map((b, i) => <ItemButuhKamu key={b.id} {...b} berisi={i === 0} onJawab={(aksi, isi) => onJawab?.(b.id, aksi, isi)} />)}
+              <DaftarButuh butuh={butuh} onJawab={onJawab} />
             </div>
           </Bagian>
         )}

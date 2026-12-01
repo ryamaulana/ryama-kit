@@ -49,13 +49,13 @@ export function ButuhKamuScreen({ keadaan = 'siap', item, tawarNotifikasi = true
     const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.butuh__tautan');
     if (!a) return;
     e.preventDefault();
-    const img = a.parentElement?.querySelector<HTMLImageElement>('img.butuh__gambar');
+    const img = a.previousElementSibling as HTMLImageElement | null;
     setBesar({ src: a.getAttribute('href') ?? '', nama: (a.textContent ?? '').replace('Perbesar ', ''), alt: img?.alt ?? '' });
   };
 
   const kartu = (i: ItemLaci) => {
     const { id, gedung: _g, ...p } = i;
-    return <li key={id}><ItemButuhKamu {...p} berisi={id === teratas} onJawab={(a, isi) => onJawab(id, a, isi)} /></li>;
+    return <li key={id} id={id}><ItemButuhKamu {...p} berisi={id === teratas} onJawab={(a, isi) => onJawab(id, a, isi)} /></li>;
   };
 
   return (

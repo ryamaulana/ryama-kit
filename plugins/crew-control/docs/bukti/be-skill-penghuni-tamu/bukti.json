@@ -1,0 +1,4 @@
+{ "item": "be-skill-penghuni-tamu", "entries": [
+ { "kind": "mermaid", "path": "docs/bukti/be-skill-penghuni-tamu/alur.mmd", "caption": "Alur hook skill sampai penghuni dan tamu tampil di data gedung." },
+ { "kind": "tests", "path": "docs/bukti/be-skill-penghuni-tamu/tes.json", "caption": "Tes terkait item lulus 21 dari 21, suite penuh 611 dari 611 pada putaran kedua." }
+]}

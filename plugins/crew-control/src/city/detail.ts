@@ -14,6 +14,7 @@ export interface DetailQuery { run?: string; agent?: string; phase?: string }
 interface BItem { id: string; status: string; milestone?: string; origin?: string; fixOf?: string }
 type Backlog = { items: BItem[]; milestones: { id: string; name: string; kind: string }[] };
 const COUNTED = (i: BItem) => i.status !== 'rejected' && i.status !== 'parked'; // sama dengan backlog.js
+const INVOCATION_STATUS = { running: 'bekerja', done: 'selesai', failed: 'gagal' } as const;
 
 function readBacklog(dir: string, file: string): { db: Backlog | null; error: BuildingDetail['backlogError'] } {
   const f = path.resolve(dir, file), rel = path.relative(path.resolve(dir), f);
@@ -49,7 +50,10 @@ export function detailView(deps: BuildingDeps & { backlogFile: string }, p: Proj
   const invocations = (arc?.activities ?? [])
     .filter((a) => (!q.agent || a.agent === q.agent) && (!q.phase || phaseOf(a.itemKey) === q.phase))
     .sort((a, b) => Number(b.status === 'failed') - Number(a.status === 'failed') || b.startedAt.localeCompare(a.startedAt))
-    .map((a) => ({ id: a.id, agent: a.agent, skill: visits.get(a.id) ?? null, startedAt: a.startedAt, endedAt: a.endedAt }));
+    .map((a) => ({
+      id: a.id, agent: a.agent, skill: visits.get(a.id) ?? null, startedAt: a.startedAt, endedAt: a.endedAt,
+      item: a.itemKey, model: a.modelUsed, tokens: a.tokens, toolCount: a.toolCount, status: INVOCATION_STATUS[a.status],
+    }));
 
   const keyToId = new Map(store.listMilestones(p.id).map((m) => [m.backlogKey, m.id]));
   const batches = run ? store.listBatches(run.id) : [];

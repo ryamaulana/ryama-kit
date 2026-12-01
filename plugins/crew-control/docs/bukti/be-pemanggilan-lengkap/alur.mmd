@@ -1,0 +1,7 @@
+flowchart LR
+  A[(agent_activity)] --> B[runArchive]
+  B --> C["Saring agent dan fase"]
+  C --> D["Urut: gagal dulu, lalu terbaru"]
+  D --> E["Pilih kolom: item, model, tokens, toolCount<br/>status: running=bekerja, done=selesai, failed=gagal"]
+  E --> F["GET /api/buildings/:id/detail<br/>Invocation strict"]
+  E -. tidak dikirim .-> G["transcriptPath, agentType, files"]

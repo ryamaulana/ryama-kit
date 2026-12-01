@@ -240,3 +240,14 @@
 - 2026-11-30 | be-laporan-energi-benar | docs/ARCHITECTURE.md baris 113 masih floors:{phaseId, rows}|null; harus array per fase + catatan compare bawaan | sedang
 - 2026-11-30 | be-laporan-energi-benar | tes client-detail-energi baris 88 masih mengharapkan waktu '-' untuk fase tanpa_data (milik item lain) | rendah
 - 2026-11-30 | be-notifikasi-tautan | ButuhKamuContainer tidak membaca hash, jadi /tunggu#id tampaknya tidak menggulir/menyorot item; belum diuji di browser | sedang
+- 2026-12-01 | be-pemanggilan-lengkap | client/src/app/hooks/useDetail.ts:42-48 masih menulis strip untuk model/token/alat, memakai skill sebagai item, menebak status dari endedAt (gagal tampil selesai), dan mengurutkan ulang; test/client-detail-energi.test.ts ikut mengunci perilaku lama | sedang
+- 2026-12-01 | be-pemanggilan-lengkap | docs/ARCHITECTURE.md:112 hanya menyebut Invocation[]; perlu kolom item, model, tokens, toolCount, status | rendah
+- 2026-12-01 | be-skill-penghuni-tamu | gedung hanya ditandai fullstack oleh sesi terminal (markFullstack hanya di src/desktop.ts); gedung yang hanya dipakai dashboard tetap lobi, penghuni dan tamu tidak tampil | sedang
+- 2026-12-01 | be-skill-penghuni-tamu | sesi dashboard tidak mengisi guest_visits.activity_id, kolom skill di Detail gedung kosong | rendah
+- 2026-12-01 | be-skill-penghuni-tamu | agent/skill plugin marketplace di luar CREW_TEAM_DIRS tidak ditemukan; bentuk hook claude asli belum diuji langsung | sedang
+- 2026-12-01 | be-skill-penghuni-tamu | test/desktop.test.ts 'payload di luar batas ditolak 400' gagal sekali di suite penuh, lulus sendiri dan di suite ulang | rendah
+- 2026-12-01 | fe-jawab-butuh-kamu | radio dan kotak centang tampak sama di .pilihan (parts.css) | sedang
+- 2026-12-01 | fe-jawab-butuh-kamu | /tunggu di 1440 latar kosong tanpa bilah atas dan kota di belakang laci | sedang
+- 2026-12-01 | fe-jawab-butuh-kamu | e2e tunggu-kendali menulis screenshot ke berkas terlacak docs/screenshots | rendah
+- 2026-12-01 | fe-jawab-butuh-kamu | pertanyaan keputusan tanpa opsi tidak bisa dijawab dari layar | rendah
+- 2026-12-01 | fe-jawab-butuh-kamu | useDetail.ts membuang soal dan gambar; DaftarButuh di DetailGedungScreen.tsx melengkapi lewat useWaiting (layar presentasional memanggil hook) | rendah

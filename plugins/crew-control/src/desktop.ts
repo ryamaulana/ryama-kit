@@ -68,9 +68,12 @@ export class DesktopSessions {
     const s = this.byRun.get(runId);
     if (!s) return;
     this.releaseAll(s, {}, 'system');
+    this.endSkills(s);
     this.byRun.delete(runId);
     if (this.bySession.get(s.sessionId) === s) this.bySession.delete(s.sessionId);
   }
+
+  private endSkills(s: Sess) { this.o.skills?.observe({ type: 'session-end', buildingId: s.pid, session: s.sessionId, at: nowIso() }); }
 
   owns(runId: string): boolean { return this.byRun.has(runId); }
 
@@ -93,7 +96,7 @@ export class DesktopSessions {
     if (b.transcript_path) s.transcript = b.transcript_path;
     if (ev === 'SessionStart') this.showBuilding(s);
 
-    observeSkills(this.o.skills, { buildingId: s.pid, projectDir: this.run(s).project, transcript: s.transcript, agentFileOf: this.o.agentFileOf }, b);
+    observeSkills(this.o.skills, { buildingId: s.pid, projectDir: this.run(s).project, transcript: s.transcript, agentFileOf: this.o.agentFileOf, activityIdOf: (id) => s.acts.get(id)?.id ?? null }, b);
     switch (ev) {
       case 'SessionStart': this.live(s); break;
       case 'UserPromptSubmit': {
@@ -237,6 +240,7 @@ export class DesktopSessions {
   }
 
   private finish(s: Sess, status: 'done' | 'stopped', reason: string | null): Run {
+    this.endSkills(s); // tamu yang masih terbuka pergi bersama giliran/sesinya
     const run = this.run(s);
     if (TERMINAL_STATUSES.includes(run.status) && run.status !== 'done') return run;
     const endedAt = nowIso();

@@ -1,19 +1,18 @@
-// Ledger in-memory per gedung: penghuni (termuat, dihitung) dan tamu (pemanggilan alat Skill yang sedang berjalan).
+// Ledger per gedung, ditulis lewat Store: penghuni (termuat, dihitung) dan tamu (skill dari alat Skill selama pemanggilan berjalan).
+import type { Store } from '../store/index.js';
+
 export interface Resident { skill: string; loadCount: number; lastLoadedAt: string }
 export interface Guest { skill: string; since: string; callCount: number }
-export interface Visit { skill: string; callId: string | null; useId: string; since: string }
+/** callId = agent_id hook (null = orkestrator); session = sesi claude pemilik kunjungan. */
+export interface Visit { skill: string; agent: string; activityId: string | null; callId: string | null; session: string | null; useId: string; since: string }
 
 export class Ledger {
-  private res = new Map<string, Map<string, Resident>>();
-  private calls = new Map<string, Map<string, number>>();
-  private visits = new Map<string, Visit[]>();
+  // Hanya di memori: kunjungan yang tertinggal setelah restart ditutup server saat mulai.
+  private open = new Map<string, { b: string; callId: string | null; session: string | null }>();
   private done = new Set<string>();
+  constructor(private store: Store) {}
 
-  load(b: string, skill: string, at: string): void {
-    const m = this.res.get(b) ?? new Map<string, Resident>();
-    this.res.set(b, m);
-    m.set(skill, { skill, loadCount: (m.get(skill)?.loadCount ?? 0) + 1, lastLoadedAt: at });
-  }
+  load(b: string, agent: string, skill: string, at: string): void { this.store.addResidentLoad(b, agent, skill, at); }
   /** true bila callId ini baru; false bila sudah dibukukan (stop ganda tidak dihitung dua kali). */
   firstStop(b: string, callId: string): boolean {
     const k = `${b}|${callId}`;
@@ -22,14 +21,30 @@ export class Ledger {
     return true;
   }
   visit(b: string, v: Visit): void {
-    const c = this.calls.get(b) ?? new Map<string, number>();
-    this.calls.set(b, c);
-    c.set(v.skill, (c.get(v.skill) ?? 0) + 1);
-    this.visits.set(b, [...(this.visits.get(b) ?? []), v]);
+    if (this.open.has(v.useId)) return; // hook ganda
+    this.store.startGuestVisit({ id: v.useId, projectId: b, activityId: v.activityId, agent: v.agent, skill: v.skill, startedAt: v.since });
+    this.open.set(v.useId, { b, callId: v.callId, session: v.session });
   }
-  leave(b: string, pred: (v: Visit) => boolean): void { this.visits.set(b, (this.visits.get(b) ?? []).filter((v) => !pred(v))); }
-  residents(b: string): Resident[] { return [...(this.res.get(b)?.values() ?? [])].sort((a, z) => a.skill.localeCompare(z.skill)); }
+  leave(b: string, pred: (v: { callId: string | null; session: string | null }) => boolean, at: string): void {
+    for (const [id, v] of this.open) {
+      if (v.b !== b || !pred(v)) continue;
+      this.store.endGuestVisit(id, at);
+      this.open.delete(id);
+    }
+  }
+  /** Digabung lintas agent per skill. */
+  residents(b: string): Resident[] {
+    const by = new Map<string, Resident>();
+    for (const r of this.store.listResidents(b)) {
+      const old = by.get(r.skill), at = r.lastLoadedAt ?? '';
+      by.set(r.skill, { skill: r.skill, loadCount: (old?.loadCount ?? 0) + r.loadCount, lastLoadedAt: old && old.lastLoadedAt > at ? old.lastLoadedAt : at });
+    }
+    return [...by.values()].sort((a, z) => a.skill.localeCompare(z.skill));
+  }
   guests(b: string): (Guest & { callId: string | null })[] {
-    return (this.visits.get(b) ?? []).map((v) => ({ skill: v.skill, since: v.since, callCount: this.calls.get(b)?.get(v.skill) ?? 0, callId: v.callId }));
+    const all = this.store.listGuestVisits(b);
+    return all.filter((v) => !v.endedAt).map((v) => ({
+      skill: v.skill, since: v.startedAt, callCount: all.filter((x) => x.skill === v.skill).length, callId: this.open.get(v.id)?.callId ?? null,
+    }));
   }
 }

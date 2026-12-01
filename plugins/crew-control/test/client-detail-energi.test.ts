@@ -44,8 +44,8 @@ test('detail: backlog rusak dan tidak ada dibedakan; tanpa apa pun = kosong', ()
 test('detail: pemanggilan terbaru dulu, yang belum selesai = bekerja; kejadian memuat nama agent', () => {
   const p = keDetailProps(detail({
     invocations: [
-      { id: 'a', agent: 'be', skill: 't1', startedAt: '2026-11-28T10:00:00Z', endedAt: '2026-11-28T10:10:00Z' },
-      { id: 'b', agent: 'fe', skill: null, startedAt: '2026-11-28T10:20:00Z', endedAt: null },
+      { id: 'a', agent: 'be', skill: 't1', startedAt: '2026-11-28T10:00:00Z', endedAt: '2026-11-28T10:10:00Z', item: 'be-x', model: 'claude-opus-4', tokens: { input: 10, output: 5, cacheRead: 0, cacheWrite: 0 }, toolCount: 3, status: 'selesai' },
+      { id: 'b', agent: 'fe', skill: null, startedAt: '2026-11-28T10:20:00Z', endedAt: null, item: null, model: null, tokens: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }, toolCount: 0, status: 'bekerja' },
     ],
     events: [{ at: '2026-11-28T10:20:00Z', agent: 'fe', text: 'mulai' }, { at: '2026-11-28T10:21:00Z', agent: null, text: 'server mulai' }],
   }), Date.parse('2026-11-28T10:25:00Z'));

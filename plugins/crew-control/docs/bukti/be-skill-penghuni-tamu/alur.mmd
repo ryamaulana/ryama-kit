@@ -1,0 +1,9 @@
+flowchart TD
+  T["Sesi terminal: POST /hook/desktop"] --> O[observeSkills]
+  D["Sesi dashboard: POST /hook/:token"] --> O
+  O -->|"PreToolUse Skill"| V["guest_visits: baris terbuka (lantai pemanggil atau lobi)"]
+  O -->|SubagentStop| X["tamu agent ditutup"]
+  O -->|SubagentStop| R["residents: skill agent yang terbukti termuat di transkrip"]
+  E["Stop, SessionEnd, proses berakhir, server mulai ulang"] --> C["tamu sisa ditutup"]
+  V --> G["GET /api/buildings/:id"]
+  R --> G

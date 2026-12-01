@@ -1,0 +1,55 @@
+{
+  "item": "fe-jawab-butuh-kamu",
+  "entries": [
+    {
+      "kind": "image",
+      "path": "docs/bukti/fe-jawab-butuh-kamu/tunggu-pertanyaan-1440.png",
+      "caption": "Butuh kamu: dua pertanyaan (satu multi-pilih) terisi, Kirim aktif (1440 px)."
+    },
+    {
+      "kind": "image",
+      "path": "docs/bukti/fe-jawab-butuh-kamu/tunggu-pertanyaan-375.png",
+      "caption": "Butuh kamu: dua pertanyaan (satu multi-pilih) terisi, Kirim aktif (375 px)."
+    },
+    {
+      "kind": "image",
+      "path": "docs/bukti/fe-jawab-butuh-kamu/gedung-izin-1440.png",
+      "caption": "Gedung: perintah izin 42 baris tampil per baris dalam kotak bergulir, tombol jawab tetap dekat (1440 px)."
+    },
+    {
+      "kind": "image",
+      "path": "docs/bukti/fe-jawab-butuh-kamu/gedung-izin-375.png",
+      "caption": "Gedung: perintah izin 42 baris tampil per baris dalam kotak bergulir, tombol jawab tetap dekat (375 px)."
+    },
+    {
+      "kind": "image",
+      "path": "docs/bukti/fe-jawab-butuh-kamu/detail-pertanyaan-1440.png",
+      "caption": "Detail gedung: semua pertanyaan dan pilihan ganda bisa dijawab (1440 px)."
+    },
+    {
+      "kind": "image",
+      "path": "docs/bukti/fe-jawab-butuh-kamu/detail-pertanyaan-375.png",
+      "caption": "Detail gedung: semua pertanyaan dan pilihan ganda bisa dijawab (375 px)."
+    },
+    {
+      "kind": "image",
+      "path": "docs/bukti/fe-jawab-butuh-kamu/tunggu-anchor-desain-1440.png",
+      "caption": "Membuka /tunggu#<id> menggulir ke kartu desain berisi dua PNG (1440 px)."
+    },
+    {
+      "kind": "image",
+      "path": "docs/bukti/fe-jawab-butuh-kamu/tunggu-anchor-desain-375.png",
+      "caption": "Membuka /tunggu#<id> menggulir ke kartu desain berisi dua PNG (375 px)."
+    },
+    {
+      "kind": "tests",
+      "path": "docs/bukti/fe-jawab-butuh-kamu/tes.json",
+      "caption": "Typecheck, build, dan tes unit item lulus."
+    },
+    {
+      "kind": "tests",
+      "path": "docs/bukti/fe-jawab-butuh-kamu/tes-e2e.json",
+      "caption": "Seluruh e2e F6 lulus, termasuk F6-2b, F6-2c, dan F6-3c yang sebelumnya gagal."
+    }
+  ]
+}

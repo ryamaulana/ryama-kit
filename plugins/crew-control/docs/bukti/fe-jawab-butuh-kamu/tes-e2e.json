@@ -1,0 +1,8 @@
+{
+  "passed": 14,
+  "failed": 0,
+  "command": "cd tests && npx playwright test -g F6-",
+  "files": [
+    "tests/e2e/tunggu-kendali.spec.ts"
+  ]
+}

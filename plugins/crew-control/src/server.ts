@@ -1,5 +1,6 @@
 // Server HTTP: validasi di batas (zod dari contract.ts), format galat seragam, SSE, hook claude.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import fastifyStatic from '@fastify/static';
 import Fastify, { type FastifyInstance, type FastifyReply } from 'fastify';
@@ -15,7 +16,9 @@ import { createBacklogPort } from './backlog/index.js';
 import { DesktopSessions } from './desktop.js';
 import { effectiveBatchSize } from './board.js';
 import { createCatalog } from './teams/catalog.js';
-import { HarnessError, type Harness } from './harness/index.js';
+import { HarnessError, pluginAgentFile, type Harness } from './harness/index.js';
+import { createSkills } from './skills/index.js';
+import { defaultRoot } from './transcripts.js';
 import { listProjects, projectId, PathError, resolveProject } from './projects.js';
 import { installNetworkSecurity, isAllowedHost, isAllowedOrigin, isAllowedPeer } from './security.js';
 import type { Store } from './store/index.js';
@@ -43,6 +46,8 @@ export interface AppOptions {
   distDir?: string;
   /** Akar transkrip Claude Code untuk token sesi desktop; default ~/.claude/projects. */
   transcriptRoot?: string;
+  /** Folder skill pribadi (penghuni gedung); default ~/.claude/skills. */
+  skillsHome?: string;
   /** Kunci publik VAPID untuk klien; kosong = Web Push mati. */
   pushPublicKey?: string;
   /** Pengirim push untuk POST /api/push/test; kosong = rute menjawab 409 no_subscription/tak terkirim. */
@@ -78,17 +83,29 @@ export function createApp(o: AppOptions): FastifyInstance {
   const { store, harness } = o;
   const conductor = new Conductor({ store, harness, maxRuns: o.maxRuns, workRoot: o.workRoot });
   // Antrean sisa sebelum restart dimulai setelah port terbuka (hook claude sudah bisa diterima). Data contoh tidak dijalankan.
-  app.addHook('onListen', async () => { if (!store.getSetting('demo_label')) conductor.drain(); });
+  app.addHook('onListen', async () => {
+    if (store.getSetting('demo_label')) return;
+    // Tamu sisa proses server sebelumnya tidak punya pemanggil lagi: ditutup.
+    for (const p of store.listProjects()) for (const v of store.listGuestVisits(p.id, true)) store.endGuestVisit(v.id);
+    conductor.drain();
+  });
   const catalog = createCatalog(o.teamDirs ?? []);
   harness.teamAgentsOf = (id) => catalog.get(id)?.agents.map((a) => a.id) ?? null;
   // shortcut: berkas dan CLI backlog kit Fullstack untuk semua tim; baca dari team.json `backlog` bila katalog menyimpannya.
   const backlogCfg = { file: 'docs/backlog.json', cli: ['node', '{home}/.claude/skills/backlog/backlog.js'] };
+  const teamDirs = (o.teamDirs ?? []).filter((d) => fs.existsSync(d));
+  const plugins = teamDirs.flatMap((d) => fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => path.join(d, e.name)));
+  const skills = createSkills({ plugins, home: o.skillsHome ?? path.join(os.homedir(), '.claude', 'skills'), transcriptRoot: o.transcriptRoot ?? defaultRoot() }, store);
+  const agentFileOf = pluginAgentFile(teamDirs);
+  harness.skills = skills; // sesi dashboard
+  harness.agentFileOf = agentFileOf;
   const backlog = new BacklogFlow({ store, harness, conductor, config: () => backlogCfg, template: (id) => catalog.backlogTemplate(id),
     batchSize: (pid) => effectiveBatchSize(store, o.defaultBatchSize ?? 5, store.getProject(pid)),
     port: createBacklogPort({ sessionActive: (d) => !!harness.activeRunId(d) }) });
   const desktop = new DesktopSessions({
     store, harness, workRoot: o.workRoot, maxHolds: o.desktopHookLimits?.maxHolds, transcriptRoot: o.transcriptRoot, teamAgentsOf: harness.teamAgentsOf,
     teamIdFor: (pid) => store.getProject(pid)?.teamId ?? catalog.list().find((t) => t.valid)?.id ?? null, // tim default proyek, atau tim sah pertama
+    skills, agentFileOf, // sesi terminal
     stops: conductor.stops, // tanpa ini Hentikan pada sesi terminal jatuh ke Harness dan tidak berefek
   });
 

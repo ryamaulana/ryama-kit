@@ -1,0 +1,1 @@
+{ "passed": 24, "failed": 0, "skipped": 0, "command": "npm run typecheck && node --import tsx --test test/detail-pemanggilan.test.ts test/city-detail.test.ts test/contract-kota-energi.test.ts test/client-detail-energi.test.ts", "files": ["test/detail-pemanggilan.test.ts", "test/city-detail.test.ts", "test/contract-kota-energi.test.ts", "test/client-detail-energi.test.ts"] }

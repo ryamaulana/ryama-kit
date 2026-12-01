@@ -43,8 +43,8 @@ test('keItemLaci: izin, desain (PNG dari /images/:n), kedaluwarsa', () => {
   assert.equal(i.waktu, '8 mnt lalu');
   assert.equal(i.perintah, 'src/a.ts');
   const d = keItemLaci({ ...dasar, kind: 'desain', state: 'menunggu', design: { gate: 'lofi', question: 'Setuju?', images: [{ n: 2, name: 'kota.png' }] } }, 'memuat', t0);
-  assert.equal(d.gambar?.src, '/api/waiting/a%20b/images/2');
-  assert.equal(d.gambar?.src, urlGambar('a b', 2));
+  assert.equal(d.gambar?.[0].src, '/api/waiting/a%20b/images/2');
+  assert.equal(d.gambar?.[0].src, urlGambar('a b', 2));
   assert.equal(d.status, 'memuat');
   assert.equal(keItemLaci({ ...dasar, kind: 'izin', state: 'kedaluwarsa' }, 'galat', t0).status, 'kedaluwarsa');
 });

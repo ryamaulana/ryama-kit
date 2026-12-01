@@ -1,5 +1,5 @@
 // Seam: DesktopSessions.handle (hook desktop) + observeSkills/withAsker (dipakai Harness.hook dan onControlRequest), Store :memory:, Skills tiruan perekam.
-// Menangkap: PreToolUse Skill -> skill-call (lantai agent / lobi), PostToolUse -> skill-done, SubagentStop -> agent-stop dengan transkrip subagent,
+// Menangkap: PreToolUse Skill -> skill-call (lantai agent / lobi), Stop sesi -> session-end, SubagentStop -> agent-stop dengan transkrip subagent,
 //   pesan izin/keputusan menyimpan agent peminta dan design {dir,gate}, orkestrator = agent null.
 // Terlewat: pemasangan di server.ts dan pencarian berkas agent milik plugin (uji tangan / item wiring).
 import { test } from 'node:test';
@@ -22,7 +22,7 @@ function setup() {
   return { dir, store, events, d, hook };
 }
 
-test('PreToolUse Skill: tamu di lantai agent bila ada agent_id, di lobi bila orkestrator; PostToolUse membuatnya pergi', async () => {
+test('PreToolUse Skill: tamu di lantai agent bila ada agent_id, di lobi bila orkestrator; akhir giliran memicu session-end', async () => {
   const s = setup();
   await s.hook({ hook_event_name: 'SessionStart' });
   await s.hook({ hook_event_name: 'PreToolUse', tool_name: 'Skill', tool_use_id: 'u1', tool_input: { skill: 'plug:alpha' }, agent_id: 'a1' });
@@ -32,7 +32,9 @@ test('PreToolUse Skill: tamu di lantai agent bila ada agent_id, di lobi bila ork
   const calls = s.events.filter((e) => e.type === 'skill-call');
   assert.deepEqual(calls.map((e) => [e.skill, e.callId, e.useId]), [['plug:alpha', 'a1', 'u1'], ['beta', null, 'u2']]);
   assert.equal(calls[0].buildingId, calls[1].buildingId);
-  assert.deepEqual(s.events.filter((e) => e.type === 'skill-done').map((e) => e.useId), ['u1']);
+  assert.equal(s.events.filter((e) => e.type !== 'skill-call').length, 0); // alat Skill selesai bukan akhir pemanggilan
+  await s.hook({ hook_event_name: 'Stop' });
+  assert.deepEqual(s.events.filter((e) => e.type === 'session-end').map((e) => [e.session, e.buildingId]), [['s1', calls[0].buildingId]]);
 });
 
 test('SubagentStop memicu agent-stop dengan berkas agent dan transkrip subagent; agent_id berbahaya diabaikan', async () => {
