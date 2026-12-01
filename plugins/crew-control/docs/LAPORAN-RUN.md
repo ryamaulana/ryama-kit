@@ -1,11 +1,11 @@
 ## Performance Metrics (format STATE.md GSD)
 
 **Velocity:**
-- Total item selesai (GSD: plans completed): 87
-- Rata-rata durasi per item (GSD: average duration): 137 menit
-- Total waktu eksekusi (GSD: total execution time, jam aktif): 66.6 jam
-- Rentang mulai-selesai build: 94.4 jam
-- Jumlah waktu agent: 198.6 jam; paralel efektif 2.98x, maks 3 bersamaan
+- Total item selesai (GSD: plans completed): 90
+- Rata-rata durasi per item (GSD: average duration): 133 menit
+- Total waktu eksekusi (GSD: total execution time, jam aktif): 67.0 jam
+- Rentang mulai-selesai build: 95.5 jam
+- Jumlah waktu agent: 199.0 jam; paralel efektif 2.97x, maks 3 bersamaan
 
 **By Phase:**
 
@@ -16,7 +16,7 @@
 | ui | UI | 13 | 943 mnt | 75 mnt | 958 mnt | 1.04x | 3 | 0 | 1 | 0 |
 | frontend | Frontend | 19 | 2949 mnt | 464 mnt | 2989 mnt | 2.99x | 3 | 7 | 5 | 0 |
 | pengujian | Pengujian | 3 | 12 mnt | 7 mnt | 12 mnt | 1.76x | 2 | 0 | 3 | 0 |
-| perbaikan | Perbaikan | 19 | 48 mnt | 7 mnt | 1198 mnt | 2.82x | 3 | 2 | 0 | 0 |
+| perbaikan | Perbaikan | 22 | 70 mnt | 7 mnt | 1267 mnt | 2.25x | 3 | 2 | 0 | 0 |
 
 **Mutu rencana (tidak ada padanan di STATE.md GSD; GSD memeriksanya di plan-checker):**
 - origin terisi: 103/103; be/fe dengan verify: 71/75; item dengan files: 89/103
