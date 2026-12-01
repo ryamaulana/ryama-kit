@@ -47,7 +47,7 @@ export function LaporanEnergiScreen({ keadaan = 'siap', gedung, runBerjalan = fa
   const terboros = faseTerboros(fase);
   const [pilih, setPilih] = useState<string | undefined>();
   const aktif = fase.find((f) => f.id === pilih) ?? terboros;
-  const sebelum = (t?: string) => t ?? '—';
+  const sebelum = (t?: string) => t ?? 'tanpa data';
   const tab = [{ id: 'kota', label: 'Gedung' }, { id: 'butuh', label: butuhJumlah > 0 ? `Butuh kamu · ${butuhJumlah}` : 'Butuh kamu' }, { id: 'pengaturan', label: 'Pengaturan' }];
   const pilihPembanding = runs.filter((r) => r.id !== runId);
   const lantaiAktif = aktif ? lantai[aktif.id] ?? [] : [];
@@ -110,7 +110,7 @@ export function LaporanEnergiScreen({ keadaan = 'siap', gedung, runBerjalan = fa
                 <section className="lpr__angka" aria-label="Angka run">
                   {memuat ? (
                     <>
-                      {['Cache read per item', 'Porsi orkestrator', 'Porsi kerja ulang', 'Total token run'].map((l) => <PapanAngka key={l} label={l} nilai="—" />)}
+                      {['Cache read per item', 'Porsi orkestrator', 'Porsi kerja ulang', 'Total token run'].map((l) => <PapanAngka key={l} label={l} nilai="…" />)}
                     </>
                   ) : (
                     <>
@@ -118,7 +118,7 @@ export function LaporanEnergiScreen({ keadaan = 'siap', gedung, runBerjalan = fa
                       <PapanAngka label="Porsi orkestrator" nilai={angka.orkestrator} keterangan={`ambang ${angka.ambangOrkestrator} · sebelumnya ${sebelum(angka.sebelumOrkestrator)}`} />
                       <PapanAngka label="Porsi kerja ulang" nilai={angka.kerjaUlang} keterangan={`sebelumnya ${sebelum(angka.sebelumKerjaUlang)}`} />
                       <div className="lpr__gsd" title={KET_GSD}>
-                        <PapanAngka label="Total token run" nilai={angka.totalToken} keterangan={`sebelumnya ${sebelum(angka.sebelumTotal)} · patokan GSD —`} />
+                        <PapanAngka label="Total token run" nilai={angka.totalToken} keterangan={`sebelumnya ${sebelum(angka.sebelumTotal)} · patokan GSD tanpa data`} />
                       </div>
                     </>
                   )}

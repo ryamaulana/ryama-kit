@@ -1,4 +1,4 @@
-// Tabel per fase Laporan energi: semua kolom F5 tampil, nilai kosong jadi —.
+// Tabel per fase Laporan energi: semua kolom F5 tampil, nilai kosong jadi "tanpa data".
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as React from 'react';
@@ -24,9 +24,9 @@ test('kolom: item, durasi, rata-rata, paralel, tambahan, ulang, porsi perbaikan,
   for (const v of ['1 j 24 mnt', '12 mnt', '31%', '9%']) assert.ok(h.includes(`>${v}<`), v);
 });
 
-test('nilai kosong tampil —', () => {
-  const h = html([f({ paralel: null as unknown as string, kerjaUlang: '', orkestrator: '—' })]);
-  assert.equal((h.match(/data-l="paralel">—</g) ?? []).length, 1);
-  assert.match(h, /data-l="porsi perbaikan">—</);
-  assert.match(h, /data-l="porsi orkestrator">—</);
+test('nilai kosong tampil tanpa data', () => {
+  const h = html([f({ paralel: null as unknown as string, kerjaUlang: '', orkestrator: 'tanpa data' })]);
+  assert.equal((h.match(/data-l="paralel">tanpa data</g) ?? []).length, 1);
+  assert.match(h, /data-l="porsi perbaikan">tanpa data</);
+  assert.match(h, /data-l="porsi orkestrator">tanpa data</);
 });

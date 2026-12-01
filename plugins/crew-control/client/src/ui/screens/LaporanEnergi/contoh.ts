@@ -2,7 +2,7 @@
 import type { TingkatEnergi } from '../../parts/MeterEnergi.js';
 
 export type RunLaporan = { id: string; label: string };
-/** Angka run; baseline berupa teks siap tampil, kosong = "—". */
+/** Angka run; baseline berupa teks siap tampil, kosong = "tanpa data". */
 export type AngkaLaporan = {
   cacheItem: string; ambangCache: string; sebelumCache?: string;
   orkestrator: string; ambangOrkestrator: string; sebelumOrkestrator?: string;
@@ -30,7 +30,7 @@ export const contohAngka: AngkaLaporan = {
   totalToken: '18,4 jt', sebelumTotal: '16,1 jt',
 };
 export const contohEnergi: TingkatEnergi = 'boros';
-const s = '—';
+const s = 'tanpa data';
 export const contohFase: FaseLaporan[] = [
   { id: 'm1', nama: 'M1 Fondasi', status: 'hemat', cache: '1,8 jt', orkestrator: '14%', kerjaUlang: '2%', token: '4,1 jt', item: '8', waktu: '2 j 10', rata: '16 mnt', paralel: '3', tambahan: '1', ulang: '0' },
   { id: 'm2', nama: 'M2 Frontend', status: 'normal', cache: '2,3 jt', orkestrator: '19%', kerjaUlang: '4%', token: '6,9 jt', item: '12', waktu: '3 j 05', rata: '15 mnt', paralel: '4', tambahan: '2', ulang: '1' },

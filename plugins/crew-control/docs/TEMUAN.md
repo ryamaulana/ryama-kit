@@ -258,3 +258,5 @@
 - 2026-12-01 | fe-kota-kamera-peta | papan nama gedung terpotong di tepi belum dijepit ke dalam layar | rendah
 - 2026-12-01 | fe-kota-kamera-peta | label perbesaran tampil 1.5x, bukan 1,5x (KontrolZoom.tsx) | rendah
 - 2026-12-01 | fe-kota-kamera-peta | tests/e2e/server.ts memakai DB dan folder tim tetap di TEMP; dua server e2e paralel saling menghapus | sedang
+- 2026-12-01 | fe-laporan-energi-angka | Detail gedung masih memakai id sebagai nama gedung (DetailGedungContainer.tsx, gedung: id) dan durasinya dipotong, bukan dibulatkan (useDetail.ts) | sedang
+- 2026-12-01 | fe-laporan-energi-angka | tests/e2e/energi-detail.spec.ts F5-3 masih mengharapkan 'patokan GSD —', perlu diubah ke 'patokan GSD tanpa data' di qa-ulang; docs/UX.md baris 154 dan 245 masih menulis '—' | sedang

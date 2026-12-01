@@ -3,15 +3,15 @@
 import { useQuery } from '@tanstack/react-query';
 import type { EnergyReport } from '../../../../src/contract/index.js'; // relatif: tsconfig root tidak punya alias @contract
 import type { AngkaLaporan, FaseLaporan, Lantai, RunLaporan, TokenSesi } from '../../ui/screens/LaporanEnergi/contoh.js';
-import { formatToken, formatUmur } from '../lib/format.js';
+import { formatDurasi, formatToken, koma } from '../lib/format.js';
 import { masihJalan, tingkatMeter } from './useDetail.js';
 
 export type QueryEnergi = { run?: string; compare?: string };
 
-const koma = (n: number, d: number) => n.toFixed(d).replace(/\.?0+$/, '').replace('.', ',');
+const KOSONG = 'tanpa data';
 /** Selalu dalam juta: faseTerboros di layar membandingkan teks ini sebagai angka, jadi satuannya tidak boleh campur. */
-const jt = (n: number | null) => (n == null ? '—' : `${koma(n / 1e6, 2)} jt`);
-const pct = (n: number | null) => (n == null ? '—' : `${Math.round(n)}%`);
+const jt = (n: number | null) => (n == null ? KOSONG : `${koma(n / 1e6, 2)} jt`);
+const pct = (n: number | null) => (n == null ? KOSONG : `${Math.round(n)}%`);
 const opsi = (n: number | null, f: (v: number) => string) => (n == null ? undefined : f(n));
 
 export function keLaporanProps(r: EnergyReport) {
@@ -23,16 +23,12 @@ export function keLaporanProps(r: EnergyReport) {
     kerjaUlang: pct(n.reworkShare.value), sebelumKerjaUlang: opsi(n.reworkShare.prev, pct),
     totalToken: formatToken(n.totalTokens.value ?? 0), sebelumTotal: opsi(n.totalTokens.prev, formatToken),
   };
-  const fase: FaseLaporan[] = r.phases.map((p) => {
-    const ada = p.status !== 'tanpa_data';
-    const s = (v: string) => (ada ? v : '—');
-    return {
-      id: p.phaseId, nama: p.name, status: tingkatMeter(p.status),
-      cache: jt(p.cacheReadPerItem), orkestrator: pct(p.orchestratorShare), kerjaUlang: pct(p.reworkShare), token: ada ? formatToken(p.tokens) : '—',
-      item: String(p.items), waktu: s(formatUmur(p.durationMs)), rata: s(formatUmur(p.avgPerItemMs)), paralel: p.parallel == null ? '—' : String(p.parallel),
-      tambahan: String(p.added), ulang: String(p.retried),
-    };
-  });
+  const fase: FaseLaporan[] = r.phases.map((p) => ({
+    id: p.phaseId, nama: p.name, status: tingkatMeter(p.status),
+    cache: jt(p.cacheReadPerItem), orkestrator: pct(p.orchestratorShare), kerjaUlang: pct(p.reworkShare), token: formatToken(p.tokens),
+    item: String(p.items), waktu: formatDurasi(p.durationMs), rata: formatDurasi(p.avgPerItemMs), paralel: p.parallel == null ? KOSONG : koma(p.parallel, 2),
+    tambahan: String(p.added), ulang: String(p.retried),
+  }));
   const lantai: Record<string, Lantai[]> = Object.fromEntries(
     r.floors.map((f) => [f.phaseId, f.rows.map((x) => ({ agent: x.agent, token: formatToken(x.tokens), porsi: x.share }))]));
   const sesi: TokenSesi[] = r.sessions.map((s) => ({ id: s.id, nama: `Sesi ${s.id.slice(0, 4)}`, token: formatToken(s.tokens) }));

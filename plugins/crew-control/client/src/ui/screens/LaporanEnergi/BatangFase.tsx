@@ -23,7 +23,7 @@ export function BatangFase({ fase, terpilih, onPilih }: { fase: FaseLaporan[]; t
                   </button>
                 </th>
                 <td className="lpr-fase__status"><MeterEnergi tingkat={f.status} /></td>
-                {nilai.map((n, i) => <td key={KOLOM[i]} className="lpr-fase__n" data-l={KOLOM[i].toLowerCase()}>{n == null || n === '' ? '—' : n}</td>)}
+                {nilai.map((n, i) => <td key={KOLOM[i]} className="lpr-fase__n" data-l={KOLOM[i].toLowerCase()}>{n == null || n === '' ? 'tanpa data' : n}</td>)}
               </tr>
             );
           })}

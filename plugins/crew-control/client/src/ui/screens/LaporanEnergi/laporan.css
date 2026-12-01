@@ -11,7 +11,7 @@
 /* Tabel per fase: 12 kolom di laptop, bisa digulir di dalam bingkainya pada lebar sedang */
 .lpr-gulir { overflow-x: auto; }
 .lpr-fase { min-width: 1040px; }
-.lpr-fase th, .lpr-fase td { padding: var(--space-12) var(--space-12); vertical-align: middle; }
+.lpr-fase th, .lpr-fase td { padding: var(--space-12) var(--space-8); vertical-align: middle; }
 .lpr-fase thead th { white-space: nowrap; }
 .lpr-fase__n { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lpr-fase__baris--pilih th, .lpr-fase__baris--pilih td { background: var(--surface-sunk); font-weight: var(--weight-bold); }

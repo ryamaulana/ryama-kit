@@ -1,0 +1,1 @@
+{ "passed": 18, "failed": 0, "command": "node --import tsx --test test/client-laporan-angka.test.ts test/client-laporan-fase.test.ts test/client-detail-energi.test.ts test/client-lib.test.ts", "files": ["test/client-laporan-angka.test.ts", "test/client-laporan-fase.test.ts", "test/client-detail-energi.test.ts", "test/client-lib.test.ts"] }

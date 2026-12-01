@@ -76,7 +76,7 @@ const laporan = (o: object = {}) => EnergyReport.parse({
   sessions: [], ...o,
 });
 
-test('laporan: 4 angka run dengan ambang dan baseline; tanpa pembanding tampil "—"/undefined', () => {
+test('laporan: 4 angka run dengan ambang dan baseline; tanpa pembanding = undefined', () => {
   const p = keLaporanProps(laporan());
   assert.deepEqual([p.angka.cacheItem, p.angka.ambangCache, p.angka.sebelumCache], ['2,9 jt', '2,04 jt', '1,9 jt']);
   assert.deepEqual([p.angka.orkestrator, p.angka.ambangOrkestrator, p.angka.sebelumOrkestrator], ['24%', '20%', undefined]);
@@ -93,7 +93,7 @@ test('laporan: fase terboros dari server tetap yang terpilih bawaan di layar, la
   assert.deepEqual(p.lantai.m1.map((l) => [l.agent, l.token, l.porsi]), [['fe', '900.000', 60]]);
   assert.deepEqual(p.lantai.m4, []);
   const kosongData = p.fase.find((f) => f.id === 'm4')!;
-  assert.deepEqual([kosongData.status, kosongData.cache, kosongData.waktu], ['none', '—', '—']);
+  assert.deepEqual([kosongData.status, kosongData.cache, kosongData.waktu], ['none', 'tanpa data', '1 j 24 mnt']);
 });
 
 test('laporan: tanpa backlog = kosong dengan token per sesi; floors kosong aman', () => {

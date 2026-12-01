@@ -1,0 +1,5 @@
+{ "item": "fe-laporan-energi-angka", "entries": [
+  { "kind": "image", "path": "docs/bukti/fe-laporan-energi-angka/laporan-1440.png", "caption": "Laporan energi di 1440 px dengan data nyata server uji, kolom Ulang terlihat dan sel kosong bertuliskan tanpa data" },
+  { "kind": "image", "path": "docs/bukti/fe-laporan-energi-angka/laporan-375.png", "caption": "Laporan energi di 375 px dengan nama gedung di tautan kembali, tanpa geser horizontal" },
+  { "kind": "tests", "path": "docs/bukti/fe-laporan-energi-angka/tes.json", "caption": "Tes angka laporan lulus 18 dari 18; tiga tes baru gagal sebelum perbaikan" }
+]}
