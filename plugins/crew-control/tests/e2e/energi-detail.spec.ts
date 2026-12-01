@@ -24,7 +24,7 @@ test.beforeAll(async () => {
   for (const d of [HOME, TMP, WORK, path.join(HOME, '.claude', 'skills', 'backlog'), path.join(HOME, '.claude', 'projects')]) fs.mkdirSync(d, { recursive: true });
   fs.copyFileSync(BACKLOG_JS, path.join(HOME, '.claude', 'skills', 'backlog', 'backlog.js'));
   server = spawn(process.execPath, ['--import', 'tsx', 'tests/e2e/server.ts'], {
-    cwd: APP, stdio: 'ignore', env: { ...process.env, E2E_PORT: String(PORT), E2E_ROOT: WORK, USERPROFILE: HOME, HOME, TEMP: TMP, TMP, TMPDIR: TMP },
+    cwd: APP, stdio: 'ignore', env: { ...process.env, E2E_PORT: String(PORT), E2E_ROOT: WORK, E2E_TRANSKRIP_HOME: '1', USERPROFILE: HOME, HOME, TEMP: TMP, TMP, TMPDIR: TMP },
   });
   await expect.poll(async () => fetch(`${URL_}/api/health`).then((r) => r.status).catch(() => 0), { timeout: 30_000 }).toBe(200);
 });
@@ -257,13 +257,13 @@ test('F5-2d porsi orkestrator dan porsi kerja ulang (item perbaikan) run', async
 });
 
 // ---------- F5-3 pembanding, F5-4 total gedung, edge ----------
-test('F5-3 pembanding bawaan = run sebelumnya di gedung yang sama; patokan GSD "—" tanpa data', async ({ page, request }) => {
+test('F5-3 pembanding bawaan = run sebelumnya di gedung yang sama; patokan GSD "tanpa data" tanpa data benchmark', async ({ page, request }) => {
   const dir = proyek('f53');
   await sesi(request, dir, U(1000, 2000, 1000, 10_000)); // run sebelumnya: 4.000 token
   await sesi(request, dir, UTAMA(1_000_000), AG()); // run terakhir: 9.000 token
   await page.goto(`/gedung/${await idGedung(request, 'f53')}/energi`);
   await expect(angkaRun(page)).toContainText(/Total token run\s*9\.000/);
-  await expect(angkaRun(page)).toContainText('patokan GSD —');
+  await expect(angkaRun(page)).toContainText('patokan GSD tanpa data');
   await expect(angkaRun(page)).toContainText('sebelumnya 4.000');
 });
 

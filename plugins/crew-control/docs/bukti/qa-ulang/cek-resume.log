@@ -1,0 +1,10 @@
+POST /api/buildings/:id/runs -> 201; resumeCommand: claude --resume 0e36e1fc-5a81-487a-ab0b-40ec968bbd5e
+status run Crew Control: done  
+balasan agent: oke
+transkrip: C:\Users\ryama\.claude\projects\C--Users-ryama-AppData-Local-Temp-crew-resume-5XNzCY-kerja-cek-resume\0e36e1fc-5a81-487a-ab0b-40ec968bbd5e.jsonl
+entrypoint di transkrip: "entrypoint":"sdk-cli"
+$ (cwd C:\Users\ryama\AppData\Local\Temp\crew-resume-5XNzCY\kerja\cek-resume) claude --resume 0e36e1fc-5a81-487a-ab0b-40ec968bbd5e -p Apa kata kunci uji tadi? Balas hanya kata kuncinya. --model haiku
+exit 0
+stdout: JERUK-42
+stderr: 
+folder uji: C:\Users\ryama\AppData\Local\Temp\crew-resume-5XNzCY\kerja\cek-resume

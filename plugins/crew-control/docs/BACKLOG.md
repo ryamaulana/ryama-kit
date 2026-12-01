@@ -2,13 +2,7 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 93/97 selesai** · berjalan 0 · siap 1 · menunggu 0 · gagal 3
-
-## Siap dikerjakan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| qa-ulang | qa | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | qa | high/m |
+**Progres: 94/97 selesai** · berjalan 0 · siap 0 · menunggu 0 · gagal 3
 
 ## Gagal (perlu keputusan)
 
@@ -77,6 +71,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | kritik-ui-semua | Kritik tampilan semua layar dibanding desain yang disetujui | Putusan FIX (putaran 1), 7 layar dinilai 1440 dan 375; Self-check LULUS. Batch perbaikan: (1) ruangan Gedung tergambar rusak, ikuti DESIGN Masuk ke gedung; (2) bendera meja menampilkan 0 saat 1 menunggu; (3) kamera awal Kota 2,5x, papan menutupi gedung, peta kecil kosong (F10); (4) kolom Paralel mentah, kolom Ulang hilang, judul/tautan pakai id; (5) sel dan baseline Detail/Laporan menampilkan strip, tampilkan tanpa data; (6) Kejadian terbaru mentah Inggris tanpa batas, urutan fase tidak kronologis, lencana status; (7) item desain Butuh kamu punya kotak centang ganda |
 | review-kode-semua | Tinjau kualitas kode seluruh pekerjaan build | docs/bukti/review-kode-semua/bukti.json dan ringkasan.md; putusan BLOCK, 18 temuan, 3 tinggi: (1) src/server.ts:85 Hentikan sesi desktop 202 tetapi run tetap running; (2) src/server.ts:77-88 + src/skills/ledger.ts penghuni/tamu skill F3 mati; (3) src/energy/meter.ts:20 meter F5 tanpa data karena items hanya diisi jalur lama. typecheck lulus, npm test 507/0; Self-check LULUS |
 | sec-keamanan | Pemeriksaan keamanan atas semua permukaan bertanda [SEC] | docs/bukti/sec-keamanan/ (bukti.json, ringkasan.md, tes.json); putusan BLOCK, 1 kritis: src/security.ts:70-72,99-105 Host localhost dari peer loopback bebas cek login termasuk lewat proksi; 14 berkas tes 126 lulus 0 gagal (belum mencakup celah); Self-check LULUS |
+| qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | Self-check LULUS, status human_needed: 3 spec e2e 71/71 dalam satu putaran, SEC-3 lulus sendiri (total 72); npm test 635/635; typecheck lulus; cek-keamanan.ts 32/32; claude --resume asli exit 0; docs/bukti/qa-ulang/bukti.json |
 | perbaikan-seed-v5 | Perbaiki data contoh demo agar sesuai skema versi 5 | seed path bukti diganti ke docs/bukti/arah-b-lengkapi; test/seed.test.ts lulus 1 gagal 0; typecheck bersih; Self-check: LULUS |
 | be-notifier-isi-aman | Notifikasi HP tidak membocorkan isi pesan: push hanya berisi judul, nama gedung, dan jenis | node --import tsx --test test/notifier.test.ts test/push-test-route.test.ts: 9 lulus 0 gagal; tsc bersih; Self-check: LULUS |
 | keputusan-kontrak-phaseenergy | Keputusan arsitek: kolom laporan energi per fase (waktu total, rata-rata per item, paralel, tambahan, ulang, porsi orkestrator/kerja ulang) sesuai UX 6.4 | Keputusan PhaseEnergy ditulis di docs/ARCHITECTURE.md bagian 6 (baris 132); git diff --stat 1 file; Self-check: LULUS |

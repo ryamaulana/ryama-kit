@@ -76,7 +76,7 @@ export function session(request: APIRequestContext, cwd: string, extra: Record<s
     agenMulai: (id: string, type: string, data: Record<string, unknown> = {}) => kirim('SubagentStart', { agent_id: id, agent_type: type, ...data }),
     agenSelesai: (id: string, type: string) => kirim('SubagentStop', { agent_id: id, agent_type: type }),
     skill: (skill: string, useId: string, agentId?: string, agentType?: string) =>
-      kirim('PreToolUse', { tool_name: 'Skill', tool_use_id: useId, tool_input: { skill }, ...(agentId ? { agent_id: agentId, agent_type: agentType } : {}) }),
+      kirim('PreToolUse', { tool_name: 'Skill', tool_use_id: idAgen(useId), tool_input: { skill }, ...(agentId ? { agent_id: agentId, agent_type: agentType } : {}) }),
     /** PermissionRequest ditahan server sampai dijawab; batal() = Claude Code menutup koneksi. */
     izin: (agentId?: string) => {
       const c = new AbortController();

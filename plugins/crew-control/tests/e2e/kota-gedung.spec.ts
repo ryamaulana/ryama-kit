@@ -341,10 +341,14 @@ async function ujiPusat(page: Page, request: Parameters<typeof session>[0], nama
   await expect(p).toBeVisible();
   const kanvas = (await page.getByRole('main').first().boundingBox())!;
   const b = (await p.boundingBox())!;
-  // Papan nama menempel tepat di bawah kaki gedung: pusat horizontal = tengah layar, tepi atasnya dekat tengah vertikal.
+  // Papan nama tergantung di bawah gedung: pusat horizontalnya = tengah layar. Vertikal dibuktikan dengan klik pointer di tengah layar.
   console.log(`${nama} selisih px dari tengah: x=${Math.round(b.x + b.width / 2 - (kanvas.x + kanvas.width / 2))} y(tepi atas papan)=${Math.round(b.y - (kanvas.y + kanvas.height / 2))}`);
   expect(Math.abs(b.x + b.width / 2 - (kanvas.x + kanvas.width / 2))).toBeLessThanOrEqual(40);
-  expect(Math.abs(b.y - (kanvas.y + kanvas.height / 2))).toBeLessThanOrEqual(100);
+  const tengah = { x: kanvas.x + kanvas.width / 2, y: kanvas.y + kanvas.height / 2 };
+  expect(await page.evaluate((t) => document.elementFromPoint(t.x, t.y)?.tagName, tengah), 'tengah layar tidak tertutup lapisan lain').toBe('CANVAS');
+  const id = (await building(request, nama)).id;
+  await page.mouse.click(tengah.x, tengah.y);
+  await expect(page, 'yang ada di tengah layar adalah gedung itu').toHaveURL(new RegExp(`/gedung/${id}($|[?])`));
   tahan.batal();
 }
 
@@ -485,12 +489,17 @@ test('P-1 kota 20 gedung >= 30 fps; animasi berhenti saat tab tersembunyi', asyn
     await s.mulai();
     if (i % 2) await s.agenMulai('b1', 'fullstack-dev:be');
   }
-  // Hitung gambar ulang kanvas yang terlihat (satu clearRect per frame) dan frame rAF.
+  // Hitung gambar ulang kanvas yang terlihat (satu penghapusan/isi latar seluas kanvas per frame: clearRect atau fillRect) dan frame rAF.
   await page.addInitScript(() => {
     const w = window as unknown as { gambar: number };
     w.gambar = 0;
-    const asli = CanvasRenderingContext2D.prototype.clearRect;
-    CanvasRenderingContext2D.prototype.clearRect = function (...a) { if (this.canvas.offsetParent !== null) w.gambar++; return asli.apply(this, a); };
+    for (const m of ['clearRect', 'fillRect'] as const) {
+      const asli = CanvasRenderingContext2D.prototype[m];
+      CanvasRenderingContext2D.prototype[m] = function (x: number, y: number, l: number, t: number) {
+        if (this.canvas.offsetParent !== null && x === 0 && y === 0 && l === this.canvas.width && t === this.canvas.height) w.gambar++;
+        return asli.call(this, x, y, l, t);
+      };
+    }
   });
   await page.goto('/');
   await expect.poll(() => jumlahPeta(page)).toBeGreaterThanOrEqual(20);

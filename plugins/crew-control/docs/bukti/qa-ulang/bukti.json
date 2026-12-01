@@ -1,0 +1,9 @@
+{ "item": "qa-ulang", "entries": [
+  { "kind": "tests", "path": "docs/bukti/qa-ulang/tes.json", "caption": "Tiga spec e2e lulus 71/71 dalam satu putaran, ditambah tes kartu izin SEC-3 yang dijalankan sendiri." },
+  { "kind": "summary", "path": "docs/bukti/qa-ulang/cek-keamanan.log", "caption": "Reproduksi temuan kritis keamanan dan celah 1, 2, 4 tidak lagi berhasil (32 cek lulus)." },
+  { "kind": "summary", "path": "docs/bukti/qa-ulang/cek-resume.log", "caption": "Sesi dari Crew Control dilanjutkan dengan claude --resume asli dan mengingat kata kunci uji." },
+  { "kind": "image", "path": "docs/bukti/qa-ulang/qa-ulang-izin-375.png", "caption": "Kartu izin di 375 px menampilkan satu perintah per baris dalam kotak yang bisa digulir." },
+  { "kind": "image", "path": "docs/bukti/qa-ulang/qa-ulang-izin-1440.png", "caption": "Kartu izin yang sama di 1440 px." },
+  { "kind": "chart", "path": "docs/bukti/qa-kota-gedung/kinerja.json", "caption": "Kota 20+ gedung berjalan sekitar 60 fps dan berhenti menggambar saat tab tersembunyi (ditiru)." },
+  { "kind": "image", "path": "docs/screenshots/qa-energi-detail-laporan-1440.png", "caption": "Laporan energi 1440 px dari putaran akhir." }
+]}

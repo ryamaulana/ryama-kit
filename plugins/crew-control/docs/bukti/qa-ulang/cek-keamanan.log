@@ -1,0 +1,35 @@
+(node:34736) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+LULUS kritis [bawaan, daftar kosong] GET /api/waiting Host localhost {"x-forwarded-for":"100.101.102.103"} -> 403
+LULUS kritis [bawaan, daftar kosong] GET /api/config Host localhost {"x-forwarded-for":"100.101.102.103"} -> 403
+LULUS kritis [bawaan, daftar kosong] POST /api/waiting/x/answer Host localhost {"x-forwarded-for":"100.101.102.103"} -> 403
+LULUS kritis [bawaan, daftar kosong] GET /api/waiting Host localhost {"x-forwarded-for":"100.101.102.103","tailscale-user-login":"asing@x.com"} -> 403
+LULUS kritis [bawaan, daftar kosong] GET /api/config Host localhost {"x-forwarded-for":"100.101.102.103","tailscale-user-login":"asing@x.com"} -> 403
+LULUS kritis [bawaan, daftar kosong] POST /api/waiting/x/answer Host localhost {"x-forwarded-for":"100.101.102.103","tailscale-user-login":"asing@x.com"} -> 403
+LULUS celah1 [bawaan, daftar kosong] Host ts.net login pemilik -> 403 (akses Tailscale tertutup)
+LULUS celah1 [bawaan, daftar kosong] laptop sendiri tanpa header proksi -> 200
+LULUS kritis [bawaan, daftar terisi] GET /api/waiting Host localhost {"x-forwarded-for":"100.101.102.103"} -> 403
+LULUS kritis [bawaan, daftar terisi] GET /api/config Host localhost {"x-forwarded-for":"100.101.102.103"} -> 403
+LULUS kritis [bawaan, daftar terisi] POST /api/waiting/x/answer Host localhost {"x-forwarded-for":"100.101.102.103"} -> 403
+LULUS kritis [bawaan, daftar terisi] GET /api/waiting Host localhost {"x-forwarded-for":"100.101.102.103","tailscale-user-login":"asing@x.com"} -> 403
+LULUS kritis [bawaan, daftar terisi] GET /api/config Host localhost {"x-forwarded-for":"100.101.102.103","tailscale-user-login":"asing@x.com"} -> 403
+LULUS kritis [bawaan, daftar terisi] POST /api/waiting/x/answer Host localhost {"x-forwarded-for":"100.101.102.103","tailscale-user-login":"asing@x.com"} -> 403
+LULUS celah1 [bawaan, daftar terisi] Host ts.net login pemilik -> 403 (akses Tailscale tertutup)
+LULUS celah1 [bawaan, daftar terisi] laptop sendiri tanpa header proksi -> 200
+LULUS kritis [saklar buka, daftar terisi] GET /api/waiting Host localhost {"x-forwarded-for":"100.101.102.103"} -> 403
+LULUS kritis [saklar buka, daftar terisi] GET /api/config Host localhost {"x-forwarded-for":"100.101.102.103"} -> 403
+LULUS kritis [saklar buka, daftar terisi] POST /api/waiting/x/answer Host localhost {"x-forwarded-for":"100.101.102.103"} -> 403
+LULUS kritis [saklar buka, daftar terisi] GET /api/waiting Host localhost {"x-forwarded-for":"100.101.102.103","tailscale-user-login":"asing@x.com"} -> 403
+LULUS kritis [saklar buka, daftar terisi] GET /api/config Host localhost {"x-forwarded-for":"100.101.102.103","tailscale-user-login":"asing@x.com"} -> 403
+LULUS kritis [saklar buka, daftar terisi] POST /api/waiting/x/answer Host localhost {"x-forwarded-for":"100.101.102.103","tailscale-user-login":"asing@x.com"} -> 403
+LULUS celah2 decide("git -C . push") -> ask
+LULUS celah2 decide("git -c a=b reset --hard") -> ask
+LULUS celah2 decide("git reset -q --hard") -> ask
+LULUS celah2 decide("git reset --quiet --hard HEAD~1") -> ask
+LULUS celah2 decide("git reset HEAD~1 --hard") -> ask
+LULUS celah2 decide("git -C . reset -q --hard") -> ask
+LULUS celah4 ringkasan izin Write memuat isi sampai ekor (537 karakter)
+LULUS celah4 ringkasan izin Edit memuat isi sampai ekor (561 karakter)
+LULUS celah4 ringkasan izin MCP memuat isi sampai ekor (552 karakter)
+LULUS celah4 ringkasan izin Bash panjang memuat isi sampai ekor (423 karakter)
+SEMUA LULUS

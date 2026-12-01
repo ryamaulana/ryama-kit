@@ -264,3 +264,5 @@
 - 2026-12-01 | fe-detail-pemanggilan | Di 375 px 'tanpa data' di kartu angka terpecah dua baris huruf besar | rendah
 - 2026-12-01 | fe-detail-pemanggilan | kejadianTerakhir untuk baris gagal tidak ada di kontrak Invocation, rincian baris gagal tidak pernah tampil | rendah
 - 2026-12-01 | fe-detail-pemanggilan | Folder test-results/ dan tests/test-results/ tidak diabaikan git | rendah
+- 2026-12-01 | qa-ulang | Kartu izin panjang tidak memberi tanda ada baris tersembunyi, Izinkan bisa ditekan sebelum ekor perintah digulir (375 px) | sedang
+- 2026-12-01 | qa-ulang | tool_use_id tamu yang sama dari dua sesi memicu UNIQUE constraint failed: guest_visits.id di log server | rendah

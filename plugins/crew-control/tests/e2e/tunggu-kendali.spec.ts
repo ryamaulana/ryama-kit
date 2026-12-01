@@ -588,3 +588,38 @@ test('F11-2 e2e menolak port dan DB dashboard asli, dan menulis ke DB sementara'
   expect((db.prepare("SELECT COUNT(*) AS n FROM projects WHERE name = 'f112-jejak'").get() as { n: number }).n).toBe(1);
   db.close();
 });
+
+test('SEC-3 kartu izin: tiap baris perintah tampil di baris sendiri dan ekor isi panjang bisa digulir sampai terlihat (HP dan laptop)', async ({ page, request }) => {
+  const dir = path.join(process.env.E2E_ROOT!, 'f61c-baris');
+  fs.mkdirSync(dir, { recursive: true });
+  const command = ['echo BARIS-SATU', ...Array.from({ length: 30 }, (_, i) => `echo isi-${i}`), 'git push EKOR-AKHIR'].join('\n');
+  const putus = new AbortController();
+  const sid = crypto.randomUUID();
+  const kirim = (data: object, signal?: AbortSignal) => fetch(`http://127.0.0.1:${Number(process.env.E2E_PORT ?? 4791)}/hook/desktop`, {
+    method: 'POST', signal, headers: { 'content-type': 'application/json', 'x-crew-hook': '1' }, body: JSON.stringify({ session_id: sid, cwd: dir, ...data }),
+  });
+  await kirim({ hook_event_name: 'SessionStart', source: 'startup' });
+  void kirim({ hook_event_name: 'PermissionRequest', tool_name: 'Bash', tool_input: { command } }, putus.signal).catch(() => {});
+  for (const [w, h] of [[375, 812], [1440, 900]]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto('/tunggu');
+    const kode = page.getByText('echo BARIS-SATU').filter({ hasText: 'EKOR-AKHIR' }).last();
+    await expect(kode).toBeVisible();
+    await page.screenshot({ path: path.join(process.env.E2E_ROOT!, '..', `qa-ulang-izin-${w}.png`) });
+    const ukur = await kode.evaluate((el) => {
+      const teks = el.firstChild as Text;
+      const atas = (cari: string) => { const r = document.createRange(); const i = teks.data.indexOf(cari); r.setStart(teks, i); r.setEnd(teks, i + cari.length); return r.getBoundingClientRect().top; };
+      const jarak = atas('echo isi-0') - atas('echo BARIS-SATU');
+      const gulung = el.scrollHeight - el.clientHeight;
+      return { jarak, gulung, overflow: getComputedStyle(el).overflowY, tinggi: el.clientHeight };
+    });
+    expect(ukur.jarak, `baris kedua di bawah baris pertama (${w})`).toBeGreaterThan(8);
+    expect(ukur.tinggi, `kartu dibatasi tingginya (${w})`).toBeLessThan(h);
+    expect(ukur.gulung > 0 && ['auto', 'scroll'].includes(ukur.overflow), `isi panjang bisa digulir (${w})`).toBe(true);
+    // Gulir dengan roda tetikus di atas kotak, lalu ekor perintah harus benar-benar ada di dalam kotak yang terlihat.
+    await kode.hover();
+    await page.mouse.wheel(0, 5000);
+    await expect.poll(() => kode.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop)).toBeLessThanOrEqual(1);
+  }
+  putus.abort();
+});

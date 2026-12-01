@@ -47,6 +47,8 @@ const harness = new Harness({ store, hookBaseUrl: `http://127.0.0.1:${port}`, bi
 new FreeFlow({ harness });
 const app = createApp({
   store, harness, workRoot: work, maxRuns: 3, defaultModel: 'sonnet', distDir: path.join(root, 'client', 'dist'),
+  // Transkrip tiruan ditaruh di folder kerja uji; spec yang mengganti HOME memakai bawaan ~/.claude/projects.
+  transcriptRoot: process.env.E2E_TRANSKRIP_HOME ? undefined : work,
   teamDirs: [path.resolve(root, '..'), teams], allowedHosts: [], allowedOrigins: [], tailscaleUsers: [],
 });
 // Pemantau pemakaian jatah laju (hanya e2e): hitung permintaan pengubah per 60 dtk di port+1, dibaca helpers.headroom().
