@@ -8,7 +8,8 @@ import { createLoop } from './loop.js';
 import { drawMini, prerenderMini, readTokens } from './minimap.js';
 
 export type SceneHit = { kind: 'building'; id: string } | { kind: 'minimap'; camera: Camera };
-export type SceneOpts = { atlas: Atlas<CanvasImageSource>; map: CityMap; base?: CanvasImageSource; baseUrl?: string };
+/** petaKecil: false bila layar menggambar peta kecilnya sendiri (DOM). */
+export type SceneOpts = { atlas: Atlas<CanvasImageSource>; map: CityMap; base?: CanvasImageSource; baseUrl?: string; petaKecil?: boolean };
 
 const loadBase = (url: string) => new Promise<HTMLImageElement>((ok, no) => {
   const im = new Image();
@@ -18,7 +19,7 @@ const loadBase = (url: string) => new Promise<HTMLImageElement>((ok, no) => {
 });
 const canvasOf = (w: number, h: number) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 
-export function createScene(canvas: HTMLCanvasElement, { atlas, map, base, baseUrl = '/sprites/kota-dasar-2x.png' }: SceneOpts) {
+export function createScene(canvas: HTMLCanvasElement, { atlas, map, base, baseUrl = '/sprites/kota-dasar-2x.png', petaKecil = true }: SceneOpts) {
   const ctx = canvas.getContext('2d')!;
   const tokens = readTokens(canvas);
   const land = landOf(map);
@@ -45,14 +46,16 @@ export function createScene(canvas: HTMLCanvasElement, { atlas, map, base, baseU
     c.drawImage(img, 0, 0);
     for (const p of map.petak) blit(c, 'petak', p.atas.x - (frameOf('petak').ancora?.x ?? 0), p.atas.y);
     ground = g;
-    mini = prerenderMini(map, img, canvasOf);
+    if (petaKecil) mini = prerenderMini(map, img, canvasOf);
     loop.invalidate();
   };
 
   const draw = () => {
     const v = view();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, v.w, v.h);
+    // laut di balik gambar daratan: terlihat saat petak tepi dibawa ke tengah layar
+    ctx.fillStyle = tokens.sea;
+    ctx.fillRect(0, 0, v.w, v.h);
     ctx.imageSmoothingEnabled = false;
     const k = cam.zoom / map.skala, c = worldToPx(map, cam);
     ctx.setTransform(k, 0, 0, k, v.w / 2 - c.x * k, v.h / 2 - c.y * k);
@@ -62,7 +65,7 @@ export function createScene(canvas: HTMLCanvasElement, { atlas, map, base, baseU
     ctx.font = `24px ${tokens.font}`;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     for (const b of placed) if (b.flag) { const r = b.flag.kain; ctx.fillText(flagText(b.flag.count), r.x + r.w / 2, r.y + r.h / 2, r.w - 4); }
-    drawMini(ctx, mini, map, placed, cam, v, tokens);
+    if (petaKecil) drawMini(ctx, mini, map, placed, cam, v, tokens);
   };
   const loop = createLoop(draw);
 
@@ -72,7 +75,7 @@ export function createScene(canvas: HTMLCanvasElement, { atlas, map, base, baseU
   };
   const onClick = (e: MouseEvent) => {
     const p = point(e), v = view();
-    const next = miniClickCamera(map, p, cam, v);
+    const next = petaKecil ? miniClickCamera(map, p, cam, v) : null;
     if (next) { cam = next; loop.invalidate(); hitCb({ kind: 'minimap', camera: next }); return; }
     const id = hitBuilding(p, cam, v, placed.map((b) => b.hit));
     if (id) hitCb({ kind: 'building', id });

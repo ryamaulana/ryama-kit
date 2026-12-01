@@ -35,8 +35,42 @@ const bad = (id: string, name: string, file: string, section: string, message: s
   orchestrator: { id: '', label: '' }, flow: { nodes: [], edges: [] }, milestoneKinds: [],
 });
 
-function load(pluginDir: string): Team | null {
-  const dirName = path.basename(pluginDir);
+const PARTS = ['.claude-plugin', 'agents', 'commands', 'crew', 'skills'];
+const VERSION = /^(\d+(\.\d+)+([-+].*)?|[0-9a-f]{7,40})$/;
+const subDirs = (d: string) => fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+const isPlugin = (d: string) => PARTS.some((x) => fs.existsSync(path.join(d, x)));
+
+/**
+ * Plugin di bawah satu folder tim: `<akar>/<plugin>/` (repo) atau `<akar>/<plugin>/<versi>/` (cache plugin terpasang).
+ * shortcut: versi dipilih dari nomor tertinggi di folder; baca installed_plugins.json bila turun versi harus dihormati.
+ */
+export function pluginDirs(root: string): { name: string; dir: string }[] {
+  if (!fs.existsSync(root)) return [];
+  return subDirs(root).flatMap((name) => {
+    const dir = path.join(root, name);
+    if (isPlugin(dir)) return [{ name, dir }];
+    const latest = subDirs(dir).filter((v) => VERSION.test(v) && isPlugin(path.join(dir, v)))
+      .sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).at(-1);
+    return latest ? [{ name, dir: path.join(dir, latest) }] : [];
+  });
+}
+
+/** Folder tim bawaan dari akar plugin ini: induknya (repo), atau folder marketplace bila terpasang di cache/<marketplace>/crew-control/<versi>. */
+export function defaultTeamDir(self: string): string {
+  const parent = path.dirname(self);
+  return path.basename(parent) === 'crew-control' ? path.dirname(parent) : parent;
+}
+
+/** agentDirs relatif ke plugin; "../<plugin-saudara>/..." di cache terpasang menunjuk versi terpasang plugin saudara itu. */
+function agentDir(name: string, pluginDir: string, d: string): string {
+  const direct = path.resolve(pluginDir, d);
+  const sib = /^\.\.\/([^/]+)\/(.+)$/.exec(d);
+  if (fs.existsSync(direct) || !sib || path.basename(path.dirname(pluginDir)) !== name) return direct;
+  const other = pluginDirs(path.resolve(pluginDir, '..', '..')).find((p) => p.name === sib[1]);
+  return other ? path.resolve(other.dir, sib[2]!) : direct;
+}
+
+function load(dirName: string, pluginDir: string): Team | null {
   const manifestFile = path.join(pluginDir, 'crew', 'team.json');
   let file = manifestFile;
   if (!fs.existsSync(manifestFile)) {
@@ -54,7 +88,7 @@ function load(pluginDir: string): Team | null {
   const m = parsed.data;
   const agents = new Map<string, AgentDef>();
   for (const d of m.agentDirs) {
-    const dir = path.resolve(pluginDir, d);
+    const dir = agentDir(dirName, pluginDir, d);
     if (!fs.existsSync(dir)) return bad(m.id, m.name, file, 'agentDirs', `Folder agent tidak ada: ${d}`);
     for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.md')).sort()) {
       const p = path.join(dir, f);
@@ -79,13 +113,9 @@ export function createCatalog(dirs: string[]): TeamCatalog {
   const all = (): Team[] => {
     const seen = new Set<string>();
     const out: Team[] = [];
-    for (const root of dirs) {
-      if (!fs.existsSync(root)) continue;
-      for (const e of fs.readdirSync(root, { withFileTypes: true })) {
-        if (!e.isDirectory()) continue;
-        const t = load(path.join(root, e.name));
-        if (t && !seen.has(t.id)) { seen.add(t.id); out.push(t); }
-      }
+    for (const p of dirs.flatMap(pluginDirs)) {
+      const t = load(p.name, p.dir);
+      if (t && !seen.has(t.id)) { seen.add(t.id); out.push(t); }
     }
     return out;
   };

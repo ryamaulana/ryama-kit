@@ -68,8 +68,8 @@ function Gedung({ id }: { id: string }) {
   }, [aktif]);
 
   const ruang = useMemo(
-    () => (data && terpilih && aset.data ? keRuang(data.floors, terpilih, (n) => aset.data.frame(n)) : null),
-    [data, terpilih, aset.data],
+    () => (data && terpilih && aset.data ? keRuang(data.floors, terpilih, (n) => aset.data.frame(n), g.antrean) : null),
+    [data, terpilih, aset.data, g.antrean],
   );
 
   // Kanvas bisa berpindah tempat (laptop <-> HP); renderer dibuat ulang mengikuti elemennya.

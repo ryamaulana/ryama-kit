@@ -1,0 +1,7 @@
+{ "item": "fe-ruangan-gedung", "entries": [
+  { "kind": "image", "path": "docs/bukti/fe-ruangan-gedung/gedung-1440.png", "caption": "Aplikasi jalan di 1440 dengan data hook nyata: bendera meja lantai qa menulis 1 hal menunggu." },
+  { "kind": "image", "path": "docs/bukti/fe-ruangan-gedung/gedung-375.png", "caption": "Aplikasi jalan di 375 dengan data yang sama: ruangan memenuhi lebar tanpa geser horizontal." },
+  { "kind": "image", "path": "docs/bukti/fe-ruangan-gedung/penghuni-1440.png", "caption": "Susunan penuh di 1440 dengan lima penghuni yang disuntikkan ke respons API hanya untuk foto." },
+  { "kind": "image", "path": "docs/bukti/fe-ruangan-gedung/penghuni-375.png", "caption": "Susunan penuh di 375 dengan lima penghuni yang disuntikkan ke respons API hanya untuk foto." },
+  { "kind": "tests", "path": "docs/bukti/fe-ruangan-gedung/tes.json", "caption": "Tes susunan ruangan dan sambungan angka bendera lulus 24 dari 24." }
+]}

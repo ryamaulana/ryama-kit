@@ -64,8 +64,8 @@ const peta = {
 } as CityMap;
 const view = { w: 1440, h: 960 };
 
-test('perbesaran: zoom atlas 2..6 tampil 1x..3x', () => {
-  assert.deepEqual(perbesaran({ x: 0, y: 0, zoom: 2 }), { nilai: 1, min: 1, maks: 3 });
+test('perbesaran: zoom atlas 2..4 tampil 1x..2x', () => {
+  assert.deepEqual(perbesaran({ x: 0, y: 0, zoom: 2 }), { nilai: 1, min: 1, maks: 2 });
   assert.equal(perbesaran({ x: 0, y: 0, zoom: 4 }).nilai, 2);
 });
 
@@ -81,11 +81,11 @@ test('peta kecil: kotak layar dalam pecahan, penanda butuh kamu termasuk di luar
   assert.equal(pindah.zoom, awal.zoom);
 });
 
-test('posisi lapisan: papan di bawah kaki gedung, bendera di atas kain; di luar layar = tanpa posisi', () => {
-  const p = { id: 'a', petak: { gedung: { x: 1940, y: 904 } }, flag: { kain: { x: 1940, y: 700, w: 20, h: 20 }, count: 2 } } as unknown as Placed;
-  const c = { x: 0, y: 0, zoom: 2 }; // pusat dunia = asal peta: kaki gedung tepat di tengah layar
+test('posisi lapisan: papan di bawah sudut depan petak, bendera di atas kain; di luar layar = tanpa posisi', () => {
+  const p = { id: 'a', petak: { gedung: { x: 1940, y: 904 }, depan: { x: 1940, y: 1000 } }, flag: { kain: { x: 1940, y: 700, w: 20, h: 20 }, count: 2 } } as unknown as Placed;
+  const c = { x: 0, y: 0, zoom: 2 }; // pusat dunia = asal peta; sudut depan petak 96 px di bawah tengah layar
   const l = posisiLapisan(p, peta, c, view);
-  assert.deepEqual(l.papan, { x: 720 - 76, y: 480 + 8 });
+  assert.deepEqual(l.papan, { x: 720 - 76, y: 480 + 96 + 16 });
   assert.ok(l.bendera && l.bendera.y < l.papan!.y);
   const jauh = posisiLapisan(p, peta, { x: 9999, y: 9999, zoom: 2 }, view);
   assert.deepEqual(jauh, { papan: undefined, bendera: undefined });

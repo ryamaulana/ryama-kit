@@ -1,0 +1,1 @@
+{ "passed": 22, "failed": 0, "command": "node --import tsx --test test/client-kota-kamera.test.ts test/client-kota.test.ts test/render-kota.test.ts test/client-kota-ukuran.test.ts", "files": ["test/client-kota-kamera.test.ts", "test/client-kota.test.ts", "test/render-kota.test.ts", "test/client-kota-ukuran.test.ts"] }

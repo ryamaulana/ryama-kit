@@ -3573,7 +3573,7 @@
       "finishedAt": "2026-12-01T16:31:40.991Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [],
       "criteria": [
         "F7"
@@ -3617,7 +3617,9 @@
       "verify": "npm run typecheck && node --import tsx --test test/commands-saran.test.ts test/commands.test.ts test/teams.test.ts test/city-gedung.test.ts test/perakitan.test.ts test/rute-pensiun.test.ts test/contract-tunggu-kendali.test.ts",
       "done": "Draf Lanjut backlog mengganti juga {batchSize} dengan ukuran batch efektif gedung (dites dengan template asli team.json; tidak ada isian kurung kurawal tersisa). Respons /api/commands lolos skema CommandSuggestion yang dipakai klien dan perintah terminal tetap ditolak; folder tim bawaan menemukan perintah pada tata letak plugin terpasang cache/<plugin>/<versi> (/fullstack-dev:run muncul). Tes baru test/commands-saran.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
       "attempts": 1,
-      "startedAt": "2026-12-01T16:32:25.193Z"
+      "startedAt": "2026-12-01T16:32:25.193Z",
+      "evidence": "Self-check LULUS: typecheck exit 0; verifikasi paket 33 lulus 0 gagal; npm test 627/627; docs/bukti/be-saran-perintah/bukti.json",
+      "finishedAt": "2026-12-01T16:41:04.024Z"
     },
     {
       "status": "done",
@@ -3703,7 +3705,7 @@
       "finishedAt": "2026-12-01T16:31:40.991Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [],
       "criteria": [
         "F2",
@@ -3740,10 +3742,12 @@
       "verify": "npm run typecheck && node --import tsx --test test/render-ruangan-susunan.test.ts test/render-ruangan.test.ts test/client-gedung.test.ts && npm run build",
       "done": "Susunan ruangan sama dengan hi-fi Gedung (urutan gambar perabot benar); bendera meja menampilkan jumlah hal menunggu (bukan jumlah item lantai); kontrak Floor tidak memuat angka ini, jadi sumbernya item GET /api/waiting gedung itu yang disaring per floor sama dengan agent lantai (lobi = orkestrator, kedaluwarsa tidak dihitung) dan disambungkan dari useBuilding.ts (keRuang) lewat GedungContainer.tsx ke renderer, dengan tes untuk sambungan ini; screenshot 1440 dan 375 dari aplikasi jalan sebagai bukti. Tes baru test/render-ruangan-susunan.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
       "attempts": 1,
-      "startedAt": "2026-12-01T16:32:25.332Z"
+      "startedAt": "2026-12-01T16:32:25.332Z",
+      "evidence": "Self-check LULUS: typecheck dan build lulus; tes 24 lulus 0 gagal; docs/bukti/fe-ruangan-gedung/bukti.json",
+      "finishedAt": "2026-12-01T16:41:04.024Z"
     },
     {
-      "status": "running",
+      "status": "done",
       "needs": [],
       "criteria": [
         "F10"
@@ -3782,7 +3786,9 @@
       "verify": "npm run typecheck && node --import tsx --test test/client-kota-kamera.test.ts test/client-kota.test.ts test/render-kota.test.ts test/client-kota-ukuran.test.ts && npm run build",
       "done": "Perbesaran awal sesuai hi-fi sehingga papan nama tidak menutupi gedung; setiap petak (termasuk ke-11) bisa dibawa ke tengah layar; peta kecil menggambar isi dan menandai gedung butuh pemilik di luar layar. Tes baru test/client-kota-kamera.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
       "attempts": 1,
-      "startedAt": "2026-12-01T16:32:25.476Z"
+      "startedAt": "2026-12-01T16:32:25.476Z",
+      "evidence": "Self-check LULUS: typecheck bersih, 22/22 tes lulus, build berhasil; docs/bukti/fe-kota-kamera-peta/bukti.json",
+      "finishedAt": "2026-12-01T16:41:04.024Z"
     },
     {
       "status": "todo",
@@ -3982,7 +3988,7 @@
       "finishedAt": "2026-11-30T21:34:54.271Z"
     }
   ],
-  "updatedAt": "2026-12-01T16:32:25.481Z",
+  "updatedAt": "2026-12-01T16:41:04.027Z",
   "milestones": [
     {
       "id": "fondasi",

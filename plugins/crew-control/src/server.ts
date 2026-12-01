@@ -15,8 +15,10 @@ import { BacklogFlow } from './conductor/backlog-flow.js';
 import { createBacklogPort } from './backlog/index.js';
 import { DesktopSessions } from './desktop.js';
 import { effectiveBatchSize } from './board.js';
+import { skillName } from './skills/loader.js';
+import { pluginDirs } from './teams/catalog.js';
 import { createCatalog } from './teams/catalog.js';
-import { HarnessError, pluginAgentFile, type Harness } from './harness/index.js';
+import { HarnessError, pluginAgentFile, type AgentFileOf, type Harness } from './harness/index.js';
 import { createSkills } from './skills/index.js';
 import { defaultRoot } from './transcripts.js';
 import { listProjects, projectId, PathError, resolveProject } from './projects.js';
@@ -94,9 +96,15 @@ export function createApp(o: AppOptions): FastifyInstance {
   // shortcut: berkas dan CLI backlog kit Fullstack untuk semua tim; baca dari team.json `backlog` bila katalog menyimpannya.
   const backlogCfg = { file: 'docs/backlog.json', cli: ['node', '{home}/.claude/skills/backlog/backlog.js'] };
   const teamDirs = (o.teamDirs ?? []).filter((d) => fs.existsSync(d));
-  const plugins = teamDirs.flatMap((d) => fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => path.join(d, e.name)));
+  const plugins = teamDirs.flatMap(pluginDirs).map((p) => p.dir);
   const skills = createSkills({ plugins, home: o.skillsHome ?? path.join(os.homedir(), '.claude', 'skills'), transcriptRoot: o.transcriptRoot ?? defaultRoot() }, store);
-  const agentFileOf = pluginAgentFile(teamDirs);
+  // Agent "plugin:agent" dicari di folder plugin hasil pindaian (termasuk <plugin>/<versi>); tanpa awalan = agent proyek atau rumah.
+  const agentFileOf: AgentFileOf = (t, dir) => {
+    if (!t.includes(':')) return pluginAgentFile([])(t, dir);
+    const agent = skillName(t), plugin = t.split(':')[0]!.trim();
+    if (!agent) return null;
+    return teamDirs.flatMap(pluginDirs).filter((p) => p.name === plugin).map((p) => path.join(p.dir, 'agents', `${agent}.md`)).find((f) => fs.existsSync(f)) ?? null;
+  };
   harness.skills = skills; // sesi dashboard
   harness.agentFileOf = agentFileOf;
   const backlog = new BacklogFlow({ store, harness, conductor, config: () => backlogCfg, template: (id) => catalog.backlogTemplate(id),
@@ -150,7 +158,7 @@ export function createApp(o: AppOptions): FastifyInstance {
   // ---- API ----
   app.get('/api/health', async () => ({ ok: true }));
   registerRoutes(app, {
-    store, harness, desktop, conductor, catalog, workRoot: o.workRoot, defaultModel: o.defaultModel, maxRuns: o.maxRuns,
+    store, harness, desktop, conductor, catalog, workRoot: o.workRoot, defaultModel: o.defaultModel, defaultBatchSize: o.defaultBatchSize, maxRuns: o.maxRuns,
     teamDirs: o.teamDirs ?? [], backlogCfg, pushPublicKey: o.pushPublicKey, sender: o.pushSender, desktopHookLimits: o.desktopHookLimits,
   });
 

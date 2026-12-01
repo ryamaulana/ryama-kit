@@ -1,5 +1,6 @@
 // GET /api/buildings/:id (UX 6.2): ringkasan + lantai + run + fase berjalan + antrean + tombol Mulai/Hapus dengan alasan. Hanya baca Store.
 import { TERMINAL_STATUSES, type Building, type Run, type RunBrief } from '../contract/index.js';
+import { effectiveBatchSize } from '../board.js';
 import { nextFor } from '../commands/index.js';
 import type { ProjectRow, Store } from '../store/index.js';
 import type { TeamCatalog } from '../teams/catalog.js';
@@ -8,14 +9,14 @@ import { floorsOf, lobbyOf } from './floors.js';
 import { displayNames } from './naming.js';
 import { summarize } from './summary.js';
 
-export interface BuildingDeps { store: Store; catalog: TeamCatalog; maxRuns: number }
+export interface BuildingDeps { store: Store; catalog: TeamCatalog; maxRuns: number; defaultBatchSize?: number }
 
 export const brief = (store: Store, r: Run): RunBrief => ({
   id: r.id, status: r.status, origin: store.runMeta(r.id)?.origin ?? r.origin, sessionId: r.sessionId, startedAt: r.startedAt,
   endedAt: r.endedAt, tokens: r.tokens, resumeCommand: r.sessionId ? `claude --resume ${r.sessionId}` : null,
 });
 
-export function buildingView({ store, catalog, maxRuns }: BuildingDeps, p: ProjectRow, now: Date): Building {
+export function buildingView({ store, catalog, maxRuns, defaultBatchSize = 5 }: BuildingDeps, p: ProjectRow, now: Date): Building {
   const kind = store.projectCity(p.id)?.kind ?? 'lobi';
   const team = kind === 'lobi' ? null : (p.teamId ? catalog.get(p.teamId) : null) ?? catalog.get('fullstack') ?? catalog.list().map((t) => catalog.get(t.id)).find((t) => t?.valid) ?? null;
   const shown = store.listProjects().filter((x) => !store.projectCity(x.id)?.hiddenAt);
@@ -45,7 +46,7 @@ export function buildingView({ store, catalog, maxRuns }: BuildingDeps, p: Proje
 
   return {
     ...summary, floors, run: current ? brief(store, current) : null, phase, queued,
-    commandDraft: nextFor({ template: catalog.backlogTemplate(team?.id ?? null), milestones: ms.map((m) => ({ id: m.backlogKey })), items: items.map((i) => ({ status: i.status, milestone: key(i.milestoneId) })) }),
+    commandDraft: nextFor({ template: catalog.backlogTemplate(team?.id ?? null), batchSize: effectiveBatchSize(store, defaultBatchSize, p), milestones: ms.map((m) => ({ id: m.backlogKey })), items: items.map((i) => ({ status: i.status, milestone: key(i.milestoneId) })) }),
     canStart, canDelete, firstFloor,
   };
 }

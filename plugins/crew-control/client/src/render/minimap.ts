@@ -1,14 +1,14 @@
 // Peta kecil: daratan diperkecil sekali ke kanvas luar layar; penanda butuh kamu dan kotak layar digambar di atasnya tiap kali.
 import type { Camera, View } from './camera.js';
-import { miniMarkers, miniRect, miniSize, miniViewBox, type CityMap, type Placed } from './layout.js';
+import { miniMarkers, miniRect, miniSize, miniViewBox, toMini, type CityMap, type Placed } from './layout.js';
 
-export type Tokens = { outline: string; wait: string; surface: string; font: string };
+export type Tokens = { outline: string; wait: string; surface: string; sea: string; font: string };
 
 /** Warna dan font dari token CSS; tidak ada nilai visual di sini. */
 export function readTokens(el: Element): Tokens {
   const cs = getComputedStyle(el);
   const v = (n: string) => cs.getPropertyValue(n).trim();
-  return { outline: v('--outline') || v('--text'), wait: v('--wait-fill'), surface: v('--surface'), font: v('--font-display') };
+  return { outline: v('--outline') || v('--text'), wait: v('--wait-fill'), surface: v('--surface'), sea: v('--sea'), font: v('--font-display') };
 }
 
 export function prerenderMini(m: CityMap, base: CanvasImageSource, make: (w: number, h: number) => HTMLCanvasElement): HTMLCanvasElement {
@@ -18,6 +18,15 @@ export function prerenderMini(m: CityMap, base: CanvasImageSource, make: (w: num
   ctx.imageSmoothingEnabled = true; // diperkecil 12x: dihaluskan, berbeda dari sprite
   ctx.drawImage(base, src.x, src.y, src.w, src.h, 0, 0, s.w, s.h);
   return c;
+}
+
+/** Isi peta kecil untuk layar (DOM): daratan diperkecil + satu kotak bergaris per gedung, sebagai data URL. Penanda jingga digambar layar. */
+export function gambarPetaKecil(m: CityMap, base: CanvasImageSource, placed: Placed[], t: Pick<Tokens, 'outline' | 'surface'>, make: (w: number, h: number) => HTMLCanvasElement): string {
+  const c = prerenderMini(m, base, make);
+  const ctx = c.getContext('2d')!;
+  ctx.fillStyle = t.surface; ctx.strokeStyle = t.outline; ctx.lineWidth = 1;
+  for (const p of placed) { const k = toMini(m, p.petak.gedung); ctx.fillRect(k.x - 3, k.y - 3, 6, 6); ctx.strokeRect(k.x - 3.5, k.y - 3.5, 7, 7); }
+  return c.toDataURL();
 }
 
 /** Gambar di ruang layar (transform identitas). */

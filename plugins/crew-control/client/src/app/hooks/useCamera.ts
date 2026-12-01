@@ -18,22 +18,25 @@ export function kameraDariPeta(m: CityMap, fx: number, fy: number, cam: Camera, 
   return clampCamera({ ...cam, ...pxToWorld(m, { x: s.x + fx * s.w, y: s.y + fy * s.h }) }, view, landOf(m));
 }
 
-/** Data PetaKecil (pecahan 0-1): kotak layar dan penanda butuh kamu, termasuk yang di luar layar. */
-export function dataPeta(m: CityMap, cam: Camera, view: View, placed: Placed[], nama: (id: string) => string) {
+/** Data PetaKecil (pecahan 0-1): gambar isi, kotak layar (dipotong di tepi gambar), dan penanda butuh kamu, termasuk yang di luar layar. */
+export function dataPeta(m: CityMap, cam: Camera, view: View, placed: Placed[], nama: (id: string) => string, src?: string) {
   const s = miniSize(m), v = miniViewBox(m, cam, view);
+  const potong = (n: number) => Math.min(1, Math.max(0, n));
+  const x = potong(v.x / s.w), y = potong(v.y / s.h);
   return {
-    lihat: { x: v.x / s.w, y: v.y / s.h, w: v.w / s.w, h: v.h / s.h },
+    src,
+    lihat: { x, y, w: potong((v.x + v.w) / s.w) - x, h: potong((v.y + v.h) / s.h) - y },
     tanda: miniMarkers(m, placed).map((k) => ({ id: k.id, nama: nama(k.id), x: k.x / s.w, y: k.y / s.h })),
   };
 }
 
-const PAPAN = { w: 152, h: 72, jarak: 8 }; // lebar = kota.css .kota__papan; tinggi dugaan, hanya untuk uji terlihat
+const PAPAN = { w: 152, h: 72, jarak: 16 }; // lebar dan tiang (jarak) = kota.css .kota__papan; tinggi dugaan, hanya untuk uji terlihat
 const BENDERA = { w: 64, h: 48 }; // kota.css .kota__bendera
 
-/** Pojok kiri atas papan (di bawah kaki gedung) dan bendera (di atas kain), piksel kanvas; undefined bila di luar layar. */
+/** Pojok kiri atas papan (di bawah sudut depan petak, tidak menutupi gedung) dan bendera (di atas kain), piksel kanvas; undefined bila di luar layar. */
 export function posisiLapisan(p: Placed, m: CityMap, cam: Camera, view: View): { papan?: Titik; bendera?: Titik } {
   const kena = (t: Titik, w: number, h: number) => (t.x + w > 0 && t.y + h > 0 && t.x < view.w && t.y < view.h ? t : undefined);
-  const kaki = worldToScreen(pxToWorld(m, p.petak.gedung), cam, view);
+  const kaki = worldToScreen(pxToWorld(m, p.petak.depan), cam, view);
   const out: { papan?: Titik; bendera?: Titik } = {
     papan: kena({ x: kaki.x - PAPAN.w / 2, y: kaki.y + PAPAN.jarak }, PAPAN.w, PAPAN.h),
   };
@@ -51,7 +54,7 @@ export const perbesaran = (cam: Camera) => ({ nilai: cam.zoom / ZOOM_MIN, min: 1
 export function useCamera(peta: CityMap | null, awal: Camera | null) {
   const [cam, setCam] = useState<Camera | null>(awal);
   const [ukuran, setUkuran] = useState<View>(TAK_ADA);
-  const kamera = cam ?? (peta ? kameraAwal(peta) : null);
+  const kamera = cam ?? (peta ? (ukuran.w > 0 ? clampCamera(kameraAwal(peta), ukuran, landOf(peta)) : kameraAwal(peta)) : null);
   const ada = !!peta && !!kamera && ukuran.w > 0 && ukuran.h > 0;
   const ubah = (f: (c: Camera, m: CityMap) => Camera) => { if (ada) setCam(f(kamera, peta)); };
   const tengah = { x: ukuran.w / 2, y: ukuran.h / 2 };

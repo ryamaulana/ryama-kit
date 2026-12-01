@@ -1,13 +1,13 @@
 // Tata letak kota: fungsi murni dari BuildingSummary + kota-peta.json ke daftar sprite (piksel atlas 2x) dan peta kecil.
 // Dunia kamera = 1x dan berasal di `asal` peta: piksel2x = asal + skala * dunia.
 import type { BuildingSummary } from '../../../src/contract/index.js';
-import { clampCamera, type Camera, type Land, type View } from './camera.js';
+import { clampCamera, type Box, type Camera, type View } from './camera.js';
 import type { Frame } from './atlas.js';
 import type { HitBuilding } from './hit.js';
 import type { Pt } from './iso.js';
 
 export type Rect = { x: number; y: number; w: number; h: number };
-export type Petak = { n: number; i: number; j: number; atas: Pt; gedung: Pt; lobi: Pt };
+export type Petak = { n: number; i: number; j: number; atas: Pt; depan: Pt; gedung: Pt; lobi: Pt };
 export type CityMap = {
   skala: number; daratan: { w: number; h: number }; ubin: { w: number; h: number }; asal: Pt;
   petakKecil: { sumber: Rect; bagi: number }; petak: Petak[]; layarAwal?: Rect;
@@ -31,10 +31,10 @@ const LOBI_RAISE = 120;
 export const worldToPx = (m: CityMap, p: Pt): Pt => ({ x: m.asal.x + p.x * m.skala, y: m.asal.y + p.y * m.skala });
 export const pxToWorld = (m: CityMap, p: Pt): Pt => ({ x: (p.x - m.asal.x) / m.skala, y: (p.y - m.asal.y) / m.skala });
 
-/** Daratan dalam ubin untuk clampCamera. */
-export const landOf = (m: CityMap): Land => {
-  const n = Math.floor(m.daratan.w / m.ubin.w);
-  return { cols: n, rows: n };
+/** Batas kamera: gambar daratan dalam dunia 1x, dan tiap petak gedung harus bisa ditengahkan. */
+export const landOf = (m: CityMap): Box => {
+  const a = pxToWorld(m, { x: 0, y: 0 }), b = pxToWorld(m, { x: m.daratan.w, y: m.daratan.h });
+  return { x0: a.x, y0: a.y, x1: b.x, y1: b.y, titik: m.petak.map((p) => pxToWorld(m, p.gedung)) };
 };
 
 type FrameOf = (name: string) => Frame & { kain?: Rect };

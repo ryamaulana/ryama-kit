@@ -3,35 +3,41 @@ import { TILE_H, TILE_W, type Pt } from './iso.js';
 
 export type Camera = { x: number; y: number; zoom: number };
 export type View = { w: number; h: number };
+/** Kotak dunia 1x; `titik` = pusat yang selalu harus bisa dibawa ke tengah layar, walau layar jadi melewati tepi kotak. */
+export type Box = { x0: number; x1: number; y0: number; y1: number; titik?: Pt[] };
+/** Daratan dalam ubin: belah ketupat berpuncak di asal dunia. */
 export type Land = { cols: number; rows: number };
+export type Batas = Land | Box;
 export const ZOOM_MIN = 2;
-export const ZOOM_MAX = 6;
+export const ZOOM_MAX = 4; // UX: maksimum 2x (zoom 2 = 1x)
 
 /** Kotak pembatas daratan (belah ketupat) dalam dunia 1x. */
-export function landBox(land: Land) {
+export function landBox(land: Batas): Box {
+  if (!('cols' in land)) return land;
   return { x0: (-land.rows * TILE_W) / 2, x1: (land.cols * TILE_W) / 2, y0: 0, y1: ((land.cols + land.rows) * TILE_H) / 2 };
 }
 
-function clampAxis(c: number, half: number, lo: number, hi: number): number {
-  if (hi - lo <= 2 * half) return (lo + hi) / 2; // layar lebih besar dari daratan: tengahkan
-  return Math.min(hi - half, Math.max(lo + half, c));
+function clampAxis(c: number, half: number, lo: number, hi: number, titik: number[]): number {
+  let a = lo + half, b = hi - half;
+  if (a > b) a = b = (lo + hi) / 2; // layar lebih besar dari daratan: tengahkan
+  return Math.min(Math.max(b, ...titik), Math.max(Math.min(a, ...titik), c));
 }
 
 const clampZoom = (z: number) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(z) || ZOOM_MIN));
 
-/** Jaga layar tetap di dalam daratan; zoom dijepit ke rentang bulat. */
-export function clampCamera(cam: Camera, view: View, land: Land): Camera {
+/** Jaga layar di dalam daratan (kecuali untuk menengahkan `titik`); zoom dijepit ke rentang bulat. */
+export function clampCamera(cam: Camera, view: View, land: Batas): Camera {
   const zoom = clampZoom(cam.zoom);
   const b = landBox(land);
   return {
     zoom,
-    x: clampAxis(cam.x, view.w / zoom / 2, b.x0, b.x1),
-    y: clampAxis(cam.y, view.h / zoom / 2, b.y0, b.y1),
+    x: clampAxis(cam.x, view.w / zoom / 2, b.x0, b.x1, b.titik?.map((t) => t.x) ?? []),
+    y: clampAxis(cam.y, view.h / zoom / 2, b.y0, b.y1, b.titik?.map((t) => t.y) ?? []),
   };
 }
 
 /** Geser dengan seretan dalam piksel layar. */
-export function pan(cam: Camera, dxScreen: number, dyScreen: number, view: View, land: Land): Camera {
+export function pan(cam: Camera, dxScreen: number, dyScreen: number, view: View, land: Batas): Camera {
   return clampCamera({ ...cam, x: cam.x - dxScreen / cam.zoom, y: cam.y - dyScreen / cam.zoom }, view, land);
 }
 
@@ -44,7 +50,7 @@ export function screenToWorld(p: Pt, cam: Camera, view: View): Pt {
 }
 
 /** Perbesar/perkecil satu langkah bulat; titik fokus layar tetap di bawah kursor. */
-export function zoomAt(cam: Camera, step: number, focus: Pt, view: View, land: Land): Camera {
+export function zoomAt(cam: Camera, step: number, focus: Pt, view: View, land: Batas): Camera {
   const zoom = clampZoom(cam.zoom + Math.sign(step));
   if (zoom === clampZoom(cam.zoom)) return clampCamera(cam, view, land);
   const w = screenToWorld(focus, cam, view);

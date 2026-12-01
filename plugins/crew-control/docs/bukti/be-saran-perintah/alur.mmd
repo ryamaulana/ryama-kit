@@ -1,0 +1,8 @@
+flowchart LR
+  A["main.ts: CREW_TEAM_DIRS atau defaultTeamDir"] --> B["pluginDirs: akar/plugin atau akar/plugin/versi"]
+  B --> C["/api/commands: katalog tanpa perintah terminal"]
+  C --> D["CommandSuggestion.parse"] --> E["Saran garis miring di klien"]
+  B --> F["Katalog tim: agentDirs plugin saudara"]
+  F --> G["Template backlog team.json"]
+  H["effectiveBatchSize: proyek, pengaturan, bawaan"] --> I["nextFor"]
+  G --> I --> J["commandDraft Lanjut backlog"]

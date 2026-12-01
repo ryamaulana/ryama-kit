@@ -1,0 +1,6 @@
+{ "item": "fe-kota-kamera-peta", "entries": [
+  { "kind": "image", "path": "docs/bukti/fe-kota-kamera-peta/kota-1440.png", "caption": "Kota 1440 pada kamera awal 1x: papan nama di bawah petak dan peta kecil berisi daratan serta gedung." },
+  { "kind": "image", "path": "docs/bukti/fe-kota-kamera-peta/kota-petak11-1440.png", "caption": "Sesudah tanda peta kecil diklik, gedung petak ke-11 berada di tengah layar." },
+  { "kind": "image", "path": "docs/bukti/fe-kota-kamera-peta/kota-375.png", "caption": "Kota di HP 375 px tanpa geser horizontal." },
+  { "kind": "tests", "path": "docs/bukti/fe-kota-kamera-peta/tes.json", "caption": "Tes kamera, peta kecil, dan layar Kota lulus." }
+]}

@@ -2,15 +2,7 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 88/97 selesai** · berjalan 3 · siap 2 · menunggu 1 · gagal 3
-
-## Berjalan
-
-| ID | Jenis | Judul | Agent | Nilai/Usaha |
-|---|---|---|---|---|
-| be-saran-perintah | be | Saran perintah saat mengetik garis miring muncul lagi termasuk dari plugin yang terpasang; tombol Lanjut backlog mengisi perintah yang lengkap | be | high/m |
-| fe-ruangan-gedung | fe | Ruangan di dalam gedung tergambar sesuai desain dan angka bendera meja benar | fe | high/m |
-| fe-kota-kamera-peta | fe | Semua gedung bisa dijangkau di Kota dan peta kecil berisi serta memindahkan pandangan | fe | high/m |
+**Progres: 91/97 selesai** · berjalan 0 · siap 2 · menunggu 1 · gagal 3
 
 ## Siap dikerjakan
 
@@ -23,7 +15,7 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 
 | ID | Judul | Menunggu |
 |---|---|---|
-| qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | be-saran-perintah, fe-ruangan-gedung, fe-kota-kamera-peta, fe-laporan-energi-angka, fe-detail-pemanggilan |
+| qa-ulang | Uji ulang satu kali setelah semua perbaikan dari temuan Pengujian | fe-laporan-energi-angka, fe-detail-pemanggilan |
 
 ## Gagal (perlu keputusan)
 
@@ -119,8 +111,11 @@ Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah ata
 | be-meter-dari-backlog | Meter hemat atau boros dihitung dari item yang benar-benar selesai | Self-check LULUS: typecheck + 5 berkas tes 37/0; docs/bukti/be-meter-dari-backlog/ |
 | be-laporan-energi-benar | Laporan energi memuat semua fase beserta lantainya dan pembanding run sebelumnya | Self-check LULUS: typecheck + 6 berkas tes 49 lulus 0 gagal; tes baru 0/4 sebelum, 4/4 sesudah; docs/bukti/be-laporan-energi-benar/bukti.json |
 | be-pemanggilan-lengkap | Data tiap pemanggilan di Detail gedung memuat item dan model dan token dan alat serta status gagal | Self-check LULUS: typecheck + 4 berkas tes paket 24 lulus 0 gagal; test/detail-pemanggilan.test.ts merah lalu hijau; docs/bukti/be-pemanggilan-lengkap/bukti.json |
+| be-saran-perintah | Saran perintah saat mengetik garis miring muncul lagi termasuk dari plugin yang terpasang; tombol Lanjut backlog mengisi perintah yang lengkap | Self-check LULUS: typecheck exit 0; verifikasi paket 33 lulus 0 gagal; npm test 627/627; docs/bukti/be-saran-perintah/bukti.json |
 | be-notifikasi-tautan | Ketuk notifikasi di HP membuka halaman Butuh kamu dan bukan alamat yang tidak ada | Self-check LULUS: typecheck bersih, 12 lulus 0 gagal; tes baru 0/2 sebelum; docs/bukti/be-notifikasi-tautan/bukti.json |
 | fe-jawab-butuh-kamu | Semua pertanyaan dan pilihan ganda dan semua gambar desain bisa dijawab dari layar | Self-check LULUS: typecheck, tes 13/0, build; e2e F6 14/0 (sebelum edit gulir terakhir); docs/bukti/fe-jawab-butuh-kamu/bukti.json |
+| fe-ruangan-gedung | Ruangan di dalam gedung tergambar sesuai desain dan angka bendera meja benar | Self-check LULUS: typecheck dan build lulus; tes 24 lulus 0 gagal; docs/bukti/fe-ruangan-gedung/bukti.json |
+| fe-kota-kamera-peta | Semua gedung bisa dijangkau di Kota dan peta kecil berisi serta memindahkan pandangan | Self-check LULUS: typecheck bersih, 22/22 tes lulus, build berhasil; docs/bukti/fe-kota-kamera-peta/bukti.json |
 | cp-selalu-izinkan | Pilihan Selalu izinkan tetap dimatikan | Keputusan pemilik: Tetap dimatikan; gerbang 1 tidak dibuka ulang; be-tutup-selalu-setujui tidak berubah (2026-12-01, lewat AskUserQuestion orkestrator) |
 | cp-celah-izin-lanjutan | Sisa celah persetujuan izin dan akses setelah perbaikan keamanan | Keputusan pemilik: Perbaiki keempatnya sebelum uji ulang; akses lewat Tailscale tetap ditutup sampai celah proksi dicoba di jaringan asli (butuh bantuan pemilik). |
 | be-pengaman-lanjutan | Perintah git pembuang perubahan selalu ditanyakan dan akses lewat Tailscale ditutup sampai teruji di jaringan asli | Self-check LULUS: typecheck + 8 berkas tes 135 lulus 0 gagal; 7 tes merah sebelum perbaikan; docs/bukti/be-pengaman-lanjutan/bukti.json |

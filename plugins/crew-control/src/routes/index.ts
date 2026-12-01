@@ -22,14 +22,14 @@ import { waitingJawabRoutes } from './waiting-jawab.js';
 
 export interface RouteDeps {
   store: Store; harness: Harness; desktop: DesktopSessions; conductor: Conductor; catalog: TeamCatalog;
-  workRoot: string; defaultModel?: string; maxRuns: number; teamDirs: string[]; backlogCfg: BacklogCli;
+  workRoot: string; defaultModel?: string; defaultBatchSize?: number; maxRuns: number; teamDirs: string[]; backlogCfg: BacklogCli;
   pushPublicKey?: string; sender?: PushSender | null; now?: () => Date;
   desktopHookLimits?: { perMinute?: number; perSession?: number };
 }
 
 export function registerRoutes(app: FastifyInstance, d: RouteDeps): void {
   const { store, harness, desktop, now } = d;
-  const bd = { store, catalog: d.catalog, maxRuns: d.maxRuns, now };
+  const bd = { store, catalog: d.catalog, maxRuns: d.maxRuns, defaultBatchSize: d.defaultBatchSize, now };
   void app.register(hookRoutes, { harness, desktop, perMinute: d.desktopHookLimits?.perMinute, perSession: d.desktopHookLimits?.perSession });
   void app.register(settingsRoutes, { store, maxRuns: d.maxRuns, pushPublicKey: d.pushPublicKey });
   void app.register(cityRoutes, { store, now });

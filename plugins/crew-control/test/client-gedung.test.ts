@@ -54,11 +54,22 @@ test('F3: penghuni membawa nama skill + jumlah termuat, tamu jumlah dipanggil', 
 
 test('ruangan: kotak ketuk meja + tiap orang beridentitas sama dengan popover, di dalam kanvas, dan label fasad dua lantai bawah', () => {
   const r = keRuang([...lantai.slice(0, 2), berisi, lantai[3]], 'fe', frame);
-  assert.deepEqual(keRuang([lantai[0], berisi], 'be', frame).hit.map((h) => h.id), ['meja', 'o-tdd', 't-ui-craft']);
+  assert.deepEqual(keRuang([lantai[0], berisi], 'be', frame).hit.map((h) => h.id), ['meja', 't-ui-craft', 'o-tdd']); // belakang ke depan
   for (const h of r.hit) assert.ok(h.x >= 0 && h.y >= 0 && h.x + h.w <= r.ruang.lebar && h.y + h.h <= r.ruang.tinggi);
   assert.equal(r.fasad.length, 2);
   assert.ok(r.fasad[0].y < r.fasad[1].y && r.fasad[1].y < r.ruang.tinggi);
   assert.equal(keRuang([lantai[0]], 'orkestrator', frame).fasad.length, 0); // gedung lobi
+});
+
+test('F6: angka bendera = hal menunggu gedung ini yang floor-nya = agent lantai; lobi = orkestrator; kedaluwarsa tidak dihitung', () => {
+  const w = (floor: string, state = 'menunggu') => ({ floor, state }) as never;
+  const antrean = [w('be'), w('be'), w('be', 'kedaluwarsa'), w('fe'), w('orkestrator')];
+  const angka = (floors: never[], agent: string) => keRuang(floors, agent, frame, antrean).view.menunggu;
+  assert.equal(angka(lantai, 'be'), 2);
+  assert.equal(angka(lantai, 'fe'), 1);
+  assert.equal(angka(lantai, 'prd'), 0);
+  assert.equal(angka(lantai, 'orkestrator'), 1);
+  assert.equal(angka([lt('lobi', 0)], 'lobi'), 1);
 });
 
 const run = (status: string) => ({ status, startedAt: '2026-01-01T00:00:00Z' });

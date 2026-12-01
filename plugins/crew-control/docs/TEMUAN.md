@@ -251,3 +251,10 @@
 - 2026-12-01 | fe-jawab-butuh-kamu | e2e tunggu-kendali menulis screenshot ke berkas terlacak docs/screenshots | rendah
 - 2026-12-01 | fe-jawab-butuh-kamu | pertanyaan keputusan tanpa opsi tidak bisa dijawab dari layar | rendah
 - 2026-12-01 | fe-jawab-butuh-kamu | useDetail.ts membuang soal dan gambar; DaftarButuh di DetailGedungScreen.tsx melengkapi lewat useWaiting (layar presentasional memanggil hook) | rendah
+- 2026-12-01 | be-saran-perintah | docs/ARCHITECTURE.md:118 masih menulis respons /api/commands lama; harus {name, description, argumentHint, terminalOnly} | rendah
+- 2026-12-01 | be-saran-perintah | folder tim bawaan hanya memindai marketplace tempat crew-control terpasang; marketplace lain perlu CREW_TEAM_DIRS | rendah
+- 2026-12-01 | fe-ruangan-gedung | DESIGN meminta ruangan abu untuk lantai belum bekerja; renderer masih berwarna penuh | rendah
+- 2026-12-01 | fe-ruangan-gedung | transkrip subagent tiruan di skrip foto tidak menghasilkan penghuni (0); belum dipastikan data uji atau deteksi server, cek e2e F3-1 | sedang
+- 2026-12-01 | fe-kota-kamera-peta | papan nama gedung terpotong di tepi belum dijepit ke dalam layar | rendah
+- 2026-12-01 | fe-kota-kamera-peta | label perbesaran tampil 1.5x, bukan 1,5x (KontrolZoom.tsx) | rendah
+- 2026-12-01 | fe-kota-kamera-peta | tests/e2e/server.ts memakai DB dan folder tim tetap di TEMP; dua server e2e paralel saling menghapus | sedang

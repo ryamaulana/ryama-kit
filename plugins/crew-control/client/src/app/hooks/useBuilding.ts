@@ -1,7 +1,8 @@
 // Data satu gedung: GET /api/buildings/:id (diambil ulang useLive lewat qk.building + interval),
 // item Butuh kamu gedung ini, ambang energi, dan DELETE gedung. Pemetaan ke props layar berupa fungsi murni.
+import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ApiError, type Building, type Floor } from '@contract';
+import { ApiError, type Building, type Floor, type WaitingItem } from '@contract';
 import { ApiFailure, getBuilding, getSettings, getWaiting, qk } from '../api.js';
 import { layoutRoom, ROOM_W } from '../../render/room.js';
 import type { Hit, Lantai, Orang } from '../../ui/screens/Gedung/contoh.js';
@@ -35,12 +36,18 @@ export function keOrang(f: Floor): { penghuni: Orang[]; tamu: Orang[] } {
 const TINGGI_MIN = 660; // piksel desain: lantai berakhir di y 620
 const KATA = { diam: 'diam', bekerja: 'bekerja', menunggu: 'menunggu kamu', gagal: 'gagal', belum_bekerja: 'belum bekerja' } as const;
 
+type Antrean = Pick<WaitingItem, 'floor' | 'state'>;
+
+/** Angka bendera meja (F6): hal menunggu milik lantai itu; lobi (order 0) = orkestrator. `antrean` sudah disaring per gedung. */
+const menungguLantai = (antrean: Antrean[], f: Floor) =>
+  antrean.filter((w) => w.state === 'menunggu' && (w.floor === f.agent || (f.order === 0 && w.floor === 'orkestrator'))).length;
+
 /** Ukuran kanvas, kotak ketuk (satuan sama dengan renderer), dan titik label dua lantai di bawah lantai terpilih. */
-export function keRuang(floors: Floor[], agent: string, frame: Parameters<typeof layoutRoom>[1]) {
+export function keRuang(floors: Floor[], agent: string, frame: Parameters<typeof layoutRoom>[1], antrean: Antrean[] = []) {
   const urut = [...floors].sort((a, b) => b.order - a.order);
   const i = urut.findIndex((f) => f.agent === agent);
   const floor = urut[i];
-  const view = { floor, below: urut.slice(i + 1) };
+  const view = { floor, below: urut.slice(i + 1), menunggu: menungguLantai(antrean, floor) };
   const benda = layoutRoom(view, frame);
   const tinggi = Math.ceil(Math.max(TINGGI_MIN, ...benda.map((b) => b.box.y1)));
   const hit: Hit[] = benda
@@ -54,9 +61,9 @@ export function keRuang(floors: Floor[], agent: string, frame: Parameters<typeof
       x: box.x0, y: box.y0, w: box.x1 - box.x0, h: box.y1 - box.y0,
     }));
   const fasad = view.below.slice(0, 2).map((b) => {
-    const kotak = benda.filter((x) => x.kind === 'fasad' && x.floor === b.agent).map((x) => x.box);
-    const tengah = (a: number[], z: number[]) => (Math.min(...a) + Math.max(...z)) / 2;
-    return { x: tengah(kotak.map((k) => k.x0), kotak.map((k) => k.x1)), y: tengah(kotak.map((k) => k.y0), kotak.map((k) => k.y1)) };
+    // titik label = tengah lantai fasad itu di pojok depan (tepi kanan sisi kiri; sisi kiri turun 1 px tiap 2 px)
+    const { x0, x1, y0 } = benda.find((x) => x.kind === 'fasad' && x.floor === b.agent)!.box;
+    return { x: x1, y: y0 + (x1 - x0) / 2 + 60 };
   });
   return { view, ruang: { lebar: ROOM_W, tinggi }, hit, fasad };
 }
@@ -112,6 +119,8 @@ export function useBuilding(id: string) {
   const w = useWaiting();
   const milik = new Set([...(daftar.data?.items ?? []), ...(daftar.data?.expired ?? [])].filter((x) => x.buildingId === id).map((x) => x.id));
   const data = gedung.data;
+  // Referensi stabil antar render (dipakai memo ruangan); hanya `items`, yang kedaluwarsa tidak dihitung.
+  const antrean = useMemo(() => (daftar.data?.items ?? []).filter((x) => x.buildingId === id), [daftar.data, id]);
   return {
     data,
     hilang: gedungHilang(gedung.error),
@@ -120,7 +129,8 @@ export function useBuilding(id: string) {
     terputus: gedung.isError && !!data,
     jam: gedung.dataUpdatedAt ? new Date(gedung.dataUpdatedAt).toLocaleTimeString('id-ID') : '-',
     butuh: w.item.filter((x) => milik.has(x.id)),
-    menunggu: (daftar.data?.items ?? []).filter((x) => x.buildingId === id).length,
+    antrean,
+    menunggu: antrean.length,
     menungguTotal: daftar.data?.items.length ?? 0,
     ambang: setelan.data?.energy.cacheReadPerItem,
     jawab: w.jawab,

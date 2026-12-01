@@ -37,9 +37,9 @@ test('check: tolak perintah khusus terminal, biarkan lainnya', () => {
 test('nextFor: milestone pertama yang belum selesai', () => {
   const ms = [{ id: 'm1' }, { id: 'm2' }, { id: 'm3' }];
   const items = [{ status: 'done', milestone: 'm1' }, { status: 'todo', milestone: 'm2' }, { status: 'todo', milestone: 'm3' }];
-  assert.equal(nextFor({ template: '/p:run --milestone {milestone}{note}', milestones: ms, items }), '/p:run --milestone m2');
-  assert.equal(nextFor({ template: '/p:run {milestone}', milestones: ms, items: items.map((i) => ({ ...i, status: 'done' })) }), '');
-  assert.equal(nextFor({ milestones: ms, items }), '');
+  assert.equal(nextFor({ batchSize: 4, template: '/p:run {batchSize} --milestone {milestone}{note}', milestones: ms, items }), '/p:run 4 --milestone m2');
+  assert.equal(nextFor({ batchSize: 4, template: '/p:run {milestone}', milestones: ms, items: items.map((i) => ({ ...i, status: 'done' })) }), '');
+  assert.equal(nextFor({ batchSize: 4, milestones: ms, items }), '');
 });
 
 test('GET /api/commands', async () => {

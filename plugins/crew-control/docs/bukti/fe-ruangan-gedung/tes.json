@@ -1,0 +1,1 @@
+{ "passed": 24, "failed": 0, "command": "node --import tsx --test test/render-ruangan-susunan.test.ts test/render-ruangan.test.ts test/client-gedung.test.ts", "files": ["test/render-ruangan-susunan.test.ts", "test/render-ruangan.test.ts", "test/client-gedung.test.ts"] }

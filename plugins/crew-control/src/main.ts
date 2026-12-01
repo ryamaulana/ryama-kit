@@ -14,6 +14,7 @@ import { dataHome, dbPath } from './paths.js';
 import { migrateLegacyDb } from './migrasi-data-lama.js';
 import { recordStartupGap, startHeartbeat } from './gaps.js';
 import { createWebPushSender, loadVapid } from './notifier/webpush.js';
+import { defaultTeamDir } from './teams/catalog.js';
 
 const list = (s?: string) => (s ?? '').split(',').map((x) => x.trim()).filter(Boolean);
 const env = z.object({
@@ -64,7 +65,7 @@ const app = createApp({
   pushPublicKey: vapid.publicKey, pushSender,
   store, harness, workRoot: env.CREW_WORK_ROOT, maxRuns: env.CREW_MAX_RUNS, defaultModel: env.CREW_DEFAULT_MODEL,
   distDir: path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'client', 'dist'),
-  teamDirs: list(env.CREW_TEAM_DIRS).length ? list(env.CREW_TEAM_DIRS) : [path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')],
+  teamDirs: list(env.CREW_TEAM_DIRS).length ? list(env.CREW_TEAM_DIRS) : [defaultTeamDir(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'))],
   allowedHosts: list(env.CREW_ALLOWED_HOSTS), allowedOrigins: list(env.CREW_ALLOWED_ORIGINS), tailscaleUsers: list(env.CREW_TAILSCALE_USERS), tailscaleOpen,
 });
 

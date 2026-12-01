@@ -5,6 +5,7 @@ import { getCity, qk } from '../api.js';
 import { loadAtlas } from '../../render/atlas.js';
 import type { Camera, View } from '../../render/camera.js';
 import { placeBuildings, type CityMap } from '../../render/layout.js';
+import { gambarPetaKecil, readTokens } from '../../render/minimap.js';
 import { createScene } from '../../render/scene.js';
 import { KotaScreen, type GedungKota, type TujuanNav } from '../../ui/screens/Kota/KotaScreen.js';
 import { dataPeta, perbesaran, posisiLapisan, useCamera } from '../hooks/useCamera.js';
@@ -14,16 +15,20 @@ import type { BuildingSummary } from '../../../../src/contract/index.js'; // rel
 
 const RUTE: Record<TujuanNav, string> = { kota: '/', butuh: '/tunggu', pengaturan: '/pengaturan' };
 const GESER_MIN = 4; // px; di bawah ini dianggap klik
-// shortcut: peta kecil DOM (KotaScreen) menggantikan peta kecil di dalam kanvas; renderer belum punya opsi mematikannya, jadi dikecilkan jadi 1 px. Ganti dengan opsi scene bila item render menambahkannya.
-const tanpaPetaKanvas = (m: CityMap): CityMap => ({ ...m, petakKecil: { ...m.petakKecil, bagi: m.petakKecil.sumber.w } });
-
 type Aset = Awaited<ReturnType<typeof muatAset>>;
+const muatGambar = (src: string) => new Promise<HTMLImageElement>((ok, gagal) => {
+  const im = new Image();
+  im.onload = () => ok(im);
+  im.onerror = () => gagal(new Error('gambar kota tidak termuat'));
+  im.src = src;
+});
 async function muatAset() {
-  const [atlas, peta] = await Promise.all([
+  const [atlas, peta, dasar] = await Promise.all([
     loadAtlas(),
     fetch('/sprites/kota-peta.json').then((r) => { if (!r.ok) throw new Error('peta kota tidak termuat'); return r.json() as Promise<CityMap>; }),
+    muatGambar('/sprites/kota-dasar-2x.png'),
   ]);
-  return { atlas, peta };
+  return { atlas, peta, dasar };
 }
 
 type KanvasProps = {
@@ -44,7 +49,7 @@ function KanvasKota({ aset, gedung, kamera, sentuh, onUkuran, onKamera, onGeser,
   useEffect(() => {
     const c = ref.current!;
     c.style.touchAction = sentuh;
-    const s = createScene(c, { atlas: aset.atlas as never, map: tanpaPetaKanvas(aset.peta) });
+    const s = createScene(c, { atlas: aset.atlas as never, map: aset.peta, base: aset.dasar, petaKecil: false });
     adegan.current = s;
     s.onHit((h) => (h.kind === 'building' ? terbaru.current.onMasuk(h.id) : terbaru.current.onKamera(h.camera)));
     const ukur = () => {
@@ -96,6 +101,9 @@ export function KotaContainer() {
 
   const ringkasan = kota.urut;
   const placed = useMemo(() => (aset.data ? placeBuildings(ringkasan, aset.data.peta, (n) => aset.data!.atlas.frame(n)) : []), [aset.data, ringkasan]);
+  const gambarPeta = useMemo(() => (aset.data
+    ? gambarPetaKecil(aset.data.peta, aset.data.dasar, placed, readTokens(document.documentElement), (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }))
+    : undefined), [aset.data, placed]);
 
   // Jepit kamera pulihan ke ukuran layar sekali, begitu ukuran kanvas diketahui.
   const dijepit = useRef(false);
@@ -145,7 +153,7 @@ export function KotaContainer() {
   const tampil = kota.keadaan === 'siap' && !aset.isError;
   const kamera = laptop.kamera;
   const petaKecil = peta && kamera && laptop.ukuran.w > 0
-    ? dataPeta(peta, kamera, laptop.ukuran, placed, nama)
+    ? dataPeta(peta, kamera, laptop.ukuran, placed, nama, gambarPeta)
     : { lihat: { x: 0, y: 0, w: 1, h: 1 }, tanda: [] };
 
   const kanvas = (k: typeof laptop, sentuh: 'none' | 'pan-y') => aset.data && (
