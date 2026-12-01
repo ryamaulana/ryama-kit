@@ -3573,7 +3573,7 @@
       "finishedAt": "2026-12-01T16:31:40.991Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F7"
@@ -3615,7 +3615,9 @@
         "test/contract-tunggu-kendali.test.ts"
       ],
       "verify": "npm run typecheck && node --import tsx --test test/commands-saran.test.ts test/commands.test.ts test/teams.test.ts test/city-gedung.test.ts test/perakitan.test.ts test/rute-pensiun.test.ts test/contract-tunggu-kendali.test.ts",
-      "done": "Draf Lanjut backlog mengganti juga {batchSize} dengan ukuran batch efektif gedung (dites dengan template asli team.json; tidak ada isian kurung kurawal tersisa). Respons /api/commands lolos skema CommandSuggestion yang dipakai klien dan perintah terminal tetap ditolak; folder tim bawaan menemukan perintah pada tata letak plugin terpasang cache/<plugin>/<versi> (/fullstack-dev:run muncul). Tes baru test/commands-saran.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+      "done": "Draf Lanjut backlog mengganti juga {batchSize} dengan ukuran batch efektif gedung (dites dengan template asli team.json; tidak ada isian kurung kurawal tersisa). Respons /api/commands lolos skema CommandSuggestion yang dipakai klien dan perintah terminal tetap ditolak; folder tim bawaan menemukan perintah pada tata letak plugin terpasang cache/<plugin>/<versi> (/fullstack-dev:run muncul). Tes baru test/commands-saran.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
+      "attempts": 1,
+      "startedAt": "2026-12-01T16:32:25.193Z"
     },
     {
       "status": "done",
@@ -3701,7 +3703,7 @@
       "finishedAt": "2026-12-01T16:31:40.991Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F2",
@@ -3736,10 +3738,12 @@
         "test/client-gedung.test.ts"
       ],
       "verify": "npm run typecheck && node --import tsx --test test/render-ruangan-susunan.test.ts test/render-ruangan.test.ts test/client-gedung.test.ts && npm run build",
-      "done": "Susunan ruangan sama dengan hi-fi Gedung (urutan gambar perabot benar); bendera meja menampilkan jumlah hal menunggu (bukan jumlah item lantai); kontrak Floor tidak memuat angka ini, jadi sumbernya item GET /api/waiting gedung itu yang disaring per floor sama dengan agent lantai (lobi = orkestrator, kedaluwarsa tidak dihitung) dan disambungkan dari useBuilding.ts (keRuang) lewat GedungContainer.tsx ke renderer, dengan tes untuk sambungan ini; screenshot 1440 dan 375 dari aplikasi jalan sebagai bukti. Tes baru test/render-ruangan-susunan.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+      "done": "Susunan ruangan sama dengan hi-fi Gedung (urutan gambar perabot benar); bendera meja menampilkan jumlah hal menunggu (bukan jumlah item lantai); kontrak Floor tidak memuat angka ini, jadi sumbernya item GET /api/waiting gedung itu yang disaring per floor sama dengan agent lantai (lobi = orkestrator, kedaluwarsa tidak dihitung) dan disambungkan dari useBuilding.ts (keRuang) lewat GedungContainer.tsx ke renderer, dengan tes untuk sambungan ini; screenshot 1440 dan 375 dari aplikasi jalan sebagai bukti. Tes baru test/render-ruangan-susunan.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
+      "attempts": 1,
+      "startedAt": "2026-12-01T16:32:25.332Z"
     },
     {
-      "status": "todo",
+      "status": "running",
       "needs": [],
       "criteria": [
         "F10"
@@ -3776,7 +3780,9 @@
         "test/client-kota-ukuran.test.ts"
       ],
       "verify": "npm run typecheck && node --import tsx --test test/client-kota-kamera.test.ts test/client-kota.test.ts test/render-kota.test.ts test/client-kota-ukuran.test.ts && npm run build",
-      "done": "Perbesaran awal sesuai hi-fi sehingga papan nama tidak menutupi gedung; setiap petak (termasuk ke-11) bisa dibawa ke tengah layar; peta kecil menggambar isi dan menandai gedung butuh pemilik di luar layar. Tes baru test/client-kota-kamera.test.ts gagal sebelum perbaikan dan lulus sesudahnya."
+      "done": "Perbesaran awal sesuai hi-fi sehingga papan nama tidak menutupi gedung; setiap petak (termasuk ke-11) bisa dibawa ke tengah layar; peta kecil menggambar isi dan menandai gedung butuh pemilik di luar layar. Tes baru test/client-kota-kamera.test.ts gagal sebelum perbaikan dan lulus sesudahnya.",
+      "attempts": 1,
+      "startedAt": "2026-12-01T16:32:25.476Z"
     },
     {
       "status": "todo",
@@ -3976,7 +3982,7 @@
       "finishedAt": "2026-11-30T21:34:54.271Z"
     }
   ],
-  "updatedAt": "2026-12-01T16:31:40.997Z",
+  "updatedAt": "2026-12-01T16:32:25.481Z",
   "milestones": [
     {
       "id": "fondasi",

@@ -2,15 +2,20 @@
 
 Diperbarui otomatis oleh backlog.js. Jangan edit tangan; ubah lewat perintah atau agent backlog.
 
-**Progres: 88/97 selesai** · berjalan 0 · siap 5 · menunggu 1 · gagal 3
+**Progres: 88/97 selesai** · berjalan 3 · siap 2 · menunggu 1 · gagal 3
 
-## Siap dikerjakan
+## Berjalan
 
 | ID | Jenis | Judul | Agent | Nilai/Usaha |
 |---|---|---|---|---|
 | be-saran-perintah | be | Saran perintah saat mengetik garis miring muncul lagi termasuk dari plugin yang terpasang; tombol Lanjut backlog mengisi perintah yang lengkap | be | high/m |
 | fe-ruangan-gedung | fe | Ruangan di dalam gedung tergambar sesuai desain dan angka bendera meja benar | fe | high/m |
 | fe-kota-kamera-peta | fe | Semua gedung bisa dijangkau di Kota dan peta kecil berisi serta memindahkan pandangan | fe | high/m |
+
+## Siap dikerjakan
+
+| ID | Jenis | Judul | Agent | Nilai/Usaha |
+|---|---|---|---|---|
 | fe-laporan-energi-angka | fe | Angka Laporan energi tampil benar dan mudah dibaca | fe | high/m |
 | fe-detail-pemanggilan | fe | Tabel pemanggilan Detail gedung lengkap dan kegagalan agent terlihat | fe | high/s |
 
