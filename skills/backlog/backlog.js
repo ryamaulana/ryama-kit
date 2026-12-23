@@ -422,8 +422,22 @@ switch (cmd) {
       }
       if (pakaiWt) for (const it of kerja) { const r = self(['worktree', 'buat', it.id]); if (r.code) die(r.out); }
       console.log(`GELOMBANG ${ids.join(',')} | paralel ${kerja.length} | worktree ${pakaiWt ? 'ya' : 'tidak (' + alasan + ')'}`);
-      console.log('Kirim tiap paket di bawah APA ADANYA (diawali baris ITEM) ke agent yang disebut, semua dalam SATU pesan. Lalu: gelombang tutup.\n');
-      const pk = self(['packet', ids.join(',')]); console.log(pk.out); break;
+      // Paket ditulis ke berkas, bukan dicetak: isi paket (~5 KB per item) cukup masuk konteks agent, tidak dua kali ke konteks
+      // orkestrator (dicetak + dikirim ulang). crew-control 28 Nov: orkestrator penuh tiap 1-3 gelombang.
+      const pdir = path.join(root || path.dirname(path.dirname(FILE)), '.wt', 'paket');
+      fs.mkdirSync(pdir, { recursive: true });
+      if (root) { let ex = git(['rev-parse', '--git-path', 'info/exclude'], root); if (!path.isAbsolute(ex)) ex = path.join(root, ex); const cur = fs.existsSync(ex) ? fs.readFileSync(ex, 'utf8') : ''; if (!/^\/?\.wt\/?$/m.test(cur)) { fs.mkdirSync(path.dirname(ex), { recursive: true }); fs.writeFileSync(ex, cur + (cur && !cur.endsWith('\n') ? '\n' : '') + '.wt/\n'); } }
+      const dbp = load();
+      console.log('Panggil SEMUA agent di bawah dalam SATU pesan (paralel). Prompt tiap agent persis 2 baris:');
+      console.log('  ITEM <id>\n  Baca seluruh paket kerjamu di <paket> sebelum apa pun, lalu kerjakan sesuai isinya.');
+      console.log('Jangan membaca berkas paket sendiri. Setelah semua kembali: gelombang tutup.\n');
+      for (const id of ids) {
+        const it = find(dbp, id), f = path.join(pdir, id + '.md');
+        fs.writeFileSync(f, packet(dbp, it) + '\n');
+        const model = effModel(it, cfg);
+        console.log(`ITEM ${id} | agent=${it.agent || '-'}${model ? ' | model=' + model : ''}${it.checkpoint ? ' | PEMILIK' : ''} | paket=${f}`);
+      }
+      break;
     }
     if (sub === 'tutup') {
       // Masukan JSON (berkas atau stdin "-"): [{"id":"..","hasil":"selesai"|"gagal","bukti":"..","alasan":"..","temuan":["teks | berat"]}]
@@ -437,6 +451,7 @@ switch (cmd) {
           else { self(['worktree', 'hapus', h.id]); out.push('worktree dibuang: ' + h.id); }
         }
       }
+      for (const h of hasil) { if (h.hasil === 'verify-gagal') continue; try { fs.unlinkSync(path.join(root || path.dirname(path.dirname(FILE)), '.wt', 'paket', h.id + '.md')); } catch { /* tidak ada */ } }
       const db = load(), today = new Date().toISOString().slice(0, 10), temuan = [];
       // verify item dijalankan di sini (folder utama, setelah gabung), bukan satu panggilan orkestrator per item.
       const projDir = path.dirname(path.dirname(FILE));
