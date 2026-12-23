@@ -27,7 +27,7 @@ Prinsip umum (purposeful, concise, conversational, clear; pola tombol, error, em
 
 ## Kata baku (Jakob's Law: pakai kata yang sudah biasa dilihat pengguna)
 
-Satu makna satu kata di SELURUH produk: layar, tombol, notifikasi, pesan WA, email. Kolom kiri dipakai apa adanya; kolom kanan tidak muncul di layar. Istilah bidang pengguna (alpa, rekap, wali kelas) dan istilah yang sudah tertulis di PRD/UX.md menang atas tabel ini.
+Satu makna satu kata di SELURUH produk: layar, tombol, notifikasi, pesan WA, email. Kolom kiri dipakai apa adanya; kolom kanan tidak muncul di layar. Istilah yang dipakai pengguna di bidangnya dan istilah yang sudah tertulis di PRD/UX.md menang atas tabel ini.
 
 | Pakai | Jangan |
 |---|---|
@@ -45,11 +45,11 @@ Satu makna satu kata di SELURUH produk: layar, tombol, notifikasi, pesan WA, ema
 | "Gagal menyimpan. Coba lagi." | Galat, Error 500, Terjadi kesalahan |
 | "Belum ada <benda>." | Data kosong, No data |
 
-- Tombol tetap menyebut objek bila bisa ambigu: "Kirim kode", "Hapus siswa".
+- Tombol tetap menyebut objek bila bisa ambigu: "Kirim kode", "Hapus produk".
 - "Batal" menutup tanpa menyimpan; membatalkan pesanan atau jadwal ditulis lengkap: "Batalkan pesanan".
 - Produk resmi pemerintah boleh memilih Unduh/Unggah; pilih satu, catat di "Istilah & nada", pakai di semua layar.
 
-## Contoh kalibrasi (layar masuk TryoutHub, teks asli buruk)
+## Contoh kalibrasi (layar masuk sebuah aplikasi latihan ujian, teks asli buruk)
 
 | Asli | Masalah | Perbaikan |
 |---|---|---|

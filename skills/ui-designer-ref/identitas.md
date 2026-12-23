@@ -1,12 +1,14 @@
 # Identitas: bahan yang membuat produk punya wajah sendiri
 
+**Semua contoh di berkas referensi ini hanya cara berpikir.** Bidang, benda, warna, atau susunan dari contoh tidak boleh muncul di hasil kecuali PRD produk ini memang tentang itu. Jangan membawa apa pun dari proyek lain di komputer yang sama.
+
 Dibaca untuk mode `identitas-3` dan `papan arah X`. Alasannya: desain bagus di proyek yang sudah punya nama, logo, dan karakter, tetapi generik di proyek yang tidak punya apa-apa. Token yang rapi di atas produk tanpa identitas hanya menghasilkan template dengan warna lain. Tugasmu membuat bahan itu, bukan menunggu pemilik mengarahkannya.
 Sebagian kerangka (sistem logo, uji 16 px, posisi dan apa yang ditolak) diadaptasi dari rampstackco/claude-skills `brand-identity` dan `brand-ideation` (MIT, lihat SOURCE.txt).
 
 ## 1. Inventaris merek (sebelum mengarang apa pun)
 Cari di folder proyek dan catatan pemilik: nama, logo, warna, karakter/maskot, ilustrasi, foto, website atau media sosial yang ada, brosur, cara bicara. Tulis tabel `bahan | path | boleh diubah?`.
 - **Merek sudah ada:** JANGAN membuat nama, logo, atau warna utama baru. Tiga kandidat = tiga cara berbeda mengolah aset itu, dan ciri milik (langkah 3) diambil dari aset itu. Aset orang (muka, foto) hanya dipotong, tidak digambar ulang.
-- **Belum ada:** lanjut langkah 2. Nama yang hanya menjelaskan kategori ("Sistem Absensi Siswa") dihitung belum ada.
+- **Belum ada:** lanjut langkah 2. Nama yang hanya menjelaskan kategori ("Aplikasi Kasir Online") dihitung belum ada.
 
 ## 2. Bahan dari dunia penggunanya
 Dari PRD/UX tulis 12 hal konkret di sekitar pengguna saat memakai produk: benda, tempat, gerakan tubuh, ucapan, bunyi, kebiasaan, tulisan tangan. Harus bisa difoto atau didengar; "kepercayaan" dan "kecepatan" bukan bahan.
@@ -34,7 +36,7 @@ Contoh cara berpikir (jangan ditiru): pada produk antrean praktik dokter, kursi 
 
 **Jakob's Law: wajah boleh baru, cara pakai harus sudah dikenal.** Orang menghabiskan sebagian besar waktunya di aplikasi lain, jadi mereka berharap produk ini bekerja seperti itu. Sebelum menulis "Bentuk layar", isi tabel **Yang sudah dikenal** (ambil dari `docs/UX.md` bila ada; bila tidak, turunkan dari pengguna di PRD dan tandai asumsi): `kebiasaan pengguna | dari aplikasi atau benda apa | dipakai di layar ini sebagai apa`, 3-6 baris.
 - **Ikut kebiasaan (tidak boleh diciptakan ulang):** letak navigasi, jalan kembali, pencarian, dan aksi utama; bentuk tombol, isian, tab, centang, dan tautan; arti ikon dan warna status; gerakan sentuh; urutan form, masuk, dan bayar; istilah.
-- **Boleh khas:** ciri milik, logo, huruf, warna, ilustrasi, suara, gerak, skala dan ritme, serta susunan ISI utama bila bentuknya sudah dikenal pengguna dari dunia nyatanya (denah bangku dikenal guru; roda putar untuk memilih kelas tidak).
+- **Boleh khas:** ciri milik, logo, huruf, warna, ilustrasi, suara, gerak, skala dan ritme, serta susunan ISI utama bila bentuknya sudah dikenal pengguna dari dunia nyatanya (denah meja dikenal pelayan restoran; roda putar untuk memilih meja tidak).
 - **Menyimpang dari kebiasaan** hanya bila keuntungannya bisa disebut untuk tugas itu (lebih sedikit langkah atau lebih sedikit salah), maksimal SATU per layar, dan tetap ada petunjuk yang terlihat tanpa pelatihan. "Supaya unik" bukan alasan. Tulis di "Pelanggaran disengaja".
 
 **Tiga kandidat wajib berbeda di ciri milik DAN bentuk layar.** Beda warna atau huruf saja dihitung satu kandidat. Tiap kandidat utuh dan tegas; jangan membuat satu aman, satu sedang, satu berani.

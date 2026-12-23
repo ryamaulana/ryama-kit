@@ -1,11 +1,11 @@
 # Ukuran: dari perangkat nyata, bukan dari kanvas 1440
 
-Dibaca sebelum rancangan layar (langkah 2) dan mode `papan arah X`. 1440x900 hanya kanvas gambar. Di Indonesia (StatCounter, Sep 2026) desktop: 1280x720 18%, 1366x768 17%, 1920x1080 16%, 1536x864 15%, sedangkan 1440x900 hanya 3,5%; HP terbanyak 360x800. Sesudah bilah browser, laptop umum hanya menampilkan sekitar **1366x650** dan **1280x600**.
+Dibaca sebelum rancangan layar (langkah 2) dan mode `papan arah X`. 1440x900 hanya kanvas gambar. Tentukan dulu pasar penggunanya dari PRD. Pasar Indonesia (bawaan bila PRD berbahasa Indonesia); pasar lain: cek sekali StatCounter negara itu atau pakai uji 1366 dan 360 yang sama. Di Indonesia (StatCounter, Sep 2026) desktop: 1280x720 18%, 1366x768 17%, 1920x1080 16%, 1536x864 15%, sedangkan 1440x900 hanya 3,5%; HP terbanyak 360x800. Sesudah bilah browser, laptop umum hanya menampilkan sekitar **1366x650** dan **1280x600**.
 
 ## 1. Tabel perangkat (di DESIGN.md, dari UX.md/PRD; tandai asumsi)
 | Peran | Perangkat | Area terlihat | Jarak mata | Masukan |
 |---|---|---|---|---|
-Bawaan bila PRD diam: staf kantor/sekolah = laptop 1366x650, ~60 cm, tetikus; HP = 360x640 terlihat, ~35 cm, jempol; tablet = 1280x752 lanskap, ~50 cm, jari; layar berdiri/dinding = ukuran aslinya, 100-300 cm.
+Bawaan bila PRD diam: pekerja di meja = laptop 1366x650, ~60 cm, tetikus; HP = 360x640 terlihat, ~35 cm, jempol; tablet = 1280x752 lanskap, ~50 cm, jari; layar berdiri/dinding = ukuran aslinya, 100-300 cm.
 
 ## 2. Ukuran huruf mengikuti jarak
 Isi = 16 px pada jarak normal alatnya (HP 35, tablet 50, laptop 60 cm). Lebih jauh: **isi = 16 x jarak / jarak normal**. Tablet dilihat dari 1 m = 32 px. Ini pedoman awal, bukan rumus pasti; uji dengan melihat gambar pada ukuran asli.

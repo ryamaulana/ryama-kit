@@ -31,5 +31,11 @@ for (const p of mk.plugins) {
   if (fs.existsSync(cd)) for (const f of fs.readdirSync(cd)) if (!/^---\r?\n[\s\S]*?description:/.test(fs.readFileSync(path.join(cd, f), 'utf8'))) err(`${p.name}/commands/${f}: description kurang`);
 }
 for (const s of skills) if (!/^---\r?\n[\s\S]*?name:[\s\S]*?description:/.test(fs.readFileSync(path.join(root, 'skills', s, 'SKILL.md'), 'utf8'))) err(`skills/${s}: frontmatter`);
+// Kit harus umum: nama proyek pemilik di aturan agent membuat proyek baru bias. Daftarnya lokal (.claude/nama-proyek.txt, satu nama per baris, tidak ikut Git karena bisa memuat nama klien). CHANGELOG, docs, dan arsip dikecualikan.
+const daftar = path.join(root, '.claude/nama-proyek.txt'), nama = fs.existsSync(daftar) ? fs.readFileSync(daftar, 'utf8').split(/\r?\n/).map((x) => x.trim()).filter(Boolean) : [];
+if (!nama.length) console.log('catatan: .claude/nama-proyek.txt kosong, cek bias nama proyek dilewati');
+const PROYEK = nama.length ? new RegExp(`(^|[^\\p{L}\\p{N}])(${nama.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\p{L}\\p{N}])`, 'iu') : { test: () => false };
+const jelajah = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.name === 'node_modules' || e.name === 'crew-control' ? [] : e.isDirectory() ? jelajah(path.join(d, e.name)) : /\.(md|js|json)$/.test(e.name) ? [path.join(d, e.name)] : []);
+for (const f of ['skills', 'plugins'].flatMap((d) => jelajah(path.join(root, d)))) { const L = fs.readFileSync(f, 'utf8').split('\n').findIndex((l) => PROYEK.test(l)); if (L >= 0) err(`${path.relative(root, f)}:${L + 1}: nama proyek di aturan kit (bias)`); }
 console.log(bad ? `\n${bad} masalah` : `OK: ${mk.plugins.length} plugin, ${skills.size} skill`);
 process.exit(bad ? 1 : 0);

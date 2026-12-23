@@ -11,8 +11,8 @@ Dibaca saat langkah 1 (arah) dan mode `identitas-3`. Referensi generik menghasil
 Pilih SATU yang dominan; sifat tajamnya dipertahankan. Yang lain hanya menyumbang satu detail. Merata-ratakan semuanya = generik lagi.
 
 ## 2. Kata kunci dari situasi, bukan dari sifat
-- Salah: "modern clean dashboard", "best attendance app UI".
-- Benar: tugas + benda + keadaan, dalam bahasa Inggris untuk perpustakaan layar: "leave request approval queue", "kiosk check-in success", "roster absent list", "offline sync pending". Tiga sudut: tugas yang sama; situasi yang sama di bidang lain; keadaan sulit (kosong, gagal, 40 baris).
+- Salah: "modern clean dashboard", "best booking app UI".
+- Benar: tugas + benda + keadaan, dalam bahasa Inggris untuk perpustakaan layar: pola `<tugas> <benda> <keadaan>`, mis. "table reservation waitlist", "parcel pickup success", "inventory low stock list", "offline sync pending"; ganti dengan tugas dan benda dari PRD. Tiga sudut: tugas yang sama; situasi yang sama di bidang lain; keadaan sulit (kosong, gagal, 40 baris).
 
 ## 3. Sumber, berurutan
 1. **Referensi pemilik** (catatan, `docs/referensi/`, `docs/references/`). Selalu menang.

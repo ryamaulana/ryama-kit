@@ -48,7 +48,7 @@ Semua path ABSOLUT (folder proyek + path di bawah). Simpan (`save_file`) setelah
 | Lo-fi | `docs/desain/lofi.figcraft` | `docs/desain/ekspor/lofi/<id-layar>-<lebar>.png` |
 | Arah terpilih | `docs/desain/arah-x.figcraft` (dibuka dari `lofi.figcraft`, lalu `save_file` ke path baru) | `docs/desain/ekspor/hifi/<id-layar>-<lebar>.png` (papan HTML tetap di `ekspor/arah-x/`) |
 | Hi-fi terkunci | `docs/desain/hifi.figcraft` (salinan arah terpilih) | `docs/desain/ekspor/hifi/<id-layar>-<lebar>.png` |
-- `<id-layar>` = id layar di peta layar `docs/UX.md` (huruf kecil, tanda hubung). Nama frame = `<id-layar> <lebar>`, mis. `ujian-kerjakan 1440`. Lebar: 1440 dan 375.
+- `<id-layar>` = id layar di peta layar `docs/UX.md` (huruf kecil, tanda hubung). Nama frame = `<id-layar> <lebar>`, mis. `pesanan-detail 1440`. Lebar: 1440 dan 375.
 - Satu page per alur/area (mis. `Peserta`, `Admin klien`, `Operator`, `Pemasaran`).
 - `lofi.figcraft` tidak diubah setelah gerbang 1, kecuali gerbang 1 dibuka ulang untuk layar tertentu.
 - Arah yang ditolak dipindah ke `docs/desain/_arah-ditolak/`.

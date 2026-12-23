@@ -1,6 +1,8 @@
 # Matang: bedanya sketsa rapi dan produk jadi
 
-Dibaca sebelum menggambar layar apa pun selain lo-fi. Pelajaran 23 Des: tiga arah lolos semua larangan tetapi terlihat seperti wireframe berwarna, karena kit hanya berisi daftar JANGAN. Tidak salah belum berarti jadi. Bandingkan `contoh/polos.png` dan `contoh/matang.png`: isi dan aksinya SAMA PERSIS, yang berbeda hanya penyelesaiannya. Itu kalibrasi kelengkapan, BUKAN gaya; warna, huruf, dan susunannya jangan ditiru.
+Dibaca sebelum menggambar layar apa pun selain lo-fi. Desain bisa lolos semua larangan tetapi tetap terlihat seperti wireframe berwarna. Tidak salah belum berarti jadi.
+Lihat `contoh/kalibrasi-hp.png` (kiri polos, kanan matang) dan `contoh/kalibrasi-meja.png` (atas polos, bawah matang): isi dan aksi tiap pasang sama, yang berbeda hanya penyelesaiannya. Kedua produk sengaja berbeda bidang, perangkat, warna, huruf, sudut, dan susunan: **yang sama di antara keduanya itulah standarnya, yang berbeda adalah gaya.** Jangan meniru warna, huruf, susunan, atau ciri keduanya. Bila hasilmu mirip salah satunya, itu bias; ulangi dari ciri milik produkmu.
+Contoh dan angka di berkas ini berlaku untuk produk apa saja; butir yang datanya tidak ada di produkmu dilewati, bukan diada-adakan.
 
 ## 1. Kaya dari isi yang ada, bukan dari fitur baru
 Sebelum menggambar, untuk tiap data di lo-fi tanya: bentuk apa yang membuatnya dikenali tanpa dibaca?
@@ -42,6 +44,7 @@ Semua baris berbagi kolom yang sama, termasuk baris yang jenisnya berbeda. Tepi 
 ## 8. Jangan tertipu desain yang terlihat profesional
 Referensi ramai sering punya cacat: huruf judul tercampur, tepi kartu meleset 3-5 px, tanggal patah tiga baris, menu yang sama muncul dua kali, angka tidak cocok, semua kartu sama penting sehingga tidak ada fokus. Ambil kelengkapan dan lapisannya; buang cacatnya dan jangan menambah widget supaya penuh.
 
-## 9. Uji matang (skor 0-10, satu poin per butir; di bawah 8 = POLOS, belum boleh diserahkan)
+## 9. Uji matang (skor 0-10; di bawah 8 = POLOS, belum boleh diserahkan)
+Butir yang tidak berlaku (mis. produk tanpa data orang atau berkas) dikeluarkan, lalu skor = lulus / butir berlaku x 10; sebut butir yang dikeluarkan dan alasannya. Halaman pemasaran, editorial, atau permainan: aturan 10% bidang warna, ikon di menu, dan tiga tingkat tombol tidak dipakai; penggantinya gambar atau produk asli, ritme antar bagian, dan satu ajakan yang jelas.
 logo sungguhan · ikon di menu, jenis, dan aksi · orang punya wajah atau avatar · berkas tampil sebagai gambar mini · status berupa label · tiga tingkat tombol terlihat · lapisan latar-permukaan-garis · bidang warna <= 10% · bobot huruf berjenjang · kolom dan tepi lurus.
 `papan.js` memeriksa sebagian (ikon, placeholder, bobot, ukuran huruf, tepi meleset). Lolos skrip bukan bukti bagus.
