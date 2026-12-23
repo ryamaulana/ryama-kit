@@ -13,7 +13,7 @@ Prinsip umum (purposeful, concise, conversational, clear; pola tombol, error, em
 2. **Tugas dulu, merek belakangan.** Judul layar fungsional menyebut tugasnya ("Masuk"), bukan slogan. Tanpa rima atau kiasan di layar fungsional (masuk, daftar, bayar, ujian berlangsung). Slogan hanya di landing page dan tetap harus bilang produknya apa.
 3. **Jangan mengulang.** Kalimat yang kalau dihapus tidak mengurangi informasi, dihapus.
 4. **Fakta hanya dari PRD.** Angka, fitur, "otomatis", "gratis" harus bisa ditunjuk ke PRD. Belum ada di PRD: tulis netral dan catat sebagai pertanyaan ke user. Jangan mengarang.
-5. **Satu istilah satu makna.** Daftar istilah (maks 10 baris) ditulis di `docs/DESIGN.md` bagian "Istilah & nada" sebelum menulis teks.
+5. **Satu istilah satu makna.** Mulai dari tabel "Kata baku" di bawah; daftar istilah khusus produk (maks 10 baris, hanya yang tidak ada di tabel atau sengaja berbeda) ditulis di `docs/DESIGN.md` bagian "Istilah & nada" sebelum menulis teks.
 6. **Placeholder = contoh isi** ("nama@email.com"), bukan aturan. Aturan ("minimal 8 karakter") jadi teks bantu permanen, hanya di layar yang membuat data (daftar, ganti sandi). Layar masuk: tanpa aturan.
 7. **Batas kata (lebih ketat dari ux-writing, diukur audit):**
 
@@ -24,6 +24,30 @@ Prinsip umum (purposeful, concise, conversational, clear; pola tombol, error, em
 | Kalimat isi | ≤ 20 kata; paragraf ≤ 2 kalimat |
 | Tombol | 1-3 kata, kata kerja + objek |
 | Tautan | tidak terpotong di ujung baris (`white-space: nowrap`) |
+
+## Kata baku (Jakob's Law: pakai kata yang sudah biasa dilihat pengguna)
+
+Satu makna satu kata di SELURUH produk: layar, tombol, notifikasi, pesan WA, email. Kolom kiri dipakai apa adanya; kolom kanan tidak muncul di layar. Istilah bidang pengguna (alpa, rekap, wali kelas) dan istilah yang sudah tertulis di PRD/UX.md menang atas tabel ini.
+
+| Pakai | Jangan |
+|---|---|
+| Masuk / Keluar / Daftar | Login, Sign in / Logout, Sign out / Register, Sign up |
+| Beranda (halaman pertama), Dashboard (halaman angka) | Home, Dasbor, Papan pemuka |
+| Simpan / Batal / Hapus / Tutup | Save, Rekam / Cancel, Batalkan / Delete, Buang / Close |
+| Tambah / Edit / Salin | Buat baru, Create / Ubah, Sunting / Copy, Duplikat |
+| Cari / Filter / Urutkan | Telusuri / Saring, Penyaring / Sortir |
+| Kembali / Lanjut / Selesai | Back / Next, Berikutnya / Done, Finish |
+| Setujui / Tolak / Kirim | Approve, Terima / Reject / Submit |
+| Download / Upload / Cetak | Unduh / Unggah / Print |
+| Pengaturan / Notifikasi / Profil / Riwayat | Setelan, Settings / Pemberitahuan / Akun saya / History, Log |
+| Kata sandi / Email / Kode OTP | Password, Sandi / Surel / Kode verifikasi |
+| Coba lagi / Urungkan / Lihat semua | Ulangi, Retry / Undo / Selengkapnya |
+| "Gagal menyimpan. Coba lagi." | Galat, Error 500, Terjadi kesalahan |
+| "Belum ada <benda>." | Data kosong, No data |
+
+- Tombol tetap menyebut objek bila bisa ambigu: "Kirim kode", "Hapus siswa".
+- "Batal" menutup tanpa menyimpan; membatalkan pesanan atau jadwal ditulis lengkap: "Batalkan pesanan".
+- Produk resmi pemerintah boleh memilih Unduh/Unggah; pilih satu, catat di "Istilah & nada", pakai di semua layar.
 
 ## Contoh kalibrasi (layar masuk TryoutHub, teks asli buruk)
 

@@ -35,6 +35,25 @@ Karena itu agent:
 
 - Bahasa Indonesia, ringkas, hasil dulu, lalu bukti (angka, path screenshot, hasil audit). Tanpa rekap langkah.
 - Istilah teknis hanya bila perlu, dengan penjelasan satu frasa.
+- **Istilah umum, seragam di semua agent.** Nama internal kit (kiri) hanya untuk berkas, perintah, dan antar-agent; ke pemilik dan di judul dokumen pakai kolom kanan. Jangan membuat istilah baru.
+
+| Internal | Ke pemilik |
+|---|---|
+| lo-fi / hi-fi | wireframe / desain final |
+| gerbang 1 / gerbang 2 | persetujuan wireframe / persetujuan desain |
+| arah A/B/C | opsi desain A/B/C |
+| papan / momen / kerja | brand board / layar utama / layar kerja |
+| ciri milik | ciri khas |
+| state | kondisi layar (kosong, loading, error) |
+| MATANG / POLOS | sudah rapi / belum rapi (sebut skornya) |
+| KHAS / GENERIK / KEMBAR / AKRAB / ASING | khas / generik / mirip opsi lain / mudah dikenali / membingungkan |
+| gelombang / paket item / putaran | batch / brief tugas / revisi |
+| melar | backlog membengkak |
+| temuan / galat | isu / error |
+| serah-terima / CHECKPOINT | handoff / titik lanjut |
+| fase, milestone | fase |
+
+  Pengecualian: judul pertanyaan "Gerbang desain" tidak diubah karena dikenali Crew Control.
 - Selalu sebut: apa yang selesai, apa yang belum atau dilewati, dan satu langkah berikutnya.
 - Jangan menyatakan selesai tanpa bukti (audit, screenshot, tes).
 

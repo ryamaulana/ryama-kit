@@ -195,6 +195,14 @@ function __uiAudit(opts) {
   const fillerId = /\b(sangat|benar-benar|solusi terbaik|revolusioner|terdepan|powerful|seamless|tanpa ribet|di ujung jari|satu atap|next level|canggih)\b/gi, fillerEn = /\b(very|really|best[- ]in[- ]class|revolutionary|cutting[- ]edge|state[- ]of[- ]the[- ]art|powerful|seamless(ly)?|effortless(ly)?|next[- ]level|game[- ]changing|all[- ]in[- ]one|at your fingertips|world[- ]class|supercharge)\b/gi;
   const filler = [].concat(useId ? bodyText.match(fillerId) || [] : [], useEn ? bodyText.match(fillerEn) || [] : []);
   if (filler.length) add('low', 'copy-kata-kosong', `kata pengisi tanpa informasi: ${Array.from(new Set(filler.map((x) => x.toLowerCase()))).join(', ')}`);
+  // Satu makna satu kata (ux-writing-id, "Kata baku"): dua sebutan untuk hal yang sama di satu layar.
+  if (!/^en/i.test(opts.lang || document.documentElement.lang || '')) {
+    const label = Array.from(document.querySelectorAll('button, a, [role=button], [role=tab], label, th, h1, h2, h3')).filter((e) => e.getClientRects().length).map((e) => (e.textContent || '').trim().replace(/\s+/g, ' ')).filter((t) => t && t.length <= 40);
+    for (const g of [['Masuk', 'Login', 'Log in', 'Sign in'], ['Keluar', 'Logout', 'Log out', 'Sign out'], ['Daftar', 'Register', 'Sign up'], ['Download', 'Unduh'], ['Upload', 'Unggah'], ['Edit', 'Ubah', 'Sunting'], ['Hapus', 'Delete', 'Buang'], ['Filter', 'Saring'], ['Pengaturan', 'Setelan', 'Settings'], ['Notifikasi', 'Pemberitahuan'], ['Kata sandi', 'Password']]) {
+      const ada = g.filter((w) => label.some((t) => t.toLowerCase() === w.toLowerCase() || t.toLowerCase().startsWith(w.toLowerCase() + ' ')));
+      if (ada.length > 1) add('medium', 'copy-istilah', `dua sebutan untuk satu makna: ${ada.join(' dan ')}; pakai "${g[0]}"`);
+    }
+  }
   const bang = (bodyText.match(/!/g) || []).length; if (bang > 2) add('low', 'copy-seru', `${bang} tanda seru di satu layar (maksimal 1)`);
   const longestHeading = hs.reduce((m, h) => Math.max(m, words(h.textContent)), 0);
 
