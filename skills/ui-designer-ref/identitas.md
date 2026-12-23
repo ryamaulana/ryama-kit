@@ -1,0 +1,59 @@
+# Identitas: bahan yang membuat produk punya wajah sendiri
+
+Dibaca untuk mode `identitas-3` dan `papan arah X`. Alasannya: desain bagus di proyek yang sudah punya nama, logo, dan karakter, tetapi generik di proyek yang tidak punya apa-apa. Token yang rapi di atas produk tanpa identitas hanya menghasilkan template dengan warna lain. Tugasmu membuat bahan itu, bukan menunggu pemilik mengarahkannya.
+Sebagian kerangka (sistem logo, uji 16 px, posisi dan apa yang ditolak) diadaptasi dari rampstackco/claude-skills `brand-identity` dan `brand-ideation` (MIT, lihat SOURCE.txt).
+
+## 1. Inventaris merek (sebelum mengarang apa pun)
+Cari di folder proyek dan catatan pemilik: nama, logo, warna, karakter/maskot, ilustrasi, foto, website atau media sosial yang ada, brosur, cara bicara. Tulis tabel `bahan | path | boleh diubah?`.
+- **Merek sudah ada:** JANGAN membuat nama, logo, atau warna utama baru. Tiga kandidat = tiga cara berbeda mengolah aset itu, dan ciri milik (langkah 3) diambil dari aset itu. Aset orang (muka, foto) hanya dipotong, tidak digambar ulang.
+- **Belum ada:** lanjut langkah 2. Nama yang hanya menjelaskan kategori ("Sistem Absensi Siswa") dihitung belum ada.
+
+## 2. Bahan dari dunia penggunanya
+Dari PRD/UX tulis 12 hal konkret di sekitar pengguna saat memakai produk: benda, tempat, gerakan tubuh, ucapan, bunyi, kebiasaan, tulisan tangan. Harus bisa difoto atau didengar; "kepercayaan" dan "kecepatan" bukan bahan.
+Coret yang pasti dipikirkan semua pesaing: centang, perisai, roket, grafik naik, gelembung chat, topi toga, jabat tangan, huruf pertama nama dalam kotak membulat. Coret juga yang tidak bisa bekerja di layar.
+
+## 3. Satu ciri milik, dan ciri itu harus BEKERJA
+Tiap kandidat memilih SATU bahan sebagai ciri milik. Ciri bukan hiasan di pojok: bentuknya berubah mengikuti data atau keadaan. Isi tabel ini; kalau satu sel tidak bisa diisi, ganti bahannya:
+| Keadaan | Ciri menjadi apa |
+|---|---|
+| berhasil | |
+| menunggu keputusan | |
+| gagal atau terlambat | |
+| kosong | |
+Contoh cara berpikir (jangan ditiru): pada produk antrean praktik dokter, kursi ruang tunggu menjadi ciri; kursi terisi = pasien hadir, kursi kosong = belum datang, kursi bergeser = giliran maju. Tanpa kursi itu layarnya kehilangan informasi, bukan hanya hiasan.
+
+## 4. Isi tiap kandidat (`docs/mockups/arah-a|b|c/DESIGN.md`, bagian Identitas)
+- **Nama**: pakai nama yang ada. Bila belum ada, satu usulan (mudah diucapkan dan dieja dalam bahasa penggunanya) + alasan. Cek satu pencarian: dipakai produk sejenis = ganti. Tulis "belum dicek merek dagang dan domain".
+- **Posisi**: satu kalimat apa yang dibela produk ini + satu kalimat apa yang sengaja DITOLAK.
+- **Ciri milik** + tabel langkah 3.
+- **Logo**: SVG geometris sederhana (bisa dijelaskan dengan penggaris dan jangka) dari ciri itu + tulisan nama. Terbaca di 16 px, jalan satu warna, siluetnya beda dari ikon umum. Bentuk organik rumit: sederhanakan, jangan dipaksakan.
+- **Suara**: empat kalimat jadi untuk berhasil, gagal, kosong, dan mengajak. Seperti orang yang dikenal pengguna, tetap jelas; di galat, kejelasan menang atas gaya.
+- **Warna**: asalnya dari bahan yang sama (sebut bendanya) + warna yang dipakai pesaing dan dihindari.
+- **Huruf**: pilih dari `node "$HOME/.claude/skills/ui-designer-ref/font.js" daftar`, alasan dari ciri atau suara. Font di luar daftar hanya bila merek pemilik memang memakainya dan berkasnya ada di proyek. JANGAN meminta pemilik memasang font.
+- **Bentuk layar**: susunan apa yang hanya masuk akal untuk produk ini (mis. denah, antrean, lembar, garis waktu), bukan daftar kartu bawaan.
+
+**Jakob's Law: wajah boleh baru, cara pakai harus sudah dikenal.** Orang menghabiskan sebagian besar waktunya di aplikasi lain, jadi mereka berharap produk ini bekerja seperti itu. Sebelum menulis "Bentuk layar", isi tabel **Yang sudah dikenal** (ambil dari `docs/UX.md` bila ada; bila tidak, turunkan dari pengguna di PRD dan tandai asumsi): `kebiasaan pengguna | dari aplikasi atau benda apa | dipakai di layar ini sebagai apa`, 3-6 baris.
+- **Ikut kebiasaan (tidak boleh diciptakan ulang):** letak navigasi, jalan kembali, pencarian, dan aksi utama; bentuk tombol, isian, tab, centang, dan tautan; arti ikon dan warna status; gerakan sentuh; urutan form, masuk, dan bayar; istilah.
+- **Boleh khas:** ciri milik, logo, huruf, warna, ilustrasi, suara, gerak, skala dan ritme, serta susunan ISI utama bila bentuknya sudah dikenal pengguna dari dunia nyatanya (denah bangku dikenal guru; roda putar untuk memilih kelas tidak).
+- **Menyimpang dari kebiasaan** hanya bila keuntungannya bisa disebut untuk tugas itu (lebih sedikit langkah atau lebih sedikit salah), maksimal SATU per layar, dan tetap ada petunjuk yang terlihat tanpa pelatihan. "Supaya unik" bukan alasan. Tulis di "Pelanggaran disengaja".
+
+**Tiga kandidat wajib berbeda di ciri milik DAN bentuk layar.** Beda warna atau huruf saja dihitung satu kandidat. Tiap kandidat utuh dan tegas; jangan membuat satu aman, satu sedang, satu berani.
+
+## 5. Uji sebelum menggambar (tulis hasilnya, ganti kandidat yang gagal)
+1. **Tukar bidang**: ganti nama produk dengan aplikasi bidang lain (kasir, klinik, HRD). Masih cocok = gagal.
+2. **Hapus warna**: dalam abu-abu masih dikenali = lulus.
+3. **Ceritakan**: bisa digambarkan ke teman dalam satu kalimat tanpa kata "modern", "bersih", "ramah" = lulus.
+4. **Pakai tanpa diajari (Jakob)**: orang yang baru pertama membuka layar kerja bisa menunjuk letak aksi utama, jalan kembali, dan arti tiap status dari kebiasaannya di aplikasi lain. Harus dijelaskan dulu = gagal; perbaiki cara pakainya, bukan ciri miliknya.
+Uji 1 dan 4 harus lulus bersama: khas di wajah, biasa di tangan.
+
+## 6. Referensi (juga saat pemilik tidak memberi)
+Ikuti `referensi.md` di folder ini: dua Pola, satu Rasa dari bidang lain, satu Benda; satu yang dominan; tabel kunci referensi dengan ukuran. Halaman depan pemasaran BUKAN referensi layar kerja. Referensi pemilik menang atas semuanya. Ketiga kandidat tidak boleh memakai referensi dominan yang sama.
+
+## 7. Papan (mode `papan arah X`, HTML)
+Di `docs/mockups/arah-x/`: jalankan `font.js salin docs/mockups/arah-x/fonts "<Family>" ...`, muat `fonts/fonts.css` dan `tokens.css`. Tiga berkas, isi dari PRD/LOFI (tanpa fakta karangan, muka orang = ilustrasi netral atau avatar inisial):
+- `papan.html` (1440, satu halaman): logo besar + 32 px + 16 px + satu warna; ciri milik dalam empat keadaannya; empat kalimat suara; warna dan huruf dalam pemakaian nyata, bukan deretan kotak swatch saja.
+- `momen.html`: SATU momen yang paling mewakili produk, di ukuran perangkat aslinya (`<meta name="papan-ukuran" content="LEBARxTINGGI">`). Di sinilah ciri paling keras.
+- `kerja.html` (digambar di 1440, harus lolos di 1366x650 dan 1920; ukuran mengikuti `ukuran.md`; tombol utama diberi `data-aksi-utama`): layar kerja yang paling sering dipakai. Isi, field, dan aksi SAMA dengan lo-fi yang disetujui; susunannya mengikuti "Bentuk layar" kandidat ini, bukan salinan kerangka lo-fi. Ciri lebih tenang tetapi tetap bekerja. Navigasi, kontrol, dan letak aksi mengikuti tabel "Yang sudah dikenal"; tugas harus tetap cepat dan terbaca.
+Ketiganya memakai `matang.md`: ikon dari `ikon.js pasang docs/mockups/arah-x/ikon.js <bobot> ...`, logo jadi, avatar inisial, gambar mini berkas. Papan yang masih berisi kotak abu atau `[LOGO]` belum boleh diekspor. Wajah orang: ilustrasi netral atau inisial, bukan foto orang sungguhan.
+Beri atribut `data-merek` pada setiap logo dan nama produk (dipakai uji tutup logo).
+Ekspor sekali: `node "$HOME/.claude/skills/ui-designer-ref/papan.js" ekspor docs/mockups/arah-x docs/desain/ekspor/arah-x`. Baris `TEMUAN` (font, luber, aksi utama tidak terlihat) wajib dibereskan. Lihat ketiga PNG dan `uji/kerja-1366.png` sekali, perbaiki sekali, ekspor lagi, selesai.

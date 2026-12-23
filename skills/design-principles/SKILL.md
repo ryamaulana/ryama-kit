@@ -35,7 +35,7 @@ Proximity, similarity, continuity, closure, figure-ground, common region. Uji: a
 - **Hick**: makin banyak pilihan, makin lambat keputusan; kurangi opsi setara.
 - **Fitts**: target besar dan dekat lebih mudah; target sentuh minimal 44px.
 - **Miller**: batas memori kerja sekitar 7±2 item; kelompokkan.
-- **Jakob**: pengguna nyaman dengan pola yang mereka kenal; jangan menciptakan ulang kontrol dasar tanpa alasan.
+- **Jakob**: pengguna menghabiskan sebagian besar waktunya di aplikasi lain dan berharap yang ini bekerja sama. Navigasi, kontrol dasar, arti ikon/warna status, dan letak aksi mengikuti kebiasaan; kekhasan ditaruh di identitas (ciri milik, huruf, warna, suara, susunan isi). Uji: tunjuk aksi utama, jalan kembali, dan arti status tanpa membaca petunjuk; tidak bisa = temuan tinggi. Tampilan yang mirip aplikasi lain di CARA PAKAI bukan "generik"; generik adalah wajah tanpa identitas.
 - **Pencegahan error**: cegah dulu, baru pesan error.
 - **Aksesibilitas**: kontras, keyboard, screen reader, ukuran target.
 - **Kesederhanaan**: hapus yang tidak perlu.

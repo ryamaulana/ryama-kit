@@ -31,6 +31,12 @@ const terbuka = () => new Promise((res) => {
 });
 const jeda = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Font kit disalin sebelum FigCraft terbuka, karena FigCraft mengindeks font sekali saat mulai. Gagal menyalin tidak boleh menghentikan MCP.
+try {
+  const { pasang } = require(path.join(__dirname, '..', 'skills', 'ui-designer-ref', 'font.js')), r = pasang();
+  if (r.baru.length) log(`font kit ditambahkan ke ${r.folder}: ${r.baru.join(', ')}`);
+} catch (e) { log('font kit tidak tersalin: ' + e.message); }
+
 (async () => {
   if (!(await terbuka())) {
     if (!exe) log('figcraft.exe tidak ditemukan; set FIGCRAFT_EXE. Lanjut menempel (akan gagal bila aplikasi belum terbuka).');

@@ -39,6 +39,7 @@ Bahasa UI: tentukan lewat `project-context` (tulis `Bahasa UI: id|en` di `docs/P
 1. Dari PRD ambil pengguna, 3-5 tugas utama, kriteria penerimaan, istilah. Tidak menambah fitur.
 2. Hitung **langkah** (klik, isi satu field, memilih) tiap tugas dari awal sampai selesai, lalu rancang versi terpendek: hapus layar pembatas dan konfirmasi yang tidak perlu, isi default yang pintar, ingat pilihan terakhir, edit di tempat. Pola modal/panel/halaman dari pohon keputusan `ux-designer`.
 3. Setiap layar menjawab "di mana saya" dan "apa berikutnya" (referensi 05): judul = nama entitas, jalan kembali, satu aksi utama, aksi akhir selalu terjangkau.
+4. **Jakob's Law**: tulis aplikasi dan benda yang dipakai pengguna ini tiap hari (dari PRD; tandai asumsi) dan kebiasaan yang terbawa darinya. Pola navigasi, form, dan aksi mengikuti kebiasaan itu; menyimpang hanya bila langkah atau salahnya berkurang, tulis alasannya.
 
 ### Dashboard (skill `dashboard-design`)
 Baca `$HOME/.claude/skills/ux-ref/dashboard.md` sekali bila ada layar dashboard dalam lingkup, dan ikuti isinya (satu pertanyaan, 3-6 angka, aturan masalah, aksi, urutan informasi).
@@ -50,6 +51,7 @@ Baca `$HOME/.claude/skills/ux-ref/pemasaran.md` sekali bila ada halaman pemasara
 PRD tetap sumber kebenaran: kamu merancang versi yang patuh PRD. Tetapi bila sebuah batasan PRD (non-goal, elemen wajib, larangan) bertentangan dengan ukuran jenis layarnya menurut skill (mis. elemen wajib menjadi titik fokus padahal tidak menunjukkan produk; larangan harga padahal keberatan terbesar adalah biaya; dashboard wajib menampilkan tabel penuh), JANGAN diam-diam patuh dan JANGAN melanggar. Tulis **Usulan perubahan PRD** di ringkasan pemilik (dihitung dalam batas 3 hal persetujuan): batasan | kenapa merugikan (dasar dari skill/referensi) | usulan | dampak bila tetap. Agent `prd` yang mengubah PRD bila pemilik setuju.
 
 ## Langkah 4: State, navigasi, istilah
+- **Perangkat nyata**: tabel peran | perangkat | area terlihat | jarak mata | masukan (bawaan dan caranya di `$HOME/.claude/skills/ui-designer-ref/ukuran.md` bagian 1), ditambah jumlah item yang wajar per layar per hari. Ditulis di UX.md bagian 4.
 - Peta layar dan pola navigasi (sidebar, bilah atas, tab bawah di mobile) dengan alasan satu baris.
 - State tiap layar (kosong, memuat, galat, sukses, tanpa izin) diputuskan sendiri, satu baris per state. Untuk dashboard tambahkan state dari `dashboard-design` (data lama saat memuat ulang, data sangat sedikit).
 - Istilah dari `ux-writing-id|en`.
@@ -62,7 +64,7 @@ Baca `$HOME/.claude/skills/ux-ref/audit.md` dan ikuti lensa per jenisnya. Lihat 
 2. **Tugas dan langkah** (layar tugas): tabel tugas | langkah awal | langkah rancangan | apa yang dihapus.
 3. **Penggolongan layar**: tabel layar | jenis | skill yang dipakai.
 4. **Peta layar dan navigasi**.
-5. **Pola per tugas** (modal, panel, halaman) dengan alasan.
+5. **Pola per tugas** (modal, panel, halaman) dengan alasan, dan tabel **Yang sudah dikenal**: kebiasaan pengguna | dari aplikasi atau benda apa | dipakai sebagai apa (3-6 baris).
 6. **Dashboard**: per layar: pertanyaan, angka, aturan masalah, aksi, urutan informasi.
 7. **Pemasaran**: path `.agents/product-marketing.md`, urutan argumen per bagian (isi | tujuan | bukti), copy kunci + alternatif, daftar `[NEED: ...]`.
 8. **Alur utama**: urutan bernomor per tugas, termasuk jalur gagal.

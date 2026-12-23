@@ -2,6 +2,21 @@
 
 ## Belum dirilis (fullstack-dev, ui-designer-kit, crew-control, solo)
 
+### Identitas sebelum gaya, font bawaan kit, lo-fi lebih ramping (23 Des)
+Dasar: tiga arah attendance system tanpa referensi terasa generik (nama "Sistem Absensi Siswa", `[LOGO]`, kesan "modern, cepat, segar"; semua memakai kerangka lo-fi yang sama; font jatuh ke pengganti), sedangkan satu proyek lain bagus karena pemilik membawa karakter dan mereknya sendiri. Token ui-designer: lo-fi 50 layar/290 PNG = 78% cache read di attendance; satu sesi di proyek lain sampai 160 panggilan alat (30 jt).
+- **`identitas.md`** (baru, `ui-designer-ref`): inventaris merek, bahan dari dunia pengguna, satu ciri milik yang berubah mengikuti keadaan, nama/logo/suara/bentuk layar, tiga uji generik, aturan referensi (layar produk sungguhan dan benda nyata, bukan halaman depan). Kerangka logo/posisi diadaptasi dari rampstackco/claude-skills (MIT).
+- **`ui-direction`**: `konsep-3` + `bangun arah` di FigCraft diganti `identitas-3` + tiga `papan` HTML paralel (papan, momen, kerja); **uji tutup logo** oleh `ui-critic` SEBELUM pemilik melihat, ulang sekali bila GENERIK/KEMBAR. FigCraft baru dipakai setelah arah dipilih. `lengkapi arah` satu pemanggilan per layar.
+- **Font**: 22 font OFL di kit, `font.js` (daftar/salin/pasang); `figcraft-live.js` menyalinnya otomatis sebelum FigCraft terbuka. Pemilik tidak pernah diminta memasang font.
+- **`papan.js`**: ekspor semua papan sekali jalan + versi tanpa merek + gambar banding abu-abu; melaporkan font yang bukan dari kit dan isi yang meluber.
+- **Lo-fi**: state yang tidak mengubah susunan ditulis di tabel LOFI.md, tidak digambar; maks 6 layar per pemanggilan; CHECKPOINT di sekitar 40 panggilan alat.
+- **`matang.md`** (standar penyelesaian): sebab utama hasil terlihat seperti wireframe berwarna adalah kit hanya berisi larangan (`antislop` R-04 "lebih baik tanpa ikon"; ketiga rancangan attendance menulis "sengaja tidak ada: kartu, bayangan, avatar"). Sekarang ikon fungsional, avatar, label status, lapisan permukaan, dan logo jadi wajib dan menang atas antislop; bidang warna penuh maks 10%; uji matang skor minimal 8 oleh desainer dan `ui-critic` (putusan POLOS). Kalibrasi `contoh/polos.png` vs `contoh/matang.png`: layar dan isi sama.
+- **Ikon kit**: Phosphor (MIT) 1.512 ikon x 4 bobot, `ikon.js`. `papan.js` juga memeriksa ikon, placeholder, bobot, ukuran huruf, dan tepi kartu yang meleset.
+- **`referensi.md` + `referensi.js`**: tiga peran (pola, rasa dari bidang lain, benda), satu dominan, saringan, tabel kunci dengan ukuran; `ui-designer` boleh memakai Refero MCP bila tersambung, tanpa itu mengambil layar asli dari halaman bantuan.
+- **`ukuran.md`**: area terlihat nyata (1366x650, 360) menggantikan asumsi 1440x900; skala huruf menurut jarak mata; batas tinggi kepala/kartu fokus; `papan.js` memeriksa aksi utama di 1366x650 dan peluberan di 1920; audit ditambah 360 dan 1366.
+- **Jakob's Law** jadi penyeimbang identitas: tabel "Yang sudah dikenal" di UX.md dan DESIGN.md, daftar yang wajib ikut kebiasaan vs boleh khas, uji "pakai tanpa diajari", dan putusan AKRAB/ASING dari `ui-critic` sebelum pemilik memilih.
+- **Hi-fi** boleh lepas dari kerangka lo-fi asal isi, field, dan aksi sama.
+- Belum diuji dengan agent di proyek nyata.
+
 ### Waterfall bertahap + gelombang paralel (pola GSD) + rem melar (24 Nov)
 Dasar: backlog crew-control 112 -> 214 item (136 tambahan: 42 dikerjakan, 80 diparkir), `origin` hanya terisi 18/214, run terasa lambat dan saling tunggu. Pemilik memilih alur seperti SDLC waterfall dan arsitektur eksekusi GSD (agent dan skill tetap milik kit). Detail: `docs/RENCANA-ALUR-BERTAHAP.md`, `docs/PERBANDINGAN-GSD.md`.
 - **backlog.js**: perintah `waves` (gelombang dari `needs` + `files`, maks `paralel.maks_agent`; item verifikasi, tanpa files, atau e2e berjalan sendiri), `melar` (alarm item tambahan per milestone > batas, keluar kode 3), `config` (`docs/kit.json`); field `files`; `origin` otomatis (`asli` saat rencana awal, `ditambah` sesudahnya), `perbaikan` wajib `--fix-of`; `add` item verifikasi baru di tengah jalan butuh `--disetujui-pemilik` atau `--park`. Paket item: aturan CHECKPOINT (konteks penuh), GAGAL + opsi pemulihan, TEMUAN.md, hanya ubah File paket.

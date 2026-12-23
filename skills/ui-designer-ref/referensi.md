@@ -1,0 +1,35 @@
+# Referensi: cara mencari supaya hasilnya tidak generik
+
+Dibaca saat langkah 1 (arah) dan mode `identitas-3`. Referensi generik menghasilkan desain generik: semua orang membuka Linear, Stripe, Notion, dan Duolingo, lalu hasilnya sama. Yang dicari KEPUTUSAN yang bisa ditunjuk, bukan suasana.
+
+## 1. Tiga peran, satu yang dominan (maks 4 referensi)
+| Peran | Isi | Menjawab |
+|---|---|---|
+| **Pola** (2) | layar produk sungguhan dengan TUGAS yang sama, boleh dari bidang lain | apa yang sudah dikenal pengguna (Jakob's Law) |
+| **Rasa** (1) | produk dari bidang LAIN dengan situasi pakai yang sama (terburu-buru, antre, di luar ruangan, dipakai bersama) | kepadatan, ritme, ketegasan |
+| **Benda** (1) | benda di dunia pengguna (formulir, papan, tiket, buku) | susunan dan ciri milik |
+Pilih SATU yang dominan; sifat tajamnya dipertahankan. Yang lain hanya menyumbang satu detail. Merata-ratakan semuanya = generik lagi.
+
+## 2. Kata kunci dari situasi, bukan dari sifat
+- Salah: "modern clean dashboard", "best attendance app UI".
+- Benar: tugas + benda + keadaan, dalam bahasa Inggris untuk perpustakaan layar: "leave request approval queue", "kiosk check-in success", "roster absent list", "offline sync pending". Tiga sudut: tugas yang sama; situasi yang sama di bidang lain; keadaan sulit (kosong, gagal, 40 baris).
+
+## 3. Sumber, berurutan
+1. **Referensi pemilik** (catatan, `docs/referensi/`, `docs/references/`). Selalu menang.
+2. **Refero** bila tool `mcp__refero__*` ada: `refero_search_screens` untuk Pola, `refero_search_styles` untuk Rasa (isinya halaman pemasaran, jadi hanya bahasa visual), `refero_search_flows` untuk alur. Maks 5 pencarian, buka maks 4 detail.
+3. **Tanpa Refero**: `WebFetch` pada pusat bantuan/dokumentasi produk (artikelnya memuat tangkapan layar asli) dan halaman toko aplikasi, lalu ambil gambarnya SEKALI jalan:
+   `node "$HOME/.claude/skills/ui-designer-ref/referensi.js" docs/referensi/cari <url> <url> ...` (maks 6 URL). Skrip menyimpan gambar terbesar di halaman itu, yaitu layar aslinya.
+4. Tidak ada yang terbuka: tulis "tidak ada referensi layar" dan andalkan Benda + pola yang sudah dikenal. Jangan mengarang isi situs yang tidak dibuka.
+Gambar hasil pencarian hanya bahan belajar: tidak masuk ke produk, tidak disalin tata letak, ikon, atau ilustrasinya.
+
+## 4. Saring (buang yang gagal satu saja)
+- Yang terlihat layar kerja sungguhan, bukan hero, mockup miring, atau karya konsep.
+- Bisa disebut satu keputusan spesifik beserta ukurannya. "Rapi" atau "banyak ruang" = buang.
+- Pengguna, alat, atau situasinya mirip produk ini.
+- Dari merek yang selalu dipakai AI (Linear, Stripe, Notion, Vercel, Duolingo, Airbnb): maksimal SATU, dan bukan yang dominan.
+
+## 5. Kunci referensi (wajib di DESIGN.md bagian Referensi)
+| Referensi | Peran | Keputusan yang diambil, dengan ukuran | Dipakai di | Tidak diambil |
+|---|---|---|---|---|
+Contoh isi yang sah: "nama 40 px, alasan 16 px (2,5 : 1), satu orang per layar". Contoh yang tidak sah: "tipografi modern".
+Setiap keputusan besar (susunan, skala huruf, kepadatan, warna utama) harus bisa ditelusuri ke satu baris tabel ini, ciri milik, atau pengguna di PRD. Tidak bisa = selera bawaan model; ganti.

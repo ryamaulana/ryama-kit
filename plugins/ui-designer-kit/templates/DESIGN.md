@@ -10,14 +10,37 @@ Desain disetujui: lo-fi `docs/desain/lofi.figcraft` (gerbang 1, `docs/desain/LOF
 ## Kesan (3 kata dari pemilik)
 <!-- contoh: tenang, tegas, jujur. Tandai "(asumsi)" bila diturunkan agent dan belum dikonfirmasi. -->
 
+## Identitas
+<!-- Lihat identitas.md. Produk yang sudah punya merek: ambil dari asetnya, jangan membuat baru. -->
+- Nama (dan status: sudah ada / usulan, belum dicek merek dagang dan domain):
+- Posisi: yang dibela / yang ditolak:
+- Ciri milik (satu) dan asalnya:
+| Keadaan | Ciri menjadi apa |
+|---|---|
+| berhasil | |
+| menunggu keputusan | |
+| gagal atau terlambat | |
+| kosong | |
+- Logo (path SVG, versi 16 px, satu warna):
+- Suara: berhasil "..." / gagal "..." / kosong "..." / mengajak "..."
+- Bentuk layar yang hanya masuk akal untuk produk ini:
+- Yang sudah dikenal (Jakob's Law): kebiasaan pengguna | dari aplikasi/benda apa | dipakai sebagai apa:
+- Uji: tukar bidang / hapus warna / ceritakan / pakai tanpa diajari:
+
 ## Konsep (1 kalimat)
 <!-- "<produk> terasa seperti <metafora/suasana> karena <tugas utama pengguna>; ini terlihat dari <2-3 keputusan visual>."
      Kalau kalimatnya cocok untuk produk apa pun, tulis ulang. -->
 
 ## Referensi
-| File / link | Prinsip yang diambil | Yang TIDAK diambil |
-|---|---|---|
-| docs/references/ref-1.png | | |
+<!-- Lihat referensi.md. Tandai SATU yang dominan. Keputusan harus menyebut ukuran, bukan suasana. -->
+| Referensi | Peran (pola / rasa / benda) | Keputusan yang diambil, dengan ukuran | Dipakai di | Tidak diambil |
+|---|---|---|---|---|
+| docs/references/ref-1.png | | | | |
+
+## Perangkat dan ukuran
+<!-- Lihat ukuran.md. -->
+| Peran | Perangkat | Area terlihat | Jarak mata | Masukan |
+|---|---|---|---|---|
 
 ## Rancangan layar
 <!-- Ditulis SEBELUM kode, maks 8 baris per layar. -->

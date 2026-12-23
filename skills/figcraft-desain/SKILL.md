@@ -1,6 +1,6 @@
 ---
 name: figcraft-desain
-description: Cara membuat lo-fi dan hi-fi di FigCraft lewat MCP untuk alur fullstack-dev (gerbang 1 lo-fi, gerbang 2 hi-fi). Dipakai ui-designer saat mode lofi, bangun arah, dan lengkapi arah; juga dibaca ui-critic untuk letak ekspor. Bukan untuk membangun komponen aplikasi.
+description: Cara membuat lo-fi dan hi-fi di FigCraft lewat MCP untuk alur fullstack-dev (gerbang 1 lo-fi, gerbang 2 hi-fi). Dipakai ui-designer saat mode lofi dan lengkapi arah; juga dibaca ui-critic untuk letak ekspor. Bukan untuk membangun komponen aplikasi.
 ---
 
 # Desain di FigCraft (lo-fi dan hi-fi)
@@ -32,14 +32,21 @@ Build (be, fe, ui-designer di aplikasi) baru dimulai setelah keduanya Approved.
 - Kelompokkan edit satu bagian layar dalam satu `batch` (satu langkah undo; langkah berikut bisa merujuk hasil sebelumnya dengan `{"$step": n}`).
 - `inspect_document` dengan `depth` kecil (2-3) dan hanya page aktif; `get_node` untuk satu frame.
 - `screenshot` dengan `maxSize` 1200 untuk cek sendiri; jangan screenshot setelah setiap langkah kecil, cukup per bagian layar.
+- Satu pemanggilan agent = paling banyak 6 layar lo-fi atau 1 layar kunci hi-fi. Setiap giliran membaca ulang seluruh konteks, jadi satu sesi 150 panggilan jauh lebih mahal dari empat sesi 40 panggilan. Sudah sekitar 40 panggilan alat dan belum selesai: simpan file, laporkan `CHECKPOINT` (frame yang selesai, frame berikutnya, keputusan yang perlu diketahui), orkestrator melanjutkan dengan agent baru.
 - Perintah yang gagal dua kali: catat di laporan, pakai cara yang lebih sederhana (mis. `create_node` biasa), jangan berputar.
+
+## Font (tidak pernah urusan pemilik)
+- Font desain dipilih dari `node "$HOME/.claude/skills/ui-designer-ref/font.js" daftar`. Pembungkus `figcraft-live` menyalinnya ke folder font pengguna sebelum FigCraft terbuka.
+- Sebelum menggambar hi-fi: `run_command {command: "text.missingFonts"}`. Ada yang kurang: jalankan `font.js pasang`, lalu `run_command {command: "text.rescanFonts"}`. Masih kurang atau perintahnya tidak dikenal: `run_command {command: "text.loadFont", params: {path: "<path absolut TTF di folder fonts kit>"}}`.
+- Tetap gagal: ganti ke font daftar yang termuat dan catat di DESIGN.md + tokens.css. DILARANG mengekspor layar dengan huruf pengganti, dan DILARANG menyuruh pemilik membuka menu font.
+- Bobot dipakai sungguhan: judul dan angka utama tidak boleh tampil di bobot biasa bila DESIGN.md menulis tebal. Cek di screenshot.
 
 ## File dan nama
 Semua path ABSOLUT (folder proyek + path di bawah). Simpan (`save_file`) setelah setiap layar selesai.
 | Tahap | File | Ekspor PNG |
 |---|---|---|
 | Lo-fi | `docs/desain/lofi.figcraft` | `docs/desain/ekspor/lofi/<id-layar>-<lebar>.png` |
-| Konsep arah X | `docs/desain/arah-x.figcraft` (dibuka dari `lofi.figcraft`, lalu `save_file` ke path baru) | `docs/desain/ekspor/arah-x/<id-layar>-<lebar>.png` |
+| Arah terpilih | `docs/desain/arah-x.figcraft` (dibuka dari `lofi.figcraft`, lalu `save_file` ke path baru) | `docs/desain/ekspor/hifi/<id-layar>-<lebar>.png` (papan HTML tetap di `ekspor/arah-x/`) |
 | Hi-fi terkunci | `docs/desain/hifi.figcraft` (salinan arah terpilih) | `docs/desain/ekspor/hifi/<id-layar>-<lebar>.png` |
 - `<id-layar>` = id layar di peta layar `docs/UX.md` (huruf kecil, tanda hubung). Nama frame = `<id-layar> <lebar>`, mis. `ujian-kerjakan 1440`. Lebar: 1440 dan 375.
 - Satu page per alur/area (mis. `Peserta`, `Admin klien`, `Operator`, `Pemasaran`).
@@ -60,13 +67,13 @@ Tujuan: pemilik menyetujui APA yang ada di tiap layar dan BAGAIMANA alurnya, buk
 - Abu-abu saja (3-4 tingkat), satu font sistem, tanpa gambar asli (kotak placeholder bersilang + label isi), tanpa ikon dekoratif, tanpa bayangan/gradien.
 - Isi wajib per layar: semua bagian dari UX.md dalam urutan prioritas, field data yang tampil (nama field nyata dari PRD/UX, contoh nilai realistis), aksi utama (paling menonjol) dan aksi lain, navigasi.
 - Teks: judul dan label kunci memakai kata dari UX.md (bagian Istilah). Teks panjang boleh placeholder bertanda `[isi: ...]`.
-- State: tiap layar yang punya state kosong/galat/tanpa izin di UX.md mendapat frame tambahan `<id-layar> 1440 kosong` dst. (cukup 1440).
+- State: SEMUA state dari UX.md ditulis di kolom State tabel LOFI.md (`kosong: "<teks>" + aksi | galat: "<teks>" + aksi | memuat: kerangka`). Frame tambahan `<id-layar> 1440 <state>` HANYA bila state itu mengubah susunan layar (bagian muncul/hilang, langkah lanjutan, dialog, hasil akhir berbeda) atau memuat keputusan bisnis yang harus dinilai pemilik. Kosong, memuat, galat, dan pesan sukses yang hanya mengganti isi satu wadah tidak digambar: polanya cukup SATU frame contoh per proyek di page `Pola state`.
 - Alur: sambungkan tombol ke layar tujuan dengan prototype connection (`list_commands {filter: "prototype"}`) untuk alur utama, supaya pemilik bisa mengekliknya.
 - Cakupan: SEMUA layar di peta layar UX.md. Layar admin yang mirip boleh berbagi pola, tapi tetap satu frame per layar.
 - Bentuk komposisi (kolom, proporsi, kartu vs daftar) boleh diputuskan di lo-fi sebagai usulan; hi-fi boleh menyempurnakannya.
 
 ## Aturan hi-fi (gerbang 2)
-- Mulai dari file lo-fi (salinan). **Isi, urutan prioritas, alur, dan navigasi sama dengan lo-fi yang disetujui.** Hi-fi boleh mengubah komposisi (proporsi, kolom, penempatan, kartu vs daftar) bila itu bagian dari arah, tetapi tidak menambah/menghapus bagian, field, atau aksi. Bila arah butuh itu: tulis sebagai "Usulan ubah lo-fi" di laporan, pemilik yang memutuskan (gerbang 1 dibuka ulang untuk layar itu).
+- Mulai dari file lo-fi (salinan). **Isi, urutan prioritas, alur, dan navigasi sama dengan lo-fi yang disetujui.** Komposisi (kerangka navigasi, kolom, proporsi, penempatan, denah vs daftar vs kartu) mengikuti "Bentuk layar" arah terpilih dan boleh lepas dari kerangka lo-fi; menyalin kerangka lo-fi lalu mewarnainya = gagal. Yang tidak boleh: menambah atau menghapus bagian, field, atau aksi. Bila arah butuh itu: tulis sebagai "Usulan ubah lo-fi" di laporan, pemilik yang memutuskan (gerbang 1 dibuka ulang untuk layar itu).
 - Token: buat variables FigCraft (warna, termasuk mode terang/gelap bila ada; radius; spacing) dengan NILAI SAMA PERSIS dengan `tokens.css` folder arahnya. DESIGN.md + tokens.css tetap sumber kebenaran untuk kode.
 - Komponen: tombol, input, kartu, baris tabel, badge, navigasi sebagai komponen + varian (state: default, hover, fokus, disabled, galat) di page `Komponen`. Layar memakai instance.
 - Teks final (copywriting/ux-writing), bukan placeholder; bagian `[NEED]` tidak ditampilkan.
