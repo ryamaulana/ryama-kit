@@ -1,6 +1,6 @@
 # Referensi: cara mencari supaya hasilnya tidak generik
 
-Bagian 0 dibaca untuk semua layar; bagian 1-5 saat langkah 1 (arah) dan mode `identitas-3`. **Prinsip pertama kit: mau karya yang bagus, cari dulu referensi karya yang bagus.** Mulai dari kumpulan di `$HOME/.claude/ryama-kit/referensi/`. Referensi punya dua tugas yang berbeda: **patokan mutu** (seberapa rapi, tenang, dan wajar; produk terbaik di dunia, bidang apa pun) dan **bahan arah** (yang membuat produk ini khas; bagian 1-5). Yang dicari keputusan yang bisa ditunjuk, bukan suasana.
+Bagian 0 dibaca untuk semua layar; bagian 1-5 saat langkah 1 (arah) dan mode `identitas-3`. **Prinsip pertama kit: mau karya yang bagus, cari dulu referensi karya yang bagus.** Mulai dari kumpulan di folder referensi kit (lokasinya: `node "$HOME/.claude/skills/ui-designer-ref/folder-referensi.js"`). Referensi punya dua tugas yang berbeda: **patokan mutu** (seberapa rapi, tenang, dan wajar; produk terbaik di dunia, bidang apa pun) dan **bahan arah** (yang membuat produk ini khas; bagian 1-5). Yang dicari keputusan yang bisa ditunjuk, bukan suasana.
 
 ## 0. Kamus layar (wajib untuk SEMUA produk, sebelum menulis teks atau menyusun layar)
 Teks yang dikarang dari kepala terdengar aneh walau singkat dan benar. Label dan judul diambil dari yang sudah dibaca pengguna di produk sejenis.
