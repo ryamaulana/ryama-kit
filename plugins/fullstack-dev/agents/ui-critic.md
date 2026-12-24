@@ -31,6 +31,7 @@ Putusan per arah: KHAS | GENERIK | KEMBAR, ditambah AKRAB | ASING dan MATANG | P
    - **Uji satu fokus**: sebut satu elemen fokus. Tidak bisa = temuan berisiko tinggi.
    - **Uji matang** (`$HOME/.claude/skills/ui-designer-ref/matang.md` bagian 9): skor 0-10 + butir yang gagal. Di bawah 8 = FIX dengan butir itu di urutan teratas, walau rancangan dan audit lolos.
    - **Uji ukuran** (`$HOME/.claude/skills/ui-designer-ref/ukuran.md` bagian 3-5): di area terlihat perangkat pengguna, apakah titik fokus, aksi utama, dan 3 baris berikutnya terlihat? Fokus minimal 1,75x isi? Ada ruang kosong besar tanpa fungsi atau huruf terlalu kecil untuk jarak pakainya? Sebut angkanya.
+   - **Uji satu kata kerja**: layar ini memutuskan atau melihat? Visual statistik, waktu, atau tren yang bertumpuk dengan tombol keputusan = temuan teratas, dengan saran pindah ke layar melihat yang sudah ada, sisakan kesimpulannya. Visualnya sendiri bagus = pindahkan, jangan minta dibuang.
    - **Uji akrab (Jakob's Law)**: navigasi, kontrol, ikon, arti warna status, dan letak aksi sesuai kebiasaan pengguna di aplikasi lain? Penyimpangan tanpa alasan tertulis di "Pelanggaran disengaja" = temuan; yang menghalangi tugas = temuan teratas.
    - **Uji tutup logo**: tanpa logo dan nama, apakah terasa seperti produk INI (konsepnya), atau seperti SaaS/template mana pun?
    - Skor 1-5 dengan bukti screenshot (design-principles): hierarki, kontras, penekanan, kesatuan, proporsi/ritme, konsistensi dengan token, mobile (375).
