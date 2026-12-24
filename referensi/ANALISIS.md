@@ -39,6 +39,7 @@
 | Tombol utama wajib berikon | tidak didukung | **dihapus** |
 | Bidang warna penuh maksimal 10% layar kerja | didukung, 52 dari 62 | dipertahankan |
 | Daftar dipisah garis, bukan kotak (catatan 25 Des di PRODUK.md) | bertentangan, kotak justru terbanyak | **catatan diperbaiki** |
+| antislop: uji ganti logo, "Sterile Default", larangan ikon garis tipis | bertentangan untuk layar kerja | **dikecualikan** di layar kerja, tetap berlaku di halaman depan |
 | Masalah mendahului angka sehat, satu masalah satu tempat (H1-H6) | tidak bisa dilihat dari gambar | dipertahankan, sudah terbukti di satu layar |
 | Umpan balik, urungkan, pesan gagal, data kosong (D1, D6-D10) | tidak bisa dilihat dari gambar | dipertahankan, prinsip kegunaan umum |
 
