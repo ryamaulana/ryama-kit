@@ -23,6 +23,7 @@ Dasar: tiga arah attendance system tanpa referensi terasa generik (nama "Sistem 
 - **D5 dipertegas**: batas teks yang bisa dihitung per baris, angka, dan pemberitahuan, plus uji hapus oleh kritikus.
 - **Kamus layar** (25 Des): istilah dan susunan diambil dari 3-5 produk sejenis (minimal 2 berbahasa sama) dan ditulis di `docs/referensi/KAMUS.md` sebelum layar disusun. Sebelumnya referensi hanya dibaca saat memilih arah, jadi teks layar berikutnya dikarang dari kepala.
 - **Referensi jadi prinsip pertama** (25 Des): folder `referensi/` berisi 17 layar dari 11 produk nyata, daftar galeri, dan referensi tulisan. `ui-designer` dan `solo-ui` wajib melihat minimal 10 produk sebelum merancang; `ui-critic` memulai dengan uji sanding. Larangan memakai produk terbaik sebagai acuan utama dibatasi ke bahan arah, bukan patokan mutu.
+- **Aturan diadu dengan 77 layar produk nyata** (25 Des, `referensi/ANALISIS.md`): dihapus atau diganti: ciri milik wajib bekerja di layar kerja, susunan layar kerja harus unik, layar biasa dinilai GENERIK, maksimal 5 kata per baris, judul berupa kabar, tombol berikon dan tombol di tiap baris, bobot huruf baku.
 - Belum diuji dengan agent di proyek nyata.
 
 ### Waterfall bertahap + gelombang paralel (pola GSD) + rem melar (24 Nov)

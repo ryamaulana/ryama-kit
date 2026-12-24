@@ -19,7 +19,7 @@ Tidak menambah fitur, field, atau aksi. Hal baru yang sungguh berguna = "Usulan 
 
 ## 2. Kerangka lengkap
 - Logo sungguhan (dari langkah identitas), bukan `[LOGO]`. Menu dengan ikon dan keadaan aktif yang jelas. Bilah atas: tempat sekarang/jalan kembali di kiri, konteks dan pengguna (avatar, nama, peran) di kanan. Keluar/akun terpisah di bawah menu.
-- Judul layar + satu kalimat keadaan + saringan. Isi di atas permukaan putih; latar halaman sedikit lebih gelap, sehingga ada lapisan.
+- Judul layar = nama halaman atau tindakan pendek, bukan kabar keadaan. Kalimat di bawahnya hanya bila halaman itu perlu dijelaskan. Lalu saringan. Isi di atas permukaan putih; latar halaman sedikit lebih gelap, sehingga ada lapisan.
 
 ## 3. Permukaan dan warna
 - Gaya permukaan (datar, bergaris, berbayang, bertekstur, terang, gelap) berasal dari konsep arah di DESIGN.md. Kit tidak punya gaya bawaan. Sekali dipilih, dipakai konsisten di semua layar.
@@ -28,14 +28,14 @@ Tidak menambah fitur, field, atau aksi. Hal baru yang sungguh berguna = "Usulan 
 
 ## 4. Ikon
 - Satu keluarga, dari kit: `node "$HOME/.claude/skills/ui-designer-ref/ikon.js" cari <kata Inggris>` lalu `pasang` (HTML) atau `svg` (FigCraft lewat `file.import`, aplikasi). Pilih bobot sesuai karakter arah: regular tenang, bold tegas, fill ramah, duotone hangat. Yang aktif boleh fill.
-- WAJIB di: menu, tab berjenis, jenis item, tombol utama, bilah atas, keadaan kosong. Ukuran 16-20 px, sejajar optik dengan teks.
+- WAJIB di menu. Di tempat lain dipakai bila mempercepat pengenalan (jenis item, bilah atas, keadaan kosong); tombol tidak perlu ikon. Ukuran 16-20 px, sejajar optik dengan teks.
 - Tetap dilarang: ikon tanpa arti (kilau, roket), ikon besar dalam lingkaran sebagai pengisi, emoji. Ikon yang artinya tidak langsung jelas selalu didampingi label.
 
 ## 5. Tombol dan kontrol
-Tiga tingkat yang terlihat beda: utama terisi (satu per layar), kedua bergaris berwarna aksen, ketiga bergaris netral. Tinggi 36-44, ikon + kata kerja. Aksi berulang di tiap baris tidak semuanya terisi.
+Tiga tingkat yang terlihat beda: utama terisi (satu per layar), kedua bergaris berwarna aksen, ketiga bergaris netral. Tinggi 36-44, kata kerja. Di daftar, seluruh baris bisa ditekan; tombol di tiap baris hanya bila keputusan memang bisa diambil tanpa membuka rinciannya.
 
 ## 6. Teks
-Bobot 600-700 untuk judul, nama, dan angka; 500 untuk menu dan label; 400 untuk isi. Teks sekunder lebih kecil DAN lebih redup. Tanggal, jam, dan kata pendek tidak boleh patah baris. Lebar kolom ditentukan isinya.
+Bobot mengikuti karakter arah; yang wajib hanya konsisten dan tidak semuanya tebal. Hierarki boleh datang dari ukuran, warna teks, atau jarak saja. Teks sekunder lebih kecil DAN lebih redup. Tanggal, jam, dan kata pendek tidak boleh patah baris. Lebar kolom ditentukan isinya.
 
 ## 7. Susunan, lalu detailing
 ### Susunan (H1-H6): diputuskan sebelum menggambar layar apa pun
@@ -47,7 +47,7 @@ Detailing tidak bisa menyelamatkan susunan yang salah. Satu H gagal = susun ulan
 | H2 | Yang tidak normal paling menonjol, yang normal tenang. Bila semua normal, keadaan normal itu yang menjadi fokus | angka yang baik-baik saja paling besar sementara ada masalah di bawahnya |
 | H3 | Satu masalah tampil di satu tempat: objek, sebab, akibat, dan aksinya dalam satu baris. Ringkasan boleh menghitungnya, tidak mengulang rinciannya | objek yang sama muncul di dua daftar atau lebih |
 | H4 | Aksi memperbaiki sebabnya, bukan membuka gejalanya | angka rendah karena data belum masuk, tetapi tombolnya "Lihat laporan" |
-| H5 | Bobot visual (luas x kontras) mengikuti H1. Ciri milik hanya boleh menjadi bentuk terberat di tempat isi terpenting, dan maksimal di satu bagian per layar kerja | label nama lebih berat daripada masalahnya; semua daftar memakai bentuk ciri |
+| H5 | Bobot visual (luas x kontras) mengikuti H1. Bentuk ciri milik tidak dipakai di isi layar kerja | label nama lebih berat daripada masalahnya; daftar, kartu, atau grafik dipotong mengikuti bentuk ciri |
 | H6 | Rujukan (total bulanan, kemajuan yang sudah aman, pemberitahuan tanpa tenggat) diringkas satu baris, ditaruh paling akhir, atau dipindah ke layar melihatnya | panelnya setara dengan yang harus ditindak |
 
 **Dasar:** sebelum H1, baca tabel Susunan di `docs/referensi/KAMUS.md`; belum ada = buat dulu (`referensi.md` bagian 0). Menyimpang dari urutan yang lazim boleh, dengan alasan tertulis.
@@ -64,14 +64,14 @@ Angka jarak, huruf, kontras, target sentuh, dan state komponen sudah diatur dan 
 | D2 | Bahan untuk memutuskan terlihat di tempat keputusan diambil | pengguna harus membuka layar lain atau mengingat |
 | D3 | Beda ukuran, warna, atau posisi antar item sejenis = beda arti, dan artinya tertulis | satu item lebih besar hanya karena urutannya pertama |
 | D4 | Satu informasi muncul sekali per item; yang sama untuk semua item naik ke judul kelompok | kata yang sama berulang di tiap baris |
-| D5 | Teks secukupnya, dengan kata dari KAMUS.md. Data yang selalu ditampilkan produk sejenis tetap tampil. Uji hapus: tutup tiap teks; keputusan pengguna tetap sama = pindah ke rincian (field tidak hilang dari produk). Layar kerja dan dashboard: satu baris = nama + satu frasa maks 5 kata + aksi; angka = label + nilai + maks satu pembanding; pemberitahuan = satu kalimat. Isi yang ditulis pengguna (alasan, pesan) dan peringatan yang akibatnya penting tidak dihitung | ambang aturan ("di bawah 85%"), rincian angka, atau "Aktif" tertulis di tiap baris |
+| D5 | Teks secukupnya, dengan kata dari KAMUS.md. Data yang selalu ditampilkan produk sejenis tetap tampil. Uji hapus: tutup tiap teks; keputusan pengguna tetap sama = pindah ke rincian (field tidak hilang dari produk). Baris boleh nama + rincian atau satu kalimat utuh yang wajar (siapa, apa, berapa); jangan potongan kata. Angka = label + nilai + maks satu pembanding; pemberitahuan = satu kalimat. Isi yang ditulis pengguna (alasan, pesan) dan peringatan yang akibatnya penting tidak dihitung | ambang aturan ("di bawah 85%"), rincian angka, atau "Aktif" tertulis di tiap baris |
 | D6 | Setiap aksi punya tanda langsung (< 0,1 detik), tanda memuat bila > 1 detik, dan hasil yang menyebut objeknya | layar diam, atau hanya "Berhasil" |
 | D7 | Aksi yang mengubah data bisa diurungkan; bila tidak bisa, akibatnya disebut sebelum ditekan | akibat baru diketahui setelahnya |
 | D8 | Pesan gagal menyebut apa yang terjadi dan langkah berikutnya; isian pengguna tidak hilang | "Terjadi kesalahan" |
 | D9 | Layar tetap utuh dengan isi terpendek, terpanjang, nol, satu, dan jumlah terbanyak yang wajar menurut PRD | hanya rapi dengan data contoh |
 | D10 | Setelah item selesai, posisi pengguna terjaga dan item berikutnya jelas | daftar melompat, fokus hilang |
 | D11 | Sejajar secara optik: ikon dengan teks, angka dengan angka, tombol dengan tombol di semua baris, termasuk baris yang jenisnya berbeda; judul dan tanggal tidak patah canggung | meleset saat diperbesar 200% |
-| D12 | Konsep arah terasa di minimal satu hal selain bentuk utamanya: kata, urutan, gerak, atau layar kosong, tanpa menambah yang harus dipelajari dan tanpa mengulang bentuk ciri di bagian lain (H5) | konsep hanya satu bentuk yang ditempel berulang |
+| D12 | Layar kerja terasa sekeluarga dengan mereknya lewat warna aksen, huruf, nada bicara, dan momen (berhasil, kosong), bukan lewat bentuk ciri | bentuk ciri ditempel di layar kerja, atau layar kerja memakai huruf dan warna yang tidak ada di mereknya |
 
 Angka, tanggal, dan jumlah di data contoh saling cocok (tab 5 = 5 baris; hari sesuai tanggalnya).
 

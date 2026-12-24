@@ -23,7 +23,7 @@ Desain disetujui: lo-fi `docs/desain/lofi.figcraft` (gerbang 1, `docs/desain/LOF
 | kosong | |
 - Logo (path SVG, versi 16 px, satu warna):
 - Suara: berhasil "..." / gagal "..." / kosong "..." / mengajak "..."
-- Bentuk layar yang hanya masuk akal untuk produk ini:
+- Bentuk layar kerja yang lazim untuk tugas ini, dan 3 referensinya:
 - Yang sudah dikenal (Jakob's Law): kebiasaan pengguna | dari aplikasi/benda apa | dipakai sebagai apa:
 - Uji: tukar bidang / hapus warna / ceritakan / pakai tanpa diajari:
 

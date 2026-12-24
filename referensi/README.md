@@ -7,6 +7,8 @@
 | Berkas | Untuk |
 |---|---|
 | `PRODUK.md` | Produk bagus yang sudah dibuka dan dilihat: tautan, gambar, apa yang bisa diambil |
+| `ANALISIS.md` + `ANALISIS.tsv` | Pola dari 77 layar dan aturan kit mana yang didukung atau dibantah |
+| `gambar/lembar/` | Gabungan layar per jenis; cara paling hemat untuk melihat 10 produk |
 | `GALERI.md` | Tempat mencari lebih banyak, dikelompokkan menurut kebutuhan |
 | `TULISAN.md` | Referensi tulisan di layar (UX writing) dan polanya |
 | `daftar.tsv` + `kumpulkan.js` | Daftar layar yang diambil otomatis. `node referensi/kumpulkan.js` menyimpannya ke `gambar/kumpulan/`; yang sudah ada dilewati |

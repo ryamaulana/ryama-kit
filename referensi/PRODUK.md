@@ -27,11 +27,7 @@ Dilihat 25 Des 2026 di lebar 1440. Ukuran adalah perkiraan dari tangkapan layar.
 | `linear-depan` | Tenang, teknis | Layar produk asli langsung menjadi gambar utama. Judul rata kiri, tidak berteriak | https://linear.app |
 | `attio-depan` | Bersih, bisnis | Hampir tanpa warna; satu biru muncul di produk, bukan di halaman | https://attio.com |
 
-## Pola yang berulang di hampir semuanya
-1. **Ciri merek tinggal di logo, gambar utama, dan momen tertentu. Layar kerjanya tetap biasa.**
-2. Satu warna aksen, dipakai untuk satu hal penting per layar.
-3. Huruf jarang ditebalkan di layar kerja. Hierarki datang dari ukuran, jarak, dan warna teks.
-4. Judul halaman hanya nama halaman, satu atau dua kata.
-5. Daftar dipisah garis tipis atau jarak, bukan kotak untuk tiap baris.
-6. Peringatan hanya muncul di baris yang bermasalah.
-7. Isi punya lebar maksimal; layar lebar tidak dipenuhi.
+## Polanya
+Lihat `ANALISIS.md`: dihitung dari 62 layar isi, bukan dari kesan.
+
+Layar lain ada di `gambar/kumpulan/`, dengan tautan di `daftar.tsv`. Untuk melihat banyak produk sekaligus, buka `gambar/lembar/<jenis>.jpg`.

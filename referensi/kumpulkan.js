@@ -28,7 +28,7 @@ async function web(p, x) {
 }
 async function toko(p, x) {
   await p.waitForSelector('img[src*="googleusercontent"]', { timeout: 10000 });
-  const src = await p.$$eval('img', (L) => [...new Set(L.filter((e) => /screenshot|gambar/i.test(e.alt || '')).map((e) => e.currentSrc || e.src).filter((s) => /^https?:/.test(s)))].slice(0, 2));
+  const src = await p.$$eval('img', (L) => [...new Set(L.filter((e) => /screenshot|gambar/i.test(e.alt || '') && !/ikon|icon/i.test(e.alt || '')).map((e) => e.currentSrc || e.src).filter((s) => /^https?:/.test(s)))].slice(0, 2));
   if (src.length < 2) throw new Error('gambar layar tidak ditemukan');
   for (const [i, s] of src.entries()) {
     // Alamat gambar Play memuat ukuran di belakang tanda "="; minta tinggi 1400 dan format JPEG.
@@ -44,7 +44,7 @@ async function toko(p, x) {
   await Promise.all(Array.from({ length: PARALEL }, async () => {
     for (let x; (x = antre.shift());) {
       let s = 'OK';
-      if (berkas(x).every((f) => fs.existsSync(f))) s = 'SUDAH ADA';
+      if (berkas(x).every((f) => fs.existsSync(f) || fs.existsSync(path.join(keluar, '_tidak-dipakai', path.basename(f))))) s = 'SUDAH ADA';
       else {
         const k = await b.newContext({ viewport: { width: 1440, height: 900 }, locale: x.wilayah === 'id' ? 'id-ID' : 'en-US', timezoneId: 'Asia/Jakarta' });
         try {

@@ -14,15 +14,15 @@ Cari di folder proyek dan catatan pemilik: nama, logo, warna, karakter/maskot, i
 Dari PRD/UX tulis 12 hal konkret di sekitar pengguna saat memakai produk: benda, tempat, gerakan tubuh, ucapan, bunyi, kebiasaan, tulisan tangan. Harus bisa difoto atau didengar; "kepercayaan" dan "kecepatan" bukan bahan.
 Coret yang pasti dipikirkan semua pesaing: centang, perisai, roket, grafik naik, gelembung chat, topi toga, jabat tangan, huruf pertama nama dalam kotak membulat. Coret juga yang tidak bisa bekerja di layar.
 
-## 3. Satu ciri milik, dan ciri itu harus BEKERJA
-Tiap kandidat memilih SATU bahan sebagai ciri milik. Ciri bukan hiasan di pojok: bentuknya berubah mengikuti data atau keadaan. Isi tabel ini; kalau satu sel tidak bisa diisi, ganti bahannya:
+## 3. Satu ciri milik, di tempat yang tepat
+Tiap kandidat memilih SATU bahan sebagai ciri milik. **Tempatnya: logo, halaman depan, layar momen, keadaan kosong, ikon aplikasi, dan materi promosi.** Isi layar kerja (daftar, tabel, kartu, form, grafik) memakai komponen biasa; mereknya terasa dari warna aksen, huruf, dan nada bicara. Dasarnya 61 dari 62 layar produk bagus yang diperiksa (`referensi/ANALISIS.md`). Di layar momen, ciri berubah mengikuti keadaan; isi tabel ini:
 | Keadaan | Ciri menjadi apa |
 |---|---|
 | berhasil | |
 | menunggu keputusan | |
 | gagal atau terlambat | |
 | kosong | |
-Contoh cara berpikir (jangan ditiru): pada produk antrean praktik dokter, kursi ruang tunggu menjadi ciri; kursi terisi = pasien hadir, kursi kosong = belum datang, kursi bergeser = giliran maju. Tanpa kursi itu layarnya kehilangan informasi, bukan hanya hiasan.
+Contoh cara berpikir (jangan ditiru): pada produk antrean praktik dokter, kursi ruang tunggu menjadi ciri; kursi terisi = pasien hadir, kursi kosong = belum datang, kursi bergeser = giliran maju. Itu untuk layar momen di ruang tunggu; daftar pasien di meja admin tetap daftar biasa.
 
 ## 4. Isi tiap kandidat (`docs/mockups/arah-a|b|c/DESIGN.md`, bagian Identitas)
 - **Nama**: pakai nama yang ada. Bila belum ada, satu usulan (mudah diucapkan dan dieja dalam bahasa penggunanya) + alasan. Cek satu pencarian: dipakai produk sejenis, atau domain utamanya (.com/.id sesuai pasar) terlihat sudah dipakai situs aktif = ganti sebelum diajukan. Tulis "belum dicek merek dagang dan domain".
@@ -32,20 +32,20 @@ Contoh cara berpikir (jangan ditiru): pada produk antrean praktik dokter, kursi 
 - **Suara**: empat kalimat jadi untuk berhasil, gagal, kosong, dan mengajak. Seperti orang yang dikenal pengguna, tetap jelas; di galat, kejelasan menang atas gaya.
 - **Warna**: asalnya dari bahan yang sama (sebut bendanya) + warna yang dipakai pesaing dan dihindari.
 - **Huruf**: pilih dari `node "$HOME/.claude/skills/ui-designer-ref/font.js" daftar`, alasan dari ciri atau suara. Font di luar daftar hanya bila merek pemilik memang memakainya dan berkasnya ada di proyek. JANGAN meminta pemilik memasang font.
-- **Bentuk layar**: susunan apa yang hanya masuk akal untuk produk ini (mis. denah, antrean, lembar, garis waktu), bukan daftar kartu bawaan.
+- **Bentuk layar kerja**: bentuk yang paling lazim untuk tugas itu di produk bagus (sebut 3 referensinya). Tidak perlu unik.
 
 **Jakob's Law: wajah boleh baru, cara pakai harus sudah dikenal.** Orang menghabiskan sebagian besar waktunya di aplikasi lain, jadi mereka berharap produk ini bekerja seperti itu. Sebelum menulis "Bentuk layar", isi tabel **Yang sudah dikenal** (ambil dari `docs/UX.md` bila ada; bila tidak, turunkan dari pengguna di PRD dan tandai asumsi): `kebiasaan pengguna | dari aplikasi atau benda apa | dipakai di layar ini sebagai apa`, 3-6 baris.
 - **Ikut kebiasaan (tidak boleh diciptakan ulang):** letak navigasi, jalan kembali, pencarian, dan aksi utama; bentuk tombol, isian, tab, centang, dan tautan; arti ikon dan warna status; gerakan sentuh; urutan form, masuk, dan bayar; istilah.
-- **Boleh khas:** ciri milik, logo, huruf, warna, ilustrasi, suara, gerak, skala dan ritme, serta susunan ISI utama bila bentuknya sudah dikenal pengguna dari dunia nyatanya (denah meja dikenal pelayan restoran; roda putar untuk memilih meja tidak).
-- **Isi utama layar kerja memakai bentuk yang sudah biasa** (daftar, tabel, kartu, form, kalender, percakapan, denah). Ciri milik membungkus bentuk itu: potongan, label, kepala, pemisah, keadaan. DILARANG menaruh alat baca baru di layar kerja: skala, grafik buatan sendiri, simbol, atau kode yang artinya harus dipelajari, walau idenya cerdas dan cocok dengan produknya. Tempat ide yang lebih berani adalah layar melihat dan layar momen, itu pun jawabannya tetap tertulis besar.
+- **Boleh khas:** ciri milik, logo, huruf, warna, ilustrasi, suara, gerak, skala dan ritme, dan susunan layar momen serta halaman depan. Isi utama boleh berupa denah atau bentuk lain dari dunia nyata hanya bila datanya memang begitu (denah meja restoran).
+- **Isi utama layar kerja memakai bentuk yang sudah biasa** (daftar, tabel, kartu, form, kalender, percakapan, denah). Bentuk ciri milik tidak membungkus atau memotongnya. DILARANG menaruh alat baca baru di layar kerja: skala, grafik buatan sendiri, simbol, atau kode yang artinya harus dipelajari, walau idenya cerdas dan cocok dengan produknya. Tempat ide yang lebih berani adalah layar melihat dan layar momen, itu pun jawabannya tetap tertulis besar.
 - **Ide bagus di tempat yang salah: pindahkan, jangan dibuang.** Golongkan dulu tiap layar: **memutuskan** (setujui, isi, bayar, kirim) atau **melihat** (statistik, kalender, riwayat, rekap, rincian). Pola, waktu, perbandingan, dan tren tempatnya di layar melihat, tanpa tombol aksi per baris, dalam bentuk yang sudah dikenal (kalender, garis waktu, grafik batang). Di layar memutuskan cukup kesimpulannya, satu label atau satu angka, dengan tautan ke layar melihat bila lo-fi punya. Satu layar tidak mengerjakan keduanya sekaligus.
 - **Tiap elemen harus membantu keputusan.** Untuk tugas utama layar itu tulis: apa yang perlu dibaca orang sebelum menekan tombol (maks 4 hal). Elemen lain di antara nama dan tombol dibuang atau dipindah ke rincian. Informasi yang benar tetapi tidak dipakai memutuskan = beban.
 - **Menyimpang dari kebiasaan** hanya bila keuntungannya bisa disebut untuk tugas itu (lebih sedikit langkah atau lebih sedikit salah), maksimal SATU per layar, dan tetap ada petunjuk yang terlihat tanpa pelatihan. "Supaya unik" bukan alasan. Tulis di "Pelanggaran disengaja".
 
-**Tiga kandidat wajib berbeda di ciri milik DAN bentuk layar.** Beda warna atau huruf saja dihitung satu kandidat. Tiap kandidat utuh dan tegas; jangan membuat satu aman, satu sedang, satu berani.
+**Tiga kandidat wajib berbeda di ciri milik, momen, dan karakter (huruf, nada, kepadatan).** Layar kerjanya boleh mirip. Beda warna atau huruf saja dihitung satu kandidat. Tiap kandidat utuh dan tegas; jangan membuat satu aman, satu sedang, satu berani.
 
 ## 5. Uji sebelum menggambar (tulis hasilnya, ganti kandidat yang gagal)
-1. **Tukar bidang**: ganti nama produk dengan aplikasi bidang lain (kasir, klinik, HRD). Masih cocok = gagal.
+1. **Tukar bidang**: ganti nama produk dengan aplikasi bidang lain (kasir, klinik, HRD). Dinilai dari papan dan momen, bukan layar kerja. Masih cocok = gagal.
 2. **Hapus warna**: dalam abu-abu masih dikenali = lulus.
 3. **Ceritakan**: bisa digambarkan ke teman dalam satu kalimat tanpa kata "modern", "bersih", "ramah" = lulus.
 4. **Pakai tanpa diajari (Jakob)**: orang yang baru pertama membuka layar kerja bisa menunjuk letak aksi utama, jalan kembali, dan arti tiap status dari kebiasaannya di aplikasi lain. Harus dijelaskan dulu = gagal; perbaiki cara pakainya, bukan ciri miliknya.
@@ -59,7 +59,7 @@ Ikuti `referensi.md` di folder ini: dua Pola, satu Rasa dari bidang lain, satu B
 Di `docs/mockups/arah-x/`: jalankan `font.js salin docs/mockups/arah-x/fonts "<Family>" ...`, muat `fonts/fonts.css` dan `tokens.css`. Tiga berkas, isi dari PRD/LOFI (tanpa fakta karangan, muka orang = ilustrasi netral atau avatar inisial):
 - `papan.html` (1440, satu halaman): logo besar + 32 px + 16 px + satu warna; ciri milik dalam empat keadaannya; empat kalimat suara; warna dan huruf dalam pemakaian nyata, bukan deretan kotak swatch saja.
 - `momen.html`: SATU momen yang paling mewakili produk, di ukuran perangkat aslinya (`<meta name="papan-ukuran" content="LEBARxTINGGI">`). Di sinilah ciri paling keras.
-- `kerja.html` (digambar di 1440, harus lolos di 1366x650 dan 1920; ukuran mengikuti `ukuran.md`; tombol utama diberi `data-aksi-utama`): layar kerja yang paling sering dipakai. Isi, field, dan aksi SAMA dengan lo-fi yang disetujui; susunannya mengikuti "Bentuk layar" kandidat ini, bukan salinan kerangka lo-fi. Ciri lebih tenang tetapi tetap bekerja. Navigasi, kontrol, dan letak aksi mengikuti tabel "Yang sudah dikenal"; tugas harus tetap cepat dan terbaca.
+- `kerja.html` (digambar di 1440, harus lolos di 1366x650 dan 1920; ukuran mengikuti `ukuran.md`; tombol utama diberi `data-aksi-utama`): layar kerja yang paling sering dipakai. Isi, field, dan aksi SAMA dengan lo-fi yang disetujui; susunannya bentuk lazim dari referensi, bukan salinan kerangka lo-fi. Tanpa bentuk ciri di dalam isinya. Navigasi, kontrol, dan letak aksi mengikuti tabel "Yang sudah dikenal"; tugas harus tetap cepat dan terbaca.
 Ketiganya memakai `matang.md`: ikon dari `ikon.js pasang docs/mockups/arah-x/ikon.js <bobot> ...`, logo jadi, avatar inisial, gambar mini berkas. Papan yang masih berisi kotak abu atau `[LOGO]` belum boleh diekspor. Wajah orang: ilustrasi netral atau inisial, bukan foto orang sungguhan.
 Beri atribut `data-merek` pada setiap logo dan nama produk (dipakai uji tutup logo).
 Ekspor sekali: `node "$HOME/.claude/skills/ui-designer-ref/papan.js" ekspor docs/mockups/arah-x docs/desain/ekspor/arah-x`. Baris `TEMUAN` (font, luber, aksi utama tidak terlihat) wajib dibereskan. Lihat ketiga PNG dan `uji/kerja-1366.png` sekali, perbaiki sekali, ekspor lagi, selesai.
