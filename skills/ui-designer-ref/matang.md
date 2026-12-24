@@ -50,6 +50,7 @@ Detailing tidak bisa menyelamatkan susunan yang salah. Satu H gagal = susun ulan
 | H5 | Bobot visual (luas x kontras) mengikuti H1. Ciri milik hanya boleh menjadi bentuk terberat di tempat isi terpenting, dan maksimal di satu bagian per layar kerja | label nama lebih berat daripada masalahnya; semua daftar memakai bentuk ciri |
 | H6 | Rujukan (total bulanan, kemajuan yang sudah aman, pemberitahuan tanpa tenggat) diringkas satu baris, ditaruh paling akhir, atau dipindah ke layar melihatnya | panelnya setara dengan yang harus ditindak |
 
+**Dasar:** sebelum H1, baca tabel Susunan di `docs/referensi/KAMUS.md`; belum ada = buat dulu (`referensi.md` bagian 0). Menyimpang dari urutan yang lazim boleh, dengan alasan tertulis.
 **Lo-fi mengunci field, aksi, dan alur, bukan urutan dan bobot.** Mengurutkan ulang serta menyatukan informasi yang berulang boleh, asal tidak ada field atau aksi yang hilang; tulis di laporan sebagai "Susunan yang diubah dari lo-fi: dari | menjadi | aturan H". "Sudah begitu di lo-fi" bukan alasan melanggar H atau D.
 **Bukti:** kecilkan layar ke lebar 300 px dan buramkan. Tiga bentuk terberat harus sama dengan urutan (1) di H1. Tulis ketiganya.
 
@@ -63,7 +64,7 @@ Angka jarak, huruf, kontras, target sentuh, dan state komponen sudah diatur dan 
 | D2 | Bahan untuk memutuskan terlihat di tempat keputusan diambil | pengguna harus membuka layar lain atau mengingat |
 | D3 | Beda ukuran, warna, atau posisi antar item sejenis = beda arti, dan artinya tertulis | satu item lebih besar hanya karena urutannya pertama |
 | D4 | Satu informasi muncul sekali per item; yang sama untuk semua item naik ke judul kelompok | kata yang sama berulang di tiap baris |
-| D5 | Teks secukupnya. Uji hapus: tutup tiap teks; keputusan pengguna tetap sama = pindah ke rincian (field tidak hilang dari produk). Layar kerja dan dashboard: satu baris = nama + satu frasa maks 5 kata + aksi; angka = label + nilai + maks satu pembanding; pemberitahuan = satu kalimat. Isi yang ditulis pengguna (alasan, pesan) dan peringatan yang akibatnya penting tidak dihitung | ambang aturan ("di bawah 85%"), rincian angka, atau "Aktif" tertulis di tiap baris |
+| D5 | Teks secukupnya, dengan kata dari KAMUS.md. Data yang selalu ditampilkan produk sejenis tetap tampil. Uji hapus: tutup tiap teks; keputusan pengguna tetap sama = pindah ke rincian (field tidak hilang dari produk). Layar kerja dan dashboard: satu baris = nama + satu frasa maks 5 kata + aksi; angka = label + nilai + maks satu pembanding; pemberitahuan = satu kalimat. Isi yang ditulis pengguna (alasan, pesan) dan peringatan yang akibatnya penting tidak dihitung | ambang aturan ("di bawah 85%"), rincian angka, atau "Aktif" tertulis di tiap baris |
 | D6 | Setiap aksi punya tanda langsung (< 0,1 detik), tanda memuat bila > 1 detik, dan hasil yang menyebut objeknya | layar diam, atau hanya "Berhasil" |
 | D7 | Aksi yang mengubah data bisa diurungkan; bila tidak bisa, akibatnya disebut sebelum ditekan | akibat baru diketahui setelahnya |
 | D8 | Pesan gagal menyebut apa yang terjadi dan langkah berikutnya; isian pengguna tidak hilang | "Terjadi kesalahan" |

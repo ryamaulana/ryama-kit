@@ -9,6 +9,8 @@ Prinsip umum (purposeful, concise, conversational, clear; pola tombol, error, em
 
 ## Aturan tambahan
 
+0. **Referensi sebelum menulis.** Baca `docs/referensi/KAMUS.md` (cara membuatnya: `ui-designer-ref/referensi.md` bagian 0). Label dan judul memakai kata di sana. Lalu **uji ucap**: baca keras-keras; apakah pengguna di bidang itu akan mengatakannya begitu? Kata yang punya dua arti di bidangnya diganti (mis. "belum masuk" bisa berarti data atau orangnya).
+
 1. **Bahasa Indonesia wajar, sapaan "kamu".** Tanpa seruan berlebihan; maksimal 1 tanda seru per layar. Istilah Inggris hanya yang memang dipakai pengguna. Sentence case tetap (huruf besar di awal kalimat saja).
 2. **Tugas dulu, merek belakangan.** Judul layar fungsional menyebut tugasnya ("Masuk"), bukan slogan. Tanpa rima atau kiasan di layar fungsional (masuk, daftar, bayar, ujian berlangsung). Slogan hanya di landing page dan tetap harus bilang produknya apa.
 3. **Jangan mengulang.** Kalimat yang kalau dihapus tidak mengurangi informasi, dihapus.

@@ -46,6 +46,7 @@ Bila bertentangan, ikuti DESIGN.md dan sebutkan konfliknya di laporan.
 Detail berikut tidak ada di file ini. Baca file yang berlaku SEKALI, per file, dari `$HOME/.claude/skills/ui-designer-ref/`:
 - `mode-desain.md`: bila tugas menyebut mode (`lofi`, `identitas-3`, `papan arah X`, `lengkapi arah`), Tahap A/B, atau DESIGN.md folder kerja belum Approved.
 - `identitas.md`: bila mode `identitas-3` atau `papan arah X`, atau langkah 1 dijalankan untuk produk yang belum punya identitas (belum ada nama, logo, atau ciri khas).
+- `docs/referensi/KAMUS.md`: WAJIB sebelum menyusun layar atau menulis teks apa pun; belum ada = buat dengan `referensi.md` bagian 0.
 - `referensi.md`: bila langkah 1 dijalankan (arah baru), dengan atau tanpa referensi pemilik.
 - `matang.md`: WAJIB untuk semua layar selain lo-fi (jalur cepat: bagian 4-7 saja; detailing D1-D12 di bagian 7).
 - `ukuran.md`: jalur penuh, `lofi`, `papan arah X`, dan `lengkapi arah`. Ukuran di sana menang atas nilai bawaan `ui-craft`; DESIGN.md Approved menang atas keduanya.

@@ -55,7 +55,7 @@ PRD tetap sumber kebenaran: kamu merancang versi yang patuh PRD. Tetapi bila seb
 - **Perangkat nyata**: tabel peran | perangkat | area terlihat | jarak mata | masukan (bawaan dan caranya di `$HOME/.claude/skills/ui-designer-ref/ukuran.md` bagian 1), ditambah jumlah item yang wajar per layar per hari. Ditulis di UX.md bagian 4.
 - Peta layar dan pola navigasi (sidebar, bilah atas, tab bawah di mobile) dengan alasan satu baris.
 - State tiap layar (kosong, memuat, galat, sukses, tanpa izin) diputuskan sendiri, satu baris per state. Untuk dashboard tambahkan state dari `dashboard-design` (data lama saat memuat ulang, data sangat sedikit).
-- Istilah dari `ux-writing-id|en`.
+- **Kamus layar dulu**: buat `docs/referensi/KAMUS.md` sesuai `$HOME/.claude/skills/ui-designer-ref/referensi.md` bagian 0 sebelum menyusun layar atau menulis istilah. Istilah dari kamus itu, lalu `ux-writing-id|en`.
 
 ## Mode audit (tugas berbunyi audit, tinjau, "UX jelek")
 Baca `$HOME/.claude/skills/ux-ref/audit.md` dan ikuti lensa per jenisnya. Lihat tampilan asli (screenshot atau dev server) sebelum menilai; membaca kode saja tidak cukup.
