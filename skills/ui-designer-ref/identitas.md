@@ -25,7 +25,7 @@ Tiap kandidat memilih SATU bahan sebagai ciri milik. Ciri bukan hiasan di pojok:
 Contoh cara berpikir (jangan ditiru): pada produk antrean praktik dokter, kursi ruang tunggu menjadi ciri; kursi terisi = pasien hadir, kursi kosong = belum datang, kursi bergeser = giliran maju. Tanpa kursi itu layarnya kehilangan informasi, bukan hanya hiasan.
 
 ## 4. Isi tiap kandidat (`docs/mockups/arah-a|b|c/DESIGN.md`, bagian Identitas)
-- **Nama**: pakai nama yang ada. Bila belum ada, satu usulan (mudah diucapkan dan dieja dalam bahasa penggunanya) + alasan. Cek satu pencarian: dipakai produk sejenis = ganti. Tulis "belum dicek merek dagang dan domain".
+- **Nama**: pakai nama yang ada. Bila belum ada, satu usulan (mudah diucapkan dan dieja dalam bahasa penggunanya) + alasan. Cek satu pencarian: dipakai produk sejenis, atau domain utamanya (.com/.id sesuai pasar) terlihat sudah dipakai situs aktif = ganti sebelum diajukan. Tulis "belum dicek merek dagang dan domain".
 - **Posisi**: satu kalimat apa yang dibela produk ini + satu kalimat apa yang sengaja DITOLAK.
 - **Ciri milik** + tabel langkah 3.
 - **Logo**: SVG geometris sederhana (bisa dijelaskan dengan penggaris dan jangka) dari ciri itu + tulisan nama. Terbaca di 16 px, jalan satu warna, siluetnya beda dari ikon umum. Bentuk organik rumit: sederhanakan, jangan dipaksakan.
@@ -37,6 +37,8 @@ Contoh cara berpikir (jangan ditiru): pada produk antrean praktik dokter, kursi 
 **Jakob's Law: wajah boleh baru, cara pakai harus sudah dikenal.** Orang menghabiskan sebagian besar waktunya di aplikasi lain, jadi mereka berharap produk ini bekerja seperti itu. Sebelum menulis "Bentuk layar", isi tabel **Yang sudah dikenal** (ambil dari `docs/UX.md` bila ada; bila tidak, turunkan dari pengguna di PRD dan tandai asumsi): `kebiasaan pengguna | dari aplikasi atau benda apa | dipakai di layar ini sebagai apa`, 3-6 baris.
 - **Ikut kebiasaan (tidak boleh diciptakan ulang):** letak navigasi, jalan kembali, pencarian, dan aksi utama; bentuk tombol, isian, tab, centang, dan tautan; arti ikon dan warna status; gerakan sentuh; urutan form, masuk, dan bayar; istilah.
 - **Boleh khas:** ciri milik, logo, huruf, warna, ilustrasi, suara, gerak, skala dan ritme, serta susunan ISI utama bila bentuknya sudah dikenal pengguna dari dunia nyatanya (denah meja dikenal pelayan restoran; roda putar untuk memilih meja tidak).
+- **Isi utama layar kerja memakai bentuk yang sudah biasa** (daftar, tabel, kartu, form, kalender, percakapan, denah). Ciri milik membungkus bentuk itu: potongan, label, kepala, pemisah, keadaan. DILARANG menaruh alat baca baru di layar kerja: skala, grafik buatan sendiri, simbol, atau kode yang artinya harus dipelajari, walau idenya cerdas dan cocok dengan produknya. Tempat ide yang lebih berani adalah layar momen, itu pun jawabannya tetap tertulis besar.
+- **Tiap elemen harus membantu keputusan.** Untuk tugas utama layar itu tulis: apa yang perlu dibaca orang sebelum menekan tombol (maks 4 hal). Elemen lain di antara nama dan tombol dibuang atau dipindah ke rincian. Informasi yang benar tetapi tidak dipakai memutuskan = beban.
 - **Menyimpang dari kebiasaan** hanya bila keuntungannya bisa disebut untuk tugas itu (lebih sedikit langkah atau lebih sedikit salah), maksimal SATU per layar, dan tetap ada petunjuk yang terlihat tanpa pelatihan. "Supaya unik" bukan alasan. Tulis di "Pelanggaran disengaja".
 
 **Tiga kandidat wajib berbeda di ciri milik DAN bentuk layar.** Beda warna atau huruf saja dihitung satu kandidat. Tiap kandidat utuh dan tegas; jangan membuat satu aman, satu sedang, satu berani.
@@ -46,7 +48,8 @@ Contoh cara berpikir (jangan ditiru): pada produk antrean praktik dokter, kursi 
 2. **Hapus warna**: dalam abu-abu masih dikenali = lulus.
 3. **Ceritakan**: bisa digambarkan ke teman dalam satu kalimat tanpa kata "modern", "bersih", "ramah" = lulus.
 4. **Pakai tanpa diajari (Jakob)**: orang yang baru pertama membuka layar kerja bisa menunjuk letak aksi utama, jalan kembali, dan arti tiap status dari kebiasaannya di aplikasi lain. Harus dijelaskan dulu = gagal; perbaiki cara pakainya, bukan ciri miliknya.
-Uji 1 dan 4 harus lulus bersama: khas di wajah, biasa di tangan.
+5. **Tutup cirinya**: bayangkan ciri milik ditutup tangan. Tugas jadi lebih cepat tanpa ciri itu = ciri menghalangi, gagal. Bila yang harus dipelajari adalah ciri itu sendiri, ganti cirinya.
+Uji 1, 4, dan 5 harus lulus bersama: khas di wajah, biasa di tangan. Bila bertabrakan, **mudah dipakai menang atas khas**.
 
 ## 6. Referensi (juga saat pemilik tidak memberi)
 Ikuti `referensi.md` di folder ini: dua Pola, satu Rasa dari bidang lain, satu Benda; satu yang dominan; tabel kunci referensi dengan ukuran. Halaman depan pemasaran BUKAN referensi layar kerja. Referensi pemilik menang atas semuanya. Ketiga kandidat tidak boleh memakai referensi dominan yang sama.
