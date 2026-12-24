@@ -63,7 +63,7 @@ Angka jarak, huruf, kontras, target sentuh, dan state komponen sudah diatur dan 
 | D2 | Bahan untuk memutuskan terlihat di tempat keputusan diambil | pengguna harus membuka layar lain atau mengingat |
 | D3 | Beda ukuran, warna, atau posisi antar item sejenis = beda arti, dan artinya tertulis | satu item lebih besar hanya karena urutannya pertama |
 | D4 | Satu informasi muncul sekali per item; yang sama untuk semua item naik ke judul kelompok | kata yang sama berulang di tiap baris |
-| D5 | Informasi yang tidak mengubah tindakan dihapus atau diredupkan | "0 gagal", "Aktif" di semua baris |
+| D5 | Teks secukupnya. Uji hapus: tutup tiap teks; keputusan pengguna tetap sama = pindah ke rincian (field tidak hilang dari produk). Layar kerja dan dashboard: satu baris = nama + satu frasa maks 5 kata + aksi; angka = label + nilai + maks satu pembanding; pemberitahuan = satu kalimat. Isi yang ditulis pengguna (alasan, pesan) dan peringatan yang akibatnya penting tidak dihitung | ambang aturan ("di bawah 85%"), rincian angka, atau "Aktif" tertulis di tiap baris |
 | D6 | Setiap aksi punya tanda langsung (< 0,1 detik), tanda memuat bila > 1 detik, dan hasil yang menyebut objeknya | layar diam, atau hanya "Berhasil" |
 | D7 | Aksi yang mengubah data bisa diurungkan; bila tidak bisa, akibatnya disebut sebelum ditekan | akibat baru diketahui setelahnya |
 | D8 | Pesan gagal menyebut apa yang terjadi dan langkah berikutnya; isian pengguna tidak hilang | "Terjadi kesalahan" |
