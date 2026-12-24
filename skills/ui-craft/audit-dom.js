@@ -232,7 +232,7 @@ function __uiAudit(opts) {
     const rs = kids.map((k) => k.getBoundingClientRect());
     if (rs.every((r) => Math.abs(r.width - rs[0].width) <= 2 && Math.abs(r.height - rs[0].height) <= 4)) { grupKartu++; jumlahKartu += kids.length; }
   });
-  if (grupKartu >= 2) add('low', 'kartu-seragam', `${grupKartu} grup kartu identik (${jumlahKartu} kartu); pastikan ada hierarki, bukan template (antislop-ui: Copy-Paste Feature Cards)`);
+  if (grupKartu >= 2) add('low', 'kartu-seragam', `${grupKartu} grup kartu identik (${jumlahKartu} kartu); wajar di daftar, katalog, dan dashboard; di halaman pemasaran periksa apakah ini template (antislop-ui: Copy-Paste Feature Cards)`);
   // persaingan titik fokus di layar pertama
   const cand = textEls.filter((e) => e.getBoundingClientRect().top < vh).map((e) => { const cs = getComputedStyle(e); return { e, s: px(cs.fontSize) * (parseInt(cs.fontWeight, 10) || 400) / 400 }; }).sort((a, b) => b.s - a.s);
   const f1 = cand[0], f2 = cand.find((x) => f1 && x.e !== f1.e && !f1.e.contains(x.e) && !x.e.contains(f1.e));

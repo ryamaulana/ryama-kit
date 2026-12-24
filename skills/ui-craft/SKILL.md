@@ -23,7 +23,7 @@ Gaya (minimalis, brutal, lembut, editorial) menentukan **nilai**: font, warna, r
 
 **Tipografi**
 - Skala huruf satu keluarga rasio 1.2-1.33, maksimal 6-8 ukuran dipakai. Teks isi 16px (padat: 14-15px). Tidak ada teks di bawah 12px.
-- Line-height teks isi 1.5-1.65; judul besar 1.1-1.25. Panjang baris 45-75 karakter.
+- Line-height teks isi 1.5-1.65; judul besar 1.1-1.25. Panjang baris 50-75 karakter, maks 80.
 - Maksimal 2 keluarga huruf, 3 bobot. Angka di tabel dan skor pakai tabular-nums. Judul besar boleh letter-spacing negatif; teks kecil huruf kapital diberi letter-spacing positif.
 - `text-wrap: balance` untuk judul; cek tidak ada satu kata menggantung di baris terakhir.
 
@@ -35,7 +35,7 @@ Gaya (minimalis, brutal, lembut, editorial) menentukan **nilai**: font, warna, r
 
 **Warna**
 - Peran warna dipisah: latar, permukaan, teks utama/sekunder/redup, aksen (aksi utama), dan status (ok/peringatan/bahaya/info). Status tidak dipakai sebagai dekorasi dan aksen tidak dipakai sebagai status.
-- Kira-kira 60% netral, 30% sekunder, 10% aksen. Maksimal 3-5 warna teks.
+- Maksimal 3-5 warna teks.
 - Kontras teks 4.5:1 (3:1 untuk teks besar ≥24px, atau ≥18.7px tebal); ikon dan batas kontrol 3:1. Status selalu punya bentuk atau label, bukan hanya warna.
 
 **Komponen**
@@ -43,7 +43,7 @@ Gaya (minimalis, brutal, lembut, editorial) menentukan **nilai**: font, warna, r
 - 2-3 nilai radius saja, maksimal 3 tingkat bayangan, ketebalan garis konsisten.
 - Setiap komponen interaktif punya state: default, hover, focus-visible (cincin ≥2px, kontras 3:1), active, disabled, loading, error. Data punya state kosong, memuat, galat, sukses.
 - Target sentuh minimal 44x44px (mobile); desktop minimal 24px, nyaman 32-40px.
-- Form: label selalu terlihat di atas field (placeholder bukan label), teks bantuan, pesan error spesifik di dekat field, tinggi field 44-48px di mobile.
+- Form: label selalu terlihat di atas field (placeholder bukan label), teks bantuan, pesan error spesifik di dekat field, tinggi field 44-48px di mobile. Perilakunya: `design-principles` bagian C.
 
 **Ikon dan gambar**
 - Satu set ikon, satu ketebalan garis, ukuran 16/20/24 selaras dengan teks. Tidak memakai emoji sebagai ikon.

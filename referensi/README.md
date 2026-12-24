@@ -7,6 +7,7 @@
 | Berkas | Untuk |
 |---|---|
 | `PRODUK.md` | Produk bagus yang sudah dibuka dan dilihat: tautan, gambar, apa yang bisa diambil |
+| `PRINSIP.md` | Prinsip desain dengan sumber dan kekuatan buktinya, dan aturan kit yang dihapus karenanya |
 | `ANALISIS.md` + `ANALISIS.tsv` | Pola dari 77 layar dan aturan kit mana yang didukung atau dibantah |
 | `gambar/lembar/` | Gabungan layar per jenis; cara paling hemat untuk melihat 10 produk |
 | `GALERI.md` | Tempat mencari lebih banyak, dikelompokkan menurut kebutuhan |

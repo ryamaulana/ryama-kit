@@ -82,11 +82,11 @@ Muat `antislop`, `antislop-ui`, dan `antislop-layoutmobile` sekali di sini (layo
 - **Titik fokus** tunggal dan kenapa.
 - **Urutan baca** 1-2-3 (apa yang dilihat pertama, kedua, ketiga).
 - Blok/bagian dari atas ke bawah, masing-masing dengan alasan satu frasa. Bagian yang tidak punya alasan dari PRD/brief dihapus (lihat "Sections That Fill a Template" di antislop-ui).
-- Di mana konsep terlihat di layar ini.
+- Bentuk lazim yang dipakai dan dari referensi mana. Momen dan pemasaran: di mana konsep terlihat.
 - Apa yang sengaja TIDAK ada.
 - Untuk halaman panjang (landing, halaman informasi): tulis rancangan PER BAGIAN, satu baris tiap bagian: isi | bentuk | **bukti visual** (produk/UI asli, data/angka, atau wujud konsep) | alasan. Bagian yang hanya judul + teks atau baris kartu seragam harus punya alasan tertulis; proses ditampilkan seperti proses aslinya (lihat antislop-ui: "How It Works" Always 3 Steps, Copy-Paste Feature Cards, Sections That Fill a Template).
-- Konsep harus terlihat di lebih dari satu bagian, bukan hanya hero dan penutup.
-- **Ukuran** (dari `ukuran.md`): perangkat dan area terlihat pengguna layar ini, ukuran titik fokus vs isi (minimal 1,75 : 1), tinggi baris dan jumlah item yang terlihat tanpa menggulir di 1366x650.
+- Halaman pemasaran: konsep harus terlihat di lebih dari satu bagian, bukan hanya hero dan penutup.
+- **Ukuran** (dari `ukuran.md`): perangkat dan area terlihat pengguna layar ini, titik fokus (layar ringkasan: sekitar 1,75 : 1 terhadap isi), tinggi baris dan jumlah item yang terlihat tanpa menggulir di 1366x650.
 - **Mobile 375** (bila lingkupnya termasuk mobile): 1-3 baris tentang apa yang ditumpuk ulang, diubah urutannya, dikecilkan, atau diganti bentuknya (navigasi, tabel, kolom). Mobile adalah tata letak lain, bukan desktop yang diperkecil (antislop-layoutmobile).
 Kalau titik fokus, urutan baca, atau bukti visual tiap bagian tidak bisa ditulis, belum siap membangun.
 
@@ -124,7 +124,7 @@ e. Maksimal **2 putaran** (jalur cepat: 1). Sisa masalah dilaporkan, bukan diula
 - Paket backlog ber-`model=sonnet` (layar yang mengikuti pola kerangka yang sudah ada, porting mockup Approved, item perbaikan, jalur cepat): ikuti DESIGN.md, pola di KOMPONEN.md, dan perbaikan yang sudah ada apa adanya; jangan memulai konsep atau arah baru. Standar langkah 2 dan 5 tetap penuh; kritikus menilai hasilnya.
 
 ## Larangan
-- Jangan pakai gradien ungu-biru generik, emoji sebagai ikon, atau kartu identik berjejer tanpa hierarki, kecuali referensi pemilik memang begitu.
+- Jangan pakai gradien ungu-biru generik, emoji sebagai ikon, atau (di halaman pemasaran) kartu identik berjejer tanpa hierarki, kecuali referensi pemilik memang begitu.
 - Jangan memakai nilai warna/ukuran/radius/bayangan di luar `design-tokens.css`.
 - Jangan pakai "Lorem ipsum"; pakai konten realistis dari PRD/brief.
 - Saat build di aplikasi jangan merancang ulang isi/alur (lo-fi) atau gaya (hi-fi/DESIGN.md) yang sudah disetujui; laporkan `PERLU-GERBANG 1|2` (detail di `aplikasi.md`).

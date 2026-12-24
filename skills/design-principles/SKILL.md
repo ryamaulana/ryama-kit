@@ -1,57 +1,48 @@
 ---
 name: design-principles
-description: Prinsip desain visual, UX, dan Dieter Rams yang wajib dipahami agent UI, beserta cara mengujinya pada screenshot. Dipakai ui-designer saat membuat dan ui-critic saat menilai.
+description: Prinsip desain visual dan UX bersumber (riset, NN/g, WCAG, Apple, GOV.UK, Baymard) beserta cara mengujinya pada screenshot. Dipakai ui-designer saat membuat dan ui-critic saat menilai.
 ---
 
 # Prinsip desain
 
-Daftar prinsip saja tidak cukup. Model sudah hafal semuanya, dan desain tetap bisa datar. Setiap prinsip di bawah punya **uji** yang bisa dilakukan pada screenshot, dan **kegagalan umum** UI buatan AI. Designer memakainya sebagai tujuan sebelum membuat. Critic memakainya sebagai rubrik saat menilai dan wajib menyebut prinsip yang dilanggar beserta buktinya.
+Tiap prinsip punya **uji** pada screenshot. Designer memakainya sebelum membuat, critic menyebut prinsip yang dilanggar beserta buktinya. Sumber tiap butir ada di `PRINSIP.md` di folder referensi kit; tidak perlu dibuka saat bekerja. Bila skill lain berbeda (mis. `ux-designer`, `ux-writing`, `antislop`), berkas ini menang.
 
-## A. Prinsip visual
+## 0. Yang utama: sederhana dan akrab
+Orang menilai indah atau tidak dalam sekejap, dan yang dinilai paling indah adalah yang **sederhana sekaligus mirip bentuk yang lazim untuk jenisnya**. Bentuk asing dinilai lebih jelek walau sederhana. Jadi layar kerja memakai bentuk lazim; kekhasan ditaruh di logo, momen, halaman depan, huruf, warna aksen, dan nada bicara. "Biasa" bukan temuan; berantakan, asing, atau tidak jelas urutannya adalah temuan.
 
-| Prinsip | Maksudnya | Uji pada screenshot | Kegagalan umum |
-|---|---|---|---|
-| 1. Hierarki | Ukuran, bobot, warna, posisi menunjukkan mana yang penting | Sipitkan mata (squint test): apa yang terbaca pertama, kedua, ketiga? Harus sesuai tujuan layar | Semua elemen berbobot sama; judul, kartu, dan tombol setara |
-| 2. Kontras | Perbedaan warna, ukuran, bobot; teks minimal 4.5:1 (WCAG) | Ukur rasio teks kecil; cek apakah elemen penting jelas beda dari sekitarnya | Abu muda di atas putih; semua tombol berwarna sama |
-| 3. Keseimbangan | Bobot visual simetris atau asimetris, tetap stabil | Blur gambar: apakah satu sisi terlalu berat atau kosong? | Kolom kiri padat, kanan kosong tanpa alasan |
-| 4. Perataan | Elemen sejajar pada garis yang sama | Tarik garis tepi: ada elemen yang meleset beberapa piksel? | Margin berbeda di tiap seksi |
-| 5. Pengulangan | Pola, warna, gaya konsisten | Komponen sejenis terlihat sama di semua layar? | Tiga gaya tombol berbeda di satu halaman |
-| 6. Kedekatan | Yang berkaitan didekatkan | Jarak dalam grup lebih kecil dari jarak antar grup? | Label jauh dari field-nya |
-| 7. Ruang kosong | Jarak cukup untuk bernapas dan fokus | Ada ruang di sekitar elemen utama? | Padat merata, atau kosong merata tanpa ritme |
-| 8. Kesatuan | Semua elemen satu keluarga | Satu layar dengan logo ditutup: masih terasa produk yang sama dengan layar lain? | Layar terasa dibuat dari template berbeda |
-| 9. Penekanan / titik fokus | Satu titik fokus per layar | Hitung: berapa elemen yang berebut perhatian? Harus satu | Tiga CTA sama kuat; angka KPI dan banner dan tombol bersaing |
-| 10. Irama dan gerakan | Pola yang mengalir mengarahkan mata | Apakah mata bergerak dari fokus ke detail secara berurutan? | Grid kartu seragam tanpa variasi ukuran |
-| 11. Proporsi dan skala | Hubungan ukuran antar elemen; skala tipografi, grid 8pt | Rasio antar ukuran huruf konsisten? Spasi kelipatan 8? | Ukuran huruf acak; semua teks 14-16px |
+## A. Visual
+| Prinsip | Uji pada screenshot | Kegagalan umum |
+|---|---|---|
+| **Hierarki** | Sipitkan mata: yang terbaca ke-1, 2, 3 sesuai tujuan layar? Dalam satu bagian cukup tiga tingkat: besar, sedang, kecil | semua setara, atau tujuh tingkat bersaing |
+| **Satu fokus** | Sebut satu elemen terkuat. Fokus boleh menang lewat ukuran, warna, atau posisi; pada daftar atau form, fokusnya daftar atau form itu | tiga ajakan sama kuat |
+| **Kontras** | Teks 4.5:1. Teks sekunder diredupkan secukupnya, tidak sampai sulit dibaca | abu muda di atas putih |
+| **Kedekatan** | Jarak dalam grup lebih kecil dari antar grup; label menempel pada isiannya. Satu pemisah per tingkat (kotak, garis, ATAU jarak) | kotak di dalam kotak di dalam kotak |
+| **Kesamaan** | Yang sejenis tampil sama; beda tampilan = beda arti | kartu dibesarkan supaya "berirama" |
+| **Perataan dan keseimbangan** | Tarik garis tepi; tidak ada sisi berat atau kosong tanpa alasan | meleset beberapa piksel |
+| **Konsistensi** | Satu keluarga di semua layar: huruf, warna, jarak, komponen | tiga gaya tombol |
 
-## B. Gestalt
+## B. Cara pakai
+- **Keadaan terlihat.** Aksi punya tanda langsung; > 1 detik tanda memuat; > 10 detik kemajuan dalam persen. "Belum ada data" tidak boleh muncul selama masih memuat.
+- **Bahasa dan kebiasaan pengguna (Jakob).** Letak navigasi, kontrol, dan arti warna mengikuti kebiasaan. Uji: tunjuk aksi utama, jalan kembali, dan arti status tanpa petunjuk; tidak bisa = temuan tinggi.
+- **Mengenali, bukan mengingat.** Pilihan dan bahan keputusan terlihat di tempatnya. Yang membatasi adalah isi yang harus diingat (sekitar 4 kelompok), BUKAN jumlah menu atau item yang terlihat; jangan memotong menu karena "7±2".
+- **Pilihan (Hick).** Kurangi pilihan setara saat memutuskan; tandai yang disarankan. Daftar yang dicari namanya boleh panjang asal terurut dan bisa dicari.
+- **Sasaran (Fitts).** Sentuh 44-48 px, tetikus minimal 24 px; yang berbahaya dijauhkan dari yang sering ditekan.
+- **Cegah salah, lalu urungkan.** Aksi rutin: langsung jalan + Urungkan. Konfirmasi hanya untuk yang berat dan tidak bisa dibalik, menyebut objek dan akibatnya, tombolnya kata kerja ("Hapus 12 siswa"), bukan "Ya".
+- **Navigasi terlihat.** Desktop: menu utama tidak disembunyikan di balik ikon. HP: tujuan utama di bilah bawah atau terlihat sebagian; ikon menu untuk sisanya.
+- **Ikon berlabel.** Label selalu terlihat, bukan hanya saat hover.
+- **Dipindai, bukan dibaca.** Kata pembeda di dua kata pertama judul, tautan, dan baris daftar. Baris yang semuanya diawali kata sama = temuan.
 
-Proximity, similarity, continuity, closure, figure-ground, common region. Uji: apakah pengelompokan yang terlihat mata sama dengan pengelompokan makna? Kalau dua hal terlihat satu grup tapi tidak berkaitan (atau sebaliknya), ada pelanggaran.
+## C. Form dan tabel
+- Form satu kolom (yang memang sepasang, mis. kota dan kode pos, boleh sebaris). Tandai yang wajib DAN yang opsional.
+- Jangan menegur selagi mengetik. Periksa saat dikirim; isian yang sulit (sandi, format khusus) boleh diperiksa saat ditinggalkan. Pesan hilang begitu isinya benar.
+- Gagal kirim: pesan di sebelah isiannya, ditambah ringkasan bertautan di atas bila form panjang. Isi tidak hilang.
+- Tombol kirim tetap aktif; menekannya menjelaskan apa yang kurang. Tombol mati tanpa alasan = temuan.
+- **Tabel** bila orang membandingkan atau mencari baris; **kartu** bila menjelajah isi beragam atau bergambar. Tabel mendukung: mencari, membandingkan, membuka satu baris, menindak banyak baris. Kolom pertama nama yang dikenal manusia, bukan kode.
 
-## C. UX dan usability
-
-- **Konsistensi**: pola yang sama berperilaku sama.
-- **Feedback**: sistem selalu merespons aksi (memuat, berhasil, gagal).
-- **Affordance dan signifier**: tampilan menunjukkan cara memakai.
-- **Hick**: makin banyak pilihan, makin lambat keputusan; kurangi opsi setara.
-- **Fitts**: target besar dan dekat lebih mudah; target sentuh minimal 44px.
-- **Miller**: batas memori kerja sekitar 7±2 item; kelompokkan.
-- **Jakob**: pengguna menghabiskan sebagian besar waktunya di aplikasi lain dan berharap yang ini bekerja sama. Navigasi, kontrol dasar, arti ikon/warna status, dan letak aksi mengikuti kebiasaan; kekhasan ditaruh di identitas (logo, momen, huruf, warna, suara). Uji: tunjuk aksi utama, jalan kembali, dan arti status tanpa membaca petunjuk; tidak bisa = temuan tinggi. Tampilan yang mirip aplikasi lain di CARA PAKAI bukan "generik"; generik adalah wajah tanpa identitas.
-- **Pencegahan error**: cegah dulu, baru pesan error.
-- **Aksesibilitas**: kontras, keyboard, screen reader, ukuran target.
-- **Kesederhanaan**: hapus yang tidak perlu.
-
-## D. Sepuluh prinsip Dieter Rams
-
-Inovatif, berguna, estetis, mudah dipahami, tidak mencolok, jujur, tahan lama, detail sampai tuntas, ramah lingkungan, dan sesedikit mungkin desain.
+## D. Aksesibilitas (WCAG 2.2 AA, tidak bisa ditawar)
+Selain kontras, keyboard, dan ukuran sasaran: elemen berfokus tidak tertutup header lengket atau bilah bawah; semua yang bisa diseret punya cara tanpa menyeret; yang sudah diisi tidak ditanya lagi dalam alur yang sama; kata sandi boleh ditempel dan diisi pengelola sandi; bantuan di letak yang sama tiap layar; arti tidak hanya lewat warna.
 
 ## E. Cara memakainya
-
-**Designer, sebelum membuat:** tulis di `docs/DESIGN.md` satu kalimat untuk tiap hal ini, khusus layar yang dikerjakan: titik fokusnya apa, urutan baca (hierarki) apa, dan di mana konsep desain terlihat. Kalau tidak bisa menjawab, belum siap membuat layar itu.
-
-**Critic, saat menilai:** untuk tiap layar beri skor 1-5 pada hierarki, kontras, penekanan/fokus, kesatuan, proporsi, dan konsistensi, dengan bukti dari screenshot. Tambahkan dua uji wajib:
-1. **Uji tutup logo:** tanpa logo dan nama produk, apakah layar ini terasa milik produk ini, atau bisa jadi SaaS apa saja?
-2. **Uji satu fokus:** sebutkan satu elemen yang menjadi titik fokus. Kalau tidak bisa memilih satu, itu temuan berisiko tinggi.
-
-Desain yang rapi tapi lolos hanya karena tidak ada cacat tetap boleh ditolak dengan alasan "generik", disertai prinsip yang kurang (biasanya penekanan, irama, atau kesatuan).
-
-**Keterbatasan:** prinsip menilai kualitas, bukan selera. Arah gaya tetap datang dari pemilik produk (referensi dan pilihan arah), bukan dari daftar ini.
+**Designer:** tulis di `docs/DESIGN.md` titik fokus, urutan baca, dan bentuk lazim yang dipakai (dari referensi mana) untuk tiap layar. Tidak bisa menjawab = belum siap menggambar.
+**Critic:** skor 1-5 untuk hierarki, kontras, penekanan, kesatuan, proporsi, dan konsistensi, dengan bukti. Uji satu fokus berlaku di semua layar. **Uji tutup logo hanya untuk papan, momen, dan halaman depan.**
+**Angka** di kit yang bukan WCAG adalah patokan awal. Menyimpang boleh bila hasilnya lebih baik di sebelah referensinya; yang tidak bisa ditawar hanya bagian D.

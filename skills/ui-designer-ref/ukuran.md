@@ -10,14 +10,14 @@ Bawaan bila PRD diam: pekerja di meja = laptop 1366x650, ~60 cm, tetikus; HP = 3
 ## 2. Ukuran huruf mengikuti jarak
 Isi = 16 px pada jarak normal alatnya (HP 35, tablet 50, laptop 60 cm). Lebih jauh: **isi = 16 x jarak / jarak normal**. Tablet dilihat dari 1 m = 32 px. Ini pedoman awal, bukan rumus pasti; uji dengan melihat gambar pada ukuran asli.
 - Layar kerja: isi 14-16, keterangan minimal 12, judul layar 24-32. Judul layar bukan otomatis yang terbesar; yang terbesar adalah titik fokus.
-- Titik fokus minimal **1,75x** isi, momen utama 3-6x. Kurang dari itu hierarkinya datar.
+- Layar ringkasan dan momen: titik fokus sekitar **1,75x** isi atau lebih, momen utama 3-6x (patokan kit, bukan hasil riset). Daftar, tabel, dan form tidak perlu angka besar; fokusnya cukup jelas lewat posisi, warna, atau ukuran.
 - Satu layar kerja: maks 7 ukuran huruf (lazimnya 12, 13, 14, 16, 20, 28) dan 4 bobot, masing-masing punya peran. Tidak ada yang di bawah 12.
 
 ## 3. Pembagian ruang layar kerja (di area terlihat 1366x650)
 - Navigasi samping 200-248 px. Isi mulai 24-40 px dari navigasi; jangan memusatkan kolom sempit sehingga ada lubang di kiri.
 - Kepala halaman (judul + filter) maks 25% tinggi. Kartu fokus maks 40% tinggi. **Aksi utama dan minimal 3 baris berikutnya terlihat tanpa menggulir.**
 - Baris daftar: padat 40-48 px, biasa 56-64 px, dengan foto 72-88 px. Pilih dari jumlah item nyata per hari: > 20 item = padat.
-- Lebih lebar dari 1440: tentukan apa yang melebar (kolom data) dan apa yang tidak (teks maks 70 karakter, form maks 640 px). Isi maks 1280-1440 px, kecuali tabel dan denah.
+- Lebih lebar dari 1440: tentukan apa yang melebar (kolom data) dan apa yang tidak (teks maks 75 karakter, form maks 640 px). Isi maks 1280-1440 px, kecuali tabel dan denah.
 - Jarak: dalam grup 8-12, antar grup 24-32. Jarak dalam selalu lebih kecil dari jarak luar.
 
 ## 4. Sasaran sentuh

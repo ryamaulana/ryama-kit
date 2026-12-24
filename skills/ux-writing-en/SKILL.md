@@ -25,6 +25,9 @@ General principles (purposeful, concise, conversational, clear; patterns for but
 | Button | 1-3 words, verb + object |
 | Link | does not break across lines (`white-space: nowrap`) |
 
+Not used from `ux-writing`: 40-60 character lines (use 50-75), comprehension percentages per word count (source not found), and validation while typing (`design-principles` section C).
+Put the distinguishing word in the first two words of titles, links and list rows.
+
 ## Calibration (sign-in screen, bad original copy)
 
 | Original | Problem | Fix |

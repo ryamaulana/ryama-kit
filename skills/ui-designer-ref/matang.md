@@ -29,7 +29,7 @@ Tidak menambah fitur, field, atau aksi. Hal baru yang sungguh berguna = "Usulan 
 ## 4. Ikon
 - Satu keluarga, dari kit: `node "$HOME/.claude/skills/ui-designer-ref/ikon.js" cari <kata Inggris>` lalu `pasang` (HTML) atau `svg` (FigCraft lewat `file.import`, aplikasi). Pilih bobot sesuai karakter arah: regular tenang, bold tegas, fill ramah, duotone hangat. Yang aktif boleh fill.
 - WAJIB di menu. Di tempat lain dipakai bila mempercepat pengenalan (jenis item, bilah atas, keadaan kosong); tombol tidak perlu ikon. Ukuran 16-20 px, sejajar optik dengan teks.
-- Tetap dilarang: ikon tanpa arti (kilau, roket), ikon besar dalam lingkaran sebagai pengisi, emoji. Ikon yang artinya tidak langsung jelas selalu didampingi label.
+- Tetap dilarang: ikon tanpa arti (kilau, roket), ikon besar dalam lingkaran sebagai pengisi, emoji. Label ikon selalu terlihat, bukan hanya saat hover; pengecualian hanya ikon yang sangat umum (cari, tutup).
 
 ## 5. Tombol dan kontrol
 Tiga tingkat yang terlihat beda: utama terisi (satu per layar), kedua bergaris berwarna aksen, ketiga bergaris netral. Tinggi 36-44, kata kerja. Di daftar, seluruh baris bisa ditekan; tombol di tiap baris hanya bila keputusan memang bisa diambil tanpa membuka rinciannya.
@@ -60,13 +60,13 @@ Angka jarak, huruf, kontras, target sentuh, dan state komponen sudah diatur dan 
 
 | # | Aturan | Gagal bila |
 |---|---|---|
-| D1 | Data yang tidak ada ditulis tidak ada, dan dibedakan dari gagal dimuat | tempatnya kosong tanpa keterangan |
+| D1 | Data yang tidak ada ditulis tidak ada, dan dibedakan dari gagal dimuat | tempatnya kosong tanpa keterangan, atau "Belum ada" muncul selagi masih memuat |
 | D2 | Bahan untuk memutuskan terlihat di tempat keputusan diambil | pengguna harus membuka layar lain atau mengingat |
 | D3 | Beda ukuran, warna, atau posisi antar item sejenis = beda arti, dan artinya tertulis | satu item lebih besar hanya karena urutannya pertama |
 | D4 | Satu informasi muncul sekali per item; yang sama untuk semua item naik ke judul kelompok | kata yang sama berulang di tiap baris |
 | D5 | Teks secukupnya, dengan kata dari KAMUS.md. Data yang selalu ditampilkan produk sejenis tetap tampil. Uji hapus: tutup tiap teks; keputusan pengguna tetap sama = pindah ke rincian (field tidak hilang dari produk). Baris boleh nama + rincian atau satu kalimat utuh yang wajar (siapa, apa, berapa); jangan potongan kata. Angka = label + nilai + maks satu pembanding; pemberitahuan = satu kalimat. Isi yang ditulis pengguna (alasan, pesan) dan peringatan yang akibatnya penting tidak dihitung | ambang aturan ("di bawah 85%"), rincian angka, atau "Aktif" tertulis di tiap baris |
-| D6 | Setiap aksi punya tanda langsung (< 0,1 detik), tanda memuat bila > 1 detik, dan hasil yang menyebut objeknya | layar diam, atau hanya "Berhasil" |
-| D7 | Aksi yang mengubah data bisa diurungkan; bila tidak bisa, akibatnya disebut sebelum ditekan | akibat baru diketahui setelahnya |
+| D6 | Setiap aksi punya tanda langsung (< 0,1 detik), tanda memuat bila > 1 detik, persentase bila > 10 detik, dan hasil yang menyebut objeknya | layar diam, atau hanya "Berhasil" |
+| D7 | Aksi yang mengubah data bisa diurungkan; bila tidak bisa, akibatnya disebut sebelum ditekan | akibat baru diketahui setelahnya, atau aksi rutin selalu ditanya "Yakin?" |
 | D8 | Pesan gagal menyebut apa yang terjadi dan langkah berikutnya; isian pengguna tidak hilang | "Terjadi kesalahan" |
 | D9 | Layar tetap utuh dengan isi terpendek, terpanjang, nol, satu, dan jumlah terbanyak yang wajar menurut PRD | hanya rapi dengan data contoh |
 | D10 | Setelah item selesai, posisi pengguna terjaga dan item berikutnya jelas | daftar melompat, fokus hilang |

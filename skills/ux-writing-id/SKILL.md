@@ -27,6 +27,9 @@ Prinsip umum (purposeful, concise, conversational, clear; pola tombol, error, em
 | Tombol | 1-3 kata, kata kerja + objek |
 | Tautan | tidak terpotong di ujung baris (`white-space: nowrap`) |
 
+Dari `ux-writing` tidak dipakai: panjang baris 40-60 (pakai 50-75), persentase pemahaman per jumlah kata (sumbernya tidak ditemukan), dan validasi selagi mengetik (`design-principles` bagian C).
+Kata pembeda ditaruh di dua kata pertama judul, tautan, dan baris daftar.
+
 ## Kata baku (Jakob's Law: pakai kata yang sudah biasa dilihat pengguna)
 
 Satu makna satu kata di SELURUH produk: layar, tombol, notifikasi, pesan WA, email. Kolom kiri dipakai apa adanya; kolom kanan tidak muncul di layar. Istilah yang dipakai pengguna di bidangnya dan istilah yang sudah tertulis di PRD/UX.md menang atas tabel ini.
