@@ -1,0 +1,96 @@
+# id	produk	jenis	wilayah	cara	tautan
+github-issue	GitHub	daftar	global	web	https://github.com/vercel/next.js/issues
+github-pr	GitHub	daftar	global	web	https://github.com/vercel/next.js/pulls
+github-repo	GitHub	detail	global	web	https://github.com/vercel/next.js
+gitlab-issue	GitLab	daftar	global	web	https://gitlab.com/gitlab-org/gitlab/-/issues
+stackoverflow	Stack Overflow	daftar	global	web	https://stackoverflow.com/questions
+grafana-daftar	Grafana	dashboard	global	web	https://play.grafana.org/dashboards
+simpleanalytics	Simple Analytics	statistik	global	web	https://dashboard.simpleanalytics.com/simpleanalytics.com
+owid-grafik	Our World in Data	statistik	global	web	https://ourworldindata.org/grapher/life-expectancy
+owid-data	Our World in Data	katalog	global	web	https://ourworldindata.org/data
+artificialanalysis	Artificial Analysis	statistik	global	web	https://artificialanalysis.ai
+openrouter-model	OpenRouter	katalog	global	web	https://openrouter.ai/models
+openrouter-peringkat	OpenRouter	statistik	global	web	https://openrouter.ai/rankings
+kaggle	Kaggle	katalog	global	web	https://www.kaggle.com/datasets
+huggingface-dataset	Hugging Face	tabel	global	web	https://huggingface.co/datasets/openai/gsm8k
+tradingview	TradingView	dashboard	global	web	https://www.tradingview.com/symbols/IDX-BBCA/
+googlefinance	Google Finance	dashboard	global	web	https://www.google.com/finance/quote/BBCA:IDX
+coingecko	CoinGecko	tabel	global	web	https://www.coingecko.com
+wise-kurs	Wise	form	global	web	https://wise.com/gb/currency-converter/usd-to-idr-rate
+status-stripe	Stripe	status	global	web	https://status.stripe.com
+status-vercel	Vercel	status	global	web	https://www.vercel-status.com
+status-github	GitHub Status	status	global	web	https://www.githubstatus.com
+stripe-docs	Stripe	detail	global	web	https://docs.stripe.com/payments
+tailwind-docs	Tailwind CSS	detail	global	web	https://tailwindcss.com/docs/installation/using-vite
+airbnb-cari	Airbnb	katalog	global	web	https://www.airbnb.com/s/Bali/homes
+airbnb-depan	Airbnb	katalog	global	web	https://www.airbnb.com
+googleflights	Google Flights	form	global	web	https://www.google.com/travel/flights
+bahn	Deutsche Bahn	form	global	web	https://int.bahn.de/en
+sbb	SBB	form	global	web	https://www.sbb.ch/en
+opentable	OpenTable	katalog	global	web	https://www.opentable.com
+luma	Luma	jadwal	global	web	https://luma.com/discover
+yr	Yr	dashboard	global	web	https://www.yr.no/en
+windy	Windy	dashboard	global	web	https://www.windy.com
+youtube	YouTube	katalog	global	web	https://www.youtube.com/results?search_query=product+design
+spotify	Spotify	katalog	global	web	https://open.spotify.com
+applemusic	Apple Music	katalog	global	web	https://music.apple.com/us/new
+unsplash	Unsplash	katalog	global	web	https://unsplash.com/s/photos/architecture
+arena	Are.na	katalog	global	web	https://www.are.na/explore
+figma-community	Figma	katalog	global	web	https://www.figma.com/community
+notion-template	Notion	katalog	global	web	https://www.notion.com/templates
+excalidraw	Excalidraw	editor	global	web	https://excalidraw.com
+tldraw	tldraw	editor	global	web	https://www.tldraw.com
+chatgpt	ChatGPT	editor	global	web	https://chatgpt.com
+khan	Khan Academy	belajar	global	web	https://www.khanacademy.org/math/algebra
+codecademy	Codecademy	belajar	global	web	https://www.codecademy.com/catalog
+wikipedia	Wikipedia	detail	global	web	https://en.wikipedia.org/wiki/Typography
+apple-beli	Apple	form	global	web	https://www.apple.com/shop/buy-mac/macbook-air
+ikea	IKEA	katalog	global	web	https://www.ikea.com/us/en/cat/sofas-fu003/
+nhs	NHS	katalog	global	web	https://www.nhs.uk/conditions/
+govuk-periksa	GOV.UK	form	global	web	https://design-system.service.gov.uk/patterns/check-answers/
+govuk-isian	GOV.UK	form	global	web	https://design-system.service.gov.uk/patterns/addresses/
+guardian	The Guardian	detail	global	web	https://www.theguardian.com/international
+tokopedia-cari	Tokopedia	katalog	id	web	https://www.tokopedia.com/search?q=kursi+kerja
+traveloka	Traveloka	form	id	web	https://www.traveloka.com/id-id
+tiket	tiket.com	form	id	web	https://www.tiket.com
+kai	KAI	form	id	web	https://booking.kai.id
+halodoc	Halodoc	katalog	id	web	https://www.halodoc.com
+kitabisa	Kitabisa	katalog	id	web	https://kitabisa.com
+dealls	Dealls	katalog	id	web	https://dealls.com
+kompasid	Kompas.id	detail	id	web	https://www.kompas.id
+ruangguru	Ruangguru	belajar	id	web	https://www.ruangguru.com
+stockbit	Stockbit	dashboard	id	web	https://stockbit.com/symbol/BBCA
+pluang	Pluang	depan	id	web	https://pluang.com
+mekari	Mekari	depan	id	web	https://mekari.com
+gojek-depan	Gojek	depan	id	web	https://www.gojek.com/id-id
+jenius-depan	Jenius	depan	id	web	https://www.jenius.com
+notion-depan	Notion	depan	global	web	https://www.notion.com
+ramp-depan	Ramp	depan	global	web	https://ramp.com
+duolingo-depan	Duolingo	depan	global	web	https://www.duolingo.com
+monzo-depan	Monzo	depan	global	web	https://monzo.com
+arc-depan	Arc	depan	global	web	https://arc.net
+apple-depan	Apple	depan	global	web	https://www.apple.com
+hp-gojek	Gojek	aplikasi-hp	id	toko	https://play.google.com/store/apps/details?id=com.gojek.app&hl=id
+hp-tokopedia	Tokopedia	aplikasi-hp	id	toko	https://play.google.com/store/apps/details?id=com.tokopedia.tkpd&hl=id
+hp-traveloka	Traveloka	aplikasi-hp	id	toko	https://play.google.com/store/apps/details?id=com.traveloka.android&hl=id
+hp-bibit	Bibit	aplikasi-hp	id	toko	https://play.google.com/store/apps/details?id=com.bibit.bibitid&hl=id
+hp-jenius	Jenius	aplikasi-hp	id	toko	https://play.google.com/store/apps/details?id=com.btpn.dc&hl=id
+hp-mybca	myBCA	aplikasi-hp	id	toko	https://play.google.com/store/apps/details?id=com.bca.mybca.omni.android&hl=id
+hp-brimo	BRImo	aplikasi-hp	id	toko	https://play.google.com/store/apps/details?id=id.co.bri.brimo&hl=id
+hp-halodoc	Halodoc	aplikasi-hp	id	toko	https://play.google.com/store/apps/details?id=com.linkdokter.halodoc.android&hl=id
+hp-stockbit	Stockbit	aplikasi-hp	id	toko	https://play.google.com/store/apps/details?id=com.stockbit.android&hl=id
+hp-grab	Grab	aplikasi-hp	id	toko	https://play.google.com/store/apps/details?id=com.grabtaxi.passenger&hl=id
+hp-revolut	Revolut	aplikasi-hp	global	toko	https://play.google.com/store/apps/details?id=com.revolut.revolut&hl=en
+hp-monzo	Monzo	aplikasi-hp	global	toko	https://play.google.com/store/apps/details?id=co.uk.getmondo&hl=en
+hp-wise	Wise	aplikasi-hp	global	toko	https://play.google.com/store/apps/details?id=com.transferwise.android&hl=en
+hp-nubank	Nubank	aplikasi-hp	global	toko	https://play.google.com/store/apps/details?id=com.nu.production&hl=en
+hp-airbnb	Airbnb	aplikasi-hp	global	toko	https://play.google.com/store/apps/details?id=com.airbnb.android&hl=en
+hp-uber	Uber	aplikasi-hp	global	toko	https://play.google.com/store/apps/details?id=com.ubercab&hl=en
+hp-spotify	Spotify	aplikasi-hp	global	toko	https://play.google.com/store/apps/details?id=com.spotify.music&hl=en
+hp-duolingo	Duolingo	aplikasi-hp	global	toko	https://play.google.com/store/apps/details?id=com.duolingo&hl=en
+hp-strava	Strava	aplikasi-hp	global	toko	https://play.google.com/store/apps/details?id=com.strava&hl=en
+hp-todoist	Todoist	aplikasi-hp	global	toko	https://play.google.com/store/apps/details?id=com.todoist&hl=en
+hp-notion	Notion	aplikasi-hp	global	toko	https://play.google.com/store/apps/details?id=notion.id&hl=en
+hp-headspace	Headspace	aplikasi-hp	global	toko	https://play.google.com/store/apps/details?id=com.getsomeheadspace.android&hl=en
+hp-gkalender	Google Calendar	aplikasi-hp	global	toko	https://play.google.com/store/apps/details?id=com.google.android.calendar&hl=en
+hp-citymapper	Citymapper	aplikasi-hp	global	toko	https://play.google.com/store/apps/details?id=com.citymapper.app.release&hl=en

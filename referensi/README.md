@@ -9,6 +9,7 @@
 | `PRODUK.md` | Produk bagus yang sudah dibuka dan dilihat: tautan, gambar, apa yang bisa diambil |
 | `GALERI.md` | Tempat mencari lebih banyak, dikelompokkan menurut kebutuhan |
 | `TULISAN.md` | Referensi tulisan di layar (UX writing) dan polanya |
+| `daftar.tsv` + `kumpulkan.js` | Daftar layar yang diambil otomatis. `node referensi/kumpulkan.js` menyimpannya ke `gambar/kumpulan/`; yang sudah ada dilewati |
 | `gambar/` | Tangkapan layar. Tidak ikut ke GitHub karena milik produk masing-masing |
 | `masuk/` | Tempat pemilik menaruh gambar atau tautan yang ia suka. Tidak ikut ke GitHub |
 
