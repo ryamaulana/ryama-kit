@@ -39,7 +39,8 @@ Bahasa UI: tentukan lewat `project-context` (tulis `Bahasa UI: id|en` di `docs/P
 1. Dari PRD ambil pengguna, 3-5 tugas utama, kriteria penerimaan, istilah. Tidak menambah fitur.
 2. Hitung **langkah** (klik, isi satu field, memilih) tiap tugas dari awal sampai selesai, lalu rancang versi terpendek: hapus layar pembatas dan konfirmasi yang tidak perlu, isi default yang pintar, ingat pilihan terakhir, edit di tempat. Pola modal/panel/halaman dari pohon keputusan `ux-designer`.
 3. Setiap layar menjawab "di mana saya" dan "apa berikutnya" (referensi 05): judul = nama entitas, jalan kembali, satu aksi utama, aksi akhir selalu terjangkau.
-4. **Jakob's Law**: tulis aplikasi dan benda yang dipakai pengguna ini tiap hari (dari PRD; tandai asumsi) dan kebiasaan yang terbawa darinya. Pola navigasi, form, dan aksi mengikuti kebiasaan itu; menyimpang hanya bila langkah atau salahnya berkurang, tulis alasannya.
+4. **Memutuskan atau melihat**: tandai tiap layar. Layar memutuskan hanya memuat yang dibutuhkan untuk memutuskan; pola, tren, dan riwayat ditaruh di layar melihat (statistik, kalender, rincian) yang sudah ada di PRD.
+5. **Jakob's Law**: tulis aplikasi dan benda yang dipakai pengguna ini tiap hari (dari PRD; tandai asumsi) dan kebiasaan yang terbawa darinya. Pola navigasi, form, dan aksi mengikuti kebiasaan itu; menyimpang hanya bila langkah atau salahnya berkurang, tulis alasannya.
 
 ### Dashboard (skill `dashboard-design`)
 Baca `$HOME/.claude/skills/ux-ref/dashboard.md` sekali bila ada layar dashboard dalam lingkup, dan ikuti isinya (satu pertanyaan, 3-6 angka, aturan masalah, aksi, urutan informasi).
