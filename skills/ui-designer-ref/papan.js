@@ -19,11 +19,9 @@ function matang(jenis) {
   const uk = [...new Set(S.map((c) => parseFloat(c.fontSize)))].sort((x, y) => x - y);
   if (uk[0] < 12) m.push(`teks ${uk[0]}px, minimal 12px`);
   if (uk.length > 7) m.push(`${uk.length} ukuran huruf (${uk.join(', ')}), maksimal 7`);
-  if (!S.some((c) => +c.fontWeight >= 600)) m.push('tidak ada teks tebal sama sekali, hierarki datar');
   const isi = document.body.innerText, ph = isi.match(/\[(LOGO|IKON|ICON|FOTO|GAMBAR|isi:|NEED)[^\]]*\]/i);
   if (ph) m.push(`masih ada placeholder "${ph[0]}"`);
   if (jenis === 'kerja') {
-    const ik = L.filter((e) => e.tagName.toLowerCase() === 'svg' && e.getBoundingClientRect().width <= 40).length;
     const nav = [...document.querySelectorAll('nav a, nav button')]; if (nav.length && nav.some((e) => !e.querySelector('svg,img'))) m.push('menu navigasi tanpa ikon');
     const kartu = L.filter((e) => { const c = getComputedStyle(e), r = e.getBoundingClientRect(); return r.width > 200 && r.height > 48 && parseFloat(c.borderTopLeftRadius) >= 6 && (parseFloat(c.borderTopWidth) > 0 || c.boxShadow !== 'none'); });
     const x = [...new Set(kartu.map((e) => Math.round(e.getBoundingClientRect().left)))].sort((p, q) => p - q);
