@@ -18,6 +18,7 @@ Dasar: tiga arah attendance system tanpa referensi terasa generik (nama "Sistem 
 - **Jakob's Law diperluas ke isi utama layar** (24 Des): sebuah opsi dengan alat baca buatan sendiri di layar persetujuan lolos karena ujinya hanya memeriksa menu, tombol, dan status; pemilik menilainya membingungkan. Sekarang layar kerja wajib memakai bentuk yang sudah biasa, maks 4 hal dibaca per keputusan, layar memutuskan dipisah dari layar melihat (visual statistik dipindah, bukan dibuang), ada uji "tutup cirinya", dan mudah dipakai menang atas khas. Nama dengan domain yang sudah dipakai diganti sebelum diajukan.
 - **Jakob's Law** jadi penyeimbang identitas: tabel "Yang sudah dikenal" di UX.md dan DESIGN.md, daftar yang wajib ikut kebiasaan vs boleh khas, uji "pakai tanpa diajari", dan putusan AKRAB/ASING dari `ui-critic` sebelum pemilik memilih.
 - **Hi-fi** boleh lepas dari kerangka lo-fi asal isi, field, dan aksi sama.
+- **Detailing** (24 Des): `matang.md` bagian 7-9 diganti dua belas aturan D1-D12 yang tidak memuat gaya (data kosong, penekanan, pengulangan, umpan balik, urungkan, isi ekstrem, kelurusan, konsep). Dijalankan sekali setelah arah dipilih. Aturan gaya bawaan (bayangan 1-2 px, radius, 85-90% netral) dihapus: gaya permukaan milik konsep. Dasar: heuristik Nielsen, Impeccable `polish`, Web Interface Guidelines (Vercel); ditulis ulang.
 - Belum diuji dengan agent di proyek nyata.
 
 ### Waterfall bertahap + gelombang paralel (pola GSD) + rem melar (24 Nov)

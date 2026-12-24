@@ -22,10 +22,9 @@ Tidak menambah fitur, field, atau aksi. Hal baru yang sungguh berguna = "Usulan 
 - Judul layar + satu kalimat keadaan + saringan. Isi di atas permukaan putih; latar halaman sedikit lebih gelap, sehingga ada lapisan.
 
 ## 3. Permukaan dan warna
-- Sekitar 85-90% netral. Aksen hanya untuk aksi utama, menu aktif, dan lencana. Warna status hanya di label dan pita tipis.
-- **Bidang warna penuh maksimal 10% area layar kerja.** Kartu raksasa berwarna = sebab utama kesan mainan. Penekanan datang dari ukuran, bobot, dan posisi dulu.
-- Kedalaman tipis: garis 1 px + bayangan 1-2 px pada permukaan; bayangan jelas hanya untuk yang melayang. Radius: kontrol 6-8, permukaan 10-14.
-- Netral sedikit diwarnai aksen, bukan abu murni.
+- Gaya permukaan (datar, bergaris, berbayang, bertekstur, terang, gelap) berasal dari konsep arah di DESIGN.md. Kit tidak punya gaya bawaan. Sekali dipilih, dipakai konsisten di semua layar.
+- Yang wajib hanya fungsinya: latar, isi, dan yang melayang bisa dibedakan sekilas; yang bisa ditekan terlihat bisa ditekan.
+- **Bidang warna penuh maksimal 10% area layar kerja.** Penekanan datang dari ukuran, bobot, dan posisi dulu. Warna status hanya untuk status.
 
 ## 4. Ikon
 - Satu keluarga, dari kit: `node "$HOME/.claude/skills/ui-designer-ref/ikon.js" cari <kata Inggris>` lalu `pasang` (HTML) atau `svg` (FigCraft lewat `file.import`, aplikasi). Pilih bobot sesuai karakter arah: regular tenang, bold tegas, fill ramah, duotone hangat. Yang aktif boleh fill.
@@ -38,13 +37,35 @@ Tiga tingkat yang terlihat beda: utama terisi (satu per layar), kedua bergaris b
 ## 6. Teks
 Bobot 600-700 untuk judul, nama, dan angka; 500 untuk menu dan label; 400 untuk isi. Teks sekunder lebih kecil DAN lebih redup. Tanggal, jam, dan kata pendek tidak boleh patah baris. Lebar kolom ditentukan isinya.
 
-## 7. Presisi
-Semua baris berbagi kolom yang sama, termasuk baris yang jenisnya berbeda. Tepi kiri kartu sejajar tepat. Jarak antar kartu sama. Angka, tanggal, dan jumlah saling cocok (tab 5 = 5 baris; hari sesuai tanggalnya).
+## 7. Detailing
+Dikerjakan sekali setelah pemilik memilih arah, di layar kerja utama, lalu hasilnya dibawa ke layar lain. Detailing memperdalam yang sudah ada: konsep, gaya, fitur, dan field tidak berubah. Menambah cahaya, bayangan, gradasi, tekstur, atau animasi supaya terlihat ramai BUKAN detailing.
+Angka jarak, huruf, kontras, target sentuh, dan state komponen sudah diatur dan diukur `ui-craft`; di sini hanya yang tidak bisa diukur skrip.
 
-## 8. Jangan tertipu desain yang terlihat profesional
-Referensi ramai sering punya cacat: huruf judul tercampur, tepi kartu meleset 3-5 px, tanggal patah tiga baris, menu yang sama muncul dua kali, angka tidak cocok, semua kartu sama penting sehingga tidak ada fokus. Ambil kelengkapan dan lapisannya; buang cacatnya dan jangan menambah widget supaya penuh.
+| # | Aturan | Gagal bila |
+|---|---|---|
+| D1 | Data yang tidak ada ditulis tidak ada, dan dibedakan dari gagal dimuat | tempatnya kosong tanpa keterangan |
+| D2 | Bahan untuk memutuskan terlihat di tempat keputusan diambil | pengguna harus membuka layar lain atau mengingat |
+| D3 | Beda ukuran, warna, atau posisi antar item sejenis = beda arti, dan artinya tertulis | satu item lebih besar hanya karena urutannya pertama |
+| D4 | Satu informasi muncul sekali per item; yang sama untuk semua item naik ke judul kelompok | kata yang sama berulang di tiap baris |
+| D5 | Informasi yang tidak mengubah tindakan dihapus atau diredupkan | "0 gagal", "Aktif" di semua baris |
+| D6 | Setiap aksi punya tanda langsung (< 0,1 detik), tanda memuat bila > 1 detik, dan hasil yang menyebut objeknya | layar diam, atau hanya "Berhasil" |
+| D7 | Aksi yang mengubah data bisa diurungkan; bila tidak bisa, akibatnya disebut sebelum ditekan | akibat baru diketahui setelahnya |
+| D8 | Pesan gagal menyebut apa yang terjadi dan langkah berikutnya; isian pengguna tidak hilang | "Terjadi kesalahan" |
+| D9 | Layar tetap utuh dengan isi terpendek, terpanjang, nol, satu, dan jumlah terbanyak yang wajar menurut PRD | hanya rapi dengan data contoh |
+| D10 | Setelah item selesai, posisi pengguna terjaga dan item berikutnya jelas | daftar melompat, fokus hilang |
+| D11 | Sejajar secara optik: ikon dengan teks, angka dengan angka, tombol dengan tombol di semua baris, termasuk baris yang jenisnya berbeda; judul dan tanggal tidak patah canggung | meleset saat diperbesar 200% |
+| D12 | Konsep arah terasa di minimal satu hal selain bentuk utamanya: kata, urutan, gerak, atau layar kosong, tanpa menambah yang harus dipelajari | konsep hanya hiasan di satu tempat |
+
+Angka, tanggal, dan jumlah di data contoh saling cocok (tab 5 = 5 baris; hari sesuai tanggalnya).
+
+## 8. Cara mengerjakan
+1. Buka layar kerja dengan data biasa, lalu dengan data D9. Periksa D1-D12 satu per satu dan catat temuannya di DESIGN.md bagian Rancangan layar: `D-nomor | temuan | perbaikan`. Tanpa temuan tulis buktinya, bukan "sudah baik".
+2. Urutan perbaikan: yang membuat salah paham (D1, D2, D6-D8), lalu yang membuat lambat (D3-D5, D10), lalu kerapian (D9, D11, D12).
+3. Satu putaran. Yang butuh field atau aksi baru = "Usulan ubah lo-fi", bukan ditambahkan sendiri.
 
 ## 9. Uji matang (skor 0-10; di bawah 8 = POLOS, belum boleh diserahkan)
-Butir yang tidak berlaku (mis. produk tanpa data orang atau berkas) dikeluarkan, lalu skor = lulus / butir berlaku x 10; sebut butir yang dikeluarkan dan alasannya. Halaman pemasaran, editorial, atau permainan: aturan 10% bidang warna, ikon di menu, dan tiga tingkat tombol tidak dipakai; penggantinya gambar atau produk asli, ritme antar bagian, dan satu ajakan yang jelas.
-logo sungguhan · ikon di menu, jenis, dan aksi · orang punya wajah atau avatar · berkas tampil sebagai gambar mini · status berupa label · tiga tingkat tombol terlihat · lapisan latar-permukaan-garis · bidang warna <= 10% · bobot huruf berjenjang · kolom dan tepi lurus.
+Butir yang tidak berlaku dikeluarkan, lalu skor = lulus / butir berlaku x 10; sebut butir yang dikeluarkan dan alasannya.
+- **Papan (sebelum arah dipilih)**: logo sungguhan · menu, jenis, dan aksi dikenali tanpa membaca semuanya · berkas dan orang punya wujud, bukan kotak abu · status berupa label · tingkat tombol terlihat · bobot huruf berjenjang · kolom dan tepi lurus · data contoh saling cocok.
+- **Setelah detailing**: D1-D12. D1, D6, D7, atau D8 gagal = belum lulus berapa pun skornya.
+Halaman pemasaran, editorial, atau permainan: aturan 10% bidang warna, ikon di menu, dan tiga tingkat tombol tidak dipakai; penggantinya gambar atau produk asli, ritme antar bagian, dan satu ajakan yang jelas.
 `papan.js` memeriksa sebagian (ikon, placeholder, bobot, ukuran huruf, tepi meleset). Lolos skrip bukan bukti bagus.

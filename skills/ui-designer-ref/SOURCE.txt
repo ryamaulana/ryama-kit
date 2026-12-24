@@ -26,3 +26,5 @@ SOFTWARE.
 fonts/: dari https://github.com/google/fonts (folder ofl/), SIL Open Font License 1.1; lisensi tiap font di fonts/lisensi/. Berkas hanya diganti namanya.
 
 ikon/: Phosphor Icons 2.1.1 (@phosphor-icons/core, https://github.com/phosphor-icons/core), MIT, lisensi di ikon/LICENSE. Isi SVG tidak diubah, hanya dikemas ke JSON per bobot.
+
+matang.md bagian 7-9: gagasan dari heuristik kegunaan Nielsen, https://github.com/pbakaus/impeccable (polish, Apache-2.0), dan https://github.com/vercel-labs/web-interface-guidelines; ditulis ulang, tanpa kutipan.
