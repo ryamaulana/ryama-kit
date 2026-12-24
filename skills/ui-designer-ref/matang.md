@@ -32,7 +32,7 @@ Tidak menambah fitur, field, atau aksi. Hal baru yang sungguh berguna = "Usulan 
 - Tetap dilarang: ikon tanpa arti (kilau, roket), ikon besar dalam lingkaran sebagai pengisi, emoji. Label ikon selalu terlihat, bukan hanya saat hover; pengecualian hanya ikon yang sangat umum (cari, tutup).
 
 ## 5. Tombol dan kontrol
-Tiga tingkat yang terlihat beda: utama terisi (satu per layar), kedua bergaris berwarna aksen, ketiga bergaris netral. Tinggi 36-44, kata kerja. Di daftar, seluruh baris bisa ditekan; tombol di tiap baris hanya bila keputusan memang bisa diambil tanpa membuka rinciannya.
+Tiga tingkat yang terlihat beda: utama terisi (satu per layar), kedua bergaris berwarna aksen, ketiga bergaris netral. Tinggi 36-44, kata kerja. Di daftar, seluruh baris bisa ditekan; tombol di tiap baris hanya bila keputusan memang bisa diambil tanpa membuka rinciannya, dan tidak ada yang terisi.
 
 ## 6. Teks
 Bobot mengikuti karakter arah; yang wajib hanya konsisten dan tidak semuanya tebal. Hierarki boleh datang dari ukuran, warna teks, atau jarak saja. Teks sekunder lebih kecil DAN lebih redup. Tanggal, jam, dan kata pendek tidak boleh patah baris. Lebar kolom ditentukan isinya.

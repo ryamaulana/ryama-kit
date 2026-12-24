@@ -36,7 +36,7 @@
 | "Grid kartu seragam = kurang irama" | Bertentangan dengan Gestalt (yang sejenis tampil sama) dan dengan D3 di kit sendiri |
 | "Fokus wajib 1,75x isi" | C. Angka buatan kit; sekarang patokan untuk layar ringkasan saja |
 | "Tutup logo: harus terasa produk ini" untuk semua layar | Bertentangan dengan Tuch, Apple, dan `ANALISIS.md`; sekarang hanya papan, momen, dan halaman depan |
-| "Tiga arah wajib beda bentuk layar" (masih tersisa di `mode-desain.md` dan `ui-direction.md`) | Sama |
+| "Tiga arah wajib beda bentuk layar", termasuk bentuk yang tidak lazim | Diganti: tata letak berbeda, tetapi semuanya bentuk lazim |
 | Panjang baris 45-75, 40-60, dan maks 70 di tiga berkas | Disatukan |
 | Nol kalimat di dashboard (`dashboard-design`) | Bertentangan dengan D5; peringatan boleh satu kalimat |
 | 10 prinsip Dieter Rams | Daftar kata sifat tanpa uji; tidak pernah bisa dipakai menilai |

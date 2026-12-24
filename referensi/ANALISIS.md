@@ -31,7 +31,7 @@
 |---|---|---|
 | Ciri khas harus bekerja di layar kerja | bertentangan, 61 dari 62 tidak | **diganti**: ciri khas di logo, momen, halaman depan |
 | Susunan layar kerja harus hanya masuk akal untuk produk ini; layar biasa dinilai GENERIK | bertentangan | **dihapus** |
-| Tiga arah wajib berbeda susunan layar kerjanya | bertentangan | **dihapus** |
+| Tiga arah wajib berbeda susunan layar kerjanya | yang bertentangan hanya susunan yang tidak lazim | **diganti**: berbeda, tetapi semuanya bentuk lazim (sempat dihapus; hasilnya tiga arah bertata letak sama) |
 | Maksimal 5 kata per baris | bertentangan, 12 dari 48 berupa kalimat utuh | **dihapus** |
 | Judul layar + satu kalimat keadaan | bertentangan, 53 dari 62 hanya nama | **diganti** |
 | Tombol di tiap baris | bertentangan, 0 dari 48 | **diganti**: seluruh baris bisa ditekan, tombol hanya bila bisa diputuskan tanpa membuka |

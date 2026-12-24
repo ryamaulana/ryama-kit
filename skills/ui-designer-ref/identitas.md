@@ -32,7 +32,7 @@ Contoh cara berpikir (jangan ditiru): pada produk antrean praktik dokter, kursi 
 - **Suara**: empat kalimat jadi untuk berhasil, gagal, kosong, dan mengajak. Seperti orang yang dikenal pengguna, tetap jelas; di galat, kejelasan menang atas gaya.
 - **Warna**: asalnya dari bahan yang sama (sebut bendanya) + warna yang dipakai pesaing dan dihindari.
 - **Huruf**: pilih dari `node "$HOME/.claude/skills/ui-designer-ref/font.js" daftar`, alasan dari ciri atau suara. Font di luar daftar hanya bila merek pemilik memang memakainya dan berkasnya ada di proyek. JANGAN meminta pemilik memasang font.
-- **Bentuk layar kerja**: bentuk yang paling lazim untuk tugas itu di produk bagus (sebut 3 referensinya). Tidak perlu unik.
+- **Bentuk layar kerja**: bentuk yang paling lazim untuk tugas itu di produk bagus (sebut 3 referensinya) + kenapa cocok untuk tugas dan jumlah item ini. Tidak perlu unik, tetapi beda dari dua kandidat lain.
 
 **Jakob's Law: wajah boleh baru, cara pakai harus sudah dikenal.** Orang menghabiskan sebagian besar waktunya di aplikasi lain, jadi mereka berharap produk ini bekerja seperti itu. Sebelum menulis "Bentuk layar", isi tabel **Yang sudah dikenal** (ambil dari `docs/UX.md` bila ada; bila tidak, turunkan dari pengguna di PRD dan tandai asumsi): `kebiasaan pengguna | dari aplikasi atau benda apa | dipakai di layar ini sebagai apa`, 3-6 baris.
 - **Ikut kebiasaan (tidak boleh diciptakan ulang):** letak navigasi, jalan kembali, pencarian, dan aksi utama; bentuk tombol, isian, tab, centang, dan tautan; arti ikon dan warna status; gerakan sentuh; urutan form, masuk, dan bayar; istilah.
@@ -42,7 +42,7 @@ Contoh cara berpikir (jangan ditiru): pada produk antrean praktik dokter, kursi 
 - **Tiap elemen harus membantu keputusan.** Untuk tugas utama layar itu tulis: apa yang perlu dibaca orang sebelum menekan tombol (maks 4 hal). Elemen lain di antara nama dan tombol dibuang atau dipindah ke rincian. Informasi yang benar tetapi tidak dipakai memutuskan = beban.
 - **Menyimpang dari kebiasaan** hanya bila keuntungannya bisa disebut untuk tugas itu (lebih sedikit langkah atau lebih sedikit salah), maksimal SATU per layar, dan tetap ada petunjuk yang terlihat tanpa pelatihan. "Supaya unik" bukan alasan. Tulis di "Pelanggaran disengaja".
 
-**Tiga kandidat wajib berbeda di ciri milik, momen, dan karakter (huruf, nada, kepadatan).** Layar kerjanya boleh mirip. Beda warna atau huruf saja dihitung satu kandidat. Tiap kandidat utuh dan tegas; jangan membuat satu aman, satu sedang, satu berani.
+**Tiga kandidat wajib berbeda di ciri milik, momen, dan karakter (huruf, nada, kepadatan).** Tata letak layar kerjanya juga berbeda, masing-masing bentuk yang SUDAH LAZIM untuk tugas itu (mis. daftar dengan aksi per baris, daftar + rincian di samping, satu per satu, tabel, papan, kalender). Tugasnya hanya punya satu bentuk yang masuk akal = tulis alasannya, baru boleh sama. Beda warna atau huruf saja dihitung satu kandidat. Tiap kandidat utuh dan tegas; jangan membuat satu aman, satu sedang, satu berani.
 
 ## 5. Uji sebelum menggambar (tulis hasilnya, ganti kandidat yang gagal)
 1. **Tukar bidang**: ganti nama produk dengan aplikasi bidang lain (kasir, klinik, HRD). Dinilai dari papan dan momen, bukan layar kerja. Masih cocok = gagal.
