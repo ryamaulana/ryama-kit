@@ -1,6 +1,6 @@
 # Referensi: cara mencari supaya hasilnya tidak generik
 
-Bagian 0 dibaca untuk semua layar; bagian 1-5 saat langkah 1 (arah) dan mode `identitas-3`. Referensi generik menghasilkan desain generik: semua orang membuka Linear, Stripe, Notion, dan Duolingo, lalu hasilnya sama. Yang dicari KEPUTUSAN yang bisa ditunjuk, bukan suasana.
+Bagian 0 dibaca untuk semua layar; bagian 1-5 saat langkah 1 (arah) dan mode `identitas-3`. **Prinsip pertama kit: mau karya yang bagus, cari dulu referensi karya yang bagus.** Mulai dari kumpulan di `$HOME/.claude/ryama-kit/referensi/`. Referensi punya dua tugas yang berbeda: **patokan mutu** (seberapa rapi, tenang, dan wajar; produk terbaik di dunia, bidang apa pun) dan **bahan arah** (yang membuat produk ini khas; bagian 1-5). Yang dicari keputusan yang bisa ditunjuk, bukan suasana.
 
 ## 0. Kamus layar (wajib untuk SEMUA produk, sebelum menulis teks atau menyusun layar)
 Teks yang dikarang dari kepala terdengar aneh walau singkat dan benar. Label dan judul diambil dari yang sudah dibaca pengguna di produk sejenis.
@@ -23,7 +23,7 @@ Pilih SATU yang dominan; sifat tajamnya dipertahankan. Yang lain hanya menyumban
 - Benar: tugas + benda + keadaan, dalam bahasa Inggris untuk perpustakaan layar: pola `<tugas> <benda> <keadaan>`, mis. "table reservation waitlist", "parcel pickup success", "inventory low stock list", "offline sync pending"; ganti dengan tugas dan benda dari PRD. Tiga sudut: tugas yang sama; situasi yang sama di bidang lain; keadaan sulit (kosong, gagal, 40 baris).
 
 ## 3. Sumber, berurutan
-1. **Referensi pemilik** (catatan, `docs/referensi/`, `docs/references/`). Selalu menang.
+1. **Referensi pemilik** (catatan, `docs/referensi/`, `docs/references/`, dan `masuk/` di folder referensi kit). Selalu menang. Lalu `PRODUK.md` dan `GALERI.md` kit.
 2. **Refero** bila tool `mcp__refero__*` ada: `refero_search_screens` untuk Pola, `refero_search_styles` untuk Rasa (isinya halaman pemasaran, jadi hanya bahasa visual), `refero_search_flows` untuk alur. Maks 5 pencarian, buka maks 4 detail.
 3. **Tanpa Refero**: `WebFetch` pada pusat bantuan/dokumentasi produk (artikelnya memuat tangkapan layar asli) dan halaman toko aplikasi, lalu ambil gambarnya SEKALI jalan:
    `node "$HOME/.claude/skills/ui-designer-ref/referensi.js" docs/referensi/cari <url> <url> ...` (maks 6 URL). Skrip menyimpan gambar terbesar di halaman itu, yaitu layar aslinya.
@@ -34,7 +34,7 @@ Gambar hasil pencarian hanya bahan belajar: tidak masuk ke produk, tidak disalin
 - Yang terlihat layar kerja sungguhan, bukan hero, mockup miring, atau karya konsep.
 - Bisa disebut satu keputusan spesifik beserta ukurannya. "Rapi" atau "banyak ruang" = buang.
 - Pengguna, alat, atau situasinya mirip produk ini.
-- Dari merek yang selalu dipakai AI (Linear, Stripe, Notion, Vercel, Duolingo, Airbnb): maksimal SATU, dan bukan yang dominan.
+- Untuk bahan arah: maksimal SATU dari merek yang selalu dipakai AI (Linear, Stripe, Notion, Vercel, Duolingo, Airbnb), dan bukan yang dominan. Untuk patokan mutu tidak ada batas; justru merekalah ukurannya.
 
 ## 5. Kunci referensi (wajib di DESIGN.md bagian Referensi)
 | Referensi | Peran | Keputusan yang diambil, dengan ukuran | Dipakai di | Tidak diambil |

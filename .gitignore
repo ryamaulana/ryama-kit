@@ -2,3 +2,7 @@ node_modules/
 .claude/*
 !.claude/hooks/
 !.claude/settings.json
+# Tangkapan layar produk lain dan titipan pemilik: hanya di laptop, tidak ke repo publik
+referensi/gambar/
+referensi/masuk/*
+!referensi/masuk/.gitkeep

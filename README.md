@@ -1,5 +1,7 @@
 # ryama-kit
 
+> **Prinsip pertama: kalau mau karya yang bagus, cari dulu referensi karya yang bagus.** Kumpulannya ada di [`referensi/`](referensi/README.md).
+
 Marketplace plugin pribadi untuk Claude Code. Install sekali, kepake di semua project.
 
 ```
@@ -10,6 +12,7 @@ ryama-kit/
 │   ├── solo/                         # agent mandiri per peran (solo-prd ... solo-cyber), dipanggil manual
 │   ├── fullstack-dev/                # prd, architect, fe, be, ui-critic, cyber, qa + commands + hooks
 │   └── crew-control/                 # dashboard kendali run agent di localhost:4780
+├── referensi/                        # produk bagus yang jadi patokan mutu: tautan, catatan, gambar (gambar hanya di laptop)
 ├── install-global.sh                 # install semuanya secara global
 └── setup-library.sh                  # pasang / update awesome-design-md
 ```

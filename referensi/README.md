@@ -1,0 +1,24 @@
+# Referensi
+
+> **PRINSIP PERTAMA KIT INI: kalau mau karya yang bagus, cari dulu referensi karya yang bagus.**
+> Tidak ada layar, tulisan, atau alur yang dibuat atau dinilai sebelum dibandingkan dengan karya nyata yang memang bagus. Prinsip ini menang atas aturan gaya lain di kit.
+
+## Isi folder
+| Berkas | Untuk |
+|---|---|
+| `PRODUK.md` | Produk bagus yang sudah dibuka dan dilihat: tautan, gambar, apa yang bisa diambil |
+| `GALERI.md` | Tempat mencari lebih banyak, dikelompokkan menurut kebutuhan |
+| `TULISAN.md` | Referensi tulisan di layar (UX writing) dan polanya |
+| `gambar/` | Tangkapan layar. Tidak ikut ke GitHub karena milik produk masing-masing |
+| `masuk/` | Tempat pemilik menaruh gambar atau tautan yang ia suka. Tidak ikut ke GitHub |
+
+## Cara memakai
+1. Tentukan jenis layar yang dikerjakan (daftar tugas, dashboard, form, tabel, statistik, jadwal, katalog, halaman depan).
+2. Buka `masuk/` dulu, karena pilihan pemilik selalu menang. Lalu ambil minimal **3 referensi dari produk berbeda** di `PRODUK.md`, minimal satu dari bidang yang bukan bidang proyek ini. Belum ada yang cocok: cari lewat `GALERI.md`.
+3. Lihat gambarnya, jangan hanya membaca catatannya. Tulis keputusan yang bisa ditunjuk beserta ukurannya.
+4. Ambil **cara berpikirnya**: susunan, kepadatan, hierarki, cara menulis. Jangan menyalin logo, ilustrasi, warna merek, atau tata letak persis.
+5. Sebelum hasil ditunjukkan ke pemilik, sandingkan dengan referensinya. Bila jelas di bawahnya, sebut tiga selisih terbesar dan perbaiki dulu.
+
+## Cara menambah
+Satu referensi = satu baris di `PRODUK.md`. Syaratnya: produk nyata yang dipakai orang, layarnya sudah dilihat, dan ada hal spesifik yang bisa diambil. "Keren" atau "rapi" saja belum cukup.
+Referensi yang terlalu sering dipakai bisa membuat semua proyek mirip. Karena itu selalu campur minimal tiga produk, dan tambahkan yang baru tiap proyek.
