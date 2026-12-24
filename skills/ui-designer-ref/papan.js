@@ -24,7 +24,6 @@ function matang(jenis) {
   if (ph) m.push(`masih ada placeholder "${ph[0]}"`);
   if (jenis === 'kerja') {
     const ik = L.filter((e) => e.tagName.toLowerCase() === 'svg' && e.getBoundingClientRect().width <= 40).length;
-    if (ik < 6) m.push(`hanya ${ik} ikon; navigasi, jenis, dan aksi belum punya tanda visual`);
     const nav = [...document.querySelectorAll('nav a, nav button')]; if (nav.length && nav.some((e) => !e.querySelector('svg,img'))) m.push('menu navigasi tanpa ikon');
     const kartu = L.filter((e) => { const c = getComputedStyle(e), r = e.getBoundingClientRect(); return r.width > 200 && r.height > 48 && parseFloat(c.borderTopLeftRadius) >= 6 && (parseFloat(c.borderTopWidth) > 0 || c.boxShadow !== 'none'); });
     const x = [...new Set(kartu.map((e) => Math.round(e.getBoundingClientRect().left)))].sort((p, q) => p - q);

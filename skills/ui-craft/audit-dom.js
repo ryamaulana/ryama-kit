@@ -81,7 +81,7 @@ function __uiAudit(opts) {
     let lh = px(cs.lineHeight); if (!lh) lh = size * 1.2;
     const lines = Math.round(el.getBoundingClientRect().height / lh);
     const len = (el.textContent || '').trim().length;
-    if (lines >= 2) { const cpl = len / lines; if (cpl > 110) add('high', 'panjang-baris', `±${Math.round(cpl)} karakter per baris (ideal 45-75)`, el); else if (cpl > 90) add('medium', 'panjang-baris', `±${Math.round(cpl)} karakter per baris (ideal 45-75)`, el); }
+    if (lines >= 2) { const cpl = len / lines; if (cpl > 110) add('high', 'panjang-baris', `±${Math.round(cpl)} karakter per baris (ideal 50-75)`, el); else if (cpl > 90) add('medium', 'panjang-baris', `±${Math.round(cpl)} karakter per baris (ideal 50-75)`, el); }
     if (size <= 20 && lh / size < 1.4) add(lh / size < 1.3 ? 'high' : 'medium', 'tinggi-baris', `line-height ${(lh / size).toFixed(2)} untuk teks isi (ideal 1.5-1.65)`, el);
   });
   els.filter((e) => /^H[1-3]$/.test(e.tagName)).forEach((el) => {
