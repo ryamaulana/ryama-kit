@@ -14,11 +14,11 @@
 
 ## Cara memakai
 1. Tentukan jenis layar yang dikerjakan (daftar tugas, dashboard, form, tabel, statistik, jadwal, katalog, halaman depan).
-2. Buka `masuk/` dulu, karena pilihan pemilik selalu menang. Lalu ambil minimal **3 referensi dari produk berbeda** di `PRODUK.md`, minimal satu dari bidang yang bukan bidang proyek ini. Belum ada yang cocok: cari lewat `GALERI.md`.
+2. Buka `masuk/` dulu, karena pilihan pemilik selalu menang. Lalu lihat minimal **10 produk berbeda**, dihitung per produk, bukan per gambar: minimal 5 dengan jenis layar yang sama, minimal 3 dari luar bidang proyek ini. Di `PRODUK.md` kurang dari 10: cari sisanya lewat `GALERI.md` dan tambahkan ke `PRODUK.md`. Cukup sekali per jenis layar per proyek.
 3. Lihat gambarnya, jangan hanya membaca catatannya. Tulis keputusan yang bisa ditunjuk beserta ukurannya.
 4. Ambil **cara berpikirnya**: susunan, kepadatan, hierarki, cara menulis. Jangan menyalin logo, ilustrasi, warna merek, atau tata letak persis.
 5. Sebelum hasil ditunjukkan ke pemilik, sandingkan dengan referensinya. Bila jelas di bawahnya, sebut tiga selisih terbesar dan perbaiki dulu.
 
 ## Cara menambah
 Satu referensi = satu baris di `PRODUK.md`. Syaratnya: produk nyata yang dipakai orang, layarnya sudah dilihat, dan ada hal spesifik yang bisa diambil. "Keren" atau "rapi" saja belum cukup.
-Referensi yang terlalu sering dipakai bisa membuat semua proyek mirip. Karena itu selalu campur minimal tiga produk, dan tambahkan yang baru tiap proyek.
+Referensi yang terlalu sering dipakai bisa membuat semua proyek mirip. Karena itu selalu lihat minimal 10 produk, jangan biarkan satu produk mendominasi, dan tambahkan yang baru tiap proyek.

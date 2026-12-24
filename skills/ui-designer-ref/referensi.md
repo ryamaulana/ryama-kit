@@ -11,6 +11,7 @@ Teks yang dikarang dari kepala terdengar aneh walau singkat dan benar. Label dan
 5. Yang ditiru istilah dan urutan; gaya, tata letak, ikon, dan kalimat promosi tidak disalin. Istilah pemilik dan PRD tetap menang.
 
 ## 1. Tiga peran, satu yang dominan (maks 4 referensi)
+Lihat dulu minimal 10 produk (patokan mutu), baru pilih maksimal 4 di antaranya sebagai bahan arah.
 | Peran | Isi | Menjawab |
 |---|---|---|
 | **Pola** (2) | layar produk sungguhan dengan TUGAS yang sama, boleh dari bidang lain | apa yang sudah dikenal pengguna (Jakob's Law) |
@@ -24,9 +25,9 @@ Pilih SATU yang dominan; sifat tajamnya dipertahankan. Yang lain hanya menyumban
 
 ## 3. Sumber, berurutan
 1. **Referensi pemilik** (catatan, `docs/referensi/`, `docs/references/`, dan `masuk/` di folder referensi kit). Selalu menang. Lalu `PRODUK.md` dan `GALERI.md` kit.
-2. **Refero** bila tool `mcp__refero__*` ada: `refero_search_screens` untuk Pola, `refero_search_styles` untuk Rasa (isinya halaman pemasaran, jadi hanya bahasa visual), `refero_search_flows` untuk alur. Maks 5 pencarian, buka maks 4 detail.
+2. **Refero** bila tool `mcp__refero__*` ada: `refero_search_screens` untuk Pola, `refero_search_styles` untuk Rasa (isinya halaman pemasaran, jadi hanya bahasa visual), `refero_search_flows` untuk alur. Cari sampai 10 produk terpenuhi, maks 10 pencarian.
 3. **Tanpa Refero**: `WebFetch` pada pusat bantuan/dokumentasi produk (artikelnya memuat tangkapan layar asli) dan halaman toko aplikasi, lalu ambil gambarnya SEKALI jalan:
-   `node "$HOME/.claude/skills/ui-designer-ref/referensi.js" docs/referensi/cari <url> <url> ...` (maks 6 URL). Skrip menyimpan gambar terbesar di halaman itu, yaitu layar aslinya.
+   `node "$HOME/.claude/skills/ui-designer-ref/referensi.js" docs/referensi/cari <url> <url> ...` (maks 6 URL sekali jalan, ulangi sampai 10 produk terpenuhi). Skrip menyimpan gambar terbesar di halaman itu, yaitu layar aslinya.
 4. Tidak ada yang terbuka: tulis "tidak ada referensi layar" dan andalkan Benda + pola yang sudah dikenal. Jangan mengarang isi situs yang tidak dibuka.
 Gambar hasil pencarian hanya bahan belajar: tidak masuk ke produk, tidak disalin tata letak, ikon, atau ilustrasinya.
 

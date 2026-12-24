@@ -22,7 +22,7 @@ Dasar: tiga arah attendance system tanpa referensi terasa generik (nama "Sistem 
 - **Susunan H1-H6** (25 Des): sebuah beranda pemantauan menonjolkan angka yang normal, mengulang objek yang sama di empat bagian, dan memakai bentuk ciri di dua belas baris, tetapi lolos D1-D12 karena urutannya "sudah begitu di lo-fi". Sekarang susunan diputuskan sebelum menggambar; lo-fi mengunci field dan aksi, bukan urutan dan bobot; masalah mendahului angka sehat; ciri milik maksimal di satu bagian per layar kerja; kritikus menguji susunan paling dulu.
 - **D5 dipertegas**: batas teks yang bisa dihitung per baris, angka, dan pemberitahuan, plus uji hapus oleh kritikus.
 - **Kamus layar** (25 Des): istilah dan susunan diambil dari 3-5 produk sejenis (minimal 2 berbahasa sama) dan ditulis di `docs/referensi/KAMUS.md` sebelum layar disusun. Sebelumnya referensi hanya dibaca saat memilih arah, jadi teks layar berikutnya dikarang dari kepala.
-- **Referensi jadi prinsip pertama** (25 Des): folder `referensi/` berisi 17 layar dari 11 produk nyata, daftar galeri, dan referensi tulisan. `ui-designer` dan `solo-ui` wajib melihat minimal 3 produk sebelum merancang; `ui-critic` memulai dengan uji sanding. Larangan memakai produk terbaik sebagai acuan utama dibatasi ke bahan arah, bukan patokan mutu.
+- **Referensi jadi prinsip pertama** (25 Des): folder `referensi/` berisi 17 layar dari 11 produk nyata, daftar galeri, dan referensi tulisan. `ui-designer` dan `solo-ui` wajib melihat minimal 10 produk sebelum merancang; `ui-critic` memulai dengan uji sanding. Larangan memakai produk terbaik sebagai acuan utama dibatasi ke bahan arah, bukan patokan mutu.
 - Belum diuji dengan agent di proyek nyata.
 
 ### Waterfall bertahap + gelombang paralel (pola GSD) + rem melar (24 Nov)
