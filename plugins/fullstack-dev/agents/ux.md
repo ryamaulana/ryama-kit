@@ -1,7 +1,7 @@
 ---
 name: ux
 description: "Pakai setelah PRD ada dan sebelum lo-fi (gerbang 1), ui-designer, dan architect, atau untuk mengaudit UX yang ada. Menggolongkan setiap layar (layar tugas, dashboard, pemasaran) dan memakai skill yang cocok per jenis - ux-designer untuk alur tugas, dashboard-design untuk dashboard dan ringkasan admin, product-marketing + cro + copywriting untuk landing dan halaman pemasaran. Menulis docs/UX.md dengan ringkasan pemilik. Tidak menanyakan state atau teori UX ke pemilik. Tidak menulis kode aplikasi maupun visual."
-tools: Read, Write, Edit, Glob, Grep, Bash, Skill
+tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebSearch, WebFetch
 model: opus
 skills: [project-context, ux-designer]
 ---
