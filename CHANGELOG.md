@@ -19,6 +19,7 @@ Dasar: tiga arah attendance system tanpa referensi terasa generik (nama "Sistem 
 - **Jakob's Law** jadi penyeimbang identitas: tabel "Yang sudah dikenal" di UX.md dan DESIGN.md, daftar yang wajib ikut kebiasaan vs boleh khas, uji "pakai tanpa diajari", dan putusan AKRAB/ASING dari `ui-critic` sebelum pemilik memilih.
 - **Hi-fi** boleh lepas dari kerangka lo-fi asal isi, field, dan aksi sama.
 - **Detailing** (24 Des): `matang.md` bagian 7-9 diganti dua belas aturan D1-D12 yang tidak memuat gaya (data kosong, penekanan, pengulangan, umpan balik, urungkan, isi ekstrem, kelurusan, konsep). Dijalankan sekali setelah arah dipilih. Aturan gaya bawaan (bayangan 1-2 px, radius, 85-90% netral) dihapus: gaya permukaan milik konsep. Dasar: heuristik Nielsen, Impeccable `polish`, Web Interface Guidelines (Vercel); ditulis ulang.
+- **Susunan H1-H6** (25 Des): sebuah beranda pemantauan menonjolkan angka yang normal, mengulang objek yang sama di empat bagian, dan memakai bentuk ciri di dua belas baris, tetapi lolos D1-D12 karena urutannya "sudah begitu di lo-fi". Sekarang susunan diputuskan sebelum menggambar; lo-fi mengunci field dan aksi, bukan urutan dan bobot; masalah mendahului angka sehat; ciri milik maksimal di satu bagian per layar kerja; kritikus menguji susunan paling dulu.
 - Belum diuji dengan agent di proyek nyata.
 
 ### Waterfall bertahap + gelombang paralel (pola GSD) + rem melar (24 Nov)

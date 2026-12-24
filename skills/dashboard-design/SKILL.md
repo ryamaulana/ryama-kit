@@ -36,7 +36,8 @@ The perception behind these words (encoding ladder, colour rules, scales, bullet
 2. **Pick a form for each number** from the encoding ladder (perception.md): position or length for quantity, a
    heatmap only for a grid, a bullet graph against a target, a sparkline for history. Done when every number has a
    form and a one-line reason.
-3. **Lay out the hierarchy**: header (title, range, filter) → KPI cards → the main view (the answer, and for
+3. **Lay out the hierarchy**. In ryama-kit, rules H1-H6 (`ui-designer-ref/matang.md`, section 7) win over the order below on
+   monitoring screens: open problems lead, healthy numbers stay compact. Analytics screens keep: header (title, range, filter) → KPI cards → the main view (the answer, and for
    monitoring the grid or list where problems show) → breakdowns → detail lists. Most important top-left; cards in a
    row hold similar amounts of content; on a monitoring screen the KPI cards and the problem view fit above the
    fold. Widths, grids, phones: [references/layout.md](references/layout.md). Done when the eye has one obvious path

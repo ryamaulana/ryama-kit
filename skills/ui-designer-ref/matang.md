@@ -37,7 +37,23 @@ Tiga tingkat yang terlihat beda: utama terisi (satu per layar), kedua bergaris b
 ## 6. Teks
 Bobot 600-700 untuk judul, nama, dan angka; 500 untuk menu dan label; 400 untuk isi. Teks sekunder lebih kecil DAN lebih redup. Tanggal, jam, dan kata pendek tidak boleh patah baris. Lebar kolom ditentukan isinya.
 
-## 7. Detailing
+## 7. Susunan, lalu detailing
+### Susunan (H1-H6): diputuskan sebelum menggambar layar apa pun
+Detailing tidak bisa menyelamatkan susunan yang salah. Satu H gagal = susun ulang dulu, jangan memoles.
+
+| # | Aturan | Gagal bila |
+|---|---|---|
+| H1 | Urutan mengikuti akibat bila terlambat diketahui: (1) harus ditindak sekarang, (2) keadaan sekarang, (3) rujukan. Tulis ketiganya di "Urutan baca" sebelum menggambar | urutannya menyalin PRD, UX, atau lo-fi |
+| H2 | Yang tidak normal paling menonjol, yang normal tenang. Bila semua normal, keadaan normal itu yang menjadi fokus | angka yang baik-baik saja paling besar sementara ada masalah di bawahnya |
+| H3 | Satu masalah tampil di satu tempat: objek, sebab, akibat, dan aksinya dalam satu baris. Ringkasan boleh menghitungnya, tidak mengulang rinciannya | objek yang sama muncul di dua daftar atau lebih |
+| H4 | Aksi memperbaiki sebabnya, bukan membuka gejalanya | angka rendah karena data belum masuk, tetapi tombolnya "Lihat laporan" |
+| H5 | Bobot visual (luas x kontras) mengikuti H1. Ciri milik hanya boleh menjadi bentuk terberat di tempat isi terpenting, dan maksimal di satu bagian per layar kerja | label nama lebih berat daripada masalahnya; semua daftar memakai bentuk ciri |
+| H6 | Rujukan (total bulanan, kemajuan yang sudah aman, pemberitahuan tanpa tenggat) diringkas satu baris, ditaruh paling akhir, atau dipindah ke layar melihatnya | panelnya setara dengan yang harus ditindak |
+
+**Lo-fi mengunci field, aksi, dan alur, bukan urutan dan bobot.** Mengurutkan ulang serta menyatukan informasi yang berulang boleh, asal tidak ada field atau aksi yang hilang; tulis di laporan sebagai "Susunan yang diubah dari lo-fi: dari | menjadi | aturan H". "Sudah begitu di lo-fi" bukan alasan melanggar H atau D.
+**Bukti:** kecilkan layar ke lebar 300 px dan buramkan. Tiga bentuk terberat harus sama dengan urutan (1) di H1. Tulis ketiganya.
+
+### Detailing (D1-D12)
 Dikerjakan sekali setelah pemilik memilih arah, di layar kerja utama, lalu hasilnya dibawa ke layar lain. Detailing memperdalam yang sudah ada: konsep, gaya, fitur, dan field tidak berubah. Menambah cahaya, bayangan, gradasi, tekstur, atau animasi supaya terlihat ramai BUKAN detailing.
 Angka jarak, huruf, kontras, target sentuh, dan state komponen sudah diatur dan diukur `ui-craft`; di sini hanya yang tidak bisa diukur skrip.
 
@@ -54,7 +70,7 @@ Angka jarak, huruf, kontras, target sentuh, dan state komponen sudah diatur dan 
 | D9 | Layar tetap utuh dengan isi terpendek, terpanjang, nol, satu, dan jumlah terbanyak yang wajar menurut PRD | hanya rapi dengan data contoh |
 | D10 | Setelah item selesai, posisi pengguna terjaga dan item berikutnya jelas | daftar melompat, fokus hilang |
 | D11 | Sejajar secara optik: ikon dengan teks, angka dengan angka, tombol dengan tombol di semua baris, termasuk baris yang jenisnya berbeda; judul dan tanggal tidak patah canggung | meleset saat diperbesar 200% |
-| D12 | Konsep arah terasa di minimal satu hal selain bentuk utamanya: kata, urutan, gerak, atau layar kosong, tanpa menambah yang harus dipelajari | konsep hanya hiasan di satu tempat |
+| D12 | Konsep arah terasa di minimal satu hal selain bentuk utamanya: kata, urutan, gerak, atau layar kosong, tanpa menambah yang harus dipelajari dan tanpa mengulang bentuk ciri di bagian lain (H5) | konsep hanya satu bentuk yang ditempel berulang |
 
 Angka, tanggal, dan jumlah di data contoh saling cocok (tab 5 = 5 baris; hari sesuai tanggalnya).
 
@@ -66,6 +82,6 @@ Angka, tanggal, dan jumlah di data contoh saling cocok (tab 5 = 5 baris; hari se
 ## 9. Uji matang (skor 0-10; di bawah 8 = POLOS, belum boleh diserahkan)
 Butir yang tidak berlaku dikeluarkan, lalu skor = lulus / butir berlaku x 10; sebut butir yang dikeluarkan dan alasannya.
 - **Papan (sebelum arah dipilih)**: logo sungguhan · menu, jenis, dan aksi dikenali tanpa membaca semuanya · berkas dan orang punya wujud, bukan kotak abu · status berupa label · tingkat tombol terlihat · bobot huruf berjenjang · kolom dan tepi lurus · data contoh saling cocok.
-- **Setelah detailing**: D1-D12. D1, D6, D7, atau D8 gagal = belum lulus berapa pun skornya.
+- **Setelah detailing**: H1-H6 dan D1-D12. Satu H, atau D1, D6, D7, atau D8 gagal = belum lulus berapa pun skornya.
 Halaman pemasaran, editorial, atau permainan: aturan 10% bidang warna, ikon di menu, dan tiga tingkat tombol tidak dipakai; penggantinya gambar atau produk asli, ritme antar bagian, dan satu ajakan yang jelas.
 `papan.js` memeriksa sebagian (ikon, placeholder, bobot, ukuran huruf, tepi meleset). Lolos skrip bukan bukti bagus.

@@ -2,6 +2,9 @@
 
 ## Page order
 
+Monitoring screens with open problems: the problem list leads and the KPI strip is compact (H1-H6 in
+`ui-designer-ref/matang.md`). The order below is for analytics screens, or when nothing is wrong.
+
 Header row (title left; "Updated …", Filter, date range right, in one pill group) → setup or sample banner when
 relevant → KPI cards (+ main chart in one card when tiles drive it) → the main view where problems show →
 breakdown panels → recent activity / tables. Most important top-left: readers scan top-down in an F, and the top
