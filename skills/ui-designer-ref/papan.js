@@ -71,6 +71,13 @@ async function buka(b, file) {
           await p.screenshot({ path: path.join(uji, `kerja-${w}.png`) });
         }
         await p.close();
+        // Versi HP ikut diekspor setiap kali, supaya folder ekspor tidak menyimpan gambar HP yang sudah lama.
+        if (n !== 'papan') {
+          const h = await buka(b, f); await h.setViewportSize({ width: 375, height: 812 }); await h.waitForTimeout(200);
+          const lebih = await h.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+          if (lebih > 1) console.log(`TEMUAN ${n}.html di 375: melebar ${lebih}px`);
+          await h.screenshot({ path: path.join(ke, n + '-375.png'), fullPage: true }); console.log('ekspor ' + path.join(ke, n + '-375.png')); await h.close();
+        }
       }
     } else {
       const ada = ['a', 'b', 'c'].map((x) => path.join(dari, 'arah-' + x, 'kerja.html')).filter((f) => fs.existsSync(f)), img = [];
