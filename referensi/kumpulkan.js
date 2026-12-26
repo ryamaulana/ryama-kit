@@ -3,6 +3,7 @@
 //   node kumpulkan.js            semua
 //   node kumpulkan.js <id> ...   hanya id tertentu
 // cara "web" = layar 1440x900. cara "toko" = 2 gambar layar pertama di halaman Google Play.
+// cara "juara" = situs pemenang penghargaan: layar pertama dan satu layar setelah digulir.
 // Situs yang meminta pemeriksaan "bukan robot" dicatat GAGAL dan dilewati, tidak diakali.
 'use strict';
 const fs = require('fs'), path = require('path'), { createRequire } = require('module');
@@ -12,19 +13,22 @@ const pasang = `Jalankan sekali:\n  cd "${path.join(asal, '..', 'skills', 'ui-cr
 if (!pw) { console.error('Playwright belum terpasang. ' + pasang); process.exit(1); }
 const pilih = process.argv.slice(2);
 const daftar = fs.readFileSync(process.env.DAFTAR || path.join(asal, 'daftar.tsv'), 'utf8').split(/\r?\n/).filter((l) => l && !l.startsWith('#')).map((l) => { const [id, produk, jenis, wilayah, cara, url] = l.split('\t'); return { id, produk, jenis, wilayah, cara, url }; }).filter((x) => !pilih.length || pilih.includes(x.id));
-const TOLAK = /^(reject( all| additional)?( cookies)?|decline( all)?|only necessary|necessary only|essential only|use essential cookies|only essential cookies|tolak( semua)?|refuse( all)?)$/i;
+const TOLAK = /^(reject( all| additional)?( cookies)?|decline( all)?|only necessary|necessary only|essential only|use essential cookies|only essential cookies|tolak( semua)?|deny( all)?|refuse( all)?)$/i;
 const ROBOT = /just a moment|verify(ing)? you are (a )?human|security verification|are you a robot|access denied|attention required|unusual traffic|pardon our interruption/i;
-const berkas = (x) => (x.cara === 'toko' ? [1, 2].map((n) => `${x.id}-${n}.jpg`) : [`${x.id}.jpg`]).map((f) => path.join(keluar, f));
+const berkas = (x) => (x.cara === 'toko' || x.cara === 'juara' ? [1, 2].map((n) => `${x.id}-${n}.jpg`) : [`${x.id}.jpg`]).map((f) => path.join(keluar, f));
 async function web(p, x) {
   await p.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
-  for (const b of await p.locator('button, [role=button], a').filter({ hasText: /reject|decline|necessary|essential|tolak|refuse/i }).all().catch(() => [])) {
+  for (const b of await p.locator('button, [role=button], a').filter({ hasText: /reject|decline|deny|necessary|essential|tolak|refuse/i }).all().catch(() => [])) {
     if (TOLAK.test(((await b.innerText({ timeout: 500 }).catch(() => '')) || '').trim())) { await b.click({ timeout: 1500 }).catch(() => {}); break; }
   }
   await p.waitForTimeout(1500);
   const isi = await p.evaluate(() => ({ teks: (document.body.innerText || '').trim().slice(0, 1500), gambar: document.querySelectorAll('canvas,img,svg').length }));
   if (ROBOT.test(await p.title()) || (isi.teks.length < 700 && ROBOT.test(isi.teks))) throw new Error('situs meminta pemeriksaan bukan robot');
   if (isi.teks.length < 40 && isi.gambar < 3) throw new Error('halaman kosong');
+  // cara "juara": situs penghargaan punya animasi pembuka, jadi tunggu lebih lama lalu ambil juga satu gambar setelah digulir.
+  if (x.cara === 'juara') await p.waitForTimeout(7000);
   await p.screenshot({ path: berkas(x)[0], type: 'jpeg', quality: 82 });
+  if (x.cara === 'juara') { await p.mouse.move(720, 450); for (let i = 0; i < 5; i++) { await p.mouse.wheel(0, 320); await p.waitForTimeout(250); } await p.waitForTimeout(1800); await p.screenshot({ path: berkas(x)[1], type: 'jpeg', quality: 82 }); }
 }
 async function toko(p, x) {
   await p.waitForSelector('img[src*="googleusercontent"]', { timeout: 10000 });

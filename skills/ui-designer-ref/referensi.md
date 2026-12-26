@@ -15,7 +15,7 @@ Lihat dulu minimal 10 produk (patokan mutu), baru pilih maksimal 4 di antaranya 
 | Peran | Isi | Menjawab |
 |---|---|---|
 | **Pola** (2) | layar produk sungguhan dengan TUGAS yang sama, boleh dari bidang lain | apa yang sudah dikenal pengguna (Jakob's Law) |
-| **Rasa** (1) | produk dari bidang LAIN dengan situasi pakai yang sama (terburu-buru, antre, di luar ruangan, dipakai bersama) | kepadatan, ritme, ketegasan |
+| **Rasa** (1) | pemenang Awwwards, CSS Design Awards, atau FWA (basis pemilik, `GALERI.md`); lihat minimal 5, pilih 1 yang karakternya cocok. Tiap arah memakai pemenang yang berbeda | huruf, warna, ritme, gambar, dan gerak di papan, momen, dan halaman depan |
 | **Benda** (1) | benda di dunia pengguna (formulir, papan, tiket, buku) | susunan dan ciri milik |
 Pilih SATU yang dominan; sifat tajamnya dipertahankan. Yang lain hanya menyumbang satu detail. Merata-ratakan semuanya = generik lagi.
 
@@ -32,9 +32,9 @@ Pilih SATU yang dominan; sifat tajamnya dipertahankan. Yang lain hanya menyumban
 Gambar hasil pencarian hanya bahan belajar: tidak masuk ke produk, tidak disalin tata letak, ikon, atau ilustrasinya.
 
 ## 4. Saring (buang yang gagal satu saja)
-- Yang terlihat layar kerja sungguhan, bukan hero, mockup miring, atau karya konsep.
+- Untuk Pola: yang terlihat layar kerja sungguhan, bukan hero, mockup miring, atau karya konsep.
 - Bisa disebut satu keputusan spesifik beserta ukurannya. "Rapi" atau "banyak ruang" = buang.
-- Pengguna, alat, atau situasinya mirip produk ini.
+- Untuk Pola: pengguna, alat, atau situasinya mirip produk ini.
 - Untuk bahan arah: maksimal SATU dari merek yang selalu dipakai AI (Linear, Stripe, Notion, Vercel, Duolingo, Airbnb), dan bukan yang dominan. Untuk patokan mutu tidak ada batas; justru merekalah ukurannya.
 
 ## 5. Kunci referensi (wajib di DESIGN.md bagian Referensi)

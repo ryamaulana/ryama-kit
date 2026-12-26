@@ -18,7 +18,7 @@
 
 ## Cara memakai
 1. Tentukan jenis layar yang dikerjakan (daftar tugas, dashboard, form, tabel, statistik, jadwal, katalog, halaman depan).
-2. Buka `masuk/` dulu, karena pilihan pemilik selalu menang. Lalu lihat minimal **10 produk berbeda**, dihitung per produk, bukan per gambar: minimal 5 dengan jenis layar yang sama, minimal 3 dari luar bidang proyek ini. Di `PRODUK.md` kurang dari 10: cari sisanya lewat `GALERI.md` dan tambahkan ke `PRODUK.md`. Cukup sekali per jenis layar per proyek.
+2. Buka `masuk/` dulu, karena pilihan pemilik selalu menang. Lalu lihat minimal **10 produk berbeda**, dihitung per produk, bukan per gambar: minimal 5 dengan jenis layar yang sama, minimal 3 dari luar bidang proyek ini. Halaman depan, papan merek, dan momen: minimal 5 di antaranya pemenang penghargaan dari "Basis rasa" di `GALERI.md` (gambar: `gambar/lembar/juara-*.jpg`). Di `PRODUK.md` kurang dari 10: cari sisanya lewat `GALERI.md` dan tambahkan ke `PRODUK.md`. Cukup sekali per jenis layar per proyek.
 3. Lihat gambarnya, jangan hanya membaca catatannya. Tulis keputusan yang bisa ditunjuk beserta ukurannya.
 4. Ambil **cara berpikirnya**: susunan, kepadatan, hierarki, cara menulis. Jangan menyalin logo, ilustrasi, warna merek, atau tata letak persis.
 5. Sebelum hasil ditunjukkan ke pemilik, sandingkan dengan referensinya. Bila jelas di bawahnya, sebut tiga selisih terbesar dan perbaiki dulu.

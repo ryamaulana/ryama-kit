@@ -1,5 +1,16 @@
 # Tempat mencari referensi
 
+## Basis rasa (pilihan pemilik, 26 Des 2026)
+Selalu dibuka lebih dulu untuk **halaman depan, papan merek, dan layar momen**. Ambil hanya yang MENANG, bukan nominasi.
+| Tempat | Cara menyaring | Status |
+|---|---|---|
+| https://www.awwwards.com/websites/ | `/websites/ui-design/`, `/e-commerce/`, `/single-page/`, `/typography/`; cari lencana Site of the Day. Nilainya desain 40%, kemudahan pakai 30%, kreativitas 20%, isi 10% | [dilihat daftarnya] |
+| https://www.cssdesignawards.com/wotd-award-winners | Pemenang harian. `/website-gallery` berisi nominasi juga; bisa disaring `?feature=minimal`, `?industry=app`, `?color=Green` | [dilihat daftarnya] |
+| https://thefwa.com | Pemenang harian; condong ke 3D, permainan, dan percobaan | [dilihat daftarnya] |
+
+**Yang diambil:** keberanian ukuran huruf, pasangan warna, ritme bagian, gambar utama, gerak yang punya arti, dan kerapian detail.
+**Yang tidak diambil:** navigasi aneh, kursor khusus, gulir yang dibajak, animasi pembuka, teks yang sulit dibaca. Isinya hampir semua situs promosi dan portofolio, jadi **tata letak layar kerja tetap dari produk sungguhan** (bagian berikut); untuk layar kerja ketiganya hanya patokan mutu huruf, warna, dan jarak.
+
 Tanda: **[dilihat]** dibuka langsung; **[ditemukan]** muncul di hasil pencarian 25 Des 2026 tetapi belum dibuka; **[belum]** dari pengetahuan umum, periksa dulu.
 
 ## Layar aplikasi sungguhan
@@ -22,7 +33,7 @@ Tanda: **[dilihat]** dibuka langsung; **[ditemukan]** muncul di hasil pencarian 
 | https://play.grafana.org | Pemantauan teknis. Lihat dashboard contohnya, bukan halaman depannya | [dilihat] |
 
 ## Halaman depan
-https://land-book.com [ditemukan] · https://godly.website [ditemukan] · https://www.awwwards.com [ditemukan] · https://www.lapa.ninja [ditemukan] · https://onepagelove.com [ditemukan] · https://www.darkmodedesign.com [ditemukan]
+https://land-book.com [ditemukan] · https://godly.website [ditemukan] · https://www.lapa.ninja [ditemukan] · https://onepagelove.com [ditemukan] · https://www.darkmodedesign.com [ditemukan]
 
 ## Komponen dan sistem desain
 | Tempat | Cocok untuk | Status |
