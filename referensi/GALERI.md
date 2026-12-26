@@ -14,6 +14,21 @@ Selalu dibuka lebih dulu untuk **halaman depan, papan merek, dan layar momen**. 
 
 Tanda: **[dilihat]** dibuka langsung; **[ditemukan]** muncul di hasil pencarian 25 Des 2026 tetapi belum dibuka; **[belum]** dari pengetahuan umum, periksa dulu.
 
+## Gambar bebas pakai (boleh masuk ke produk, juga yang dijual)
+Pilihan pemilik (26 Des 2026): lebih baik gambar yang sudah jadi daripada digambar AI.
+| Tempat | Isi | Lisensi |
+|---|---|---|
+| https://unsplash.com | Foto. Tambahkan `?license=free`; yang bertanda Unsplash+ berbayar | Unsplash License: komersial boleh, kredit tidak wajib |
+| https://www.pexels.com | Foto dan video | Pexels License: komersial boleh, tidak untuk logo |
+| https://3dicons.co | Ikon 3D | CC0 |
+| https://polyhaven.com | Model 3D, tekstur, pencahayaan | CC0 |
+
+- Cari suasana dan tempat penggunanya, bukan benda klise. Pilih yang punya cahaya jelas dan ruang kosong untuk teks.
+- Data di dalam foto tidak boleh membantah data di layar: foto jam menunjuk 10.10 di sebelah tulisan 06.52 = salah.
+- Tanpa wajah yang dikenali, terutama anak, dan tanpa merek lain. Lisensi foto tidak mencakup izin orangnya.
+- Unduh berkas aslinya, simpan di proyek, jangan menautkan langsung. Catat di `docs/desain/GAMBAR.md`: berkas | tautan | pembuat | lisensi | tanggal.
+- Semua gambar satu produk diolah serupa (cahaya, warna, potongan). Maksimal satu foto per layar momen; tidak dipakai di layar kerja.
+
 ## Layar aplikasi sungguhan
 | Tempat | Cocok untuk | Status |
 |---|---|---|
