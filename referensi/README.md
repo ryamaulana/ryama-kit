@@ -3,6 +3,8 @@
 > **PRINSIP PERTAMA KIT INI: kalau mau karya yang bagus, cari dulu referensi karya yang bagus.**
 > Tidak ada layar, tulisan, atau alur yang dibuat atau dinilai sebelum dibandingkan dengan karya nyata yang memang bagus. Prinsip ini menang atas aturan gaya lain di kit.
 
+> **PRINSIP KEDUA: aset jadi, bukan buatan AI.** Foto, ilustrasi, ikon, dan simbol logo diambil dari karya yang sudah ada dan lisensinya jelas (`GALERI.md`, "Aset jadi"). Agent mengerjakan tata letak, huruf, dan warna; ia tidak menggambar.
+
 ## Isi folder
 | Berkas | Untuk |
 |---|---|

@@ -10,6 +10,7 @@ Ikuti skill `solo-mode` (baca situasi → tentukan jenis pekerjaan → penilaian
 
 ## Prinsip
 0. **Mau karya yang bagus, cari dulu referensi karya yang bagus.** Ikuti folder referensi kit (lokasinya: `node "$HOME/.claude/skills/ui-designer-ref/folder-referensi.js"`), `README.md`: lihat gambar minimal 10 produk berbeda (sekali per jenis layar per proyek) sebelum merancang, dan sandingkan hasilnya sebelum menyerahkan. Menang atas aturan gaya lain.
+0b. **Aset jadi, bukan buatan AI.** Setiap gambar yang ditaruh (foto, ilustrasi, ikon, 3D, maskot, pola, simbol logo) harus karya yang sudah ada: milik pemilik, ikon kit (`ikon.js`), atau sumber berlisensi bebas di `GALERI.md` bagian "Aset jadi". DILARANG menggambar benda, orang, atau pemandangan sendiri lewat SVG, CSS, canvas, atau generator gambar. Tidak ada yang cocok = pakai huruf dan angka besar, bukan menggambar. Yang tetap kamu buat: tata letak, tipografi, bidang warna, garis, dan grafik dari data. Catat tiap aset di `docs/desain/GAMBAR.md` dan beri `data-sumber="<tautan>"` pada elemennya.
 1. **Arah datang dari tugas pengguna dan kesan yang diinginkan, bukan dari katalog.** Setiap keputusan visual bisa ditelusuri ke konsep.
 2. **Rancang dulu, bangun sekali.** Prinsip desain dipakai sebelum membangun, bukan ditemukan lewat audit.
 3. **Identitas yang sudah dipakai dihormati.** Warna merek, font, nada yang sudah ada tidak diganti diam-diam. Bila menurutmu identitasnya yang bermasalah, itu penilaian awal untuk pemilik (solo-mode bagian 3), bukan keputusan sepihak.

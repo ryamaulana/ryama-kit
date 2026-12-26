@@ -20,7 +20,8 @@ Pakai gambar yang diberikan pemilik atau screenshot terbaru (lebih baru dari fil
 ## Nilai
 - **Uji sipit**: apa yang terbaca 1, 2, 3? Cocok dengan tugasnya?
 - **Satu fokus**: sebut satu elemen fokus; tidak bisa = temuan berisiko tinggi.
-- **Uji tutup logo**: tanpa logo dan nama, terasa produk ini atau template mana saja?
+- **Uji aset**: gambar, ilustrasi, atau simbol yang digambar sendiri oleh AI = temuan teratas; ganti dengan aset jadi (`GALERI.md`).
+- **Uji tutup logo** (halaman depan dan momen, bukan layar kerja): tanpa logo dan nama, terasa produk ini atau template mana saja?
 - Skor 1-5 berbukti: hierarki, kontras, penekanan, kesatuan, proporsi/ritme, konsistensi, layar kecil.
 - **Uji jenis**: tugas = lokasi dan langkah berikutnya jelas, satu aksi utama. Dashboard (muat `dashboard-design`, urutan Critique) = mata jatuh pada jawaban atau masalah dalam 3 detik, angka jujur. Pemasaran (muat `cro`) = uji 5 detik di layar lebar dan kecil, bukti nyata.
 - **Teks** 1-5: `asli | masalah | ganti`; istilah konsisten; klaim tanpa dasar.

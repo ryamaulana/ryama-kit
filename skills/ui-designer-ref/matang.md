@@ -11,7 +11,7 @@ Sebelum menggambar, untuk tiap data di lo-fi tanya: bentuk apa yang membuatnya d
 | Orang | foto atau avatar inisial berwarna + nama tebal + peran kecil | nama saja |
 | Jenis/kategori | ikon kecil + label | teks abu |
 | Status | label berwarna lembut; perubahan ditulis dari -> menjadi | kalimat |
-| Berkas/foto | gambar mini yang mirip isinya (kop, baris, tanda tangan) + tanda perbesar | kotak "Foto surat" |
+| Berkas/foto | foto contoh berlisensi bebas atau ikon jenis berkas + tanda perbesar; surat tiruan hanya berupa teks biasa, tanpa cap, wajah, atau tanda tangan gambar sendiri | kotak "Foto surat" |
 | Waktu | dikelompokkan per hari, relatif bila membantu | tanggal diulang tiap baris |
 | Jumlah | lencana di menu dan tab | angka dalam kurung |
 | Kemajuan/jadwal | bilah, kalender, garis waktu | kalimat |

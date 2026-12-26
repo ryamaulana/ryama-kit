@@ -14,20 +14,27 @@ Selalu dibuka lebih dulu untuk **halaman depan, papan merek, dan layar momen**. 
 
 Tanda: **[dilihat]** dibuka langsung; **[ditemukan]** muncul di hasil pencarian 25 Des 2026 tetapi belum dibuka; **[belum]** dari pengetahuan umum, periksa dulu.
 
-## Gambar bebas pakai (boleh masuk ke produk, juga yang dijual)
-Pilihan pemilik (26 Des 2026): lebih baik gambar yang sudah jadi daripada digambar AI.
+## Aset jadi (boleh masuk ke produk, juga yang dijual)
+**Aturan pemilik (26 Des 2026): apa pun yang ditaruh di layar, foto, ilustrasi, atau ikon, harus karya yang sudah ada, bukan buatan AI.**
 | Tempat | Isi | Lisensi |
 |---|---|---|
 | https://unsplash.com | Foto. Tambahkan `?license=free`; yang bertanda Unsplash+ berbayar | Unsplash License: komersial boleh, kredit tidak wajib |
 | https://www.pexels.com | Foto dan video | Pexels License: komersial boleh, tidak untuk logo |
+| `ikon.js` di kit (Phosphor) | 1.512 ikon, 4 bobot, termasuk belasan jam | MIT |
+| https://tabler.io/icons | Ikon garis dan isi | MIT |
+| https://www.openpeeps.com | Ilustrasi orang, bisa dirakit | CC0 |
+| https://www.opendoodles.com | Ilustrasi suasana, gambar tangan | CC0 |
+| https://undraw.co | Ilustrasi umum. Sudah terlalu sering dipakai, jadi pilihan terakhir | Bebas komersial |
 | https://3dicons.co | Ikon 3D | CC0 |
 | https://polyhaven.com | Model 3D, tekstur, pencahayaan | CC0 |
 
-- Cari suasana dan tempat penggunanya, bukan benda klise. Pilih yang punya cahaya jelas dan ruang kosong untuk teks.
+- Satu produk memakai satu keluarga ilustrasi dan satu keluarga ikon; jangan dicampur. Yang bergambar hanya bila cocok dengan karakternya (gambar tangan untuk yang santai, foto untuk yang serius).
+- Situs bebas unggah kadang memuat gambar AI. Periksa: jari, tulisan, dan benda yang meleleh atau tidak masuk akal = buang.
+- Foto: cari suasana dan tempat penggunanya, bukan benda klise. Pilih yang punya cahaya jelas dan ruang kosong untuk teks.
 - Data di dalam foto tidak boleh membantah data di layar: foto jam menunjuk 10.10 di sebelah tulisan 06.52 = salah.
 - Tanpa wajah yang dikenali, terutama anak, dan tanpa merek lain. Lisensi foto tidak mencakup izin orangnya.
 - Unduh berkas aslinya, simpan di proyek, jangan menautkan langsung. Catat di `docs/desain/GAMBAR.md`: berkas | tautan | pembuat | lisensi | tanggal.
-- Semua gambar satu produk diolah serupa (cahaya, warna, potongan). Maksimal satu foto per layar momen; tidak dipakai di layar kerja.
+- Semua gambar satu produk diolah serupa (cahaya, warna, potongan). Kalau diwarnai ulang, ubah warnanya saja, bukan bentuknya. Maksimal satu foto per layar momen; tidak dipakai di layar kerja.
 
 ## Layar aplikasi sungguhan
 | Tempat | Cocok untuk | Status |

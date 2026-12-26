@@ -21,6 +21,9 @@ function matang(jenis) {
   if (uk.length > 7) m.push(`${uk.length} ukuran huruf (${uk.join(', ')}), maksimal 7`);
   const isi = document.body.innerText, ph = isi.match(/\[(LOGO|IKON|ICON|FOTO|GAMBAR|isi:|NEED)[^\]]*\]/i);
   if (ph) m.push(`masih ada placeholder "${ph[0]}"`);
+  // Aset jadi, bukan buatan AI: gambar besar tanpa sumber dianggap digambar sendiri.
+  const liar = L.filter((e) => /^(svg|canvas|img)$/i.test(e.tagName) && Math.max(e.getBoundingClientRect().width, e.getBoundingClientRect().height) > 96 && !e.closest('[data-sumber],[data-merek],[data-grafik]')).length;
+  if (liar) m.push(`${liar} gambar besar tanpa data-sumber; pakai aset jadi (GALERI.md), jangan digambar sendiri. Grafik data: beri data-grafik`);
   if (jenis === 'kerja') {
     const nav = [...document.querySelectorAll('nav a, nav button')]; if (nav.length && nav.some((e) => !e.querySelector('svg,img'))) m.push('menu navigasi tanpa ikon');
     const kartu = L.filter((e) => { const c = getComputedStyle(e), r = e.getBoundingClientRect(); return r.width > 200 && r.height > 48 && parseFloat(c.borderTopLeftRadius) >= 6 && (parseFloat(c.borderTopWidth) > 0 || c.boxShadow !== 'none'); });
