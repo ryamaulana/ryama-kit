@@ -7,6 +7,11 @@ Status: Draft | Approved (tanggal)
 Token mesin: `docs/design-tokens.css` (semua halaman hanya memakai `var(--...)` dari file ini)
 Desain disetujui: lo-fi `docs/desain/lofi.figcraft` (gerbang 1, `docs/desain/LOFI.md`), hi-fi `docs/desain/hifi.figcraft` (gerbang 2, ekspor `docs/desain/ekspor/hifi/`). Variables FigCraft = nilai token di atas.
 
+## Keputusan pemilik
+<!-- Menang atas isi lain di berkas ini. Diisi orkestrator, kata-kata pemilik apa adanya. -->
+| Tanggal | Keputusan | Status |
+|---|---|---|
+
 ## Kesan (3 kata dari pemilik)
 <!-- contoh: tenang, tegas, jujur. Tandai "(asumsi)" bila diturunkan agent dan belum dikonfirmasi. -->
 

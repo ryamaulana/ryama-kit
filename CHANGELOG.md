@@ -27,6 +27,7 @@ Dasar: tiga arah attendance system tanpa referensi terasa generik (nama "Sistem 
 - **Prinsip bersumber** (25 Des, `referensi/PRINSIP.md`): `design-principles` ditulis ulang dari riset dan pedoman resmi; dihapus: 7±2, 60/30/10, Rams, irama kartu, fokus wajib 1,75x di semua layar; ditambah: form, tabel vs kartu, konfirmasi vs urungkan, WCAG 2.2; uji tutup logo dan putusan GENERIC tidak lagi berlaku untuk layar kerja.
 - **Basis rasa** (26 Des, pilihan pemilik): Awwwards, CSS Design Awards, dan FWA untuk halaman depan, papan merek, dan momen; tata letak layar kerja tetap dari produk sungguhan. 22 halaman ditambahkan ke `daftar.tsv` (cara `juara`).
 - **Aset jadi, bukan buatan AI** (26 Des, aturan pemilik): foto, ilustrasi, ikon, dan simbol logo harus karya yang sudah ada dan berlisensi jelas; `papan.js` menandai gambar besar tanpa `data-sumber`, `ui-critic` menambah uji aset.
+- **Prompt pendek harus cukup** (26 Des): `ui-direction` membaca keadaan dan "Keputusan pemilik" di DESIGN.md, melanjutkan sendiri, dan mencatat ucapan pemilik; sebelumnya pemilik harus menulis ulang semuanya di tiap sesi.
 - Belum diuji dengan agent di proyek nyata.
 
 ### Waterfall bertahap + gelombang paralel (pola GSD) + rem melar (24 Nov)
