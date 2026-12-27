@@ -76,6 +76,7 @@ async function buka(b, file) {
           const h = await buka(b, f); await h.setViewportSize({ width: 375, height: 812 }); await h.waitForTimeout(200);
           const lebih = await h.evaluate(() => document.documentElement.scrollWidth - innerWidth);
           if (lebih > 1) console.log(`TEMUAN ${n}.html di 375: melebar ${lebih}px`);
+          const tinggi = await h.evaluate(() => document.documentElement.scrollHeight); if (tinggi > 812) { await h.setViewportSize({ width: 375, height: tinggi }); await h.waitForTimeout(200); } // menu bawah menempel di akhir, bukan di tengah gambar
           await h.screenshot({ path: path.join(ke, n + '-375.png'), fullPage: true }); console.log('ekspor ' + path.join(ke, n + '-375.png')); await h.close();
         }
       }
