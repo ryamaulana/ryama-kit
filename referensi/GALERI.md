@@ -12,6 +12,12 @@ Selalu dibuka lebih dulu untuk **halaman depan, papan merek, dan layar momen**. 
 **Pola dari 19 situs yang terkumpul:** gambar utamanya foto, render 3D, atau huruf yang sangat besar. Hanya satu (Loopsii) memakai bidang geometris datar, itu pun sebagai pola, bukan gambar benda.
 **Yang tidak diambil:** navigasi aneh, kursor khusus, gulir yang dibajak, animasi pembuka, teks yang sulit dibaca. Isinya hampir semua situs promosi dan portofolio, jadi **tata letak layar kerja tetap dari produk sungguhan** (bagian berikut); untuk layar kerja ketiganya hanya patokan mutu huruf, warna, dan jarak.
 
+## Pilihan pemilik
+Berkasnya di `masuk/`. Diambil **caranya**, bukan warna, huruf, atau susunannya; proyek lain tetap punya wujud sendiri.
+| Situs | Yang membuatnya disukai | Yang tidak ditiru |
+|---|---|---|
+| masukbumn.com (28 Des 2026, `pemilik-masukbumn-*.jpg`) | orang utuh dengan ekspresi yang cocok dengan ceritanya; langkah produk mengelilingi orangnya, jadi gambar ikut menjelaskan; satu garis menyambung antar bagian; objek keluar dari bingkai dan saling menumpuk; latar terang dengan beberapa aksen; perbandingan sebelum dan sesudah digambar, bukan didaftar | titik dan bentuk kecil tanpa arti, gradasi tombol, teks kecil, terlalu banyak warna untuk layar kerja |
+
 Tanda: **[dilihat]** dibuka langsung; **[ditemukan]** muncul di hasil pencarian 25 Des 2026 tetapi belum dibuka; **[belum]** dari pengetahuan umum, periksa dulu.
 
 ## Aset jadi (boleh masuk ke produk, juga yang dijual)
@@ -32,7 +38,7 @@ Tanda: **[dilihat]** dibuka langsung; **[ditemukan]** muncul di hasil pencarian 
 - Situs bebas unggah kadang memuat gambar AI. Periksa: jari, tulisan, dan benda yang meleleh atau tidak masuk akal = buang.
 - Foto: cari suasana dan tempat penggunanya, bukan benda klise. Pilih yang punya cahaya jelas dan ruang kosong untuk teks.
 - Data di dalam foto tidak boleh membantah data di layar: foto jam menunjuk 10.10 di sebelah tulisan 06.52 = salah.
-- Tanpa wajah yang dikenali, terutama anak, dan tanpa merek lain. Lisensi foto tidak mencakup izin orangnya.
+- Orang dewasa berwajah jelas BOLEH dari pustaka berlisensi (Unsplash, Pexels), dan sering lebih hangat daripada potongan badan atau benda. Jangan membuatnya seolah pelanggan, pemberi testimoni, atau pendukung produk, dan jangan menaruhnya di konteks yang merugikan. Wajah anak dan merek lain tidak dipakai. Catat di `GAMBAR.md` sebagai contoh yang diganti sebelum tayang bila pemilik punya foto sendiri.
 - Unduh berkas aslinya, simpan di proyek, jangan menautkan langsung. Catat di `docs/desain/GAMBAR.md`: berkas | tautan | pembuat | lisensi | tanggal.
 - Semua gambar satu produk diolah serupa (cahaya, warna, potongan). Kalau diwarnai ulang, ubah warnanya saja, bukan bentuknya. Maksimal satu foto per layar momen; tidak dipakai di layar kerja.
 
