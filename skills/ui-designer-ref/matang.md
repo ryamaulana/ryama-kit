@@ -51,7 +51,7 @@ Detailing tidak bisa menyelamatkan susunan yang salah. Satu H gagal = susun ulan
 | H6 | Rujukan (total bulanan, kemajuan yang sudah aman, pemberitahuan tanpa tenggat) diringkas satu baris, ditaruh paling akhir, atau dipindah ke layar melihatnya | panelnya setara dengan yang harus ditindak |
 
 **Dasar:** sebelum H1, baca tabel Susunan di `docs/referensi/KAMUS.md`; belum ada = buat dulu (`referensi.md` bagian 0). Menyimpang dari urutan yang lazim boleh, dengan alasan tertulis.
-**Lo-fi mengunci field, aksi, dan alur, bukan urutan dan bobot.** Mengurutkan ulang serta menyatukan informasi yang berulang boleh, asal tidak ada field atau aksi yang hilang; tulis di laporan sebagai "Susunan yang diubah dari lo-fi: dari | menjadi | aturan H". "Sudah begitu di lo-fi" bukan alasan melanggar H atau D.
+**Lo-fi mengunci aksi, isian form, dan alur, bukan urutan, bobot, atau letak informasi.** Urutan informasi di UX.md juga bukan kunci. Menggabung, menyembunyikan saat normal, atau memindah informasi yang hanya dibaca langsung dikerjakan (syaratnya di `figcraft-desain`), bukan dijadikan usulan; tulis di laporan sebagai "Susunan yang diubah dari lo-fi: dari | menjadi | aturan H". "Sudah begitu di lo-fi" bukan alasan melanggar H atau D.
 **Bukti:** kecilkan layar ke lebar 300 px dan buramkan. Tiga bentuk terberat harus sama dengan urutan (1) di H1. Tulis ketiganya.
 
 ### Detailing (D1-D12)
