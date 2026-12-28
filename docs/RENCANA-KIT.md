@@ -11,7 +11,8 @@ Patokan mengubah kit: sekali terjadi = benahi proyeknya; terjadi lagi = benahi k
   - UX.md menulis informasi apa yang dibutuhkan dan akibatnya bila terlambat diketahui, bukan urutan panel.
 - **Berhasil bila:** proyek kedua sampai ke hi-fi tanpa revisi alur, dengan jauh lebih sedikit gambar dan kata.
 
-## 2. Agent boleh keberatan (ide pemilik)
+## 2. Agent boleh keberatan (ide pemilik) · TERPASANG 28 Des 2026, belum teruji
+Aturan yang berlaku: `skills/project-context/SKILL.md` bagian 6; diteruskan oleh `run.md`, `lofi.md`, `ui-direction.md`.
 - **Masalah:** agent hanya menurut. Di absensi, kritikus dan desainer sudah menemukan 5 perbaikan beranda, tetapi menyimpannya sebagai usulan, dan tidak ada yang meneruskannya.
 - **Aturan:**
   1. Agent yang melihat perintah atau dokumen merugikan hasil WAJIB menulis bagian "Keberatan" di laporannya: `yang dipersoalkan | akibatnya bagi pengguna | usulan | bukti`. Diam-diam menurut dan diam-diam melanggar sama-sama salah.

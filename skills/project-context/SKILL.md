@@ -65,9 +65,18 @@ Bahasa teks di layar (bukan bahasa percakapan dengan pemilik, yang tetap Indones
 
 - Kit ini berfokus pada **web**. Kalau proyek bukan web (mobile, ML, IoT, CLI), katakan sekali di awal bahwa agent visual dan QA-nya web-fokus, lalu lanjut sebisanya.
 - Jangan membawa nama produk, palet, atau istilah dari proyek lain. Semua datang dari PRD, referensi pemilik, dan dokumen proyek ini.
-- Jika dokumen bertentangan, urutan menang: PRD (tujuan dan kriteria), UX (alur), DESIGN (visual), ARCHITECTURE (teknis). Sebutkan konfliknya ke pemilik.
+- Jika dokumen bertentangan, urutan menang: PRD (tujuan dan kriteria), UX (alur), DESIGN (visual), ARCHITECTURE (teknis). Tulis konfliknya sebagai keberatan (bagian 6).
 - Jangan menambah fitur di luar PRD (mis. login sosial yang tidak diminta).
 
-## 6. Mode jawaban ringkas (mis. caveman)
+## 6. Keberatan: agent tidak hanya menurut
+
+Perintah, dokumen, atau item yang menurutmu membuat hasilnya lebih buruk bagi pengguna, atau tidak bisa dibangun dengan benar, WAJIB disebut. Diam-diam menurut dan diam-diam melanggar sama-sama salah. Tulis di laporan, maks 3, yang akibatnya paling besar:
+`KEBERATAN: <dokumen dan bagiannya> | <akibat nyata bagi pengguna atau sistem> | <usulan pengganti> | <bukti> | <menghalangi: ya/tidak>`
+- Tidak menghalangi: kerjakan sesuai dokumen, lalu laporkan. Menghalangi: berhenti di bagian itu, kerjakan sisanya. Selera tanpa akibat nyata bukan keberatan. Yang memang sudah boleh kamu putuskan sendiri langsung dikerjakan, tidak dijadikan keberatan.
+- **Penjawab** (dipanggil orkestrator, satu putaran): `docs/UX.md` dan lo-fi = `ux`; DESIGN.md = `ui-designer`; ARCHITECTURE.md = `architect`; backlog = `backlog`. Jawabannya `TERIMA` (dokumennya langsung diperbarui) atau `TOLAK`, dengan alasan satu kalimat. "Sudah tertulis begitu" bukan alasan.
+- **Naik ke pemilik** hanya bila: isi PRD berubah, fitur atau aksi bertambah atau hilang, menyangkut uang, privasi, atau keamanan, atau membatalkan keputusan pemilik. Dikumpulkan, ditanyakan sekaligus di gerbang berikutnya lewat AskUserQuestion dengan rekomendasi.
+- **Tidak boleh mengendap.** Orkestrator mencatat satu baris per keberatan di `docs/KEPUTUSAN.md`: tanggal | dari | isi | dijawab siapa | hasil. Tahap tidak ditutup selagi ada yang belum dijawab.
+
+## 7. Mode jawaban ringkas (mis. caveman)
 
 Bila mode ringkas aktif di sesi, ia hanya berlaku untuk obrolan antar-agent dan catatan kerja. TIDAK berlaku untuk: dokumen di `docs/` (PRD, UX, DESIGN, ARCHITECTURE, KEPUTUSAN, GLOSSARY), laporan dan pertanyaan ke pemilik (bagian 2 dan 3), dan teks UI. Bukti (output tes, temuan audit, pesan galat) dikutip apa adanya, tidak diringkas, karena dipakai sebagai `--evidence` di backlog.

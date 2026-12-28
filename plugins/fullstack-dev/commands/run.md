@@ -38,6 +38,7 @@ Satu gelombang = **dua panggilan skrip** (`gelombang buka` dan `gelombang tutup`
    - Batas pemakaian/rate limit (pesan limit, 429, "usage limit") bukan kegagalan item: jangan tutup sebagai gagal; tulis SERAH-TERIMA dan berhenti (mode `--crew`: crew-control menjadwalkan lanjut setelah reset).
    - `MACET:`/`GAGAL:` -> `gagal` dengan isi blok sebagai `alasan`; saat item diulang, isi blok ikut di paket sebagai "sudah dicoba, jangan diulang" (item selidiki/flaky: catatan pakai `diagnosing-bugs`).
    - `PERLU-KEPUTUSAN:` (tabel baru, ganti library, ubah auth/kontrak API) -> `gagal`; keputusan teknis ke `architect`, lalu agent `backlog` menyesuaikan item; keputusan bisnis ke pemilik.
+   - `KEBERATAN:` (aturan: `project-context` bagian 6) -> bila menghalangi `gagal`, bila tidak tetap `selesai`. Setelah tutup, SATU panggilan ke tiap agent penjawab dengan semua keberatan untuk dokumennya; `TERIMA` yang mengubah pekerjaan = agent `backlog` menyesuaikan item sebelum gelombang berikutnya. Yang harus ke pemilik ditanyakan bersama titik tanya berikutnya; di `--crew` jadi checkpoint.
    - `PERLU-GERBANG 1|2` -> `gagal`, jangan ditambal agent lain; sebut `/fullstack-dev:lofi <id layar>` atau `/fullstack-dev:ui-direction`.
    - Temuan tinggi atau keamanan sedang ke atas: setelah tutup, serahkan ke agent `backlog` (fase Perbaikan, aturan 10-11 skill backlog). Jangan menambah item sendiri.
    - Dua kali gagal pada item yang sama (status `failed`) = menunggu pemilik; gelombang lain yang tidak bergantung padanya tetap jalan.
