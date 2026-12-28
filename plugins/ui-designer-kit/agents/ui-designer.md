@@ -93,7 +93,7 @@ Kalau titik fokus, urutan baca, atau bukti visual tiap bagian tidak bisa ditulis
 
 ### 3. Token dan teks
 - Tulis token ke file token folder kerja (custom properties: warna per peran, skala huruf, skala spasi, 2-3 radius, maks 3 bayangan, font) dan ringkasannya di DESIGN.md. Semua halaman hanya memakai `var(--...)` dari file ini.
-- Teks UI: tentukan bahasa (aturan `project-context`), panggil `ux-writing-id` atau `ux-writing-en` lewat Skill, tulis teks final dari fakta PRD/brief (tanpa lorem ipsum, tanpa fakta karangan, tanpa slogan/rima di layar fungsional). Isi "Istilah & nada" di DESIGN.md (maks 10 baris).
+- Teks UI: tentukan bahasa (aturan `project-context`), panggil `ux-writing-id` atau `ux-writing-en` lewat Skill, tulis teks final dari fakta PRD/brief (tanpa lorem ipsum, tanpa fakta karangan, tanpa slogan/rima di layar fungsional), lalu buat **daftar teks** (T1-T6) dan perbaiki layarnya sebelum ekspor. Isi "Istilah & nada" di DESIGN.md (maks 10 baris).
 
 ### 4. Bangun (sekali, utuh)
 Muat `design-taste-frontend` lewat Skill sekarang (bukan lebih awal). Bangun seluruh layar sesuai rancangan dalam satu kali kerja, dengan skill itu (dial dari DESIGN.md) dan aturan `ui-craft`. Jangan mengambil screenshot atau menjalankan audit di tengah pembangunan. Butuh token baru: tambahkan dulu ke design-tokens.css dan DESIGN.md, sebutkan di laporan.

@@ -8,7 +8,7 @@ Teks yang dikarang dari kepala terdengar aneh walau singkat dan benar. Label dan
 2. Cari 3-5 produk dengan tugas yang sama. Minimal 2 berbahasa UI sama dengan produk ini. Sumber: panduan pengguna, pusat bantuan, halaman toko aplikasi, halaman produk. Maks 6 pencarian.
 3. Tulis dua tabel. **Istilah**: makna | dipakai di layar | sumber (URL). **Susunan**: jenis layar | bagian berurutan dari atas | kolom atau angka yang selalu ada | sumber (URL). Tulis hanya yang benar-benar terbaca di sumber; yang tidak ditemukan ditandai "tidak ada referensi".
 4. Judul bagian = kata benda atau status yang dipakai di sumber, bukan kalimat berita buatan sendiri. Data yang selalu ditampilkan produk sejenis tidak dihapus atas nama "ringkas".
-5. Yang ditiru istilah dan urutan; gaya, tata letak, ikon, dan kalimat promosi tidak disalin. Istilah pemilik dan PRD tetap menang.
+5. Yang ditiru istilah dan urutan; gaya, tata letak, ikon, dan kalimat promosi tidak disalin. Keputusan pemilik tetap menang; istilah yang hanya ada di PRD atau UX.md belum tentu kata pengguna (`ux-writing-id` T1).
 
 ## 1. Tiga peran, satu yang dominan (maks 4 referensi)
 Lihat dulu minimal 10 produk (patokan mutu), baru pilih maksimal 4 di antaranya sebagai bahan arah.

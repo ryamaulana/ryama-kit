@@ -30,9 +30,26 @@ Prinsip umum (purposeful, concise, conversational, clear; pola tombol, error, em
 Dari `ux-writing` tidak dipakai: panjang baris 40-60 (pakai 50-75), persentase pemahaman per jumlah kata (sumbernya tidak ditemukan), dan validasi selagi mengetik (`design-principles` bagian C).
 Kata pembeda ditaruh di dua kata pertama judul, tautan, dan baris daftar.
 
+## Teks di layar kerja dan dashboard (T1-T6)
+
+PRD dan UX.md menentukan ARTI dan angkanya, bukan kata yang tampil di layar. Keduanya ditulis untuk tim, jadi penuh nama internal.
+
+| # | Aturan | Buruk → baik |
+|---|---|---|
+| T1 | Nama internal (fitur, status sistem, istilah data) tidak tampil. Kata lolos hanya bila pengguna memang mengucapkannya sehari-hari; selain itu tulis apa yang terjadi | "3 fulfillment tertunda" → "3 pesanan belum dikirim" |
+| T2 | Angka = label + nilai. Satu keterangan saja, dan hanya bila tanpa itu angkanya salah dibaca. Jangan persen dan pecahannya sekaligus, jangan sisipkan data lain di bawahnya | "Terjual 80%, 40 dari 50, rata-rata 75%, 2 cabang belum lapor" → "Terjual 40 dari 50" |
+| T3 | Baris masalah = apa yang terjadi, dalam satu kalimat yang bisa diucapkan. Bukan potongan berpemisah koma atau titik. Tombolnya sudah menyebut aksinya, jadi kalimatnya tidak | "Printer kasir. Offline, sejak Sen 4 Mei" → "Printer kasir mati sejak Senin" |
+| T4 | Yang normal, yang tidak perlu ditindak, dan cara kerja sistem tidak ditulis di halaman pertama | "Kuota terlewati, tidak ada biaya tambahan" → pindah ke halaman langganan |
+| T5 | Judul bagian = nama bendanya. Cara mengurutkan, rentang, dan ambang bukan bagian dari judul | "Semua produk, stok terendah dulu" → "Produk" |
+| T6 | Keterangan yang mengulang judul, label, warna, atau tombol di dekatnya dihapus | "Cari pasien" + "Gunakan kolom ini untuk mencari pasien" → "Cari pasien" |
+
+**Daftar teks (wajib, sebelum layar diekspor).** Salin SEMUA teks layar selain data contoh ke `docs/bukti/<slug>/teks.md`: `teks | tanpa ini pengguna salah apa? | tetap / ganti jadi / hapus`. Kolom tengah tidak bisa diisi dengan akibat nyata = hapus. Baca daftarnya tanpa melihat layar: seperti orang memberi tahu rekan kerjanya, atau seperti catatan sistem? Yang kedua ditulis ulang. Field yang dihapus dari halaman tetap ada di rinciannya. Peringatan soal uang, data hilang, keselamatan, atau privasi tidak dihapus.
+
+Dasar: Material Design (hindari nama buatan untuk fitur), GOV.UK (bahasa yang sama dengan pengguna), GitLab (teks panjang tanda desainnya perlu diperbaiki), Shopify (isi yang sama tidak ditampilkan dua kali di satu halaman).
+
 ## Kata baku (Jakob's Law: pakai kata yang sudah biasa dilihat pengguna)
 
-Satu makna satu kata di SELURUH produk: layar, tombol, notifikasi, pesan WA, email. Kolom kiri dipakai apa adanya; kolom kanan tidak muncul di layar. Istilah yang dipakai pengguna di bidangnya dan istilah yang sudah tertulis di PRD/UX.md menang atas tabel ini.
+Satu makna satu kata di SELURUH produk: layar, tombol, notifikasi, pesan WA, email. Kolom kiri dipakai apa adanya; kolom kanan tidak muncul di layar. Istilah yang diucapkan pengguna di bidangnya (terbukti di KAMUS.md) dan yang diputuskan pemilik menang atas tabel ini. Istilah yang hanya ada di PRD/UX.md melewati T1 dulu.
 
 | Pakai | Jangan |
 |---|---|
@@ -67,6 +84,6 @@ Satu makna satu kata di SELURUH produk: layar, tombol, notifikasi, pesan WA, ema
 
 ## Uji sebelum menyerahkan
 
-Uji hapus (tiap kalimat), uji tutup merek (paham produk dan langkah berikutnya hanya dari teks), uji hitung (tabel di atas), uji jejak (tiap klaim ke PRD), uji ulang (info muncul dua kali?).
+Uji hapus (tiap kalimat), uji tutup merek (paham produk dan langkah berikutnya hanya dari teks), uji hitung (tabel di atas), uji jejak (tiap klaim ke PRD), uji ulang (info muncul dua kali?), dan daftar teks T1-T6.
 
 Critic: skor copy 1-5, tiap pelanggaran ditulis **kutipan asli → masalah → pengganti**. Audit `ui-craft` mengukur: panjang judul/kalimat/tombol, placeholder berisi aturan, kalimat berulang, tautan terpotong, kata pengisi, tanda seru. Kejelasan makna dinilai critic.

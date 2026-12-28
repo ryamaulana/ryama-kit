@@ -28,6 +28,19 @@ General principles (purposeful, concise, conversational, clear; patterns for but
 Not used from `ux-writing`: 40-60 character lines (use 50-75), comprehension percentages per word count (source not found), and validation while typing (`design-principles` section C).
 Put the distinguishing word in the first two words of titles, links and list rows.
 
+## Text on work screens and dashboards (T1-T6)
+
+The PRD and UX.md fix the MEANING and the numbers, not the words on screen.
+
+- T1 Internal names (features, system states, data terms) never show. A word passes only if users say it daily: "3 fulfillments pending" → "3 orders not shipped".
+- T2 A number is label + value, plus one note only if the number would be misread without it. Never both a percentage and its fraction.
+- T3 A problem row is one sentence someone could say aloud, not comma-separated fragments. The button already names the action.
+- T4 What is normal, needs no action, or explains how the system works stays off the first page.
+- T5 A section title names the thing; sort order, range and threshold are not part of it.
+- T6 Text that repeats a nearby title, label, colour or button is deleted.
+
+**Text list (required before exporting a screen):** copy ALL screen text except sample data to `docs/bukti/<slug>/teks.md`: `text | what goes wrong without it? | keep / change to / delete`. No real consequence = delete. Never delete warnings about money, data loss, safety or privacy.
+
 ## Calibration (sign-in screen, bad original copy)
 
 | Original | Problem | Fix |
