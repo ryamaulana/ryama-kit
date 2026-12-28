@@ -28,9 +28,6 @@ Aturan yang berlaku: `skills/project-context/SKILL.md` bagian 6; diteruskan oleh
 - Arsitektur, backlog, coding, QA, dan keamanan belum pernah diuji di proyek ini.
 - Setelah itu: proyek kedua di bidang lain (bukti tidak bias), lalu perampingan aturan desain.
 
-## 4. Uji ke pengguna asli (ide pemilik, 28 Des 2026)
-- **Masalah:** desain dinilai pemilik, Claude, dan kritikus. Tidak satu pun pengguna aslinya.
-- **Perubahan:** sebelum gerbang 2 dikunci, kit menyiapkan bahan uji kecil: 2 versi layar kerja utama, 3 tugas, dan 3 pertanyaan. Pemilik menunjukkannya ke 3-5 orang yang pekerjaannya memang itu.
-- **Urutan:** tugas dulu ("kelas mana yang perlu Anda urus?", dicatat waktu dan salahnya), baru ditanya lebih suka yang mana dan kenapa. Selera ditanya terakhir supaya tidak memengaruhi.
-- **Cara membaca:** yang lebih cepat dan lebih sedikit salah menang. Bila setara, yang lebih disukai menang.
-- **Belum ada pengguna yang bisa ditanya:** keputusan ditandai "dugaan" di DESIGN.md dan boleh dibuka lagi.
+## 4. Rasa mengikuti pengguna (28 Des 2026) · TERPASANG, belum teruji
+- Uji langsung ke orang dicoret pemilik: tidak ada waktu. Gantinya "Suara pengguna" dari ulasan produk sejenis di KAMUS.md, dan tabel "Rasa mengikuti pengguna" di `jenis-layar.md`.
+- **Berhasil bila:** proyek kedua di bidang lain keluar dengan kepadatan, gambar, dan gerak yang berbeda tanpa diminta pemilik.

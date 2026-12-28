@@ -20,7 +20,7 @@ Bila tabel Layar di PRD sudah punya kolom "Jenis" (diisi agent `prd`), pakai itu
 - **Layar tugas**: pengguna menyelesaikan sesuatu (isi form, kerjakan soal, buat event, impor). Ukurannya: langkah sesedikit mungkin, tahu sedang di mana dan apa berikutnya.
 - **Dashboard**: pengguna memantau lalu bertindak (beranda operator, dashboard admin klien, ringkasan hasil, laporan). Ukurannya: satu pertanyaan terjawab dalam 3 detik, masalah terlihat beserta aksinya, tabel hanya detail.
 - **Pemasaran**: pengunjung harus diyakinkan (landing, halaman harga, halaman publik). Ukurannya: dalam 5 detik paham apa ini, untuk siapa, kenapa percaya, dan langkah berikutnya.
-Satu area boleh berisi beberapa jenis (mis. beranda operator = dashboard, form event = layar tugas). Tulis tabel penggolongan di UX.md bagian 3.
+Satu area boleh berisi beberapa jenis (mis. beranda operator = dashboard, form event = layar tugas). Tulis tabel penggolongan di UX.md bagian 3, dengan kolom **Rasa pakai** untuk tiap kelompok pengguna: seberapa sering dipakai (sekali / sesekali / tiap hari), suasana hatinya saat membuka (terburu / cemas / santai / senang), dan siapa yang memilih memakainya (sendiri / disuruh pekerjaan). Sumbernya PRD dan "Suara pengguna" di KAMUS.md, bukan selera pemilik.
 
 ## Langkah 2: Skill dan referensi wajib per jenis
 Muat skill lewat Skill hanya untuk jenis yang ada di lingkup tugas. Referensi `ux-designer` dibuka lewat Read di `$HOME/.claude/skills/ux-designer/references/<file>` (dipasang install-global; bila tidak ada, cari folder `skills/ux-designer` lewat Glob), per bagian bila panjang (tiap file diawali daftar isi). Skill dan referensi di bawah WAJIB, bukan pilihan.

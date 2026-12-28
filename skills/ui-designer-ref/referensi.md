@@ -5,8 +5,8 @@ Bagian 0 dibaca untuk semua layar; bagian 1-5 saat langkah 1 (arah) dan mode `id
 ## 0. Kamus layar (wajib untuk SEMUA produk, sebelum menulis teks atau menyusun layar)
 Teks yang dikarang dari kepala terdengar aneh walau singkat dan benar. Label dan judul diambil dari yang sudah dibaca pengguna di produk sejenis.
 1. Agent `ux` membuat `docs/referensi/KAMUS.md` sekali per produk; tanpa agent itu, `ui-designer` yang membuatnya. Sudah ada: baca, jangan mencari ulang; tambah baris hanya untuk layar yang belum tercakup.
-2. Cari 3-5 produk dengan tugas yang sama. Minimal 2 berbahasa UI sama dengan produk ini. Sumber: panduan pengguna, pusat bantuan, halaman toko aplikasi, halaman produk. Maks 6 pencarian.
-3. Tulis dua tabel. **Istilah**: makna | dipakai di layar | sumber (URL). **Susunan**: jenis layar | bagian berurutan dari atas | kolom atau angka yang selalu ada | sumber (URL). Tulis hanya yang benar-benar terbaca di sumber; yang tidak ditemukan ditandai "tidak ada referensi".
+2. Cari 3-5 produk dengan tugas yang sama. Minimal 2 berbahasa UI sama dengan produk ini. Sumber: panduan pengguna, pusat bantuan, halaman toko aplikasi, halaman produk. Maks 8 pencarian.
+3. Tulis tiga tabel. **Suara pengguna**: 5-8 baris dari ulasan produk sejenis (toko aplikasi, situs ulasan, forum): dipuji atau dikeluhkan apa | oleh siapa | berapa sumber yang senada | URL; kata-katanya diringkas. Ini pengganti bertanya langsung ke pengguna; yang hanya satu sumber = dugaan. **Istilah**: makna | dipakai di layar | sumber (URL). **Susunan**: jenis layar | bagian berurutan dari atas | kolom atau angka yang selalu ada | sumber (URL). Tulis hanya yang benar-benar terbaca di sumber; yang tidak ditemukan ditandai "tidak ada referensi".
 4. Judul bagian = kata benda atau status yang dipakai di sumber, bukan kalimat berita buatan sendiri. Data yang selalu ditampilkan produk sejenis tidak dihapus atas nama "ringkas".
 5. Yang ditiru istilah dan urutan; gaya, tata letak, ikon, dan kalimat promosi tidak disalin. Keputusan pemilik tetap menang; istilah yang hanya ada di PRD atau UX.md belum tentu kata pengguna (`ux-writing-id` T1).
 
