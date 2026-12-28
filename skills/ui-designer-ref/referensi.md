@@ -24,7 +24,7 @@ Pilih SATU yang dominan; sifat tajamnya dipertahankan. Yang lain hanya menyumban
 - Benar: tugas + benda + keadaan, dalam bahasa Inggris untuk perpustakaan layar: pola `<tugas> <benda> <keadaan>`, mis. "table reservation waitlist", "parcel pickup success", "inventory low stock list", "offline sync pending"; ganti dengan tugas dan benda dari PRD. Tiga sudut: tugas yang sama; situasi yang sama di bidang lain; keadaan sulit (kosong, gagal, 40 baris).
 
 ## 3. Sumber, berurutan
-1. **Referensi pemilik** (catatan, `docs/referensi/`, `docs/references/`, dan `masuk/` di folder referensi kit). Selalu menang. Lalu `PRODUK.md` dan `GALERI.md` kit.
+1. **Referensi pemilik** (catatan, `docs/referensi/`, `docs/references/`, dan `masuk/` di folder referensi kit). Menang untuk rasa di halaman depan dan merek; di layar kerja diperlakukan sebagai dugaan yang kalah oleh tugas pengguna. Lalu `PRODUK.md` dan `GALERI.md` kit.
 2. **Refero** bila tool `mcp__refero__*` ada: `refero_search_screens` untuk Pola, `refero_search_styles` untuk Rasa (isinya halaman pemasaran, jadi hanya bahasa visual), `refero_search_flows` untuk alur. Cari sampai 10 produk terpenuhi, maks 10 pencarian.
 3. **Tanpa Refero**: `WebFetch` pada pusat bantuan/dokumentasi produk (artikelnya memuat tangkapan layar asli) dan halaman toko aplikasi, lalu ambil gambarnya SEKALI jalan:
    `node "$HOME/.claude/skills/ui-designer-ref/referensi.js" docs/referensi/cari <url> <url> ...` (maks 6 URL sekali jalan, ulangi sampai 10 produk terpenuhi). Skrip menyimpan gambar terbesar di halaman itu, yaitu layar aslinya.

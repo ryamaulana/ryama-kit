@@ -16,6 +16,8 @@ Selalu dibuka lebih dulu untuk **halaman depan, papan merek, dan layar momen**. 
 Berkasnya di `masuk/`. Diambil **caranya**, bukan warna, huruf, atau susunannya; proyek lain tetap punya wujud sendiri.
 | Situs | Yang membuatnya disukai | Yang tidak ditiru |
 |---|---|---|
+| Tiga gambar dashboard: siswa, rekrutmen, klinik (28 Des 2026, `pemilik-dashboard-*.jpg`). **Selera, belum diuji ke pengguna**; tampak seperti gambar konsep, bukan produk berjalan | terang; warna membedakan jenis, bukan hiasan; wajah atau avatar membuat baris data terasa orang; satu bentuk data (garis atau lingkaran) memecah deretan angka; kotak putih terpisah jelas dari latar | spanduk sapaan yang mendorong tugas ke bawah, panel yang hanya mengisi ruang, menu yang diulang sebagai "akses cepat", biru sebagai bawaan |
+| Situs sekolah (28 Des 2026, `pemilik-situs-sekolah.jpg`). **Selera, belum diuji** | orang di tempatnya, kartu menumpuk di batas foto, foto tempat asli | bola kabur, angka klaim tanpa sumber, wajah anak |
 | masukbumn.com (28 Des 2026, `pemilik-masukbumn-*.jpg`) | orang utuh dengan ekspresi yang cocok dengan ceritanya; langkah produk mengelilingi orangnya, jadi gambar ikut menjelaskan; satu garis menyambung antar bagian; objek keluar dari bingkai dan saling menumpuk; latar terang dengan beberapa aksen; perbandingan sebelum dan sesudah digambar, bukan didaftar | titik dan bentuk kecil tanpa arti, gradasi tombol, teks kecil, terlalu banyak warna untuk layar kerja |
 
 Tanda: **[dilihat]** dibuka langsung; **[ditemukan]** muncul di hasil pencarian 25 Des 2026 tetapi belum dibuka; **[belum]** dari pengetahuan umum, periksa dulu.
