@@ -76,7 +76,7 @@ Angka jarak, huruf, kontras, target sentuh, dan state komponen sudah diatur dan 
 Angka, tanggal, dan jumlah di data contoh saling cocok (tab 5 = 5 baris; hari sesuai tanggalnya).
 
 ## 8. Cara mengerjakan
-1. Buka layar kerja dengan data biasa, lalu dengan data D9. Periksa D1-D12 satu per satu dan catat temuannya di DESIGN.md bagian Rancangan layar: `D-nomor | temuan | perbaikan`. Tanpa temuan tulis buktinya, bukan "sudah baik".
+1. Buka layar kerja dengan data biasa, lalu dengan data D9. **H dulu:** daftar setiap objek dan angka yang tampil di lebih dari satu bagian (`objek | bagian mana saja | disatukan di mana`), lalu perbaiki sebelum lanjut ke D; layar dengan daftar pendek "terendah dulu" tidak mengulang baris yang sudah ada di daftar masalah. Setelah itu D1-D12 satu per satu: `nomor | temuan | perbaikan`, hanya yang ada temuannya. Kedua catatan ditulis di `docs/bukti/<slug>/detailing.md`, BUKAN di DESIGN.md: DESIGN.md dibaca ulang tiap sesi, jadi isinya hanya keputusan yang dipakai untuk membangun (maks 8 baris per layar).
 2. Urutan perbaikan: yang membuat salah paham (D1, D2, D6-D8), lalu yang membuat lambat (D3-D5, D10), lalu kerapian (D9, D11, D12).
 3. Satu putaran. Yang butuh field atau aksi baru = "Usulan ubah lo-fi", bukan ditambahkan sendiri.
 
