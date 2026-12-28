@@ -8,7 +8,7 @@ Selalu dibuka lebih dulu untuk **halaman depan, papan merek, dan layar momen**. 
 | https://www.cssdesignawards.com/wotd-award-winners | Pemenang harian. `/website-gallery` berisi nominasi juga; bisa disaring `?feature=minimal`, `?industry=app`, `?color=Green` | [dilihat daftarnya] |
 | https://thefwa.com | Pemenang harian; condong ke 3D, permainan, dan percobaan | [dilihat daftarnya] |
 
-**Yang diambil:** keberanian ukuran huruf, pasangan warna, ritme bagian, gambar utama, gerak yang punya arti, dan kerapian detail.
+**Yang diambil:** pasangan warna, mutu foto, ritme bagian, gambar utama, gerak yang punya arti, dan kerapian detail.
 **Pola dari 19 situs yang terkumpul:** gambar utamanya foto, render 3D, atau huruf yang sangat besar. Hanya satu (Loopsii) memakai bidang geometris datar, itu pun sebagai pola, bukan gambar benda.
 **Yang tidak diambil:** navigasi aneh, kursor khusus, gulir yang dibajak, animasi pembuka, teks yang sulit dibaca. Isinya hampir semua situs promosi dan portofolio, jadi **tata letak layar kerja tetap dari produk sungguhan** (bagian berikut); untuk layar kerja ketiganya hanya patokan mutu huruf, warna, dan jarak.
 

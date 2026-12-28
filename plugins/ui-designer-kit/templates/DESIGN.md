@@ -19,7 +19,7 @@ Desain disetujui: lo-fi `docs/desain/lofi.figcraft` (gerbang 1, `docs/desain/LOF
 <!-- Lihat identitas.md. Produk yang sudah punya merek: ambil dari asetnya, jangan membuat baru. -->
 - Nama (dan status: sudah ada / usulan, belum dicek merek dagang dan domain):
 - Posisi: yang dibela / yang ditolak:
-- Ciri milik (satu) dan asalnya:
+- Rasa (satu kalimat) dan satu detail kecil yang membuatnya diingat:
 | Keadaan | Ciri menjadi apa |
 |---|---|
 | berhasil | |

@@ -15,8 +15,8 @@ Lihat dulu minimal 10 produk (patokan mutu), baru pilih maksimal 4 di antaranya 
 | Peran | Isi | Menjawab |
 |---|---|---|
 | **Pola** (2) | layar produk sungguhan dengan TUGAS yang sama, boleh dari bidang lain | apa yang sudah dikenal pengguna (Jakob's Law) |
-| **Rasa** (1) | pemenang Awwwards, CSS Design Awards, atau FWA (basis pemilik, `GALERI.md`); lihat minimal 5, pilih 1 yang karakternya cocok. Tiap arah memakai pemenang yang berbeda | huruf, warna, ritme, gambar, dan gerak di papan, momen, dan halaman depan |
-| **Benda** (1) | benda di dunia pengguna (formulir, papan, tiket, buku) | susunan dan ciri milik |
+| **Rasa** (1) | pemenang Awwwards, CSS Design Awards, atau FWA (basis pemilik, `GALERI.md`); lihat minimal 5, pilih 1. Tiap arah memakai yang berbeda | kerapian detail, mutu foto, pasangan warna, dan ritme. **Susunan pembuka** diambil dari halaman depan produk sungguhan (`gambar/lembar/depan-*.jpg`), bukan dari situs pemenang yang sering sengaja keras |
+| **Suasana** (1) | tempat dan orang di dunia pengguna | pilihan foto, data contoh, dan kalimat; bukan bentuk antarmuka |
 Pilih SATU yang dominan; sifat tajamnya dipertahankan. Yang lain hanya menyumbang satu detail. Merata-ratakan semuanya = generik lagi.
 
 ## 2. Kata kunci dari situasi, bukan dari sifat
@@ -41,4 +41,4 @@ Gambar hasil pencarian hanya bahan belajar: tidak masuk ke produk, tidak disalin
 | Referensi | Peran | Keputusan yang diambil, dengan ukuran | Dipakai di | Tidak diambil |
 |---|---|---|---|---|
 Contoh isi yang sah: "nama 40 px, alasan 16 px (2,5 : 1), satu orang per layar". Contoh yang tidak sah: "tipografi modern".
-Setiap keputusan besar (susunan, skala huruf, kepadatan, warna utama) harus bisa ditelusuri ke satu baris tabel ini, ciri milik, atau pengguna di PRD. Tidak bisa = selera bawaan model; ganti.
+Setiap keputusan besar (susunan, skala huruf, kepadatan, warna utama) harus bisa ditelusuri ke satu baris tabel ini, resep dasar (`identitas.md` bagian 2), atau pengguna di PRD. Tidak bisa = selera bawaan model; ganti.

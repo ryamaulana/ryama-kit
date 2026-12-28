@@ -6,7 +6,7 @@ description: Referensi internal agent ui-designer (ryama-kit), dibaca per file s
 # Referensi ui-designer
 Dipisah dari agent supaya tidak dibaca ulang di setiap giliran bila tidak relevan. Agent membaca file yang sesuai tugas:
 - `mode-desain.md`: mode `lofi`, `identitas-3`, `papan arah X`, `lengkapi arah`, Tahap A/B dan dua gerbang.
-- `identitas.md`: inventaris merek, ciri milik, nama/logo/suara, uji generik, papan identitas.
+- `identitas.md`: inventaris merek, resep dasar, nama/logo/suara, uji, papan.
 - `referensi.md` + `referensi.js`: cara mencari, menyaring, dan mengunci referensi; ambil layar asli dari halaman bantuan.
 - `matang.md` + `contoh/`: standar penyelesaian (kerangka, ikon, status), detailing D1-D12, dan uji matang.
 - `ikon.js` + `ikon/`: Phosphor, 4 bobot, jalan tanpa internet.

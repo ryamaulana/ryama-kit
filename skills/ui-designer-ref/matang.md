@@ -1,7 +1,7 @@
 # Matang: bedanya sketsa rapi dan produk jadi
 
 Dibaca sebelum menggambar layar apa pun selain lo-fi. Desain bisa lolos semua larangan tetapi tetap terlihat seperti wireframe berwarna. Tidak salah belum berarti jadi.
-Lihat `contoh/kalibrasi-hp.png` (kiri polos, kanan matang) dan `contoh/kalibrasi-meja.png` (atas polos, bawah matang): isi dan aksi tiap pasang sama, yang berbeda hanya penyelesaiannya. Kedua produk sengaja berbeda bidang, perangkat, warna, huruf, sudut, dan susunan: **yang sama di antara keduanya itulah standarnya, yang berbeda adalah gaya.** Jangan meniru warna, huruf, susunan, atau ciri keduanya. Bila hasilmu mirip salah satunya, itu bias; ulangi dari ciri milik produkmu.
+Lihat `contoh/kalibrasi-hp.png` (kiri polos, kanan matang) dan `contoh/kalibrasi-meja.png` (atas polos, bawah matang): isi dan aksi tiap pasang sama, yang berbeda hanya penyelesaiannya. Kedua produk sengaja berbeda bidang, perangkat, warna, huruf, sudut, dan susunan: **yang sama di antara keduanya itulah standarnya, yang berbeda adalah gaya.** Jangan meniru warna, huruf, susunan, atau ciri keduanya. Bila hasilmu mirip salah satunya, itu bias; ganti warna, huruf, dan gambar dengan milik produkmu.
 Contoh dan angka di berkas ini berlaku untuk produk apa saja; butir yang datanya tidak ada di produkmu dilewati, bukan diada-adakan.
 
 ## 1. Kaya dari isi yang ada, bukan dari fitur baru
@@ -47,7 +47,7 @@ Detailing tidak bisa menyelamatkan susunan yang salah. Satu H gagal = susun ulan
 | H2 | Yang tidak normal paling menonjol, yang normal tenang. Bila semua normal, keadaan normal itu yang menjadi fokus | angka yang baik-baik saja paling besar sementara ada masalah di bawahnya |
 | H3 | Satu masalah tampil di satu tempat: objek, sebab, akibat, dan aksinya dalam satu baris. Ringkasan boleh menghitungnya, tidak mengulang rinciannya | objek yang sama muncul di dua daftar atau lebih |
 | H4 | Aksi memperbaiki sebabnya, bukan membuka gejalanya | angka rendah karena data belum masuk, tetapi tombolnya "Lihat laporan" |
-| H5 | Bobot visual (luas x kontras) mengikuti H1. Bentuk ciri milik tidak dipakai di isi layar kerja | label nama lebih berat daripada masalahnya; daftar, kartu, atau grafik dipotong mengikuti bentuk ciri |
+| H5 | Bobot visual (luas x kontras) mengikuti H1. Bentuk hiasan tidak dipakai di isi layar kerja | label nama lebih berat daripada masalahnya; daftar, kartu, atau grafik dipotong mengikuti bentuk ciri |
 | H6 | Rujukan (total bulanan, kemajuan yang sudah aman, pemberitahuan tanpa tenggat) diringkas satu baris, ditaruh paling akhir, atau dipindah ke layar melihatnya | panelnya setara dengan yang harus ditindak |
 
 **Dasar:** sebelum H1, baca tabel Susunan di `docs/referensi/KAMUS.md`; belum ada = buat dulu (`referensi.md` bagian 0). Menyimpang dari urutan yang lazim boleh, dengan alasan tertulis.
