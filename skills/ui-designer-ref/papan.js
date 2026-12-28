@@ -54,13 +54,13 @@ async function buka(b, file) {
   try {
     if (cmd === 'ekspor') {
       const uji = path.join(dari, 'uji'); fs.mkdirSync(ke, { recursive: true }); fs.mkdirSync(uji, { recursive: true });
-      for (const n of ['papan', 'momen', 'kerja']) {
+      for (const n of ['papan', 'momen', 'kerja', ...(fs.existsSync(path.join(dari, 'depan.html')) ? ['depan'] : [])]) {
         const f = path.join(dari, n + '.html');
         if (!fs.existsSync(f)) { console.log(`TEMUAN: ${n}.html belum ada`); process.exitCode = 2; continue; }
         const p = await buka(b, f);
         await p.screenshot({ path: path.join(ke, n + '.png'), fullPage: true }); console.log('ekspor ' + path.join(ke, n + '.png'));
         if (n !== 'papan') { await p.addStyleTag({ content: POLOS }); await p.screenshot({ path: path.join(uji, n + '-polos.png') }); }
-        if (n !== 'papan') for (const m of await p.evaluate(matang, n)) console.log(`TEMUAN ${n}.html: ${m}`);
+        if (n !== 'papan' && n !== 'depan') for (const m of await p.evaluate(matang, n)) console.log(`TEMUAN ${n}.html: ${m}`);
         // Kanvas 1440x900 bukan layar yang umum: cek di area yang benar-benar terlihat (lihat ukuran.md).
         if (n === 'kerja') for (const [w, h] of [[1366, 650], [1920, 950]]) {
           await p.setViewportSize({ width: w, height: h });
