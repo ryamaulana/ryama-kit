@@ -1,5 +1,5 @@
 ---
-description: "Gerbang 2: identitas lalu arah desain, SEBELUM membuat layar. Tiga kandidat identitas (nama/logo/rasa/suara) dibuktikan di dua layar, diuji tutup logo, kamu pilih satu, lalu dilengkapi satu layar per jenis layar di FigCraft sebelum dikunci. Usage: /fullstack-dev:ui-direction [referensi / catatan]"
+description: "Gerbang 2: identitas lalu arah desain, SEBELUM membuat layar. Tiga kandidat identitas (nama/logo/rasa/suara) dibuktikan di dua layar, diuji tutup logo, kamu pilih satu, lalu dilengkapi satu layar per jenis layar di FigCraft sebelum dikunci. Pakai juga setiap kali pemilik mengomentari, memilih, atau mengeluhkan tampilan maupun tulisan desain tanpa menyebut perintah. Usage: /fullstack-dev:ui-direction [referensi / catatan]"
 argument-hint: "[URL atau screenshot referensi, aset merek, hal yang tidak disukai, catatan]"
 ---
 

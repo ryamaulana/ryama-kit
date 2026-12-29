@@ -21,6 +21,7 @@ const lines = [
   '- Delegate to subagents instead of doing their work here: prd, ux, architect, backlog, ui-designer, fe, be, ui-critic, cyber, qa.',
   '- ALL visual/UI work goes to ui-designer (mockups, then presentational components in the app). fe wires data/state/routing into them without changing markup or styles.',
   '- Delegating to ui-designer/ux/ui-critic: you are a courier, not a designer. Send ONLY the owner\'s own words quoted verbatim, the relevant doc paths, and the scope. NEVER write visual decisions and NEVER tell the agent to skip its steps or docs.',
+  '- The owner comments on how screens look or read without naming a command (e.g. "kurang sreg", "jelek", "masih sama", "cek lagi", "gua pilih A", "lanjut desainnya"): FIRST load the skill fullstack-dev:ui-direction and follow it (it decides whether ui-critic runs first and whether new versions are needed). Do not call ui-designer directly for these. Exception: the screen is already built in app code and the owner names one small fix (use /fullstack-dev:quick).',
   '- Scope strictly to what the user asked; add nothing extra.',
   '- Code touching auth/uploads/payments/DB/secrets: a cyber item must cover it.',
   '- End every task by listing which subagents were actually invoked.',
