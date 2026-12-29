@@ -25,7 +25,7 @@ Tidak menambah fitur, field, atau aksi. Hal baru yang sungguh berguna = "Usulan 
 - Gaya permukaan (datar, bergaris, berbayang, bertekstur, terang, gelap) berasal dari konsep arah di DESIGN.md. Kit tidak punya gaya bawaan. Sekali dipilih, dipakai konsisten di semua layar.
 - Yang wajib hanya fungsinya: latar, isi, dan yang melayang bisa dibedakan sekilas; yang bisa ditekan terlihat bisa ditekan.
 - **Batas antar bagian terlihat sekilas** dari permukaan, kepala bagian, garis, atau bayangan. Semua putih bergaris tipis dengan bobot sama = datar.
-- **Bidang warna penuh** dipakai untuk satu hal yang paling penting atau untuk kerangka (menu, pita atas). Layar tugas sekitar 10% area, dashboard sampai sekitar 25%. Penekanan tetap datang dari ukuran, bobot, dan posisi dulu. Warna status hanya untuk status.
+- **Bidang warna penuh** dipakai untuk hal terpenting atau kerangka (mis. menu), dan bukan syarat. Layar tugas sekitar 10% area; dashboard boleh lebih selama masalah tetap paling menarik mata. Penekanan datang dari ukuran, bobot, dan posisi dulu. Warna status hanya untuk status.
 
 ## 4. Ikon
 - Satu keluarga, dari kit: `node "$HOME/.claude/skills/ui-designer-ref/ikon.js" cari <kata Inggris>` lalu `pasang` (HTML) atau `svg` (FigCraft lewat `file.import`, aplikasi). Pilih bobot sesuai karakter arah: regular tenang, bold tegas, fill ramah, duotone hangat. Yang aktif boleh fill.
@@ -45,15 +45,15 @@ Detailing tidak bisa menyelamatkan susunan yang salah. Satu H gagal = susun ulan
 | # | Aturan | Gagal bila |
 |---|---|---|
 | H1 | Urutan mengikuti akibat bila terlambat diketahui: (1) harus ditindak sekarang, (2) keadaan sekarang, (3) rujukan. Tulis ketiganya di "Urutan baca" sebelum menggambar | urutannya menyalin PRD, UX, atau lo-fi |
-| H2 | Dashboard: satu angka jawaban boleh menjadi yang terbesar, asal masalahnya terlihat tanpa menggulir, warnanya paling menarik mata, dan keraguan atas angka itu (data belum lengkap) menempel di sebelahnya. Angka lain setingkat di bawahnya. Tonjolkan sisa yang harus dikejar, bukan yang sudah beres | semua angka sama besar; masalah harus digulir; "951 sudah" padahal yang berguna "61 belum" |
+| H2 | Dashboard: jawaban atas pertanyaan layar yang paling menonjol, dalam bentuk yang paling cocok (angka, daftar, kalender, peta, atau grafik). Ada masalah: terlihat tanpa menggulir dan paling menarik mata. Jawabannya belum pasti (data kurang) = keraguannya menempel di sebelahnya. Dari angka kemajuan, tampilkan sisi yang dipakai bertindak: sisanya bila harus dikejar, capaiannya bila itu yang ditanyakan | semua unsur sama besar; masalah harus digulir; angka yang tampil tidak mengubah apa pun yang dilakukan pengguna |
 | H3 | Satu masalah tampil di satu tempat: objek, sebab, akibat, dan aksinya dalam satu baris. Ringkasan boleh menghitungnya, tidak mengulang rinciannya | objek yang sama muncul di dua daftar atau lebih |
 | H4 | Aksi memperbaiki sebabnya, bukan membuka gejalanya | angka rendah karena data belum masuk, tetapi tombolnya "Lihat laporan" |
 | H5 | Bobot visual (luas x kontras) mengikuti H1. Bentuk hiasan tidak dipakai di isi layar kerja | label nama lebih berat daripada masalahnya; daftar, kartu, atau grafik dipotong mengikuti bentuk ciri |
-| H6 | Ringkasan periode (minggu, bulan) yang diminta UX.md adalah keadaan: punya bagian sendiri dengan angka dan bentuk (bilah, grafik lazim), ditambah tautan ke layar rincinya. Yang boleh satu baris di akhir hanya pemberitahuan tanpa tenggat, dan intinya tetap tebal | ringkasan penting menjadi kalimat berisi deretan angka; ukurannya sama dengan tanggal |
+| H6 | Ringkasan periode (minggu, bulan) yang diminta UX.md adalah keadaan: punya bagian sendiri dengan angka dan bentuk yang mudah dibandingkan, ditambah tautan ke layar rincinya. Yang boleh satu baris di akhir hanya pemberitahuan tanpa tenggat, dan intinya tetap tebal | ringkasan penting menjadi kalimat berisi deretan angka; ukurannya sama dengan tanggal |
 
 **Dasar:** sebelum H1, baca tabel Susunan di `docs/referensi/KAMUS.md`; belum ada = buat dulu (`referensi.md` bagian 0). Menyimpang dari urutan yang lazim boleh, dengan alasan tertulis.
 **Lo-fi mengunci aksi, isian form, dan alur, bukan urutan, bobot, atau letak informasi.** Urutan informasi di UX.md juga bukan kunci. Menggabung, menyembunyikan saat normal, atau memindah informasi yang hanya dibaca langsung dikerjakan (syaratnya di `figcraft-desain`), bukan dijadikan usulan; tulis di laporan sebagai "Susunan yang diubah dari lo-fi: dari | menjadi | aturan H". "Sudah begitu di lo-fi" bukan alasan melanggar H atau D.
-**Bukti:** kecilkan layar ke lebar 300 px dan buramkan. Tiga bentuk terberat harus angka jawaban, masalah yang perlu ditindak, lalu keadaan berikutnya (layar tugas: urutan (1) di H1). Tulis ketiganya.
+**Bukti:** kecilkan layar ke lebar 300 px dan buramkan. Bentuk terberat harus jawaban layar dan masalah yang perlu ditindak (layar tugas: urutan (1) di H1). Tulis ketiganya.
 
 ### Detailing (D1-D12)
 Dikerjakan sekali setelah pemilik memilih arah, di layar kerja utama, lalu hasilnya dibawa ke layar lain. Detailing memperdalam yang sudah ada: konsep, gaya, fitur, dan field tidak berubah. Menambah cahaya, bayangan, gradasi, tekstur, atau animasi supaya terlihat ramai BUKAN detailing.
