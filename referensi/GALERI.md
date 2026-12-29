@@ -24,13 +24,17 @@ Tanda: **[dilihat]** dibuka langsung; **[ditemukan]** muncul di hasil pencarian 
 | https://tabler.io/icons | Ikon garis dan isi | MIT |
 | https://www.openpeeps.com | Ilustrasi orang, bisa dirakit | CC0 |
 | https://www.opendoodles.com | Ilustrasi suasana, gambar tangan | CC0 |
+| https://handyarrows.com | Panah, garis bawah, dan coretan gambar tangan (SVG) | CC BY 4.0: komersial boleh, nama pembuat (DaryaKro) wajib dicantumkan |
 | https://undraw.co | Ilustrasi umum. Sudah terlalu sering dipakai, jadi pilihan terakhir | Bebas komersial |
 | https://3dicons.co | Ikon 3D | CC0 |
 | https://polyhaven.com | Model 3D, tekstur, pencahayaan | CC0 |
 
 - Satu produk memakai satu keluarga ilustrasi dan satu keluarga ikon; jangan dicampur. Yang bergambar hanya bila cocok dengan karakternya (gambar tangan untuk yang santai, foto untuk yang serius).
 - Situs bebas unggah kadang memuat gambar AI. Periksa: jari, tulisan, dan benda yang meleleh atau tidak masuk akal = buang.
-- Foto: cari suasana dan tempat penggunanya, bukan benda klise. Pilih yang punya cahaya jelas dan ruang kosong untuk teks.
+- **Foto menunjukkan kejadian yang sedang dijelaskan, bukan tempatnya saja.** Layar pemindai wajah berisi wajah, layar pindai barang berisi barangnya, peta kurir berisi rute. Tempat kosong tanpa orang atau benda yang dibicarakan = ganti.
+- **Fotonya sendiri harus enak dilihat**: cahaya terang dan merata, latar bersih, satu pusat perhatian. Lihat fotonya di ukuran tampil sebelum dipasang; kusam, ramai, atau miring = cari yang lain dulu.
+- **Boleh diolah**: potong, buang latar, terangkan, samakan warna, perpanjang latar polos. Wajah, tubuh, dan isi kejadiannya tidak diubah.
+- **Penghubung antar langkah** (panah, garis lengkung): ambil dari sumber di atas atau `ikon.js`, warnai dengan warna merek, dipakai hanya bila urutannya memang ada. Garis lurus atau putus-putus sederhana boleh dibuat sendiri. Maksimal satu gaya penghubung per halaman.
 - Data di dalam foto tidak boleh membantah data di layar: foto jam menunjuk 10.10 di sebelah tulisan 06.52 = salah.
 - Orang dewasa berwajah jelas BOLEH dari pustaka berlisensi (Unsplash, Pexels), dan sering lebih hangat daripada potongan badan atau benda. Jangan membuatnya seolah pelanggan, pemberi testimoni, atau pendukung produk, dan jangan menaruhnya di konteks yang merugikan. Wajah anak dan merek lain tidak dipakai. Catat di `GAMBAR.md` sebagai contoh yang diganti sebelum tayang bila pemilik punya foto sendiri.
 - Unduh berkas aslinya, simpan di proyek, jangan menautkan langsung. Catat di `docs/desain/GAMBAR.md`: berkas | tautan | pembuat | lisensi | tanggal.

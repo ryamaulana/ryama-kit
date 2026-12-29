@@ -40,15 +40,15 @@ The PRD and UX.md fix the MEANING and the numbers, not the words on screen.
 - T5 A section title names the thing; sort order, range and threshold are not part of it.
 - T6 Text that repeats a nearby title, label, colour or button is deleted.
 
-**Text list (required before exporting a screen):** copy ALL screen text except sample data to `docs/bukti/<slug>/teks.md`: `text | what goes wrong without it? | keep / change to / delete`. No real consequence = delete. Never delete warnings about money, data loss, safety or privacy.
+**Text list (required before exporting a screen, also when only the text changes):** copy ALL screen text except sample data to `docs/bukti/<slug>/teks.md`: `text | what goes wrong without it? | keep / change to / delete`. No real consequence = delete. Never delete warnings about money, data loss, safety or privacy.
 
 ## Text on marketing pages (P1-P7)
 
 The content comes from `copywriting` (buyer questions and facts). This is how to word it: **inform, do not persuade.** Copy reads as machine-made when every line tries to convince. Notes in UX.md are material, not finished sentences.
 
 - P1 The main title says what it is and for whom, even if plain: "Queue app for clinics and private practices".
-- P2 A section title names the thing or activity, no full stop: "Warehouse stock", not "Stock, always under control."
-- P3 An explanation says what happens: who does what, and what comes out. Pick a detail only people in that field know: "Sales are totalled per shift, so morning and evening tills stay separate".
+- P2 A section title names the thing or activity, no full stop: "Warehouse stock", not "Stock, always under control." It must sound natural aloud; a two-line slot in the design is no reason to fill two lines or join two topics.
+- P3 An explanation says what happens: who does what, and what comes out. Take the detail from users' daily work. System rules and device specs are not detail; they go to help unless they decide whether the product can be used: "Sales are totalled per shift, so morning and evening tills stay separate".
 - P4 Length follows content. Sections side by side must not share the same pattern, sentence count and opening word. Never pad to even them out.
 - P5 Not used: pairs of short mirrored sentences, "without X", "no more X", "just X", "simply X", self-answered questions.
 - P6 Sample content reads as its sender would really type it: an institution greets and writes in full, a person is short and untidy ("ok thanks, will pick up around 5").
