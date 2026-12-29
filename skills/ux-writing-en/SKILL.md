@@ -40,7 +40,7 @@ The PRD and UX.md fix the MEANING and the numbers, not the words on screen.
 - T5 A section title names the thing; sort order, range and threshold are not part of it.
 - T6 Text that repeats a nearby title, label, colour or button is deleted.
 
-**Text list (required before exporting a screen, also when only the text changes):** copy ALL screen text except sample data to `docs/bukti/<slug>/teks.md`: `text | what goes wrong without it? | keep / change to / delete`. No real consequence = delete. Never delete warnings about money, data loss, safety or privacy.
+**Text list (required before exporting a screen, also when only the text changes):** copy ALL screen text except sample data to `docs/bukti/<slug>/teks.md`: `text | what goes wrong without it? | keep / change to / delete`. No real consequence = delete. On marketing pages the middle column is `which buyer question does it answer?`; not in the UX.md question table = delete or move to help. Never delete warnings about money, data loss, safety or privacy.
 
 ## Text on marketing pages (P1-P7)
 
