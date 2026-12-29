@@ -24,7 +24,8 @@ Tidak menambah fitur, field, atau aksi. Hal baru yang sungguh berguna = "Usulan 
 ## 3. Permukaan dan warna
 - Gaya permukaan (datar, bergaris, berbayang, bertekstur, terang, gelap) berasal dari konsep arah di DESIGN.md. Kit tidak punya gaya bawaan. Sekali dipilih, dipakai konsisten di semua layar.
 - Yang wajib hanya fungsinya: latar, isi, dan yang melayang bisa dibedakan sekilas; yang bisa ditekan terlihat bisa ditekan.
-- **Bidang warna penuh maksimal 10% area layar kerja.** Penekanan datang dari ukuran, bobot, dan posisi dulu. Warna status hanya untuk status.
+- **Batas antar bagian terlihat sekilas** dari permukaan, kepala bagian, garis, atau bayangan. Semua putih bergaris tipis dengan bobot sama = datar.
+- **Bidang warna penuh** dipakai untuk satu hal yang paling penting atau untuk kerangka (menu, pita atas). Layar tugas sekitar 10% area, dashboard sampai sekitar 25%. Penekanan tetap datang dari ukuran, bobot, dan posisi dulu. Warna status hanya untuk status.
 
 ## 4. Ikon
 - Satu keluarga, dari kit: `node "$HOME/.claude/skills/ui-designer-ref/ikon.js" cari <kata Inggris>` lalu `pasang` (HTML) atau `svg` (FigCraft lewat `file.import`, aplikasi). Pilih bobot sesuai karakter arah: regular tenang, bold tegas, fill ramah, duotone hangat. Yang aktif boleh fill.
@@ -32,10 +33,10 @@ Tidak menambah fitur, field, atau aksi. Hal baru yang sungguh berguna = "Usulan 
 - Tetap dilarang: ikon tanpa arti (kilau, roket), ikon besar dalam lingkaran sebagai pengisi, emoji. Label ikon selalu terlihat, bukan hanya saat hover; pengecualian hanya ikon yang sangat umum (cari, tutup).
 
 ## 5. Tombol dan kontrol
-Tiga tingkat yang terlihat beda: utama terisi (satu per layar), kedua bergaris berwarna aksen, ketiga bergaris netral. Tinggi 36-44, kata kerja. Di daftar, seluruh baris bisa ditekan; tombol di tiap baris hanya bila keputusan memang bisa diambil tanpa membuka rinciannya, dan tidak ada yang terisi.
+Tiga tingkat yang terlihat beda: utama terisi (satu per layar), kedua bergaris berwarna aksen, ketiga bergaris netral. Tinggi 36-44, kata kerja. Di daftar, seluruh baris bisa ditekan; tombol di tiap baris hanya bila keputusan memang bisa diambil tanpa membuka rinciannya, dan yang terisi paling banyak satu, di baris yang paling mendesak.
 
 ## 6. Teks
-Bobot mengikuti karakter arah; yang wajib hanya konsisten dan tidak semuanya tebal. Hierarki boleh datang dari ukuran, warna teks, atau jarak saja. Teks sekunder lebih kecil DAN lebih redup. Tanggal, jam, dan kata pendek tidak boleh patah baris. Lebar kolom ditentukan isinya.
+Bobot mengikuti karakter arah; yang wajib hanya konsisten dan tidak semuanya tebal. Hierarki boleh datang dari ukuran, warna teks, atau jarak saja. **Porsi teks mengikuti gunanya.** Golongkan tiap teks dan angka sebelum menggambar: **tindakan** (yang membuat orang bergerak: masalah, alasannya, tenggat, data yang belum lengkap) = gelap dan jelas, dekat dengan angka atau tombolnya; **keadaan** (jawaban atas pertanyaan layar) = angka besar atau bentuk; **keterangan** (jam diperbarui, sumber, pembanding, nama pelengkap) = kecil dan redup. Hanya keterangan yang boleh kecil dan redup. Dua teks yang golongannya beda tidak boleh segaya. Tanggal, jam, dan kata pendek tidak boleh patah baris. Lebar kolom ditentukan isinya.
 
 ## 7. Susunan, lalu detailing
 ### Susunan (H1-H6): diputuskan sebelum menggambar layar apa pun
@@ -44,15 +45,15 @@ Detailing tidak bisa menyelamatkan susunan yang salah. Satu H gagal = susun ulan
 | # | Aturan | Gagal bila |
 |---|---|---|
 | H1 | Urutan mengikuti akibat bila terlambat diketahui: (1) harus ditindak sekarang, (2) keadaan sekarang, (3) rujukan. Tulis ketiganya di "Urutan baca" sebelum menggambar | urutannya menyalin PRD, UX, atau lo-fi |
-| H2 | Yang tidak normal paling menonjol, yang normal tenang. Bila semua normal, keadaan normal itu yang menjadi fokus | angka yang baik-baik saja paling besar sementara ada masalah di bawahnya |
+| H2 | Dashboard: satu angka jawaban boleh menjadi yang terbesar, asal masalahnya terlihat tanpa menggulir, warnanya paling menarik mata, dan keraguan atas angka itu (data belum lengkap) menempel di sebelahnya. Angka lain setingkat di bawahnya. Tonjolkan sisa yang harus dikejar, bukan yang sudah beres | semua angka sama besar; masalah harus digulir; "951 sudah" padahal yang berguna "61 belum" |
 | H3 | Satu masalah tampil di satu tempat: objek, sebab, akibat, dan aksinya dalam satu baris. Ringkasan boleh menghitungnya, tidak mengulang rinciannya | objek yang sama muncul di dua daftar atau lebih |
 | H4 | Aksi memperbaiki sebabnya, bukan membuka gejalanya | angka rendah karena data belum masuk, tetapi tombolnya "Lihat laporan" |
 | H5 | Bobot visual (luas x kontras) mengikuti H1. Bentuk hiasan tidak dipakai di isi layar kerja | label nama lebih berat daripada masalahnya; daftar, kartu, atau grafik dipotong mengikuti bentuk ciri |
-| H6 | Rujukan (total bulanan, kemajuan yang sudah aman, pemberitahuan tanpa tenggat) diringkas satu baris, ditaruh paling akhir, atau dipindah ke layar melihatnya | panelnya setara dengan yang harus ditindak |
+| H6 | Ringkasan periode (minggu, bulan) yang diminta UX.md adalah keadaan: punya bagian sendiri dengan angka dan bentuk (bilah, grafik lazim), ditambah tautan ke layar rincinya. Yang boleh satu baris di akhir hanya pemberitahuan tanpa tenggat, dan intinya tetap tebal | ringkasan penting menjadi kalimat berisi deretan angka; ukurannya sama dengan tanggal |
 
 **Dasar:** sebelum H1, baca tabel Susunan di `docs/referensi/KAMUS.md`; belum ada = buat dulu (`referensi.md` bagian 0). Menyimpang dari urutan yang lazim boleh, dengan alasan tertulis.
 **Lo-fi mengunci aksi, isian form, dan alur, bukan urutan, bobot, atau letak informasi.** Urutan informasi di UX.md juga bukan kunci. Menggabung, menyembunyikan saat normal, atau memindah informasi yang hanya dibaca langsung dikerjakan (syaratnya di `figcraft-desain`), bukan dijadikan usulan; tulis di laporan sebagai "Susunan yang diubah dari lo-fi: dari | menjadi | aturan H". "Sudah begitu di lo-fi" bukan alasan melanggar H atau D.
-**Bukti:** kecilkan layar ke lebar 300 px dan buramkan. Tiga bentuk terberat harus sama dengan urutan (1) di H1. Tulis ketiganya.
+**Bukti:** kecilkan layar ke lebar 300 px dan buramkan. Tiga bentuk terberat harus angka jawaban, masalah yang perlu ditindak, lalu keadaan berikutnya (layar tugas: urutan (1) di H1). Tulis ketiganya.
 
 ### Detailing (D1-D12)
 Dikerjakan sekali setelah pemilik memilih arah, di layar kerja utama, lalu hasilnya dibawa ke layar lain. Detailing memperdalam yang sudah ada: konsep, gaya, fitur, dan field tidak berubah. Menambah cahaya, bayangan, gradasi, tekstur, atau animasi supaya terlihat ramai BUKAN detailing.
@@ -84,5 +85,5 @@ Angka, tanggal, dan jumlah di data contoh saling cocok (tab 5 = 5 baris; hari se
 Butir yang tidak berlaku dikeluarkan, lalu skor = lulus / butir berlaku x 10; sebut butir yang dikeluarkan dan alasannya.
 - **Papan (sebelum arah dipilih)**: logo sungguhan · menu, jenis, dan aksi dikenali tanpa membaca semuanya · berkas dan orang punya wujud, bukan kotak abu · status berupa label · tingkat tombol terlihat · bobot huruf berjenjang · kolom dan tepi lurus · data contoh saling cocok.
 - **Setelah detailing**: H1-H6 dan D1-D12. Satu H, atau D1, D6, D7, atau D8 gagal = belum lulus berapa pun skornya.
-Halaman pemasaran, editorial, atau permainan: aturan 10% bidang warna, ikon di menu, dan tiga tingkat tombol tidak dipakai; penggantinya gambar atau produk asli, ritme antar bagian, dan satu ajakan yang jelas.
+Halaman pemasaran, editorial, atau permainan: batas bidang warna, ikon di menu, dan tiga tingkat tombol tidak dipakai; penggantinya gambar atau produk asli, ritme antar bagian, dan satu ajakan yang jelas.
 `papan.js` memeriksa sebagian (ikon, placeholder, bobot, ukuran huruf, tepi meleset). Lolos skrip bukan bukti bagus.

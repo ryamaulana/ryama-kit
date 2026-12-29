@@ -2,8 +2,8 @@
 
 ## Page order
 
-Monitoring screens with open problems: the problem list leads and the KPI strip is compact (H1-H6 in
-`ui-designer-ref/matang.md`). The order below is for analytics screens, or when nothing is wrong.
+Monitoring screens with open problems: one answer number and the problem list share the first screen; other numbers
+sit one step below (H1-H6 in `ui-designer-ref/matang.md`). The order below is for analytics screens, or when nothing is wrong.
 
 Header row (title left; "Updated …", Filter, date range right, in one pill group) → setup or sample banner when
 relevant → KPI cards (+ main chart in one card when tiles drive it) → the main view where problems show →
@@ -56,7 +56,8 @@ trend chart moves below the problem view; the tile-driven chart belongs to analy
 
 ## Density and type
 
-- Base 14 px, labels 12–13 px muted, KPI values 28–32 px, panel titles 15–16 px semibold.
+- Base 14 px, labels 12–13 px muted, KPI values 28–46 px, the one answer number 72–104 px, panel titles
+  18–22 px. Muted small text is for context only (time, source, comparison), never for a problem or a period total.
 - Cards: `rounded-2xl border border-line bg-card shadow-card p-6`; inner rows `h-10–11`.
 - Hairlines at ~7.5% ink; muted text ≥ 4.5:1 contrast on every surface it sits on.
 
