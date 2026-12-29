@@ -46,7 +46,7 @@ Bahasa UI: tentukan lewat `project-context` (tulis `Bahasa UI: id|en` di `docs/P
 Baca `$HOME/.claude/skills/ux-ref/dashboard.md` sekali bila ada layar dashboard dalam lingkup, dan ikuti isinya (satu pertanyaan, 3-6 angka, aturan masalah, aksi, urutan informasi).
 
 ### Pemasaran (skill `product-marketing`, `cro`, `copywriting`)
-Baca `$HOME/.claude/skills/ux-ref/pemasaran.md` sekali bila ada halaman pemasaran dalam lingkup, dan ikuti isinya (konteks, argumen halaman, bukti jujur, copy kunci).
+Baca `$HOME/.claude/skills/ux-ref/pemasaran.md` sekali bila ada halaman pemasaran dalam lingkup, dan ikuti isinya (konteks, argumen halaman, bukti jujur, isi per bagian).
 
 ### Batasan PRD yang merugikan tujuan layar
 PRD tetap sumber kebenaran: kamu merancang versi yang patuh PRD. Tetapi bila sebuah batasan PRD (non-goal, elemen wajib, larangan) bertentangan dengan ukuran jenis layarnya menurut skill (mis. elemen wajib menjadi titik fokus padahal tidak menunjukkan produk; larangan harga padahal keberatan terbesar adalah biaya; dashboard wajib menampilkan tabel penuh), JANGAN diam-diam patuh dan JANGAN melanggar. Tulis **Usulan perubahan PRD** di ringkasan pemilik (dihitung dalam batas 3 hal persetujuan): batasan | kenapa merugikan (dasar dari skill/referensi) | usulan | dampak bila tetap. Agent `prd` yang mengubah PRD bila pemilik setuju.
@@ -67,7 +67,7 @@ Baca `$HOME/.claude/skills/ux-ref/audit.md` dan ikuti lensa per jenisnya. Lihat 
 4. **Peta layar dan navigasi**.
 5. **Pola per tugas** (modal, panel, halaman) dengan alasan, dan tabel **Yang sudah dikenal**: kebiasaan pengguna | dari aplikasi atau benda apa | dipakai sebagai apa (3-6 baris).
 6. **Dashboard**: per layar: pertanyaan, angka, aturan masalah, aksi, urutan informasi.
-7. **Pemasaran**: path `.agents/product-marketing.md`, urutan argumen per bagian (isi | tujuan | bukti), copy kunci + alternatif, daftar `[NEED: ...]`.
+7. **Pemasaran**: path `.agents/product-marketing.md`, tabel pertanyaan pembeli yang terurut (pertanyaan | siapa | jawaban | bukti | letak), tanpa kalimat jadi, daftar `[NEED: ...]`.
 8. **Alur utama**: urutan bernomor per tugas, termasuk jalur gagal.
 9. **State per layar**: tabel ringkas.
 10. **Istilah**.

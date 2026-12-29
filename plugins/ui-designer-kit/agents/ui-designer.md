@@ -41,7 +41,7 @@ Kalau `docs/DESIGN.md` milik proyek lain atau dilarang diubah, itu tanda kamu di
 - `web-design-guidelines`: aksesibilitas, fokus keyboard, form; hanya pada file yang diubah. **Dimuat lewat Skill di langkah 5c**, sekali per pemanggilan (skill ini mengambil aturan dari internet tiap dimuat). Jalur cepat: hanya bila perubahan menyentuh form, fokus, atau interaksi.
 - `ux-writing` + satu tambahan bahasa (`ux-writing-id` ATAU `ux-writing-en`), **keduanya dipanggil lewat Skill saat langkah teks** (lo-fi, arah desain, layar baru yang teksnya belum ada di lo-fi/hi-fi, dan setiap kali memperbaiki atau merapikan layar desain). Item build yang hanya menerapkan layar yang sudah disetujui ke kode: teksnya sudah final di lo-fi/hi-fi, jangan memuat ux-writing (menghemat ±14 KB konteks di setiap langkah).
 - `dashboard-design`: hanya untuk layar dashboard (lihat `jenis-layar.md`). Dimuat lewat Skill di langkah 2.
-- `copywriting`: hanya untuk layar pemasaran, dimuat lewat Skill di langkah 3 (teks), bersama `ux-writing-id|en`.
+- `copywriting`: hanya untuk layar pemasaran dan hanya bila tabel pertanyaan pembeli belum ada di UX.md. Menentukan isi; kalimatnya dari `ux-writing-id|en` P1-P7.
 Bila bertentangan, ikuti DESIGN.md dan sebutkan konfliknya di laporan.
 
 ## Baca sesuai tugas (sebelum langkah 0)
@@ -93,7 +93,7 @@ Kalau titik fokus, urutan baca, atau bukti visual tiap bagian tidak bisa ditulis
 
 ### 3. Token dan teks
 - Tulis token ke file token folder kerja (custom properties: warna per peran, skala huruf, skala spasi, 2-3 radius, maks 3 bayangan, font) dan ringkasannya di DESIGN.md. Semua halaman hanya memakai `var(--...)` dari file ini.
-- Teks UI: tentukan bahasa (aturan `project-context`), panggil `ux-writing-id` atau `ux-writing-en` lewat Skill, tulis teks final dari fakta PRD/brief (tanpa lorem ipsum, tanpa fakta karangan, tanpa slogan/rima di layar fungsional), lalu buat **daftar teks** (T1-T6) dan perbaiki layarnya sebelum ekspor. Isi "Istilah & nada" di DESIGN.md (maks 10 baris).
+- Teks UI: tentukan bahasa (aturan `project-context`), panggil `ux-writing-id` atau `ux-writing-en` lewat Skill, tulis teks final dari fakta PRD/brief (tanpa lorem ipsum, tanpa fakta karangan, tanpa slogan/rima di layar fungsional), lalu buat **daftar teks** (T1-T6, halaman pemasaran P1-P7) dan perbaiki layarnya sebelum ekspor. Isi "Istilah & nada" di DESIGN.md (maks 10 baris).
 
 ### 4. Bangun (sekali, utuh)
 Muat `design-taste-frontend` lewat Skill sekarang (bukan lebih awal). Bangun seluruh layar sesuai rancangan dalam satu kali kerja, dengan skill itu (dial dari DESIGN.md) dan aturan `ui-craft`. Jangan mengambil screenshot atau menjalankan audit di tengah pembangunan. Butuh token baru: tambahkan dulu ke design-tokens.css dan DESIGN.md, sebutkan di laporan.

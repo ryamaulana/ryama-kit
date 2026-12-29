@@ -43,7 +43,7 @@ Analyze the page across these dimensions, in order of impact:
 - Is it written in the customer's language (not company jargon)?
 
 **Common issues:**
-- Feature-focused instead of benefit-focused
+- The reader cannot tell what the product does or produces
 - Too vague or too clever (sacrificing clarity)
 - Trying to say everything instead of the most important thing
 
@@ -54,10 +54,7 @@ Analyze the page across these dimensions, in order of impact:
 - Is it specific enough to be meaningful?
 - Does it match the traffic source's messaging?
 
-**Strong headline patterns:**
-- Outcome-focused: "Get [desired outcome] without [pain point]"
-- Specificity: Include numbers, timeframes, or concrete details
-- Social proof: "Join 10,000+ teams who..."
+**In this kit:** a plain headline that says what the product is and for whom passes. Do not ask for a benefit, a slogan or a formula ("X without Y"). Wording follows `ux-writing-id|en` P1-P7, which wins over this skill.
 
 ### 3. CTA Placement, Copy, and Hierarchy
 
@@ -126,8 +123,8 @@ Bigger changes that require more effort but will significantly improve conversio
 ### Test Ideas
 Hypotheses worth A/B testing rather than assuming.
 
-### Copy Alternatives
-For key elements (headlines, CTAs), provide 2-3 alternatives with rationale.
+### Content gaps
+Buyer questions the page leaves unanswered. Name the question; leave the wording to `ux-writing-id|en`.
 
 ---
 

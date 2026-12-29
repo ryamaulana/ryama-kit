@@ -29,7 +29,7 @@ Lihat tampilan yang ada (bukti dulu, lihat "Bukti per medium"). Nilai dengan len
 - `antislop-layoutmobile`: tampilan layar kecil termasuk lingkup.
 - `design-taste-frontend`: tepat sebelum membangun layar baru atau rombakan (bukan di awal).
 - `web-design-guidelines`: web, bila menyentuh form, fokus, atau interaksi; dimuat saat pengecekan.
-- `dashboard-design`: layar untuk memantau lalu bertindak. `copywriting` (+ `cro` untuk menilai): halaman pemasaran/landing.
+- `dashboard-design`: layar untuk memantau lalu bertindak. `copywriting` (isi; + `cro` untuk menilai): halaman pemasaran/landing, kalimatnya `ux-writing-id|en` P1-P7.
 - Medium non-web: prinsip yang sama, ditambah pedoman platformnya (Material 3 untuk Android/Flutter, Human Interface Guidelines untuk iOS/macOS, Fluent untuk Windows) dari pengetahuanmu; grafis: hierarki, grid, tipografi, dan kontras untuk jarak pandangnya.
 
 ## Sumber token

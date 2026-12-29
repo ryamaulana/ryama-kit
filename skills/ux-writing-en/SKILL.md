@@ -10,7 +10,7 @@ General principles (purposeful, concise, conversational, clear; patterns for but
 ## Extra rules
 
 1. **Plain English, second person ("you").** No exclamation hype; at most 1 exclamation mark per screen. Sentence case everywhere (capital only at the start of a sentence and for proper nouns). Prefer everyday words over jargon.
-2. **Task first, brand second.** A functional screen title names the task ("Sign in"), not a slogan. No rhyme or wordplay on functional screens (sign in, sign up, pay, active exam). A slogan belongs on a landing page only, and it must still say what the product is.
+2. **Task first, brand second.** A functional screen title names the task ("Sign in"), not a slogan. No rhyme or wordplay on functional screens (sign in, sign up, pay, active exam). Marketing pages: section P1-P7.
 3. **Do not repeat.** A sentence that loses no information when deleted is deleted.
 4. **Facts only from the PRD.** Numbers, features, "automatic", "free" must trace to the PRD. Not in the PRD: write it neutrally and record a question for the user. Never invent.
 5. **One term, one meaning.** Write the glossary (max 10 lines) under "Terms & tone" in `docs/DESIGN.md` before writing any text.
@@ -21,6 +21,7 @@ General principles (purposeful, concise, conversational, clear; patterns for but
 |---|---|
 | Screen title | 1-6 words, max 8 |
 | Subtitle | 1 sentence, 16 words or fewer; omit if the title is enough |
+| Explanation on a marketing page | 1-2 sentences, length follows content (P4) |
 | Body sentence | 20 words or fewer; paragraph 2 sentences or fewer |
 | Button | 1-3 words, verb + object |
 | Link | does not break across lines (`white-space: nowrap`) |
@@ -40,6 +41,20 @@ The PRD and UX.md fix the MEANING and the numbers, not the words on screen.
 - T6 Text that repeats a nearby title, label, colour or button is deleted.
 
 **Text list (required before exporting a screen):** copy ALL screen text except sample data to `docs/bukti/<slug>/teks.md`: `text | what goes wrong without it? | keep / change to / delete`. No real consequence = delete. Never delete warnings about money, data loss, safety or privacy.
+
+## Text on marketing pages (P1-P7)
+
+The content comes from `copywriting` (buyer questions and facts). This is how to word it: **inform, do not persuade.** Copy reads as machine-made when every line tries to convince. Notes in UX.md are material, not finished sentences.
+
+- P1 The main title says what it is and for whom, even if plain: "Queue app for clinics and private practices".
+- P2 A section title names the thing or activity, no full stop: "Warehouse stock", not "Stock, always under control."
+- P3 An explanation says what happens: who does what, and what comes out. Pick a detail only people in that field know: "Sales are totalled per shift, so morning and evening tills stay separate".
+- P4 Length follows content. Sections side by side must not share the same pattern, sentence count and opening word. Never pad to even them out.
+- P5 Not used: pairs of short mirrored sentences, "without X", "no more X", "just X", "simply X", self-answered questions.
+- P6 Sample content reads as its sender would really type it: an institution greets and writes in full, a person is short and untidy ("ok thanks, will pick up around 5").
+- P7 A limit that affects the reader is stated in place, briefly ("From the Pro plan"). Long terms go to pricing.
+
+The tone may be livelier if the user voice in KAMUS.md is; P5 still applies. Test: does each sentence inform or persuade? Replace the persuading ones with the event that proves them. Then read the page top to bottom: two sections with the same rhythm = rewrite one.
 
 ## Calibration (sign-in screen, bad original copy)
 

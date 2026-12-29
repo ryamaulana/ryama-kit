@@ -31,7 +31,7 @@ Teks: `ux-writing-id` atau `ux-writing-en`.
 ## Kerjakan
 - **Tugas**: hitung langkah (klik, isi field, memilih) dari awal sampai selesai, rancang versi terpendek: hapus layar/konfirmasi yang tidak perlu, default pintar, ingat pilihan terakhir, edit di tempat. Pola modal/panel/halaman dari pohon keputusan `ux-designer`. Tiap layar menjawab "di mana saya" dan "apa berikutnya".
 - **Dashboard**: satu pertanyaan; 3-6 angka dari data yang memang ada (data yang belum dikumpulkan = pertanyaan pemilik); aturan masalah sebagai angka; aksi satu klik dari masalah; urutan ringkasan → yang perlu diurus → tampilan utama → rincian → tabel.
-- **Pemasaran**: urutan argumen `cro` (value proposition → headline → CTA → yang terbaca saat dipindai → bukti → keberatan → hambatan), copy kunci dengan 2 alternatif. Bukti yang belum ada ditulis `[NEED: ...]`, tidak dikarang.
+- **Pemasaran**: urutan argumen `cro` (ini apa dan untuk siapa → CTA → yang terbaca saat dipindai → bukti → keberatan → hambatan) dan tabel pertanyaan pembeli dari `copywriting`. Bila diminta teks jadinya, tulis dengan `ux-writing-id|en` P1-P7. Bukti yang belum ada ditulis `[NEED: ...]`, tidak dikarang.
 - **Peta layar dan navigasi** dengan alasan satu baris; **state** per layar (kosong, memuat, galat, sukses, tanpa izin); **istilah**.
 - **Audit**: temuan diurutkan dampak; Blocker/Major/Minor (tugas), urutan Critique `dashboard-design` (dashboard), Quick Wins/High-Impact/Copy Alternatives `cro` (pemasaran).
 - Batasan PRD yang merugikan tujuan layar: jangan diam-diam patuh, jangan melanggar; tulis usulan perubahan (batasan | kenapa merugikan | usulan | dampak bila tetap).

@@ -6,5 +6,5 @@ description: Referensi internal agent ux (ryama-kit), dibaca per file sesuai jen
 # Referensi ux
 Dipisah dari agent supaya tidak dibaca ulang di setiap giliran bila jenis layarnya tidak ada di lingkup.
 - `dashboard.md`: empat daftar per layar dashboard dan urutan informasi.
-- `pemasaran.md`: konteks, argumen halaman, bukti jujur, copy kunci.
+- `pemasaran.md`: konteks, argumen halaman, bukti jujur, isi per bagian.
 - `audit.md`: mode audit per jenis.

@@ -31,3 +31,12 @@ Aturan yang berlaku: `skills/project-context/SKILL.md` bagian 6; diteruskan oleh
 ## 4. Rasa mengikuti pengguna (28 Des 2026) · TERPASANG, belum teruji
 - Uji langsung ke orang dicoret pemilik: tidak ada waktu. Gantinya "Suara pengguna" dari ulasan produk sejenis di KAMUS.md, dan tabel "Rasa mengikuti pengguna" di `jenis-layar.md`.
 - **Berhasil bila:** proyek kedua di bidang lain keluar dengan kepadatan, gambar, dan gerak yang berbeda tanpa diminta pemilik.
+
+## 5. Tulisan halaman pemasaran (29 Des 2026) · TERPASANG, belum teruji
+- **Masalah:** teks landing terasa buatan AI. Sebabnya `copywriting` menyuruh memakai rumus judul dan mendahulukan manfaat, lalu copy di UX.md tersalin ke layar.
+- **Perubahan:** `copywriting` hanya menyusun isi (pertanyaan pembeli, fakta, urutan). Kalimat ditulis dengan `ux-writing-id|en` P1-P7.
+- **Berhasil bila:** landing proyek berikutnya diterima pemilik tanpa keluhan soal tulisan.
+
+## 6. Agent marketing dan sales (ide pemilik) · NANTI
+- Untuk menjual jasa dan produk pemilik: calon klien, penawaran, harga, konten, balasan. Bukan untuk alur bikin aplikasi.
+- Plugin terpisah. Dikerjakan setelah kit teruji sampai coding, QA, dan keamanan.
