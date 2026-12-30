@@ -41,4 +41,4 @@ Gambar hasil pencarian hanya bahan belajar: tidak masuk ke produk, tidak disalin
 | Referensi | Peran | Keputusan yang diambil, dengan ukuran | Dipakai di | Tidak diambil |
 |---|---|---|---|---|
 Contoh isi yang sah: "nama 40 px, alasan 16 px (2,5 : 1), satu orang per layar". Contoh yang tidak sah: "tipografi modern".
-Setiap keputusan besar (susunan, skala huruf, kepadatan, warna utama) harus bisa ditelusuri ke satu baris tabel ini, resep dasar (`identitas.md` bagian 2), atau pengguna di PRD. Tidak bisa = selera bawaan model; ganti.
+Setiap keputusan besar (susunan, skala huruf, kepadatan, warna utama) harus bisa ditelusuri ke satu baris tabel ini atau pengguna di PRD; butir cadangan resep dasar (`identitas.md` bagian 2) hanya untuk yang tidak terjawab. Tidak bisa = selera bawaan model; ganti.
